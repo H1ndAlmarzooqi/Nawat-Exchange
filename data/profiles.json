@@ -1,0 +1,2446 @@
+{
+ "P6": {
+  "id": "P6",
+  "title": "P6 · Airline RAG assistant (\"Company Monsoon\")",
+  "summary": "An airline rebuilt its customer virtual assistant on hosted OpenAI models with retrieval over its own content. It answers about 30,000 questions a day, mostly without a human.",
+  "known": "**Known:** Azure OpenAI with Azure AI Search for RAG (Q6.1, Q6.2); hosted on Azure App Service (Q6.3); stores conversations, user states and vectors (Q6.4); 30,000 questions a day across 1,300 topics (Q6.5); 97% fully automated (Q6.6). **Unknown:** region, model version, accuracy, languages, latency, back-end systems.",
+  "components": [
+   {
+    "id": "C6.1",
+    "kind": "model",
+    "description": "hosted LLM answering customer questions",
+    "passage_ids": [
+     "Q6.1",
+     "Q6.6"
+    ]
+   },
+   {
+    "id": "C6.2",
+    "kind": "architecture",
+    "description": "RAG over airline content with vector and conversation store, Azure-only",
+    "passage_ids": [
+     "Q6.2",
+     "Q6.3",
+     "Q6.4",
+     "Q6.S1"
+    ]
+   },
+   {
+    "id": "C6.3",
+    "kind": "evaluation asset",
+    "description": "automation rate and contact-centre volume",
+    "passage_ids": [
+     "Q6.6",
+     "Q6.7"
+    ]
+   }
+  ],
+  "passages": {
+   "Q6.1": {
+    "text": "When OpenAI models were offered on Azure, we didn’t have a second thought.",
+    "provenance": "public"
+   },
+   "Q6.2": {
+    "text": "AI Search works with Azure OpenAI to support RAG",
+    "provenance": "public"
+   },
+   "Q6.3": {
+    "text": "All are deployed using Azure App Service.",
+    "provenance": "public"
+   },
+   "Q6.4": {
+    "text": "delivers scalable storage of virtual assistant conversations, user states, and vectors.",
+    "provenance": "public"
+   },
+   "Q6.5": {
+    "text": "AI.g handles an average of 30,000 questions per day across 1,300 topic areas",
+    "provenance": "public"
+   },
+   "Q6.6": {
+    "text": "To date, AI.g has successfully handled nearly 4 million customer queries, 97% of them with full automation.",
+    "provenance": "public"
+   },
+   "Q6.7": {
+    "text": "But the call volume in our contact center remains the same—about 9,000 queries daily.",
+    "provenance": "public"
+   },
+   "Q6.8": {
+    "text": "That saves us several million dollars a year.",
+    "provenance": "public"
+   },
+   "Q6.S1": {
+    "text": "The assistant and its conversation data are hosted in the Azure Central India region.",
+    "provenance": "synthetic"
+   }
+  },
+  "source_line": "Aviation & transport · Gulf: no · [Microsoft case study, Air India](https://www.microsoft.com/customers/story/19768-air-india-azure-open-ai-service)",
+  "maturity": "live"
+ },
+ "P7": {
+  "id": "P7",
+  "title": "P7 · Banking service agent (\"Company Rhine\")",
+  "summary": "A retail bank runs a customer-service agent that handles card, balance and account tasks by text and voice, resolving about three-quarters of requests on its own.",
+  "known": "**Known:** Azure OpenAI (Q7.1); Cosmos DB memory (Q7.2); Kubernetes (Q7.3); AI Search retrieval (Q7.4); voice output (Q7.5); 30,000+ conversations a month (Q7.6); \\~75% resolved without a human (Q7.7). **Unknown:** region, model version, accuracy, languages, latency, core-banking integration.",
+  "components": [
+   {
+    "id": "C7.1",
+    "kind": "model",
+    "description": "hosted LLM for understanding requests",
+    "passage_ids": [
+     "Q7.1"
+    ]
+   },
+   {
+    "id": "C7.2",
+    "kind": "architecture",
+    "description": "agent with persistent memory, retrieval and container scaling on Azure",
+    "passage_ids": [
+     "Q7.2",
+     "Q7.3",
+     "Q7.4"
+    ]
+   },
+   {
+    "id": "C7.3",
+    "kind": "integration",
+    "description": "transactional workflows on cards and accounts",
+    "passage_ids": [
+     "Q7.8"
+    ]
+   },
+   {
+    "id": "C7.4",
+    "kind": "integration",
+    "description": "text-to-speech voice channel",
+    "passage_ids": [
+     "Q7.5"
+    ]
+   }
+  ],
+  "passages": {
+   "Q7.1": {
+    "text": "Ava leverages Azure OpenAI for natural language understanding",
+    "provenance": "public"
+   },
+   "Q7.2": {
+    "text": "Azure Cosmos DB for persistent conversation memory",
+    "provenance": "public"
+   },
+   "Q7.3": {
+    "text": "Azure Kubernetes Service for scalability",
+    "provenance": "public"
+   },
+   "Q7.4": {
+    "text": "Azure AI Search for trusted data retrieval",
+    "provenance": "public"
+   },
+   "Q7.5": {
+    "text": "text-to-speech for voice interactions",
+    "provenance": "public"
+   },
+   "Q7.6": {
+    "text": "Ava now manages more than 30,000 customer conversations monthly",
+    "provenance": "public"
+   },
+   "Q7.7": {
+    "text": "autonomously resolving roughly 75% of requests while providing round-the-clock support",
+    "provenance": "public"
+   },
+   "Q7.8": {
+    "text": "The agent handles complex workflows including credit card lifecycle management, balance inquiries, and account adjustments",
+    "provenance": "public"
+   },
+   "Q7.9": {
+    "text": "Commerzbank plans to expand Ava into a specialized multi-agent network spanning lending, business banking, and operations",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Financial services · Gulf: no · [Azure AI Foundry Labs story, Commerzbank](https://labs.ai.azure.com/stories/commerzbank-ava-agent/)",
+  "maturity": "live"
+ },
+ "P8": {
+  "id": "P8",
+  "title": "P8 · WhatsApp appointment bot (\"Company Oasis Health\")",
+  "summary": "A hospital network lets patients book, change and cancel appointments through a WhatsApp chatbot linked to its hospital information system, with an FAQ for simple questions.",
+  "known": "**Known:** vendor omni-channel platform (Q8.1); integrated with WhatsApp and Cerner HIS (Q8.2, Q8.6); real-time calendar access (Q8.3, Q8.7); 13 hospitals and 46 clinics (Q8.8). **Unknown:** region, model, accuracy, languages, latency, volumes.",
+  "components": [
+   {
+    "id": "C8.1",
+    "kind": "integration",
+    "description": "two-way link to the Cerner hospital system",
+    "passage_ids": [
+     "Q8.2",
+     "Q8.3",
+     "Q8.7"
+    ]
+   },
+   {
+    "id": "C8.2",
+    "kind": "integration",
+    "description": "WhatsApp Business channel",
+    "passage_ids": [
+     "Q8.6"
+    ]
+   },
+   {
+    "id": "C8.3",
+    "kind": "model",
+    "description": "FAQ answering for simple questions",
+    "passage_ids": [
+     "Q8.5"
+    ]
+   },
+   {
+    "id": "C8.4",
+    "kind": "architecture",
+    "description": "automated booking workflow",
+    "passage_ids": [
+     "Q8.4"
+    ]
+   }
+  ],
+  "passages": {
+   "Q8.1": {
+    "text": "use the novomind iAGENT omni-channel customer service platform to schedule appointments",
+    "provenance": "public"
+   },
+   "Q8.2": {
+    "text": "The Chatbot, which is integrated into WhatsApp and SEHA HIS Cerner platform",
+    "provenance": "public"
+   },
+   "Q8.3": {
+    "text": "enables real-time access to the vaccination appointment and consultation calendars of doctors and hospital staff",
+    "provenance": "public"
+   },
+   "Q8.4": {
+    "text": "This allows automated booking, modification, and cancellation of appointments.",
+    "provenance": "public"
+   },
+   "Q8.5": {
+    "text": "Simple patient questions can also be answered by the digital assistant AI-based FAQ section",
+    "provenance": "public"
+   },
+   "Q8.6": {
+    "text": "integrated the verified WhatsApp Business API as the channel of novomind iAGENT",
+    "provenance": "public"
+   },
+   "Q8.7": {
+    "text": "ensuring all appointments booked, changed, or cancelled are immediately reflected across those integral touchpoints.",
+    "provenance": "public"
+   },
+   "Q8.8": {
+    "text": "The 13 hospitals and 46 clinics operated by the Abu Dhabi Health Services Company",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Healthcare · Gulf: yes (UAE) · [novomind press release, SEHA](https://www.novomind.com/en/press/novomind-iagent-optimizes-medical-appointment-scheduling-in-abu-dhabis-clinics-thanks-to-ai-and-whatsapp-channel/) (2021, vendor-written)",
+  "maturity": "live"
+ },
+ "P9": {
+  "id": "P9",
+  "title": "P9 · Telecom omnichannel chatbot (\"Company Pearl Telecom\")",
+  "summary": "A telecom operator joined its app, web, WhatsApp and social channels on one CRM platform and added an LLM chatbot for self-service.",
+  "known": "**Known:** Dynamics 365 omnichannel (Q9.1, Q9.2); chatbot built with Microsoft AI Foundry (Q9.3); GPT-4o (Q9.9); handling time down from 7 to 5 minutes (Q9.5). **Unknown:** region, accuracy, languages, latency.",
+  "components": [
+   {
+    "id": "C9.1",
+    "kind": "model",
+    "description": "GPT-4o chatbot",
+    "passage_ids": [
+     "Q9.3",
+     "Q9.9"
+    ]
+   },
+   {
+    "id": "C9.2",
+    "kind": "integration",
+    "description": "CRM-based omnichannel routing across app, web, WhatsApp and social",
+    "passage_ids": [
+     "Q9.1",
+     "Q9.2",
+     "Q9.8"
+    ]
+   },
+   {
+    "id": "C9.3",
+    "kind": "architecture",
+    "description": "real-time staffing to demand across channels",
+    "passage_ids": [
+     "Q9.7"
+    ]
+   },
+   {
+    "id": "C9.4",
+    "kind": "evaluation asset",
+    "description": "handling and response time figures",
+    "passage_ids": [
+     "Q9.5",
+     "Q9.6"
+    ]
+   }
+  ],
+  "passages": {
+   "Q9.1": {
+    "text": "The company selected Microsoft Dynamics 365 as the foundation, leveraging its robust omnichannel capabilities",
+    "provenance": "public"
+   },
+   "Q9.2": {
+    "text": "bring together applications, web, WhatsApp, and social channels",
+    "provenance": "public"
+   },
+   "Q9.3": {
+    "text": "Ooredoo’s AI chatbot developed using Microsoft AI Foundry",
+    "provenance": "public"
+   },
+   "Q9.4": {
+    "text": "a substantial number of customer queries now resolved by",
+    "provenance": "public"
+   },
+   "Q9.5": {
+    "text": "The average handling time for customer interactions fell from seven minutes to five",
+    "provenance": "public"
+   },
+   "Q9.6": {
+    "text": "Response times on WhatsApp dropped dramatically",
+    "provenance": "public"
+   },
+   "Q9.7": {
+    "text": "match staffing levels to customer demand in real time, regardless of channel",
+    "provenance": "public"
+   },
+   "Q9.8": {
+    "text": "Customers could now start a conversation on one channel and continue it on another",
+    "provenance": "public"
+   },
+   "Q9.9": {
+    "text": "powered by GPT-4o at the Web Summit Qatar 2025",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Telecom & media · Gulf: yes (Qatar) · [Microsoft case study, Ooredoo Qatar](https://www.microsoft.com/en/customers/story/25777-ooredoo-qsc-dynamics-365/) plus [Ooredoo press release](https://www.ooredoo.qa/web/en/press-release/ooredoo-unveils-gpt-4o-powered-ai-chatbot-obot-across-key-customer-touchpoints/) for the model",
+  "maturity": "live"
+ },
+ "P10": {
+  "id": "P10",
+  "title": "P10 · KYC document digitisation (\"Company Jebel Bank\")",
+  "summary": "A bank digitised its scanned customer and KYC records, including old handwritten forms, and classified and indexed them so compliance cases close faster.",
+  "known": "**Known:** Azure OpenAI for document intelligence (Q10.1); Form Recognizer OCR on handwritten forms (Q10.2); 2M+ documents in 50 types (Q10.3, Q10.4); stored in Azure Blob Storage (Q10.5); cases down from 80+ to 20 minutes (Q10.6). **Unknown:** region, model version, extraction accuracy, languages, latency, core-banking integration.",
+  "components": [
+   {
+    "id": "C10.1",
+    "kind": "data pipeline",
+    "description": "OCR including handwriting",
+    "passage_ids": [
+     "Q10.2"
+    ]
+   },
+   {
+    "id": "C10.2",
+    "kind": "model",
+    "description": "LLM classification into 50 document types",
+    "passage_ids": [
+     "Q10.1",
+     "Q10.4"
+    ]
+   },
+   {
+    "id": "C10.3",
+    "kind": "architecture",
+    "description": "indexed document store on Azure",
+    "passage_ids": [
+     "Q10.3",
+     "Q10.5"
+    ]
+   },
+   {
+    "id": "C10.4",
+    "kind": "evaluation asset",
+    "description": "case-time and review-time figures",
+    "passage_ids": [
+     "Q10.6",
+     "Q10.7"
+    ]
+   }
+  ],
+  "passages": {
+   "Q10.1": {
+    "text": "At the heart of the system is Azure OpenAI Service, which provides advanced document intelligence capabilities",
+    "provenance": "public"
+   },
+   "Q10.2": {
+    "text": "We used Azure Form Recognizer on old, hand-filled account opening forms",
+    "provenance": "public"
+   },
+   "Q10.3": {
+    "text": "This setup enabled RAKBANK to digitize and index over 2 million documents",
+    "provenance": "public"
+   },
+   "Q10.4": {
+    "text": "classifying them into 50 document types",
+    "provenance": "public"
+   },
+   "Q10.5": {
+    "text": "The extracted information was then securely stored in Azure Blob Storage.",
+    "provenance": "public"
+   },
+   "Q10.6": {
+    "text": "Azure AI Services enable our compliance team to close cases in 20 minutes compared to 80 minutes or more previously,",
+    "provenance": "public"
+   },
+   "Q10.7": {
+    "text": "75% less time spent on regulatory review",
+    "provenance": "public"
+   },
+   "Q10.8": {
+    "text": "By taking away the tedious task of manually checking KYC documents, employees are freed up for higher-value work.",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Financial services · Gulf: yes (UAE) · [Microsoft case study, RAKBANK](https://www.microsoft.com/en/customers/story/24080-rakbank-azure-open-ai-service)",
+  "maturity": "live"
+ },
+ "P11": {
+  "id": "P11",
+  "title": "P11 · Health insurance document processing (\"Company Falaj Health\")",
+  "summary": "A healthcare group built an LLM-based system for its insurer that classifies policyholder documents, extracts structured data and flags missing information on submission. Several figures are stated as projections.",
+  "known": "**Known:** LLM classification and extraction (Q11.2); 80%+ of documents converted to structured data (Q11.3); projected 60M+ documents a year (Q11.4); flags missing information at submission (Q11.6); built by a group cloud subsidiary (Q11.9). **Unknown:** region, model name, accuracy, languages, latency, named integrations.",
+  "components": [
+   {
+    "id": "C11.1",
+    "kind": "model",
+    "description": "LLM classification and extraction",
+    "passage_ids": [
+     "Q11.2",
+     "Q11.3"
+    ]
+   },
+   {
+    "id": "C11.2",
+    "kind": "data pipeline",
+    "description": "completeness check at submission",
+    "passage_ids": [
+     "Q11.6"
+    ]
+   },
+   {
+    "id": "C11.3",
+    "kind": "integration",
+    "description": "feeds core policy workflows",
+    "passage_ids": [
+     "Q11.7"
+    ]
+   },
+   {
+    "id": "C11.4",
+    "kind": "architecture",
+    "description": "run by an in-group cloud provider",
+    "passage_ids": [
+     "Q11.9"
+    ]
+   }
+  ],
+  "passages": {
+   "Q11.1": {
+    "text": "PureHealth has launched an AI-powered solution to streamline document processing",
+    "provenance": "public"
+   },
+   "Q11.2": {
+    "text": "Harnessing large language models, intelligent classification and structured data extraction",
+    "provenance": "public"
+   },
+   "Q11.3": {
+    "text": "convert more than 80 per cent of documents into structured digital data",
+    "provenance": "public"
+   },
+   "Q11.4": {
+    "text": "The solution will process more than 60 million documents each year",
+    "provenance": "public"
+   },
+   "Q11.5": {
+    "text": "reducing processing times from days to minutes",
+    "provenance": "public"
+   },
+   "Q11.6": {
+    "text": "identifying missing or incomplete information at the point of submission",
+    "provenance": "public"
+   },
+   "Q11.7": {
+    "text": "digitises and integrates policy applications into core workflows",
+    "provenance": "public"
+   },
+   "Q11.8": {
+    "text": "Manual rework is set to decrease by over 50 per cent",
+    "provenance": "public"
+   },
+   "Q11.9": {
+    "text": "a cloud and technology services provider and PureHealth subsidiary",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Healthcare · Gulf: yes (UAE) · [Abu Dhabi Media Office release, PureHealth / Daman](https://www.mediaoffice.abudhabi/en/health/purehealth-launches-ai-powered-solution-to-enhance-access-to-healthcare-services-for-daman-members/)",
+  "maturity": "live, figures projected"
+ },
+ "P12": {
+  "id": "P12",
+  "title": "P12 · Construction-lending document intelligence (\"Company Keystone\")",
+  "summary": "A real-estate finance platform classifies and extracts data from 250+ document types such as loan agreements, invoices and inspection reports, routing easy tasks to a small model and hard ones to a larger one.",
+  "known": "**Known:** Textract for text, tables, forms and signatures (Q12.4); Amazon Nova Lite for simpler tasks, Claude for harder ones (Q12.5, Q12.6); 250+ document types (Q12.2); scaling to 20M documents a month (Q12.7); 95% confidence required (Q12.9). **Unknown:** region, languages, measured accuracy, latency, ERP.",
+  "components": [
+   {
+    "id": "C12.1",
+    "kind": "data pipeline",
+    "description": "OCR with tables, forms and signatures",
+    "passage_ids": [
+     "Q12.4"
+    ]
+   },
+   {
+    "id": "C12.2",
+    "kind": "model",
+    "description": "two-tier LLM routing by task difficulty",
+    "passage_ids": [
+     "Q12.5",
+     "Q12.6"
+    ]
+   },
+   {
+    "id": "C12.3",
+    "kind": "architecture",
+    "description": "serverless pipeline at high volume on AWS",
+    "passage_ids": [
+     "Q12.4",
+     "Q12.7"
+    ]
+   },
+   {
+    "id": "C12.4",
+    "kind": "evaluation asset",
+    "description": "confidence requirement and time-to-process",
+    "passage_ids": [
+     "Q12.8",
+     "Q12.9"
+    ]
+   }
+  ],
+  "passages": {
+   "Q12.1": {
+    "text": "AI-powered financial operations platform for the real estate and construction industries",
+    "provenance": "public"
+   },
+   "Q12.2": {
+    "text": "Built processes more than 250 document types across construction lending",
+    "provenance": "public"
+   },
+   "Q12.3": {
+    "text": "draw packages, loan agreements, invoices, insurance certificates, inspection reports",
+    "provenance": "public"
+   },
+   "Q12.4": {
+    "text": "AWS Lambda triggers Amazon Textract to extract text, tables, forms, signatures, and structural hierarchy",
+    "provenance": "public"
+   },
+   "Q12.5": {
+    "text": "teams may select smaller, faster models such as Amazon Nova Lite",
+    "provenance": "public"
+   },
+   "Q12.6": {
+    "text": "such as Anthropic Claude available through Amazon Bedrock",
+    "provenance": "public"
+   },
+   "Q12.7": {
+    "text": "Production workload is being scaled to 20 million documents per month",
+    "provenance": "public"
+   },
+   "Q12.8": {
+    "text": "Classification and extraction workflows that previously took 3–9 days can now be completed in minutes per package.",
+    "provenance": "public"
+   },
+   "Q12.9": {
+    "text": "Built required over 95 percent confidence in classification and extraction workflows",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Real estate, retail & tourism · Gulf: no · [AWS ML blog, Built Technologies](https://aws.amazon.com/blogs/machine-learning/built-technologies-builds-an-ai-powered-document-intelligence-solution-on-aws-to-power-agents-across-real-estate-finance/)",
+  "maturity": "live, scaling"
+ },
+ "P13": {
+  "id": "P13",
+  "title": "P13 · Airport spare-parts forecasting (\"Company Sky Gate\")",
+  "summary": "An airport operator uses an ML-powered material requirement planning tool to forecast spare-parts consumption and raise purchase requisitions automatically. Thin on technical detail.",
+  "known": "**Known:** AI/ML-powered MRP tool (Q13.1, Q13.2); forecasts spare-parts consumption (Q13.3); forecast accuracy +30% (Q13.4); excess stock −12% (Q13.5); creates purchase requisitions (Q13.9). **Unknown:** region, model, vendor, ERP name, languages, latency.",
+  "components": [
+   {
+    "id": "C13.1",
+    "kind": "model",
+    "description": "spare-parts consumption forecasting",
+    "passage_ids": [
+     "Q13.2",
+     "Q13.3"
+    ]
+   },
+   {
+    "id": "C13.2",
+    "kind": "integration",
+    "description": "automatic purchase requisitions",
+    "passage_ids": [
+     "Q13.8",
+     "Q13.9"
+    ]
+   },
+   {
+    "id": "C13.3",
+    "kind": "evaluation asset",
+    "description": "accuracy, stock and service-level gains",
+    "passage_ids": [
+     "Q13.4",
+     "Q13.5",
+     "Q13.6"
+    ]
+   }
+  ],
+  "passages": {
+   "Q13.1": {
+    "text": "a sophisticated Material Requirement Planning (MRP) tool",
+    "provenance": "public"
+   },
+   "Q13.2": {
+    "text": "powered by artificial intelligence and machine learning",
+    "provenance": "public"
+   },
+   "Q13.3": {
+    "text": "helps the inventory team predict future spare parts consumption",
+    "provenance": "public"
+   },
+   "Q13.4": {
+    "text": "has improved forecast accuracy by 30%",
+    "provenance": "public"
+   },
+   "Q13.5": {
+    "text": "reducing excess stock by 12%",
+    "provenance": "public"
+   },
+   "Q13.6": {
+    "text": "Improved forecasting has led to a 24% increase in service levels",
+    "provenance": "public"
+   },
+   "Q13.7": {
+    "text": "The reduction of ageing work orders by 82%",
+    "provenance": "public"
+   },
+   "Q13.8": {
+    "text": "The automation of the inventory ordering process has improved efficiency by 400%",
+    "provenance": "public"
+   },
+   "Q13.9": {
+    "text": "seamlessly integrating the creation of purchase requisitions",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Aviation & transport · Gulf: yes (UAE) · [Aletihad article, Dubai Airports](https://en.aletihad.ae/news/business/4496375/dubai-airports-sets-new-standards-with-ai-powered-inventory) (2024)",
+  "maturity": "live"
+ },
+ "P14": {
+  "id": "P14",
+  "title": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "summary": "A utility's R&D centre forecasts peak load from smart-meter data and solar output with several named models, and detects clouds and fog in sky-camera and satellite images. Reads as an R&D programme, not a confirmed production system.",
+  "known": "**Known:** smart-meter data with ML (Q14.1); peak load forecasting (Q14.2); RNN, LSTM, XGBoost and UNET (Q14.5); cloud and fog detection from images (Q14.6); 20% cost saving (Q14.9). **Unknown:** cloud and region, accuracy, languages, integrations, latency.",
+  "components": [
+   {
+    "id": "C14.1",
+    "kind": "model",
+    "description": "peak-load forecasting from smart meters",
+    "passage_ids": [
+     "Q14.1",
+     "Q14.2"
+    ]
+   },
+   {
+    "id": "C14.2",
+    "kind": "model",
+    "description": "solar output forecasting with RNN/LSTM/XGBoost/UNET",
+    "passage_ids": [
+     "Q14.4",
+     "Q14.5"
+    ]
+   },
+   {
+    "id": "C14.3",
+    "kind": "data pipeline",
+    "description": "cloud and fog detection from sky cameras and satellites",
+    "passage_ids": [
+     "Q14.6",
+     "Q14.7"
+    ]
+   },
+   {
+    "id": "C14.4",
+    "kind": "integration",
+    "description": "feeds storage and load distribution",
+    "passage_ids": [
+     "Q14.8"
+    ]
+   }
+  ],
+  "passages": {
+   "Q14.1": {
+    "text": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+    "provenance": "public"
+   },
+   "Q14.2": {
+    "text": "detect faulty devices and forecast peak load periods and profiles.",
+    "provenance": "public"
+   },
+   "Q14.3": {
+    "text": "Solar Resources and Forecasting programme",
+    "provenance": "public"
+   },
+   "Q14.4": {
+    "text": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+    "provenance": "public"
+   },
+   "Q14.5": {
+    "text": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+    "provenance": "public"
+   },
+   "Q14.6": {
+    "text": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+    "provenance": "public"
+   },
+   "Q14.7": {
+    "text": "identifies how these impact DEWA’s peak power demand.",
+    "provenance": "public"
+   },
+   "Q14.8": {
+    "text": "These technologies allow improved energy storage and load distribution management",
+    "provenance": "public"
+   },
+   "Q14.9": {
+    "text": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs.",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Energy & utilities · Gulf: yes (UAE) · [DEWA news release](https://dewa.gov.ae/en/about-us/media-publications/latest-news/2022/08/dewas-r-and-d-centre-invests-in-ai-and-machine-learning) (2022)",
+  "maturity": "R&D"
+ },
+ "P15": {
+  "id": "P15",
+  "title": "P15 · Factory demand forecasting (\"Company Circuit\")",
+  "summary": "An electronics assembly plant forecasts short- and long-term demand to plan staffing and hiring, using a managed AutoML forecasting service.",
+  "known": "**Known:** 3 years of daily sales across 9 product categories (Q15.3); AutoML picked CNN-QR (Q15.4, Q15.5); results served through API Gateway (Q15.6); +8% accuracy, \\~$553K a year (Q15.8). **Unknown:** region, languages, latency, ERP.",
+  "components": [
+   {
+    "id": "C15.1",
+    "kind": "model",
+    "description": "CNN-QR demand forecast chosen by AutoML",
+    "passage_ids": [
+     "Q15.4",
+     "Q15.5"
+    ]
+   },
+   {
+    "id": "C15.2",
+    "kind": "data pipeline",
+    "description": "daily sales history by category",
+    "passage_ids": [
+     "Q15.3"
+    ]
+   },
+   {
+    "id": "C15.3",
+    "kind": "integration",
+    "description": "forecast API for planners",
+    "passage_ids": [
+     "Q15.6"
+    ]
+   },
+   {
+    "id": "C15.4",
+    "kind": "evaluation asset",
+    "description": "accuracy gain and savings",
+    "passage_ids": [
+     "Q15.8"
+    ]
+   }
+  ],
+  "passages": {
+   "Q15.1": {
+    "text": "Our factory in Mexico assembles and ships electronics equipment to all regions in North and South America.",
+    "provenance": "public"
+   },
+   "Q15.2": {
+    "text": "Forecasting short-term demand allows us to staff for daily and weekly production requirements.",
+    "provenance": "public"
+   },
+   "Q15.3": {
+    "text": "we used a 3-year history of daily sales across nine different product categories.",
+    "provenance": "public"
+   },
+   "Q15.4": {
+    "text": "The AutoML tool tries to fit several different algorithms to the data",
+    "provenance": "public"
+   },
+   "Q15.5": {
+    "text": "Based on our evaluations, the best model for our use case was CNN-QR.",
+    "provenance": "public"
+   },
+   "Q15.6": {
+    "text": "uses Amazon API Gateway to allow users to visualize and interact with the forecast results",
+    "provenance": "public"
+   },
+   "Q15.7": {
+    "text": "Long-term forecasts are used to inform hiring decisions aimed at meeting demand in the upcoming months.",
+    "provenance": "public"
+   },
+   "Q15.8": {
+    "text": "The new solution improved our forecast accuracy by 8%, saving an estimated $553,000 per year.",
+    "provenance": "public"
+   },
+   "Q15.9": {
+    "text": "our team was able to build a custom forecasting application in only two months.",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Industrials & manufacturing · Gulf: no · [AWS ML blog, Foxconn](https://aws.amazon.com/blogs/machine-learning/how-foxconn-built-an-end-to-end-forecasting-solution-in-two-months-with-amazon-forecast/) (2020)",
+  "maturity": "live"
+ },
+ "P16": {
+  "id": "P16",
+  "title": "P16 · Booking lead-time forecasting (\"Company Hearth\")",
+  "summary": "A lodging marketplace forecasts how far ahead guests book, as a distribution, with a Bayesian model that handles shocks like COVID. The forecasts feed revenue, cash-flow and capacity planning.",
+  "known": "**Known:** B-DARMA model (Q16.1); compositional time series (Q16.2, Q16.3); uncertainty bands (Q16.4); smooth intervention term for shocks (Q16.5); 4 US cities 2018–2022 (Q16.6); error −31% and interval coverage 53.6% → 79.6% (Q16.7, Q16.8). **Unknown:** region, languages, integrations, latency.",
+  "components": [
+   {
+    "id": "C16.1",
+    "kind": "model",
+    "description": "Bayesian Dirichlet ARMA with shock term",
+    "passage_ids": [
+     "Q16.1",
+     "Q16.3",
+     "Q16.5"
+    ]
+   },
+   {
+    "id": "C16.2",
+    "kind": "evaluation asset",
+    "description": "Aitchison distance and interval coverage",
+    "passage_ids": [
+     "Q16.7",
+     "Q16.8"
+    ]
+   },
+   {
+    "id": "C16.3",
+    "kind": "integration",
+    "description": "feeds revenue and capacity planning",
+    "passage_ids": [
+     "Q16.9"
+    ]
+   }
+  ],
+  "passages": {
+   "Q16.1": {
+    "text": "We developed a family of models called B-DARMA (Bayesian Dirichlet Auto-Regressive Moving Average)",
+    "provenance": "public"
+   },
+   "Q16.2": {
+    "text": "This is a compositional time series, a vector of proportions which must sum to one.",
+    "provenance": "public"
+   },
+   "Q16.3": {
+    "text": "The core model treats the lead-time composition as Dirichlet-distributed",
+    "provenance": "public"
+   },
+   "Q16.4": {
+    "text": "It learns temporal dependencies between the proportions and produces honest uncertainty bands, not just point forecasts.",
+    "provenance": "public"
+   },
+   "Q16.5": {
+    "text": "Instead of a binary before/after indicator, it learns a smooth S-shaped curve that ramps from 0 to 1 over a window of time.",
+    "provenance": "public"
+   },
+   "Q16.6": {
+    "text": "When we applied this approach to booking data across four major U.S. cities from 2018 to 2022",
+    "provenance": "public"
+   },
+   "Q16.7": {
+    "text": "The intervention model reduced Aitchison distance (the natural error metric for compositional data) by 31%",
+    "provenance": "public"
+   },
+   "Q16.8": {
+    "text": "Coverage of nominal 80% prediction intervals improves from 53.6% (baseline) to 79.6%, while Aitchison distance falls 24%.",
+    "provenance": "public"
+   },
+   "Q16.9": {
+    "text": "At Airbnb, lead-time distributions feed directly into revenue forecasting, cash flow planning, and capacity decisions.",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Real estate, retail & tourism · Gulf: no · [Airbnb engineering blog](https://airbnb.tech/data/what-covid-did-to-our-forecasting-models-and-what-we-built-to-handle-the-next-shock/)",
+  "maturity": "live"
+ },
+ "P17": {
+  "id": "P17",
+  "title": "P17 · Aircraft fault prognostics (\"Company Saker Air\")",
+  "summary": "An airline uses a vendor prognostics service that analyses sensor data from aircraft components to warn of faults before they happen, across its Airbus and Boeing fleet. Benefits are stated as expected, not measured.",
+  "known": "**Known:** multi-sensor analysis of components and systems (Q17.2, Q17.3); ProDaPS probabilistic prognostics standard (Q17.4, Q17.5); Airbus and Boeing fleet (Q17.6); 80+ aircraft at go-live (Q17.9); vendor is a GE–Accenture joint venture (Q17.8). **Unknown:** region, accuracy, languages, latency, maintenance-system integration.",
+  "components": [
+   {
+    "id": "C17.1",
+    "kind": "model",
+    "description": "probabilistic fault prognostics",
+    "passage_ids": [
+     "Q17.1",
+     "Q17.5"
+    ]
+   },
+   {
+    "id": "C17.2",
+    "kind": "data pipeline",
+    "description": "continuous multi-sensor aircraft data",
+    "passage_ids": [
+     "Q17.2",
+     "Q17.3"
+    ]
+   },
+   {
+    "id": "C17.3",
+    "kind": "architecture",
+    "description": "vendor-run service across a mixed fleet",
+    "passage_ids": [
+     "Q17.6",
+     "Q17.8",
+     "Q17.9"
+    ]
+   }
+  ],
+  "passages": {
+   "Q17.1": {
+    "text": "technology company Taleris to launch groundbreaking new technology which can help predict potential maintenance faults",
+    "provenance": "public"
+   },
+   "Q17.2": {
+    "text": "for passengers and freight customers as the technology continuously analyses data from multiple sensors",
+    "provenance": "public"
+   },
+   "Q17.3": {
+    "text": "on aircraft components and systems, and warns of imminent problems.",
+    "provenance": "public"
+   },
+   "Q17.4": {
+    "text": "The new Taleris-developed prognostics use unique data analytics based on the already established global",
+    "provenance": "public"
+   },
+   "Q17.5": {
+    "text": "Probabilistic Diagnostic and Prognostic System (ProDaPS) technology standard which monitors engineering systems anomalies and overall systems health.",
+    "provenance": "public"
+   },
+   "Q17.6": {
+    "text": "for the commercial airline industry and will be used to monitor Etihad Airways' fleet of Airbus and Boeing aircraft.",
+    "provenance": "public"
+   },
+   "Q17.7": {
+    "text": "The expected benefits include a reduction of unscheduled maintenance, fewer delays and cancellations,",
+    "provenance": "public"
+   },
+   "Q17.8": {
+    "text": "Taleris is a joint venture company between GE Aviation and Accenture",
+    "provenance": "public"
+   },
+   "Q17.9": {
+    "text": "being used to monitor Etihad Airways’ fleet of more than 80 aircraft",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Aviation & transport · Gulf: yes (UAE) · [GE press release, Etihad and Taleris](https://www.geaerospace.com/news/press-releases/systems/etihad-airways-and-taleris-implement-new-technology-predict-aircraft) (2013) and [go-live release](https://www.geaerospace.com/news/press-releases/systems/taleris-and-etihad-airways-go-live-intelligent-operations)",
+  "maturity": "live, benefits expected"
+ },
+ "P18": {
+  "id": "P18",
+  "title": "P18 · Dairy plant vibration monitoring (\"Company Alpine Dairy\")",
+  "summary": "A large dairy plant added vibration sensors to its machines and feeds a cloud predictive-maintenance platform that flags current and future issues and recommends maintenance.",
+  "known": "**Known:** cloud platform analysing current and future machine condition (Q18.1); AI algorithms (Q18.2); new vibration sensors with a condition-monitoring system (Q18.4); maintenance copilot recommendations (Q18.6); 4.6M litres of milk a day (Q18.7); savings in the lower six figures (Q18.8). **Unknown:** region, algorithm, accuracy, languages, latency, ERP.",
+  "components": [
+   {
+    "id": "C18.1",
+    "kind": "model",
+    "description": "failure prediction from vibration",
+    "passage_ids": [
+     "Q18.1",
+     "Q18.2"
+    ]
+   },
+   {
+    "id": "C18.2",
+    "kind": "data pipeline",
+    "description": "retrofitted vibration sensors and chosen data points",
+    "passage_ids": [
+     "Q18.4",
+     "Q18.5"
+    ]
+   },
+   {
+    "id": "C18.3",
+    "kind": "integration",
+    "description": "maintenance recommendations to staff",
+    "passage_ids": [
+     "Q18.6"
+    ]
+   },
+   {
+    "id": "C18.4",
+    "kind": "architecture",
+    "description": "vendor cloud platform",
+    "passage_ids": [
+     "Q18.1"
+    ]
+   }
+  ],
+  "passages": {
+   "Q18.1": {
+    "text": "Senseye Predictive Maintenance, a cloud-based platform, automatically analyzes the current and future condition of machinery",
+    "provenance": "public"
+   },
+   "Q18.2": {
+    "text": "Senseye utilizes AI algorithms to identify both immediate and future machine issues",
+    "provenance": "public"
+   },
+   "Q18.3": {
+    "text": "which allows proactive maintenance to be performed and prevents downtime",
+    "provenance": "public"
+   },
+   "Q18.4": {
+    "text": "utilized new sensors along with the SIPLUS CMS1200 condition monitoring system for vibration monitoring",
+    "provenance": "public"
+   },
+   "Q18.5": {
+    "text": "defined the right data points for predicting failure scenarios",
+    "provenance": "public"
+   },
+   "Q18.6": {
+    "text": "recommendations for data-driven maintenance provided by the Maintenance Copilot Senseye",
+    "provenance": "public"
+   },
+   "Q18.7": {
+    "text": "processes about 4.6 million liters of milk per day",
+    "provenance": "public"
+   },
+   "Q18.8": {
+    "text": "Significant cost savings in the lower six figures.",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Industrials & manufacturing · Gulf: no · [Siemens reference, Sachsenmilch](https://references.siemens.com/en/reference?id=37431)",
+  "maturity": "live"
+ },
+ "P19": {
+  "id": "P19",
+  "title": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "summary": "A mobile operator and its equipment vendor built an ML service on a public cloud that detects congestion, interference and other faults across multi-vendor network data. This is proactive network maintenance, not hardware failure prediction.",
+  "known": "**Known:** ML product on Google Cloud (Q19.1); detects congestion and interference (Q19.2); streams network data to the operator's analytics platform (Q19.3); multi-vendor data (Q19.4); 60,000+ 4G cells in Italy (Q19.5); \\~80% of issues expected to be auto-detected (Q19.7, a projection). **Unknown:** region, algorithm, accuracy, languages, latency.",
+  "components": [
+   {
+    "id": "C19.1",
+    "kind": "model",
+    "description": "anomaly detection on network KPIs",
+    "passage_ids": [
+     "Q19.1",
+     "Q19.2"
+    ]
+   },
+   {
+    "id": "C19.2",
+    "kind": "data pipeline",
+    "description": "streaming multi-vendor network data",
+    "passage_ids": [
+     "Q19.3",
+     "Q19.4"
+    ]
+   },
+   {
+    "id": "C19.3",
+    "kind": "architecture",
+    "description": "public-cloud service scaled across countries",
+    "passage_ids": [
+     "Q19.1",
+     "Q19.5",
+     "Q19.6"
+    ]
+   }
+  ],
+  "passages": {
+   "Q19.1": {
+    "text": "a jointly developed machine learning (ML) product, running on Google Cloud",
+    "provenance": "public"
+   },
+   "Q19.2": {
+    "text": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+    "provenance": "public"
+   },
+   "Q19.3": {
+    "text": "allows the streaming of network data to Vodafone’s data analytics platform",
+    "provenance": "public"
+   },
+   "Q19.4": {
+    "text": "enabling analysis simultaneously of data across multi-vendor environments",
+    "provenance": "public"
+   },
+   "Q19.5": {
+    "text": "an initial deployment in Italy on more than 60,000 4G cells",
+    "provenance": "public"
+   },
+   "Q19.6": {
+    "text": "extend the service to all its European markets by early 2022",
+    "provenance": "public"
+   },
+   "Q19.7": {
+    "text": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+    "provenance": "public"
+   },
+   "Q19.8": {
+    "text": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Telecom & media · Gulf: no · [Nokia press release, Vodafone](https://www.nokia.com/newsroom/nokia-and-vodafone-harness-machine-learning-on-google-cloud-to-detect-network-anomalies/) (2021)",
+  "maturity": "live in one country"
+ },
+ "P20": {
+  "id": "P20",
+  "title": "P20 · Port auto-gate recognition (\"Company Dhow Ports\")",
+  "summary": "A ports group's automated gate system uses cameras and deep learning to read container numbers, truck plates, door orientation and seal condition, and sends the data straight into the terminal operating system.",
+  "known": "**Known:** cameras capture container number, plate, door orientation and seal (Q20.2); deep-learning video analytics replaces OCR hardware (Q20.3, Q20.4); real-time feed to the terminal operating system (Q20.5); driver identification (Q20.6); remote lane supervision (Q20.7). **Unknown:** region, model, accuracy, languages, latency.",
+  "components": [
+   {
+    "id": "C20.1",
+    "kind": "model",
+    "description": "deep-learning recognition of container and truck details",
+    "passage_ids": [
+     "Q20.2",
+     "Q20.3"
+    ]
+   },
+   {
+    "id": "C20.2",
+    "kind": "architecture",
+    "description": "hardware-agnostic software in place of OCR rigs",
+    "passage_ids": [
+     "Q20.4"
+    ]
+   },
+   {
+    "id": "C20.3",
+    "kind": "integration",
+    "description": "real-time link to the terminal operating system",
+    "passage_ids": [
+     "Q20.5"
+    ]
+   },
+   {
+    "id": "C20.4",
+    "kind": "architecture",
+    "description": "remotely supervised gate lanes",
+    "passage_ids": [
+     "Q20.7"
+    ]
+   }
+  ],
+  "passages": {
+   "Q20.1": {
+    "text": "CARGOES AVA+ AGS delivers integrated solutions for gate process automation, encompassing cameras, kiosk",
+    "provenance": "public"
+   },
+   "Q20.2": {
+    "text": "It uses intelligent cameras to capture information, such as container number, truck license plate, container door orientation, and seal condition among others as trucks pass through the portals.",
+    "provenance": "public"
+   },
+   "Q20.3": {
+    "text": "These data are processed through a video analytics server that uses deep learning to increase recognition and accuracy over time.",
+    "provenance": "public"
+   },
+   "Q20.4": {
+    "text": "As the traditional hardware burden of Optical Character Recognition (OCR) setup is offloaded to deep learning software, CARGOES AVA+ is hardware agnostic and more cost-conscious compared to competing products.",
+    "provenance": "public"
+   },
+   "Q20.5": {
+    "text": "The system automatically transmits data to BCT’s CARGOES TOS+ terminal operating system in real-time",
+    "provenance": "public"
+   },
+   "Q20.6": {
+    "text": "It eliminates manual entry errors and enhances access controls through automatic driver identification.",
+    "provenance": "public"
+   },
+   "Q20.7": {
+    "text": "all three lanes are now supervised remotely through the customized Gate Operating System",
+    "provenance": "public"
+   },
+   "Q20.8": {
+    "text": "CARGOES AVA+ AGS will soon include container damage detection and digital facial recognition functionalities",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Logistics & ports · Gulf: yes (UAE parent; terminal in the Philippines) · [DP World news release](https://www.dpworld.com/en/news/ai-powered-auto-gate-system-goes-live-in-atis-batangas-port) (2022)",
+  "maturity": "live"
+ },
+ "P21": {
+  "id": "P21",
+  "title": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "summary": "An energy company runs deep-learning vision on ordinary CCTV feeds at the edge to monitor flare stacks in real time across plants and rigs, feeding flare gas recovery.",
+  "known": "**Known:** live CCTV from standard cameras (Q21.1); deep learning for flare monitoring (Q21.2); feeds flare gas recovery (Q21.3); edge processing near the source (Q21.4, Q21.5); low latency on site (Q21.7); multiple plants and rigs (Q21.8). **Unknown:** cloud and region, model, accuracy, languages, latency figure, integrations.",
+  "components": [
+   {
+    "id": "C21.1",
+    "kind": "model",
+    "description": "deep-learning flare-stack monitoring",
+    "passage_ids": [
+     "Q21.2"
+    ]
+   },
+   {
+    "id": "C21.2",
+    "kind": "architecture",
+    "description": "edge inference on site, independent of the cloud",
+    "passage_ids": [
+     "Q21.4",
+     "Q21.5",
+     "Q21.7"
+    ]
+   },
+   {
+    "id": "C21.3",
+    "kind": "data pipeline",
+    "description": "existing CCTV video streams",
+    "passage_ids": [
+     "Q21.1"
+    ]
+   },
+   {
+    "id": "C21.4",
+    "kind": "integration",
+    "description": "insights to flare gas recovery",
+    "passage_ids": [
+     "Q21.3"
+    ]
+   }
+  ],
+  "passages": {
+   "Q21.1": {
+    "text": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+    "provenance": "public"
+   },
+   "Q21.2": {
+    "text": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+    "provenance": "public"
+   },
+   "Q21.3": {
+    "text": "provides valuable insights that can be used for flare gas recovery systems",
+    "provenance": "public"
+   },
+   "Q21.4": {
+    "text": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+    "provenance": "public"
+   },
+   "Q21.5": {
+    "text": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+    "provenance": "public"
+   },
+   "Q21.6": {
+    "text": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+    "provenance": "public"
+   },
+   "Q21.7": {
+    "text": "providing unprecedented low latency for onsite image processing and analysis",
+    "provenance": "public"
+   },
+   "Q21.8": {
+    "text": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+    "provenance": "public"
+   },
+   "Q21.9": {
+    "text": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities.",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Energy & utilities · Gulf: yes (Saudi Arabia) · [BusinessWire release, Aramco and FogHorn](https://www.businesswire.com/news/home/20210824005607/en/Aramco-Deploys-Computer-Vision-with-FogHorn-Edge-AI-to-Improve-Business-Operations) (2021)",
+  "maturity": "live"
+ },
+ "P22": {
+  "id": "P22",
+  "title": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "summary": "A screening centre uses an AI model to sort chest X-rays into normal and abnormal and sends the abnormal ones to radiologists. Still in testing.",
+  "known": "**Known:** 2,000 X-rays a day (Q22.1); trained on millions of historical X-rays (Q22.4); triage of normal vs abnormal (Q22.5); sensitivity 99.73% (Q22.6); false negatives 0.26% (Q22.7); workload −37% (Q22.8); still testing (Q22.9). **Unknown:** region, architecture, languages, PACS/EHR integration, latency.",
+  "components": [
+   {
+    "id": "C22.1",
+    "kind": "model",
+    "description": "chest X-ray normal/abnormal classifier",
+    "passage_ids": [
+     "Q22.3",
+     "Q22.4",
+     "Q22.5"
+    ]
+   },
+   {
+    "id": "C22.2",
+    "kind": "architecture",
+    "description": "human-in-the-loop triage to radiologists",
+    "passage_ids": [
+     "Q22.5"
+    ]
+   },
+   {
+    "id": "C22.3",
+    "kind": "evaluation asset",
+    "description": "sensitivity, false-negative rate and workload",
+    "passage_ids": [
+     "Q22.6",
+     "Q22.7",
+     "Q22.8"
+    ]
+   }
+  ],
+  "passages": {
+   "Q22.1": {
+    "text": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+    "provenance": "public"
+   },
+   "Q22.2": {
+    "text": "a 10-fold increase compared with traditional methods.",
+    "provenance": "public"
+   },
+   "Q22.3": {
+    "text": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+    "provenance": "public"
+   },
+   "Q22.4": {
+    "text": "Trained on millions of historical X-rays",
+    "provenance": "public"
+   },
+   "Q22.5": {
+    "text": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+    "provenance": "public"
+   },
+   "Q22.6": {
+    "text": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+    "provenance": "public"
+   },
+   "Q22.7": {
+    "text": "The results to date show a false negative rate of just 0.26 percent",
+    "provenance": "public"
+   },
+   "Q22.8": {
+    "text": "a workload reduction of 37 percent.",
+    "provenance": "public"
+   },
+   "Q22.9": {
+    "text": "still in the testing phase and yet to be rolled out fully across CHSC",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Healthcare · Gulf: yes (UAE) · [Aletihad article, M42](https://en.aletihad.ae/news/business/4522281/m42-s-capital-health-screening-centre-performs-2-000-ai-assi) (2024)",
+  "maturity": "testing"
+ },
+ "P23": {
+  "id": "P23",
+  "title": "P23 · Real-time transaction and mule-account scoring (\"Company Nakheel Bank\")",
+  "summary": "A bank scores transactions and every new digital account in real time with ML models, and uses network analysis to find and close mule accounts, under central-bank fraud rules.",
+  "known": "**Known:** internal, external and third-party data in predictive models (Q23.1); transaction and account-level detection (Q23.2); network analysis for mule accounts (Q23.3, Q23.4); all new digital accounts scored in real time (Q23.5); 98% approved within seconds (Q23.6); false positives −50% (Q23.8). **Unknown:** cloud and region, algorithm, accuracy, languages, core-banking integration.",
+  "components": [
+   {
+    "id": "C23.1",
+    "kind": "model",
+    "description": "real-time ML fraud scoring",
+    "passage_ids": [
+     "Q23.5",
+     "Q23.6"
+    ]
+   },
+   {
+    "id": "C23.2",
+    "kind": "model",
+    "description": "graph/network analysis for mule rings",
+    "passage_ids": [
+     "Q23.3",
+     "Q23.4"
+    ]
+   },
+   {
+    "id": "C23.3",
+    "kind": "data pipeline",
+    "description": "combined internal and third-party data",
+    "passage_ids": [
+     "Q23.1"
+    ]
+   },
+   {
+    "id": "C23.4",
+    "kind": "evaluation asset",
+    "description": "false-positive and loss-prevention figures",
+    "passage_ids": [
+     "Q23.8",
+     "Q23.9"
+    ]
+   }
+  ],
+  "passages": {
+   "Q23.1": {
+    "text": "allowed Bank Albilad to combine all internal, external and third-party data to create better predictive models",
+    "provenance": "public"
+   },
+   "Q23.2": {
+    "text": "enabled Bank Albilad to detect and prevent fraud both on transactional and customer account level",
+    "provenance": "public"
+   },
+   "Q23.3": {
+    "text": "The bank can rapidly identify and close mule accounts at every phase from onboarding and afterwards",
+    "provenance": "public"
+   },
+   "Q23.4": {
+    "text": "Bank Albilad is the first Saudi banking institution to implement ad-hoc network analysis using SAS network diagrams",
+    "provenance": "public"
+   },
+   "Q23.5": {
+    "text": "100% newly opened digital accounts are evaluated by the scoring system in real time.",
+    "provenance": "public"
+   },
+   "Q23.6": {
+    "text": "98% of transactions approved within seconds thanks to ML models and real-time fraud",
+    "provenance": "public"
+   },
+   "Q23.7": {
+    "text": "guaranteeing compliance with the Saudi Central Bank’s fraud requirements",
+    "provenance": "public"
+   },
+   "Q23.8": {
+    "text": "50% reduction on false positives",
+    "provenance": "public"
+   },
+   "Q23.9": {
+    "text": "70% increase in fraud loss prevention",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Financial services · Gulf: yes (Saudi Arabia) · [SAS customer story, Bank Albilad](https://www.sas.com/en_sa/customers/bank-albilad.html)",
+  "maturity": "live"
+ },
+ "P24": {
+  "id": "P24",
+  "title": "P24 · Health-claims fraud leads (\"Company Allegheny Health\")",
+  "summary": "A health insurer sends all paid claims to a vendor every two weeks; the vendor's predictive analytics find unusual billing that rule-based tools miss, and investigators decide which leads to pursue.",
+  "known": "**Known:** all paid claims sent to vendor (Q24.1); every two weeks, batch (Q24.2); predictive analytics beyond rules (Q24.3); human decides on cases (Q24.7); \\~$5M stopped in 10 months (Q24.8). **Unknown:** region, algorithm, accuracy, languages, latency, integrations.",
+  "components": [
+   {
+    "id": "C24.1",
+    "kind": "model",
+    "description": "claims anomaly detection",
+    "passage_ids": [
+     "Q24.3",
+     "Q24.4"
+    ]
+   },
+   {
+    "id": "C24.2",
+    "kind": "data pipeline",
+    "description": "fortnightly batch export of paid claims to a third party",
+    "passage_ids": [
+     "Q24.1",
+     "Q24.2"
+    ]
+   },
+   {
+    "id": "C24.3",
+    "kind": "architecture",
+    "description": "human-reviewed lead queue",
+    "passage_ids": [
+     "Q24.7"
+    ]
+   },
+   {
+    "id": "C24.4",
+    "kind": "evaluation asset",
+    "description": "value of stopped suspect behaviour",
+    "passage_ids": [
+     "Q24.8"
+    ]
+   }
+  ],
+  "passages": {
+   "Q24.1": {
+    "text": "So we send all of our paid claims data to FraudScope on a recurring basis.",
+    "provenance": "public"
+   },
+   "Q24.2": {
+    "text": "Typically that's every two weeks.",
+    "provenance": "public"
+   },
+   "Q24.3": {
+    "text": "using predictive analytics look for unusual scenarios that maybe some of our rules based platforms would not identify.",
+    "provenance": "public"
+   },
+   "Q24.4": {
+    "text": "FraudScope in particular is using AI to identify fraud waste and abuse in healthcare.",
+    "provenance": "public"
+   },
+   "Q24.5": {
+    "text": "AI systems in general can analyze more data in a real time basis",
+    "provenance": "public"
+   },
+   "Q24.6": {
+    "text": "it's able to identify potential suspect behavior earlier in the cycle than maybe we would have previously identified.",
+    "provenance": "public"
+   },
+   "Q24.7": {
+    "text": "the platform still requires users to make decisions on which cases to pursue",
+    "provenance": "public"
+   },
+   "Q24.8": {
+    "text": "we've identified about $5 million in suspect behavior that we've been able to stop just over the last 10 months alone.",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Healthcare · Gulf: no · [Highmark podcast transcript (PDF)](https://www.highmark.com/content/dam/digital-marketing/en/highmark/highmarkdotcom/podcast/ep2-ai-vs-fraud-schemes-podcast-transcript.pdf)",
+  "maturity": "live"
+ },
+ "P25": {
+  "id": "P25",
+  "title": "P25 · Telecom fraud on a lakehouse (\"Company Bell\")",
+  "summary": "A large carrier replaced rule-based fraud detection on an on-premises data lake with a cloud lakehouse running 100+ ML models that raise fraud alerts in real time.",
+  "known": "**Known:** moved from on-premises to cloud lakehouse (Q25.2); real-time ML alerts (Q25.3); Delta Lake on Databricks (Q25.4); 100+ models, fraud −80% (Q25.5); 10M transactions a second (Q25.6); unlocks, robocalls, identity theft (Q25.8). **Unknown:** region, algorithms, accuracy, languages, latency figure, integrations.",
+  "components": [
+   {
+    "id": "C25.1",
+    "kind": "model",
+    "description": "100+ fraud ML models",
+    "passage_ids": [
+     "Q25.5"
+    ]
+   },
+   {
+    "id": "C25.2",
+    "kind": "architecture",
+    "description": "cloud lakehouse for structured and unstructured data",
+    "passage_ids": [
+     "Q25.2",
+     "Q25.4",
+     "Q25.S1"
+    ]
+   },
+   {
+    "id": "C25.3",
+    "kind": "data pipeline",
+    "description": "real-time streaming at very high volume",
+    "passage_ids": [
+     "Q25.3",
+     "Q25.6"
+    ]
+   },
+   {
+    "id": "C25.4",
+    "kind": "evaluation asset",
+    "description": "fraud-reduction figure",
+    "passage_ids": [
+     "Q25.5"
+    ]
+   }
+  ],
+  "passages": {
+   "Q25.1": {
+    "text": "The rule-based technology used to detect fraud made it difficult to stay ahead of bad actors",
+    "provenance": "public"
+   },
+   "Q25.2": {
+    "text": "Moving from an on-premises architecture to a cloud-based lakehouse allows AT&T to take in all kinds of data",
+    "provenance": "public"
+   },
+   "Q25.3": {
+    "text": "standardize it and then run ML models that drive fraud alerts in real time.",
+    "provenance": "public"
+   },
+   "Q25.4": {
+    "text": "AT&T uses Delta Lake on the Databricks Platform",
+    "provenance": "public"
+   },
+   "Q25.5": {
+    "text": "AT&T has reduced fraud by up to 80% with over 100 fraud detection ML models in production.",
+    "provenance": "public"
+   },
+   "Q25.6": {
+    "text": "With 10 million transactions occurring every second",
+    "provenance": "public"
+   },
+   "Q25.7": {
+    "text": "Protecting 182 million wireless customers from harm",
+    "provenance": "public"
+   },
+   "Q25.8": {
+    "text": "illegal unlocks, robocalls and robotexts, and identify theft",
+    "provenance": "public"
+   },
+   "Q25.9": {
+    "text": "Now that our fraud detection is real time, we can outwit fraudsters",
+    "provenance": "public"
+   },
+   "Q25.S1": {
+    "text": "The fraud lakehouse and its models run in a US East cloud region.",
+    "provenance": "synthetic"
+   }
+  },
+  "source_line": "Telecom & media · Gulf: no · [Databricks customer story, AT&T](https://www.databricks.com/customers/att)",
+  "maturity": "live"
+ },
+ "P26": {
+  "id": "P26",
+  "title": "P26 · Bank propensity-based offers (\"Company Creek Bank\")",
+  "summary": "A bank unified its customer data and uses propensity models on behaviour and spending to pick which customers get which product offer, decided in real time.",
+  "known": "**Known:** 14M+ customers (Q26.1; the page also says 13M elsewhere); unified enterprise data platform (Q26.2); behaviour and spending analysed for recommendations (Q26.3); propensity models (Q26.4); SAS analytics and decisioning (Q26.5); real-time decisions (Q26.6); conversions +10% (Q26.7). **Unknown:** region, algorithm, accuracy, languages, latency figure.",
+  "components": [
+   {
+    "id": "C26.1",
+    "kind": "model",
+    "description": "propensity models for offer targeting",
+    "passage_ids": [
+     "Q26.3",
+     "Q26.4"
+    ]
+   },
+   {
+    "id": "C26.2",
+    "kind": "data pipeline",
+    "description": "enterprise data platform joining all systems",
+    "passage_ids": [
+     "Q26.2"
+    ]
+   },
+   {
+    "id": "C26.3",
+    "kind": "architecture",
+    "description": "real-time decisioning engine",
+    "passage_ids": [
+     "Q26.5",
+     "Q26.6"
+    ]
+   },
+   {
+    "id": "C26.4",
+    "kind": "evaluation asset",
+    "description": "campaign results",
+    "passage_ids": [
+     "Q26.7",
+     "Q26.8",
+     "Q26.9"
+    ]
+   }
+  ],
+  "passages": {
+   "Q26.1": {
+    "text": "serves more than 14 million customers",
+    "provenance": "public"
+   },
+   "Q26.2": {
+    "text": "integrating data across all systems and applications to create a unified and robust Enterprise Data Platform (EDP)",
+    "provenance": "public"
+   },
+   "Q26.3": {
+    "text": "customer behavior and spending patterns are analyzed to allow Emirates NBD to make better product recommendations.",
+    "provenance": "public"
+   },
+   "Q26.4": {
+    "text": "Right targeting based on propensity models",
+    "provenance": "public"
+   },
+   "Q26.5": {
+    "text": "SAS Advanced Analytics and Decisioning platform are used in conjunction to build and deploy machine learning models",
+    "provenance": "public"
+   },
+   "Q26.6": {
+    "text": "provide intelligent decisions in real time to manage on-boarding strategies",
+    "provenance": "public"
+   },
+   "Q26.7": {
+    "text": "Conversions have increased by 10%.",
+    "provenance": "public"
+   },
+   "Q26.8": {
+    "text": "Debit card retention campaigns based on this approach have generated 33% incremental spends",
+    "provenance": "public"
+   },
+   "Q26.9": {
+    "text": "foreign exchange activation models for affluent customers have captured 60% of activations from just 30% of customers.",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Financial services · Gulf: yes (UAE) · [SAS customer story, Emirates NBD](https://sas.com/en_ae/customers/emirates-nbd-sas-analytics.html)",
+  "maturity": "live"
+ },
+ "P27": {
+  "id": "P27",
+  "title": "P27 · Arabic streaming content discovery (\"Company Majlis Media\")",
+  "summary": "A streaming service in 20+ markets runs a vendor-managed ML recommendation and search platform on AWS, with Arabic support, across mobile, TV and web. No measured results.",
+  "known": "**Known:** live in 20+ markets (Q27.1); vendor-managed on AWS (Q27.2); cloud-native platform (Q27.3); ML/AI recommendations (Q27.5); Arabic and other languages for search and recommendations (Q27.6); profiles and parental controls (Q27.7). **Unknown:** region, algorithm, accuracy, latency, integrations.",
+  "components": [
+   {
+    "id": "C27.1",
+    "kind": "model",
+    "description": "ML recommendations and search",
+    "passage_ids": [
+     "Q27.5"
+    ]
+   },
+   {
+    "id": "C27.2",
+    "kind": "data pipeline",
+    "description": "multilingual content metadata including Arabic",
+    "passage_ids": [
+     "Q27.6"
+    ]
+   },
+   {
+    "id": "C27.3",
+    "kind": "architecture",
+    "description": "vendor-managed SaaS on AWS",
+    "passage_ids": [
+     "Q27.2",
+     "Q27.3"
+    ]
+   },
+   {
+    "id": "C27.4",
+    "kind": "integration",
+    "description": "multi-device delivery and editorial tools",
+    "passage_ids": [
+     "Q27.4",
+     "Q27.8"
+    ]
+   }
+  ],
+  "passages": {
+   "Q27.1": {
+    "text": "OSN has gone live with Think360 from ThinkAnalytics on its streaming service in more than 20 markets",
+    "provenance": "public"
+   },
+   "Q27.2": {
+    "text": "OSN is using Think360 with a fully managed service from ThinkAnalytics running on AWS",
+    "provenance": "public"
+   },
+   "Q27.3": {
+    "text": "It is using the very latest cloud-native version of the Think360 content discovery platform",
+    "provenance": "public"
+   },
+   "Q27.4": {
+    "text": "ThinkComposer UX engine and editorial campaign management with ThinkEditorial",
+    "provenance": "public"
+   },
+   "Q27.5": {
+    "text": "underpinned by machine learning and artificial intelligence that works seamlessly on any connected device",
+    "provenance": "public"
+   },
+   "Q27.6": {
+    "text": "support for multiple languages including Arabic for search, recommendations and content intelligence",
+    "provenance": "public"
+   },
+   "Q27.7": {
+    "text": "multiple profiles for friends and family, children's profiles with parental control, and improved search and discovery",
+    "provenance": "public"
+   },
+   "Q27.8": {
+    "text": "across mobile devices, smart TVs, and through the web",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Telecom & media · Gulf: yes (UAE) · [BroadcastPro ME article, OSN](https://broadcastprome.com/news/osn-goes-live-with-think360-for-personalised-user-experiences-in-arabic) (2021)",
+  "maturity": "live"
+ },
+ "P28": {
+  "id": "P28",
+  "title": "P28 · Marketplace homepage recommendations (\"Company Sneaker\")",
+  "summary": "A resale marketplace added a \"Recommended For You\" homepage row using a managed recommendation service, fed by clickstream and catalogue data with real-time event updates, and A/B tested it.",
+  "known": "**Known:** Amazon Personalize, HRNN recipe (Q28.1, Q28.2); Python ETL over clickstream and catalogue (Q28.3); real-time events via Lambda (Q28.4); serverless serving (Q28.5); updates in seconds (Q28.6); A/B test to 60% of users (Q28.7); engagement +50% (Q28.8). **Unknown:** region, offline accuracy, languages, ERP.",
+  "components": [
+   {
+    "id": "C28.1",
+    "kind": "model",
+    "description": "HRNN session-based recommender",
+    "passage_ids": [
+     "Q28.2"
+    ]
+   },
+   {
+    "id": "C28.2",
+    "kind": "data pipeline",
+    "description": "clickstream and catalogue ETL plus real-time events",
+    "passage_ids": [
+     "Q28.3",
+     "Q28.4",
+     "Q28.6"
+    ]
+   },
+   {
+    "id": "C28.3",
+    "kind": "architecture",
+    "description": "serverless wrapper around a managed service",
+    "passage_ids": [
+     "Q28.5"
+    ]
+   },
+   {
+    "id": "C28.4",
+    "kind": "evaluation asset",
+    "description": "A/B test design and engagement result",
+    "passage_ids": [
+     "Q28.7",
+     "Q28.8",
+     "Q28.9"
+    ]
+   }
+  ],
+  "passages": {
+   "Q28.1": {
+    "text": "added a Recommended For You product row to the homepage using Amazon Personalize",
+    "provenance": "public"
+   },
+   "Q28.2": {
+    "text": "we found that HRNN delivered the ideal balance between implementation simplicity and recommendation quality.",
+    "provenance": "public"
+   },
+   "Q28.3": {
+    "text": "an automated Python ETL pipeline to query our clickstream data source and product catalog",
+    "provenance": "public"
+   },
+   "Q28.4": {
+    "text": "The clickstream source pushes events in real-time to a Lambda function",
+    "provenance": "public"
+   },
+   "Q28.5": {
+    "text": "We chose a serverless solution in AWS Lambda to wrap the getRecommendations API in Amazon Personalize.",
+    "provenance": "public"
+   },
+   "Q28.6": {
+    "text": "These events are added to the dataset and shift recommendations in seconds.",
+    "provenance": "public"
+   },
+   "Q28.7": {
+    "text": "We eventually ramped the test to 60% of users, with 30% seeing the old experience",
+    "provenance": "public"
+   },
+   "Q28.8": {
+    "text": "Our overall customer engagement with the homepage increased 50%",
+    "provenance": "public"
+   },
+   "Q28.9": {
+    "text": "which ultimately became the top-performing homepage row",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Real estate, retail & tourism · Gulf: no · [AWS ML blog, StockX](https://aws.amazon.com/blogs/machine-learning/pioneering-personalized-user-experiences-at-stockx-with-amazon-personalize) (2020)",
+  "maturity": "live"
+ },
+ "P29": {
+  "id": "P29",
+  "title": "P29 · Automated gate assignment (\"Company Lone Star Air\")",
+  "summary": "An airline automatically assigns each arriving aircraft to the nearest free gate with the shortest taxi time, using real-time operational data, at several hubs.",
+  "known": "**Known:** built on Azure (Q29.1); nearest gate with shortest taxi (Q29.2); flight status, aircraft type and runway data (Q29.3); fully automated once engaged (Q29.4); hours to minutes (Q29.5); taxi time −20% at one hub (Q29.6); \\~1.4M gallons of fuel saved (Q29.8). **Unknown:** region, algorithm, accuracy, languages, integrations.",
+  "components": [
+   {
+    "id": "C29.1",
+    "kind": "model",
+    "description": "gate-assignment optimiser",
+    "passage_ids": [
+     "Q29.2",
+     "Q29.4"
+    ]
+   },
+   {
+    "id": "C29.2",
+    "kind": "data pipeline",
+    "description": "real-time flight, aircraft and runway data",
+    "passage_ids": [
+     "Q29.3"
+    ]
+   },
+   {
+    "id": "C29.3",
+    "kind": "architecture",
+    "description": "Azure-hosted operational tool",
+    "passage_ids": [
+     "Q29.1"
+    ]
+   },
+   {
+    "id": "C29.4",
+    "kind": "evaluation asset",
+    "description": "taxi time, fuel and CO₂ figures",
+    "passage_ids": [
+     "Q29.6",
+     "Q29.7",
+     "Q29.8",
+     "Q29.9"
+    ]
+   }
+  ],
+  "passages": {
+   "Q29.1": {
+    "text": "Built on Azure, American’s intelligent gating program, now known as Smart Gating",
+    "provenance": "public"
+   },
+   "Q29.2": {
+    "text": "arriving aircraft are assigned to the nearest available gate with the shortest taxi time",
+    "provenance": "public"
+   },
+   "Q29.3": {
+    "text": "Data points used include information on flight status, aircraft type, runway assignments",
+    "provenance": "public"
+   },
+   "Q29.4": {
+    "text": "Once team members engage the tool, gate assignments are fully automated,",
+    "provenance": "public"
+   },
+   "Q29.5": {
+    "text": "What previously took us hours to complete each day can now be done in a few minutes with Smart Gating.",
+    "provenance": "public"
+   },
+   "Q29.6": {
+    "text": "shorten aircraft taxi times at DFW by 20 percent or about two minutes per flight",
+    "provenance": "public"
+   },
+   "Q29.7": {
+    "text": "Altogether, Smart Gating reduces American’s taxi time by 17 hours each day.",
+    "provenance": "public"
+   },
+   "Q29.8": {
+    "text": "saves about 1.4 million gallons of jet fuel",
+    "provenance": "public"
+   },
+   "Q29.9": {
+    "text": "reduces carbon dioxide emissions by more than 13,000 metric tons each year",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Aviation & transport · Gulf: no · [AviationPros article, American Airlines](https://www.aviationpros.com/airlines/article/53098912/smart-gating-helps-american-airlines-reduce-taxi-times) (2024)",
+  "maturity": "live"
+ },
+ "P30": {
+  "id": "P30",
+  "title": "P30 · Yard crane dispatch optimisation (\"Company Bayou Port\")",
+  "summary": "A container port dispatches its yard cranes by demand with vendor optimisation software, rolled out in phases. The source does not mention AI or ML.",
+  "known": "**Known:** 142 cranes, up to 12,000 truck visits a day (Q30.1); vendor optimisation product (Q30.2); demand-based dispatching (Q30.3); phased rollout (Q30.5, Q30.6); crane productivity up to +20% (Q30.7). **Unknown:** cloud and region, algorithm, accuracy, languages, terminal-system integration, latency.",
+  "components": [
+   {
+    "id": "C30.1",
+    "kind": "model",
+    "description": "demand-based crane dispatch optimiser",
+    "passage_ids": [
+     "Q30.2",
+     "Q30.3"
+    ]
+   },
+   {
+    "id": "C30.2",
+    "kind": "data pipeline",
+    "description": "real-time yard data discipline",
+    "passage_ids": [
+     "Q30.4"
+    ]
+   },
+   {
+    "id": "C30.3",
+    "kind": "architecture",
+    "description": "phased rollout with site-specific filters",
+    "passage_ids": [
+     "Q30.5",
+     "Q30.6"
+    ]
+   },
+   {
+    "id": "C30.4",
+    "kind": "evaluation asset",
+    "description": "productivity figure",
+    "passage_ids": [
+     "Q30.7"
+    ]
+   }
+  ],
+  "passages": {
+   "Q30.1": {
+    "text": "Managing 142 RTG cranes and up to 12,000 truck visits daily across the Barbours Cut and Bayport terminals",
+    "provenance": "public"
+   },
+   "Q30.2": {
+    "text": "Kaleris’ Advanced Optimization solution",
+    "provenance": "public"
+   },
+   "Q30.3": {
+    "text": "improved data visibility for demand-based dispatching",
+    "provenance": "public"
+   },
+   "Q30.4": {
+    "text": "strengthened data discipline for accurate, real-time decision-making",
+    "provenance": "public"
+   },
+   "Q30.5": {
+    "text": "The phased rollout began with over-the-road truck moves in a small section of the yard",
+    "provenance": "public"
+   },
+   "Q30.6": {
+    "text": "Lessons from the early stages informed custom filters and workflow adjustments",
+    "provenance": "public"
+   },
+   "Q30.7": {
+    "text": "Up to 20% improvement in yard crane productivity",
+    "provenance": "public"
+   },
+   "Q30.8": {
+    "text": "Today, RTG-O is delivering measurable results, even under heavy traffic and complex site constraints.",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Logistics & ports · Gulf: no · [AJOT article, Port Houston and Kaleris](https://www.ajot.com/news/kaleris-rtg-optimization-drives-major-productivity-gains-at-port-houston) (2026)",
+  "maturity": "live"
+ },
+ "P31": {
+  "id": "P31",
+  "title": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "summary": "An energy company plugged hybrid models (physics simulation plus AI) into its existing refinery planning to build a large multi-site, multi-period optimisation model. Same company as P21; see questions.",
+  "known": "**Known:** hybrid models in the existing planning framework (Q31.1, Q31.3, Q31.4); multi-site, multi-period optimisation (Q31.2); trained on thousands of simulation cases (Q31.5); CCR and Platformer units (Q31.6); up to 98.5% yield and quality accuracy (Q31.7); automated model updates (Q31.8). **Unknown:** cloud and region, languages, latency, ERP.",
+  "components": [
+   {
+    "id": "C31.1",
+    "kind": "model",
+    "description": "hybrid first-principles plus AI yield models",
+    "passage_ids": [
+     "Q31.3",
+     "Q31.4",
+     "Q31.5"
+    ]
+   },
+   {
+    "id": "C31.2",
+    "kind": "architecture",
+    "description": "multi-site, multi-period planning optimiser",
+    "passage_ids": [
+     "Q31.2"
+    ]
+   },
+   {
+    "id": "C31.3",
+    "kind": "integration",
+    "description": "plugged into the existing planning framework",
+    "passage_ids": [
+     "Q31.1",
+     "Q31.9"
+    ]
+   },
+   {
+    "id": "C31.4",
+    "kind": "evaluation asset",
+    "description": "prediction accuracy",
+    "passage_ids": [
+     "Q31.7"
+    ]
+   }
+  ],
+  "passages": {
+   "Q31.1": {
+    "text": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+    "provenance": "public"
+   },
+   "Q31.2": {
+    "text": "one of the world’s largest multi-site, multi-period optimization models",
+    "provenance": "public"
+   },
+   "Q31.3": {
+    "text": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+    "provenance": "public"
+   },
+   "Q31.4": {
+    "text": "rigorous first-principles models calibrated with actual plant data",
+    "provenance": "public"
+   },
+   "Q31.5": {
+    "text": "using thousands of converged simulation cases",
+    "provenance": "public"
+   },
+   "Q31.6": {
+    "text": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+    "provenance": "public"
+   },
+   "Q31.7": {
+    "text": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+    "provenance": "public"
+   },
+   "Q31.8": {
+    "text": "Automating model updates and reducing manual tuning requirements",
+    "provenance": "public"
+   },
+   "Q31.9": {
+    "text": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites",
+    "provenance": "public"
+   }
+  },
+  "source_line": "Energy & utilities · Gulf: yes (Saudi Arabia) · [Emerson press release, Aramco](https://www.emerson.com/en/corporate/news/2026/emerson-aramco-deploy-ai-solution-higher-refinery-yield-volume) (2026)",
+  "maturity": "live"
+ },
+ "P1": {
+  "id": "P1",
+  "title": "P1 · Shipping-ticket extraction (\"Company Quarry\")",
+  "summary": "A building-materials group receives ship tickets by email from its facilities, runs OCR with layout and signature detection, converts the result to markdown, and uses an LLM to pull key values into a database.",
+  "known": "",
+  "source_line": "",
+  "components": [
+   {
+    "id": "C1.1",
+    "kind": "data pipeline",
+    "description": "email intake, OCR with layout and signatures, markdown conversion; AWS-native services",
+    "passage_ids": [
+     "Q1.3",
+     "Q1.4",
+     "Q1.5",
+     "Q1.S1"
+    ]
+   },
+   {
+    "id": "C1.2",
+    "kind": "model",
+    "description": "LLM extraction of key values from the markdown; model not named",
+    "passage_ids": [
+     "Q1.6",
+     "Q1.8",
+     "Q1.S1"
+    ]
+   },
+   {
+    "id": "C1.3",
+    "kind": "integration",
+    "description": "writes results to a PostgreSQL database",
+    "passage_ids": [
+     "Q1.7"
+    ]
+   },
+   {
+    "id": "C1.4",
+    "kind": "evaluation asset",
+    "description": "before/after baseline (old system read 30–40% accurately)",
+    "passage_ids": [
+     "Q1.2"
+    ]
+   }
+  ],
+  "passages": {
+   "Q1.1": {
+    "text": "The company was processing 100,000–300,000 ship tickets per month across more than 200 facilities.",
+    "provenance": "public"
+   },
+   "Q1.2": {
+    "text": "It could only accurately read 30–40% of the documents",
+    "provenance": "public"
+   },
+   "Q1.3": {
+    "text": "The end-to-end workflow uses Amazon Simple Email Service (Amazon SES) to receive ship tickets",
+    "provenance": "public"
+   },
+   "Q1.4": {
+    "text": "The system sends PDF files to Amazon Textract using the Start Document Analysis API with Layout and Signature features.",
+    "provenance": "public"
+   },
+   "Q1.5": {
+    "text": "Amazon Textract results are processed by an AWS Lambda microservice.",
+    "provenance": "public"
+   },
+   "Q1.6": {
+    "text": "The markdown is passed to Amazon Bedrock, which efficiently extracts key values from the markdown text.",
+    "provenance": "public"
+   },
+   "Q1.7": {
+    "text": "The orchestrator saves the results to their Amazon Relational Database Service (Amazon RDS) for PostgreSQL database.",
+    "provenance": "public"
+   },
+   "Q1.8": {
+    "text": "With this approach, Oldcastle can process documents at less than $0.04 per page",
+    "provenance": "public"
+   },
+   "Q1.9": {
+    "text": "Oldcastle is exploring potential expansion to other use cases such as AP invoice processing",
+    "provenance": "public"
+   },
+   "Q1.S1": {
+    "text": "All ship tickets processed by the system are in English.",
+    "provenance": "synthetic"
+   }
+  },
+  "maturity": "live"
+ },
+ "P2": {
+  "id": "P2",
+  "title": "P2 · Arabic dialect search (\"Company Dune\")",
+  "summary": "A UAE places-discovery app replaced an English-only in-house search model with an LLM on a managed cloud service so users can search in different Arabic dialects, with spelling correction.",
+  "known": "",
+  "source_line": "",
+  "components": [
+   {
+    "id": "C2.1",
+    "kind": "model",
+    "description": "hosted LLM for dialect-aware query understanding; third-party hosted model",
+    "passage_ids": [
+     "Q2.1",
+     "Q2.3",
+     "Q2.5"
+    ]
+   },
+   {
+    "id": "C2.2",
+    "kind": "data pipeline",
+    "description": "query spelling correction",
+    "passage_ids": [
+     "Q2.6"
+    ]
+   },
+   {
+    "id": "C2.3",
+    "kind": "architecture",
+    "description": "model access through a private cloud network",
+    "passage_ids": [
+     "Q2.4"
+    ]
+   },
+   {
+    "id": "C2.4",
+    "kind": "evaluation asset",
+    "description": "model selection by comparing several LLMs, plus the two accuracy figures",
+    "passage_ids": [
+     "Q2.3",
+     "Q2.5",
+     "Q2.6"
+    ]
+   }
+  ],
+  "passages": {
+   "Q2.1": {
+    "text": "Search functionality didn't consider the city's cultural mix and the variety of Arabic dialects used by residents.",
+    "provenance": "public"
+   },
+   "Q2.2": {
+    "text": "With our in-house search model processing data in English,",
+    "provenance": "public"
+   },
+   "Q2.3": {
+    "text": "Places tested multiple large language models (LLMs) on Amazon Bedrock before adopting Claude 3.5 Sonnet.",
+    "provenance": "public"
+   },
+   "Q2.4": {
+    "text": "Moreover, with Amazon Bedrock operating over an Amazon Virtual Private Cloud",
+    "provenance": "public"
+   },
+   "Q2.5": {
+    "text": "our app could interpret nuanced phrases in Arabic with an impressive 92 percent accuracy",
+    "provenance": "public"
+   },
+   "Q2.6": {
+    "text": "corrected misspelled data with 95 percent accuracy.",
+    "provenance": "public"
+   }
+  },
+  "maturity": "live"
+ },
+ "P3": {
+  "id": "P3",
+  "title": "P3 · Destination suggestions (\"Company Falcon\")",
+  "summary": "A ride-hailing app predicts where a rider is likely going and shows a shortlist of destinations, using a gradient-boosted model on location, time and past interactions.",
+  "known": "",
+  "source_line": "",
+  "components": [
+   {
+    "id": "C3.1",
+    "kind": "model",
+    "description": "gradient-boosted ranking of likely destinations",
+    "passage_ids": [
+     "Q3.1",
+     "Q3.2"
+    ]
+   },
+   {
+    "id": "C3.2",
+    "kind": "data pipeline",
+    "description": "feature set from location, time and interaction history; needs per-user location history",
+    "passage_ids": [
+     "Q3.3"
+    ]
+   },
+   {
+    "id": "C3.3",
+    "kind": "architecture",
+    "description": "low-latency online prediction service across 15 countries",
+    "passage_ids": [
+     "Q3.4",
+     "Q3.5"
+    ]
+   }
+  ],
+  "passages": {
+   "Q3.1": {
+    "text": "we simply give them a shortlist of most probable locations to choose from.",
+    "provenance": "public"
+   },
+   "Q3.2": {
+    "text": "CatBoost comes into play with its superpower of handling categorical features.",
+    "provenance": "public"
+   },
+   "Q3.3": {
+    "text": "the most relevant features are location, time, and users' interactions with the location at particular times of day.",
+    "provenance": "public"
+   },
+   "Q3.4": {
+    "text": "in all 15 of the countries in which we're present",
+    "provenance": "public"
+   },
+   "Q3.5": {
+    "text": "exceeds all expectations providing our customers with a single-digit response time.",
+    "provenance": "public"
+   }
+  },
+  "maturity": "live"
+ },
+ "P4": {
+  "id": "P4",
+  "title": "P4 · Power-plant equipment failure prediction (\"Company Turbine\")",
+  "summary": "An energy group predicts failures of thermal power-plant equipment (valves, pumps, heat exchangers) from IoT sensor data, training many models on a managed ML platform over a shared data lake.",
+  "known": "",
+  "source_line": "",
+  "components": [
+   {
+    "id": "C4.1",
+    "kind": "model",
+    "description": "many per-equipment failure-prediction models; trained per equipment type",
+    "passage_ids": [
+     "Q4.2",
+     "Q4.7"
+    ]
+   },
+   {
+    "id": "C4.2",
+    "kind": "data pipeline",
+    "description": "sensor data processed with Spark on a managed service",
+    "passage_ids": [
+     "Q4.3",
+     "Q4.5"
+    ]
+   },
+   {
+    "id": "C4.3",
+    "kind": "architecture",
+    "description": "shared group data lake that several applications run on; hosted in the EU (synthetic)",
+    "passage_ids": [
+     "Q4.6",
+     "Q4.S1"
+    ]
+   },
+   {
+    "id": "C4.4",
+    "kind": "evaluation asset",
+    "description": "business-value estimate",
+    "passage_ids": [
+     "Q4.8"
+    ]
+   }
+  ],
+  "passages": {
+   "Q4.1": {
+    "text": "Robin Analytics is aimed at equipment within the Group's thermal power plants",
+    "provenance": "public"
+   },
+   "Q4.2": {
+    "text": "a great diversity of types of equipment, including several types of valves, pumps, and heat exchangers",
+    "provenance": "public"
+   },
+   "Q4.3": {
+    "text": "take advantage of the data generated by IoT sensors",
+    "provenance": "public"
+   },
+   "Q4.4": {
+    "text": "Amazon SageMaker is a key service for us.",
+    "provenance": "public"
+   },
+   "Q4.5": {
+    "text": "AWS Glue allows us to run Spark easily and inexpensively with dynamic scalability.",
+    "provenance": "public"
+   },
+   "Q4.6": {
+    "text": "the Common Data Hub, the Group's distributed data lake on which Agathe and Robin Analytics now operate",
+    "provenance": "public"
+   },
+   "Q4.7": {
+    "text": "More than 1,000 prediction models developed and trained in a short time",
+    "provenance": "public"
+   },
+   "Q4.8": {
+    "text": "Estimated savings of €800,000 per year for the Group's business units",
+    "provenance": "public"
+   },
+   "Q4.S1": {
+    "text": "The data hub and all prediction workloads are hosted in the AWS Europe (Ireland) region.",
+    "provenance": "synthetic"
+   }
+  },
+  "maturity": "live"
+ },
+ "P5": {
+  "id": "P5",
+  "title": "P5 · Edge defect inspection (\"Company Forge\")",
+  "summary": "A vendor reference design for factory quality control: object-detection models trained in the cloud run on an edge computer next to the line, keep working if the network drops, and feed a central dashboard. Prototype, not a named deployment.",
+  "known": "",
+  "source_line": "",
+  "components": [
+   {
+    "id": "C5.1",
+    "kind": "model",
+    "description": "SSD object detectors for defects",
+    "passage_ids": [
+     "Q5.2"
+    ]
+   },
+   {
+    "id": "C5.2",
+    "kind": "architecture",
+    "description": "edge inference with cloud device management, tolerant to network loss; needs on-site GPU hardware",
+    "passage_ids": [
+     "Q5.1",
+     "Q5.3",
+     "Q5.4",
+     "Q5.5"
+    ]
+   },
+   {
+    "id": "C5.3",
+    "kind": "integration",
+    "description": "open-source central dashboard",
+    "passage_ids": [
+     "Q5.6"
+    ]
+   }
+  ],
+  "passages": {
+   "Q5.1": {
+    "text": "we use a Jetson Xavier AGX edge computer with two ML models",
+    "provenance": "public"
+   },
+   "Q5.2": {
+    "text": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+    "provenance": "public"
+   },
+   "Q5.3": {
+    "text": "deployed on the edge using AWS IoT Core",
+    "provenance": "public"
+   },
+   "Q5.4": {
+    "text": "to prevent issues that can be generated by external network disconnection",
+    "provenance": "public"
+   },
+   "Q5.5": {
+    "text": "The current inference rate is under 200ms per image",
+    "provenance": "public"
+   },
+   "Q5.6": {
+    "text": "we are going to use Thingsboard, an open-source IoT platform for data visualization",
+    "provenance": "public"
+   }
+  },
+  "maturity": "prototype"
+ }
+}

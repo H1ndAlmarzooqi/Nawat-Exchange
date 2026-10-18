@@ -1,0 +1,35 @@
+{
+ "val_brief": "B6",
+ "train_rows": 595,
+ "valid_rows": 57,
+ "label_train_examples": 1162,
+ "label_repeats": {
+  "no_bearing": 1,
+  "reusable": 11,
+  "adaptable": 3,
+  "conflict": 6,
+  "unknown": 2
+ },
+ "label_train_mix": {
+  "unknown": 212,
+  "no_bearing": 373,
+  "adaptable": 204,
+  "conflict": 186,
+  "reusable": 187
+ },
+ "bearing_train_mix": {
+  "no": 373,
+  "yes": 222
+ },
+ "bearing_bal_train_mix": {
+  "no": 373,
+  "yes": 444
+ },
+ "valid_mix": {
+  "no_bearing": 37,
+  "conflict": 4,
+  "unknown": 8,
+  "adaptable": 4,
+  "reusable": 4
+ }
+}

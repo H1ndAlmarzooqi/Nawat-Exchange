@@ -1,0 +1,312 @@
+{
+ "model": "mlx-community/Qwen3-4B-4bit",
+ "best_on_dev": "D",
+ "dev100": {
+  "A": {
+   "rows": 100,
+   "accuracy": 0.4,
+   "accuracy_count": "40/100",
+   "macro_f1": 0.365,
+   "f1_per_label": {
+    "no_bearing": 0.276,
+    "reusable": 0.512,
+    "adaptable": 0.389,
+    "conflict": 0.647,
+    "unknown": 0.0
+   },
+   "recall_per_label": {
+    "no_bearing": "4/20",
+    "reusable": "11/20",
+    "adaptable": "14/20",
+    "conflict": "11/20",
+    "unknown": "0/20"
+   },
+   "evidence_match": "22/60",
+   "unparseable": 0,
+   "median_seconds_per_row": 0.55,
+   "predicted": {
+    "adaptable": 52,
+    "reusable": 23,
+    "no_bearing": 9,
+    "conflict": 14,
+    "unknown": 2
+   },
+   "confusion": {
+    "no_bearing": {
+     "no_bearing": 4,
+     "adaptable": 11,
+     "conflict": 1,
+     "reusable": 2,
+     "unknown": 2
+    },
+    "reusable": {
+     "adaptable": 7,
+     "reusable": 11,
+     "no_bearing": 1,
+     "conflict": 1
+    },
+    "adaptable": {
+     "adaptable": 14,
+     "reusable": 5,
+     "no_bearing": 1
+    },
+    "conflict": {
+     "conflict": 11,
+     "adaptable": 5,
+     "no_bearing": 2,
+     "reusable": 2
+    },
+    "unknown": {
+     "adaptable": 15,
+     "reusable": 3,
+     "no_bearing": 1,
+     "conflict": 1
+    }
+   }
+  },
+  "B": {
+   "rows": 100,
+   "accuracy": 0.45,
+   "accuracy_count": "45/100",
+   "macro_f1": 0.404,
+   "f1_per_label": {
+    "no_bearing": 0.378,
+    "reusable": 0.556,
+    "adaptable": 0.385,
+    "conflict": 0.703,
+    "unknown": 0.0
+   },
+   "recall_per_label": {
+    "no_bearing": "7/20",
+    "reusable": "15/20",
+    "adaptable": "10/20",
+    "conflict": "13/20",
+    "unknown": "0/20"
+   },
+   "evidence_match": "10/60",
+   "unparseable": 0,
+   "median_seconds_per_row": 0.82,
+   "predicted": {
+    "reusable": 34,
+    "adaptable": 32,
+    "no_bearing": 17,
+    "conflict": 17
+   },
+   "confusion": {
+    "no_bearing": {
+     "no_bearing": 7,
+     "adaptable": 9,
+     "conflict": 1,
+     "reusable": 3
+    },
+    "reusable": {
+     "reusable": 15,
+     "adaptable": 4,
+     "no_bearing": 1
+    },
+    "adaptable": {
+     "adaptable": 10,
+     "reusable": 8,
+     "no_bearing": 2
+    },
+    "conflict": {
+     "conflict": 13,
+     "no_bearing": 3,
+     "adaptable": 1,
+     "reusable": 3
+    },
+    "unknown": {
+     "reusable": 5,
+     "adaptable": 8,
+     "conflict": 3,
+     "no_bearing": 4
+    }
+   }
+  },
+  "C": {
+   "rows": 100,
+   "accuracy": 0.32,
+   "accuracy_count": "32/100",
+   "macro_f1": 0.276,
+   "f1_per_label": {
+    "no_bearing": 0.19,
+    "reusable": 0.444,
+    "adaptable": 0.167,
+    "conflict": 0.579,
+    "unknown": 0.0
+   },
+   "recall_per_label": {
+    "no_bearing": "4/20",
+    "reusable": "14/20",
+    "adaptable": "3/20",
+    "conflict": "11/20",
+    "unknown": "0/20"
+   },
+   "evidence_match": "22/60",
+   "unparseable": 0,
+   "median_seconds_per_row": 4.94,
+   "predicted": {
+    "reusable": 43,
+    "adaptable": 16,
+    "no_bearing": 22,
+    "conflict": 18,
+    "unknown": 1
+   },
+   "confusion": {
+    "no_bearing": {
+     "no_bearing": 4,
+     "reusable": 7,
+     "conflict": 4,
+     "unknown": 1,
+     "adaptable": 4
+    },
+    "reusable": {
+     "reusable": 14,
+     "adaptable": 4,
+     "no_bearing": 2
+    },
+    "adaptable": {
+     "adaptable": 3,
+     "no_bearing": 6,
+     "reusable": 11
+    },
+    "conflict": {
+     "no_bearing": 5,
+     "conflict": 11,
+     "adaptable": 2,
+     "reusable": 2
+    },
+    "unknown": {
+     "no_bearing": 5,
+     "conflict": 3,
+     "reusable": 9,
+     "adaptable": 3
+    }
+   }
+  },
+  "D": {
+   "rows": 100,
+   "accuracy": 0.49,
+   "accuracy_count": "49/100",
+   "macro_f1": 0.438,
+   "f1_per_label": {
+    "no_bearing": 0.419,
+    "reusable": 0.567,
+    "adaptable": 0.091,
+    "conflict": 0.727,
+    "unknown": 0.387
+   },
+   "recall_per_label": {
+    "no_bearing": "9/20",
+    "reusable": "17/20",
+    "adaptable": "1/20",
+    "conflict": "16/20",
+    "unknown": "6/20"
+   },
+   "evidence_match": "33/60",
+   "unparseable": 0,
+   "median_seconds_per_row": 8.85,
+   "predicted": {
+    "reusable": 40,
+    "adaptable": 2,
+    "no_bearing": 23,
+    "conflict": 24,
+    "unknown": 11
+   },
+   "confusion": {
+    "no_bearing": {
+     "no_bearing": 9,
+     "unknown": 5,
+     "conflict": 1,
+     "reusable": 5
+    },
+    "reusable": {
+     "reusable": 17,
+     "adaptable": 1,
+     "no_bearing": 2
+    },
+    "adaptable": {
+     "no_bearing": 4,
+     "reusable": 12,
+     "conflict": 3,
+     "adaptable": 1
+    },
+    "conflict": {
+     "conflict": 16,
+     "no_bearing": 2,
+     "reusable": 2
+    },
+    "unknown": {
+     "unknown": 6,
+     "conflict": 4,
+     "no_bearing": 6,
+     "reusable": 4
+    }
+   }
+  }
+ },
+ "test_heldout": {
+  "D": {
+   "rows": 163,
+   "accuracy": 0.436,
+   "accuracy_count": "71/163",
+   "macro_f1": 0.413,
+   "f1_per_label": {
+    "no_bearing": 0.5,
+    "reusable": 0.464,
+    "adaptable": 0.214,
+    "conflict": 0.625,
+    "unknown": 0.261
+   },
+   "recall_per_label": {
+    "no_bearing": "31/78",
+    "reusable": "26/29",
+    "adaptable": "3/16",
+    "conflict": "5/6",
+    "unknown": "6/34"
+   },
+   "evidence_match": "23/51",
+   "unparseable": 0,
+   "median_seconds_per_row": 8.96,
+   "predicted": {
+    "reusable": 83,
+    "unknown": 12,
+    "conflict": 10,
+    "adaptable": 12,
+    "no_bearing": 46
+   },
+   "confusion": {
+    "no_bearing": {
+     "reusable": 33,
+     "unknown": 5,
+     "adaptable": 7,
+     "no_bearing": 31,
+     "conflict": 2
+    },
+    "reusable": {
+     "reusable": 26,
+     "adaptable": 1,
+     "conflict": 1,
+     "no_bearing": 1
+    },
+    "adaptable": {
+     "reusable": 7,
+     "adaptable": 3,
+     "unknown": 1,
+     "no_bearing": 5
+    },
+    "conflict": {
+     "conflict": 5,
+     "no_bearing": 1
+    },
+    "unknown": {
+     "reusable": 17,
+     "unknown": 6,
+     "conflict": 2,
+     "adaptable": 1,
+     "no_bearing": 8
+    }
+   }
+  }
+ }
+}

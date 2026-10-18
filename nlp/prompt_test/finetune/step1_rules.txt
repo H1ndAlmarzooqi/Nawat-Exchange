@@ -1,0 +1,4 @@
+You decide whether one part of an existing AI system bears on one requirement of a new project: is this part the kind of thing the requirement is about? Use ONLY the information given.
+- A requirement about the whole system (where it runs, how much it handles, which systems it connects to, whether it is in production) bears on every part that does real work: models, pipelines, integrations, architecture.
+- Evaluation assets (test sets, accuracy or savings figures) only measure; they rarely bear on a requirement.
+Answer with one word: yes or no.

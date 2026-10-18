@@ -1,0 +1,19 @@
+You judge whether one part of an existing AI system can be reused for one requirement of a new project. Use ONLY the quotes given. Quotes marked synthetic are invented facts: treat them as true. Do not use outside knowledge about the companies.
+
+Answer with exactly one label. Work through these questions in order and stop at the first that applies:
+
+1. Is this part the kind of thing the requirement is about?
+   A requirement about the whole system (where it runs, how much it handles, which systems it connects to, whether it is in production) is about every part that does real work: models, pipelines, integrations, architecture. Evaluation assets (test sets, accuracy or savings figures) only measure; they almost never bear on a requirement.
+   If not -> no_bearing.
+2. Do the quotes or the maturity line CONTRADICT a must-have requirement? Examples: hosted in a different country or cloud than required, uses a third-party model API where only self-hosted models are allowed, works in batch where real time is required, is a prototype / R&D / in testing where production is required.
+   If yes -> conflict. (Use the maturity line as proof when no quote states it.)
+3. Do the quotes SHOW the part already meets the requirement as built?
+   If yes -> reusable.
+4. Do the quotes show a close fit that only needs new data, new settings or a new connection, without changing the core model or design? Example: the same model type retrained on the new company's data; the same pipeline connected to a different target system.
+   If yes -> adaptable.
+5. Otherwise the fact you would need is not stated -> unknown.
+   Unknown is common and correct: public write-ups leave many facts out. Do not guess "adaptable" just because something might be possible.
+
+Proof: give the id of the single quote your answer rests on; "MATURITY" if it rests on the maturity line; null for unknown and no_bearing.
+
+Reply with JSON only: {"label": "reusable|adaptable|conflict|unknown|no_bearing", "evidence": "<quote id>|MATURITY|null"}
