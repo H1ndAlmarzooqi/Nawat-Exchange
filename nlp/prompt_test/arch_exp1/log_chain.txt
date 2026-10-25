@@ -1,0 +1,11 @@
+=== v1 seq 1 Sat Oct 24 18:17:07 +04 2026
+=== v1 batch 8 Sat Oct 24 18:24:44 +04 2026
+=== v1 batch 16 Sat Oct 24 18:31:56 +04 2026
+=== v1 batch 32 Sat Oct 24 18:38:58 +04 2026
+FAILED v1 batch 32
+=== v2 seq 1 Sat Oct 24 18:49:11 +04 2026
+=== v2 batch 8 Sat Oct 24 18:57:33 +04 2026
+FAILED v2 batch 8
+=== v2 batch 16 Sat Oct 24 19:01:42 +04 2026
+FAILED v2 batch 16
+EXP1_DONE

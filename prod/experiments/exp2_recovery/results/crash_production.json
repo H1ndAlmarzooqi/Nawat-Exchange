@@ -1,0 +1,87 @@
+{
+ "args": {
+  "scenario": "crash",
+  "trials": 5,
+  "lease": 60.0,
+  "renew": 20.0,
+  "seed": 4,
+  "out": "results/crash_production.json"
+ },
+ "results": [
+  {
+   "trial": 0,
+   "scenario": "crash",
+   "saved_at_fault": 36,
+   "status": "done",
+   "rows_stored": 100,
+   "distinct_rows": 100,
+   "duplicates": 0,
+   "missing": 0,
+   "model_calls": 108,
+   "wasted_calls": 8,
+   "reclaim_s": 58.24,
+   "recovery_s": 61.69,
+   "hash_ok": true
+  },
+  {
+   "trial": 1,
+   "scenario": "crash",
+   "saved_at_fault": 39,
+   "status": "done",
+   "rows_stored": 100,
+   "distinct_rows": 100,
+   "duplicates": 0,
+   "missing": 0,
+   "model_calls": 108,
+   "wasted_calls": 8,
+   "reclaim_s": 57.77,
+   "recovery_s": 61.05,
+   "hash_ok": true
+  },
+  {
+   "trial": 2,
+   "scenario": "crash",
+   "saved_at_fault": 26,
+   "status": "done",
+   "rows_stored": 100,
+   "distinct_rows": 100,
+   "duplicates": 0,
+   "missing": 0,
+   "model_calls": 108,
+   "wasted_calls": 8,
+   "reclaim_s": 58.56,
+   "recovery_s": 62.42,
+   "hash_ok": true
+  },
+  {
+   "trial": 3,
+   "scenario": "crash",
+   "saved_at_fault": 66,
+   "status": "done",
+   "rows_stored": 100,
+   "distinct_rows": 100,
+   "duplicates": 0,
+   "missing": 0,
+   "model_calls": 108,
+   "wasted_calls": 8,
+   "reclaim_s": 56.52,
+   "recovery_s": 58.33,
+   "hash_ok": true
+  },
+  {
+   "trial": 4,
+   "scenario": "crash",
+   "saved_at_fault": 45,
+   "status": "done",
+   "rows_stored": 100,
+   "distinct_rows": 100,
+   "duplicates": 0,
+   "missing": 0,
+   "model_calls": 107,
+   "wasted_calls": 7,
+   "reclaim_s": 57.53,
+   "recovery_s": 60.32,
+   "hash_ok": true
+  }
+ ]
+}

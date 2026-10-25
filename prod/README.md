@@ -1,1 +1,1 @@
-Placeholder for the AI in Production project. Stays empty until the Production professor replies.
+AI in Production project. `experiments/` holds the architecture validation experiments (see `experiments/README.md`).
