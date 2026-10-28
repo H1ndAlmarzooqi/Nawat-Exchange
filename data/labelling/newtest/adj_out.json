@@ -1,0 +1,130 @@
+[
+ {
+  "row_id": "N1-R3-P11-C11.2",
+  "label": "adaptable",
+  "evidence": "Q11.6",
+  "reason": "Flags missing information at submission for insurance documents; municipal document rules and applicant notification need configuring.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P29-C29.2",
+  "label": "conflict",
+  "evidence": "Q29.1",
+  "reason": "The whole gating program is built on Azure, not hosted in the airport's own data centre.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P29-C29.3",
+  "label": "reusable",
+  "evidence": "Q29.1",
+  "reason": "Architecture hosts the live tool that automatically assigns arriving aircraft using flight and runway data.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P18-C18.1",
+  "label": "adaptable",
+  "evidence": "Q18.2",
+  "reason": "AI predicts machine issues from vibration data; needs applying to conveyor-motor data rather than dairy machinery.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P18-C18.2",
+  "label": "adaptable",
+  "evidence": "Q18.4",
+  "reason": "Retrofitted vibration sensors and condition monitoring can be installed on conveyor motors with chosen data points.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P18-C18.3",
+  "label": "adaptable",
+  "evidence": "Q18.6",
+  "reason": "Delivers failure-based maintenance recommendations to staff; needs connecting to conveyor-motor predictions.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P18-C18.3",
+  "label": "conflict",
+  "evidence": "Q18.1",
+  "reason": "Recommendations come from a cloud-based vendor platform, not the airport's own data centre.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P18-C18.4",
+  "label": "adaptable",
+  "evidence": "Q18.1",
+  "reason": "Cloud platform analyses future machine condition; needs connecting to conveyor-motor vibration data.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P13-C13.1",
+  "label": "adaptable",
+  "evidence": "Q13.3",
+  "reason": "Forecasts airport spare-parts consumption; scope to baggage-system parts is not shown and would need data configuration.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.1",
+  "label": "reusable",
+  "evidence": "Q28.6",
+  "reason": "Session-based HRNN recommender already shifts homepage recommendations within seconds of click events.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.2",
+  "label": "reusable",
+  "evidence": "Q28.6",
+  "reason": "Real-time clickstream events are added and shift homepage recommendations in seconds.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.3",
+  "label": "reusable",
+  "evidence": "Q28.5",
+  "reason": "Serverless wrapper serves the live homepage recommendations that update with session clicks.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.1",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Interprets Arabic dialect phrases, but whether Gulf and Egyptian dialects are covered is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.1",
+  "label": "adaptable",
+  "evidence": "Q23.6",
+  "reason": "Bank ML scores transactions in real time before approval; needs integrating and training on grocery card payments.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "reason": "Network analysis targets mule accounts, not scoring individual card payments before approval.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.3",
+  "label": "adaptable",
+  "evidence": "Q23.1",
+  "reason": "Pipeline combining internal and third-party data for fraud models can be connected to card payment data.",
+  "confidence": "low",
+  "optional_flag": false
+ }
+]

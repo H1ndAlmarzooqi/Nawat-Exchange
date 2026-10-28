@@ -1,0 +1,492 @@
+[
+ {
+  "row_id": "B5-R1-P17-C17.1",
+  "label": "reusable",
+  "evidence": "Q17.1",
+  "rationale": "Model predicts potential maintenance faults from aircraft component data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P17-C17.1",
+  "label": "adaptable",
+  "evidence": "Q17.6",
+  "rationale": "Fault model is deployed on Airbus and Boeing only; ATR coverage would need retraining on turboprop data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P17-C17.1",
+  "label": "conflict",
+  "evidence": "Q17.7",
+  "rationale": "Live, but benefits are only stated as expected, not measured, so no evidence of fewer unscheduled events.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P17-C17.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P17-C17.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Spare-parts demand forecasting from predicted faults is not mentioned.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P17-C17.2",
+  "label": "reusable",
+  "evidence": "Q17.2",
+  "rationale": "Pipeline continuously analyses data from multiple aircraft sensors.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P17-C17.2",
+  "label": "adaptable",
+  "evidence": "Q17.3",
+  "rationale": "Sensor pipeline covers Airbus and Boeing components; ATR sensor feeds would need connecting.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P17-C17.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P17-C17.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P17-C17.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P17-C17.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P17-C17.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Fleet is stated as Airbus and Boeing; support for ATR turboprops is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P17-C17.3",
+  "label": "conflict",
+  "evidence": "Q17.7",
+  "rationale": "Live service for an airline fleet, but unscheduled-maintenance reduction is only expected, not shown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P17-C17.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Maintenance-system integration is not stated, so AMOS work-order creation is unknown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P17-C17.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P4-C4.1",
+  "label": "adaptable",
+  "evidence": "Q4.7",
+  "rationale": "Per-equipment-type failure models from IoT sensor data could be retrained on aircraft component data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P4-C4.1",
+  "label": "adaptable",
+  "evidence": "Q4.2",
+  "rationale": "Models are trained per equipment type, so ATR component types could be added with new training.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P4-C4.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "System is live in power plants, but evidence of fewer unscheduled maintenance events is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P4-C4.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P4-C4.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Spare-parts demand forecasting from predicted failures is not described.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P4-C4.2",
+  "label": "adaptable",
+  "evidence": "Q4.3",
+  "rationale": "Sensor-data processing on a managed Spark service could be pointed at aircraft sensor feeds.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P4-C4.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P4-C4.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P4-C4.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P4-C4.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P4-C4.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P4-C4.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P4-C4.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P4-C4.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "No maintenance-system or work-order integration is described, so AMOS is unknown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P4-C4.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P4-C4.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Only an estimated annual saving is given, not measured fewer unscheduled maintenance events.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P18-C18.1",
+  "label": "adaptable",
+  "evidence": "Q18.2",
+  "rationale": "AI failure prediction from vibration data could be retrained on aircraft sensor data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P18-C18.1",
+  "label": "adaptable",
+  "evidence": "Q18.2",
+  "rationale": "Machine-failure models are generic AI algorithms, retrainable for ATR components.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P18-C18.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Live with cost savings, but fewer unscheduled maintenance events are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P18-C18.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P18-C18.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P18-C18.2",
+  "label": "adaptable",
+  "evidence": "Q18.4",
+  "rationale": "Vibration-sensor data pipeline would need aircraft sensor sources connected instead.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P18-C18.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P18-C18.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P18-C18.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P18-C18.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P18-C18.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P18-C18.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P18-C18.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P18-C18.3",
+  "label": "adaptable",
+  "evidence": "Q18.6",
+  "rationale": "Maintenance recommendations to staff could be connected to AMOS work orders instead.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P18-C18.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Recommendations are described, but spare-parts demand forecasting is not mentioned.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P18-C18.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P18-C18.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P18-C18.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P18-C18.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P18-C18.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P13-C13.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P13-C13.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P13-C13.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P13-C13.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P13-C13.1",
+  "label": "adaptable",
+  "evidence": "Q13.3",
+  "rationale": "Spare-parts consumption forecasting exists; it would need predicted faults as input.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P13-C13.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P13-C13.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P13-C13.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P13-C13.2",
+  "label": "adaptable",
+  "evidence": "Q13.9",
+  "rationale": "Integration already creates purchase requisitions in a system; could be pointed at AMOS work orders.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P13-C13.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R1-P13-C13.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P13-C13.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R3-P13-C13.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R4-P13-C13.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P13-C13.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ }
+]

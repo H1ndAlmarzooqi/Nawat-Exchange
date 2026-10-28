@@ -1,0 +1,17 @@
+stateDiagram-v2
+  direction LR
+  [*] --> queued: POST /v1/assessments
+  queued --> running: worker claims (lease)
+  running --> waiting_for_model: both model servers down
+  waiting_for_model --> running: a server is healthy again
+  running --> running: lease expired, another worker resumes
+  running --> draft: every row saved or failed
+  running --> needs_attention: over 10% rows failed, or over 15 min running
+  running --> failed: unrecoverable (e.g. corrupt snapshot)
+  queued --> cancelled: analyst cancels
+  running --> cancelled: analyst cancels
+  draft --> submitted: analyst submits
+  submitted --> approved: reviewer (not owner), hash matches
+  submitted --> rejected: reviewer, with reason
+  approved --> superseded: newer version approved
+  rejected --> superseded: newer version approved

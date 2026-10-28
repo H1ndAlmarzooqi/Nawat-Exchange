@@ -1,0 +1,125 @@
+{
+ "I2_test": {
+  "rows": 163,
+  "accuracy": 0.472,
+  "accuracy_count": "77/163",
+  "macro_f1": 0.472,
+  "f1_per_label": {
+   "no_bearing": 0.583,
+   "reusable": 0.521,
+   "adaptable": 0.275,
+   "conflict": 0.8,
+   "unknown": 0.182
+  },
+  "recall_per_label": {
+   "no_bearing": "35/78",
+   "reusable": "25/29",
+   "adaptable": "7/16",
+   "conflict": "6/6",
+   "unknown": "4/34"
+  },
+  "evidence_match": "28/51",
+  "unparseable": 0,
+  "median_seconds_per_row": 7.06,
+  "predicted": {
+   "reusable": 67,
+   "unknown": 10,
+   "no_bearing": 42,
+   "conflict": 9,
+   "adaptable": 35
+  },
+  "confusion": {
+   "no_bearing": {
+    "reusable": 18,
+    "no_bearing": 35,
+    "adaptable": 19,
+    "unknown": 6
+   },
+   "reusable": {
+    "reusable": 25,
+    "no_bearing": 1,
+    "conflict": 1,
+    "adaptable": 2
+   },
+   "adaptable": {
+    "reusable": 6,
+    "no_bearing": 2,
+    "adaptable": 7,
+    "conflict": 1
+   },
+   "conflict": {
+    "conflict": 6
+   },
+   "unknown": {
+    "reusable": 18,
+    "unknown": 4,
+    "adaptable": 7,
+    "no_bearing": 4,
+    "conflict": 1
+   }
+  }
+ },
+ "D_test_earlier": {
+  "rows": 163,
+  "accuracy": 0.436,
+  "accuracy_count": "71/163",
+  "macro_f1": 0.413,
+  "f1_per_label": {
+   "no_bearing": 0.5,
+   "reusable": 0.464,
+   "adaptable": 0.214,
+   "conflict": 0.625,
+   "unknown": 0.261
+  },
+  "recall_per_label": {
+   "no_bearing": "31/78",
+   "reusable": "26/29",
+   "adaptable": "3/16",
+   "conflict": "5/6",
+   "unknown": "6/34"
+  },
+  "evidence_match": "23/51",
+  "unparseable": 0,
+  "median_seconds_per_row": 8.96,
+  "predicted": {
+   "reusable": 83,
+   "unknown": 12,
+   "conflict": 10,
+   "adaptable": 12,
+   "no_bearing": 46
+  },
+  "confusion": {
+   "no_bearing": {
+    "reusable": 33,
+    "unknown": 5,
+    "adaptable": 7,
+    "no_bearing": 31,
+    "conflict": 2
+   },
+   "reusable": {
+    "reusable": 26,
+    "adaptable": 1,
+    "conflict": 1,
+    "no_bearing": 1
+   },
+   "adaptable": {
+    "reusable": 7,
+    "adaptable": 3,
+    "unknown": 1,
+    "no_bearing": 5
+   },
+   "conflict": {
+    "conflict": 5,
+    "no_bearing": 1
+   },
+   "unknown": {
+    "reusable": 17,
+    "unknown": 6,
+    "conflict": 2,
+    "adaptable": 1,
+    "no_bearing": 8
+   }
+  }
+ },
+ "step1": "83/85 related kept, 23/78 no_bearing caught"
+}

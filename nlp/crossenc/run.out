@@ -1,0 +1,424 @@
+
+[notice] A new release of pip is available: 26.2.1 -> 26.2.2
+[notice] To update, run: /Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/.venv-ce/bin/python3 -m pip install --upgrade pip
+cross-encoder/ms-marco-MiniLM-L-6-v2|0.0005|F1: train 527 rows, score 224
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+W1024 19:52:23.976000 22100 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 16035.02it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/2 loss 1.5646 9s
+    F1 epoch 1 macro-F1 0.137
+  epoch 2/2 loss 1.4922 5s
+    F1 epoch 2 macro-F1 0.137
+cross-encoder/ms-marco-MiniLM-L-6-v2|0.0005|F2: train 510 rows, score 235
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 12620.41it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/2 loss 1.5781 5s
+    F2 epoch 1 macro-F1 0.149
+  epoch 2/2 loss 1.5315 5s
+    F2 epoch 2 macro-F1 0.149
+cross-encoder/ms-marco-MiniLM-L-6-v2|0.0005|F3: train 467 rows, score 281
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 12088.33it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/2 loss 1.5744 5s
+    F3 epoch 1 macro-F1 0.152
+  epoch 2/2 loss 1.5285 5s
+    F3 epoch 2 macro-F1 0.152
+{
+ "base": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+ "lr": 0.0005,
+ "epochs": 1,
+ "pooled_macro_f1": 0.147,
+ "per_fold": {
+  "F1": 0.137,
+  "F2": 0.149,
+  "F3": 0.152
+ }
+}
+F1: cross-encoder/ms-marco-MiniLM-L-6-v2 lr 0.0005 1 epochs, seeds [0, 1]
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+W1024 19:53:15.218000 22945 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 20192.66it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/1 loss 1.5148 5s
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 13067.92it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/1 loss 1.5284 5s
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 13212.59it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([2])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([2, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/1 loss 0.3812 7s
+F1 averaged macro-F1 0.137
+F2: cross-encoder/ms-marco-MiniLM-L-6-v2 lr 0.0005 1 epochs, seeds [0, 1]
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 12196.46it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/1 loss 1.5515 5s
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 14535.20it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/1 loss 1.5751 5s
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 11310.92it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([2])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([2, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/1 loss 0.3743 5s
+F2 averaged macro-F1 0.149
+F3: cross-encoder/ms-marco-MiniLM-L-6-v2 lr 0.0005 1 epochs, seeds [0, 1]
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 12148.68it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/1 loss 1.5754 5s
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 12635.62it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/1 loss 1.5812 5s
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 12401.15it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-6-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([2])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([2, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/1 loss 0.3634 4s
+F3 averaged macro-F1 0.152
+| cross-encoder seed 1 alone | 428/740 | 0.147 | 0.2 | 428/428 | 0/39 | 0/88 | 0/53 | 0/132 | 0/180 | - |
+| majority label (always no_bearing) | 428/740 | 0.147 | 0.2 | 428/428 | 0/39 | 0/88 | 0/53 | 0/132 | 0/180 | - |
+
+Per fold (averaged): F1 0.137, F2 0.149, F3 0.152
+
+cross-encoder/ms-marco-MiniLM-L-12-v2|3e-05|F1: train 527 rows, score 224
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+W1024 19:54:35.207000 23211 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 19015.99it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-12-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/10 loss 1.6210 9s
+    F1 epoch 1 macro-F1 0.166
+  epoch 2/10 loss 1.5382 9s
+    F1 epoch 2 macro-F1 0.137
+  epoch 3/10 loss 1.4902 9s
+    F1 epoch 3 macro-F1 0.137
+  epoch 4/10 loss 1.4745 9s
+    F1 epoch 4 macro-F1 0.137
+  epoch 5/10 loss 1.4338 9s
+    F1 epoch 5 macro-F1 0.159
+  epoch 6/10 loss 1.3742 9s
+    F1 epoch 6 macro-F1 0.268
+  epoch 7/10 loss 1.3192 9s
+    F1 epoch 7 macro-F1 0.209
+  epoch 8/10 loss 1.2926 9s
+    F1 epoch 8 macro-F1 0.285
+  epoch 9/10 loss 1.2591 9s
+    F1 epoch 9 macro-F1 0.206
+  epoch 10/10 loss 1.2407 9s
+    F1 epoch 10 macro-F1 0.208
+cross-encoder/ms-marco-MiniLM-L-12-v2|3e-05|F2: train 510 rows, score 235
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 14485.48it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-12-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/10 loss 1.6105 9s
+    F2 epoch 1 macro-F1 0.149
+  epoch 2/10 loss 1.5476 9s
+    F2 epoch 2 macro-F1 0.149
+  epoch 3/10 loss 1.5143 9s
+    F2 epoch 3 macro-F1 0.149
+  epoch 4/10 loss 1.5119 9s
+    F2 epoch 4 macro-F1 0.149
+  epoch 5/10 loss 1.4589 9s
+    F2 epoch 5 macro-F1 0.155
+  epoch 6/10 loss 1.3844 10s
+    F2 epoch 6 macro-F1 0.221
+  epoch 7/10 loss 1.3434 10s
+    F2 epoch 7 macro-F1 0.23
+  epoch 8/10 loss 1.3321 10s
+    F2 epoch 8 macro-F1 0.271
+  epoch 9/10 loss 1.2977 10s
+    F2 epoch 9 macro-F1 0.25
+  epoch 10/10 loss 1.2955 10s
+    F2 epoch 10 macro-F1 0.245
+cross-encoder/ms-marco-MiniLM-L-12-v2|3e-05|F3: train 467 rows, score 281
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 17106.41it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-12-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/10 loss 1.6261 9s
+    F3 epoch 1 macro-F1 0.152
+  epoch 2/10 loss 1.5533 10s
+    F3 epoch 2 macro-F1 0.152
+  epoch 3/10 loss 1.5167 9s
+    F3 epoch 3 macro-F1 0.152
+  epoch 4/10 loss 1.4985 10s
+    F3 epoch 4 macro-F1 0.152
+  epoch 5/10 loss 1.4538 9s
+    F3 epoch 5 macro-F1 0.152
+  epoch 6/10 loss 1.4093 9s
+    F3 epoch 6 macro-F1 0.172
+  epoch 7/10 loss 1.3610 9s
+    F3 epoch 7 macro-F1 0.291
+  epoch 8/10 loss 1.3143 9s
+    F3 epoch 8 macro-F1 0.243
+  epoch 9/10 loss 1.2930 9s
+    F3 epoch 9 macro-F1 0.257
+  epoch 10/10 loss 1.2671 9s
+    F3 epoch 10 macro-F1 0.256
+cross-encoder/ms-marco-MiniLM-L-12-v2|6e-05|F1: train 527 rows, score 224
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 15321.03it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-12-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/10 loss 1.6041 9s
+    F1 epoch 1 macro-F1 0.137
+  epoch 2/10 loss 1.4951 10s
+    F1 epoch 2 macro-F1 0.137
+  epoch 3/10 loss 1.4796 10s
+    F1 epoch 3 macro-F1 0.137
+  epoch 4/10 loss 1.4031 9s
+    F1 epoch 4 macro-F1 0.217
+  epoch 5/10 loss 1.3250 10s
+    F1 epoch 5 macro-F1 0.215
+  epoch 6/10 loss 1.2592 10s
+    F1 epoch 6 macro-F1 0.236
+  epoch 7/10 loss 1.1981 10s
+    F1 epoch 7 macro-F1 0.2
+  epoch 8/10 loss 1.1329 10s
+    F1 epoch 8 macro-F1 0.273
+  epoch 9/10 loss 1.0883 9s
+    F1 epoch 9 macro-F1 0.276
+  epoch 10/10 loss 1.0390 10s
+    F1 epoch 10 macro-F1 0.271
+cross-encoder/ms-marco-MiniLM-L-12-v2|6e-05|F2: train 510 rows, score 235
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 16481.05it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-12-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/10 loss 1.5941 9s
+    F2 epoch 1 macro-F1 0.149
+  epoch 2/10 loss 1.5290 10s
+    F2 epoch 2 macro-F1 0.149
+  epoch 3/10 loss 1.5090 10s
+    F2 epoch 3 macro-F1 0.149
+  epoch 4/10 loss 1.5041 10s
+    F2 epoch 4 macro-F1 0.149
+  epoch 5/10 loss 1.3787 10s
+    F2 epoch 5 macro-F1 0.195
+  epoch 6/10 loss 1.3345 10s
+    F2 epoch 6 macro-F1 0.149
+  epoch 7/10 loss 1.3240 10s
+    F2 epoch 7 macro-F1 0.178
+  epoch 8/10 loss 1.2988 9s
+    F2 epoch 8 macro-F1 0.213
+  epoch 9/10 loss 1.2313 10s
+    F2 epoch 9 macro-F1 0.25
+  epoch 10/10 loss 1.1916 10s
+    F2 epoch 10 macro-F1 0.272
+cross-encoder/ms-marco-MiniLM-L-12-v2|6e-05|F3: train 467 rows, score 281
+[transformers] You passed `num_labels=5` which is incompatible to the `id2label` map of length `1`.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 15881.83it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: cross-encoder/ms-marco-MiniLM-L-12-v2
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1]) vs model:torch.Size([5])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1, 384]) vs model:torch.Size([5, 384])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+  epoch 1/10 loss 1.6153 8s
+    F3 epoch 1 macro-F1 0.152
+  epoch 2/10 loss 1.5313 9s
+    F3 epoch 2 macro-F1 0.152
+  epoch 3/10 loss 1.5121 9s
+    F3 epoch 3 macro-F1 0.152
+  epoch 4/10 loss 1.4653 9s
+    F3 epoch 4 macro-F1 0.197
+  epoch 5/10 loss 1.3809 9s
+    F3 epoch 5 macro-F1 0.277
+  epoch 6/10 loss 1.3240 9s
+    F3 epoch 6 macro-F1 0.171
+  epoch 7/10 loss 1.2632 9s
+    F3 epoch 7 macro-F1 0.239
+  epoch 8/10 loss 1.2028 9s
+    F3 epoch 8 macro-F1 0.249
+  epoch 9/10 loss 1.1767 9s
+    F3 epoch 9 macro-F1 0.245
+  epoch 10/10 loss 1.1441 9s
+    F3 epoch 10 macro-F1 0.224
+microsoft/deberta-v3-base|1.5e-05|F1: train 527 rows, score 224
+/Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/.venv-ce/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 41171.59it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Traceback (most recent call last):
+  File "/Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/crossenc/cross_encoder.py", line 498, in <module>
+    main()
+    ~~~~^^
+  File "/Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/crossenc/cross_encoder.py", line 494, in main
+    {"grid": grid, "seeds": seeds, "final": final, "report": report}[a.cmd](a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/crossenc/cross_encoder.py", line 275, in grid
+    train_loop(tok, model, exs, lr, a.epochs, SEEDS[0], class_weights([y for _, y in exs], len(LABELS)), on_epoch)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/crossenc/cross_encoder.py", line 148, in train_loop
+    loss = loss_fn(model(**enc).logits, torch.tensor([y for _, y in b], device=dev))
+  File "/Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/.venv-ce/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/.venv-ce/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/.venv-ce/lib/python3.14/site-packages/torch/nn/modules/loss.py", line 1400, in forward
+    return F.cross_entropy(
+           ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<4 lines>...
+        label_smoothing=self.label_smoothing,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/.venv-ce/lib/python3.14/site-packages/torch/nn/functional.py", line 3561, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<5 lines>...
+        label_smoothing,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+RuntimeError: expected scalar type Half but found Float

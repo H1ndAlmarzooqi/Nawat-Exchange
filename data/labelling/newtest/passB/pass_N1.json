@@ -1,0 +1,422 @@
+[
+ {
+  "row_id": "N1-R1-P10-C10.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Handwriting is read, but Arabic is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Azure is used but region and government cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P10-C10.2",
+  "label": "adaptable",
+  "evidence": "Q10.4",
+  "rationale": "LLM classifies into 50 document types; the same approach can be pointed at about 30 permit types.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Azure OpenAI is used but region and government cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Stored in Azure Blob Storage, but region and government cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.1",
+  "label": "adaptable",
+  "evidence": "Q11.2",
+  "rationale": "LLM classification could be configured for permit and licence types instead of policy documents.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Languages and handwriting are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Run by a group cloud subsidiary; region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.2",
+  "label": "reusable",
+  "evidence": "Q11.6",
+  "rationale": "It identifies missing or incomplete information at the point of submission.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region and cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Integration with WhatsApp or status lookup is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region and cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "In-group cloud provider is named, but region and government cloud status are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Chatbot exists, but Arabic and application-status answers are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Built with Microsoft AI Foundry; region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.2",
+  "label": "adaptable",
+  "evidence": "Q9.2",
+  "rationale": "WhatsApp is already a connected channel; would need connecting to the application system and Arabic.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Platform hosting region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region and cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ }
+]

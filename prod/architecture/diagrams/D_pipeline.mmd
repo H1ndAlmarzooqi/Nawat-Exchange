@@ -1,0 +1,21 @@
+flowchart TB
+  IN["Confirmed initiative version<br/>(title, sector, description, requirements)"]
+  PERM["Permission filter<br/>profiles the analyst may see (code)"]
+  CAND["Candidate search<br/>BM25 top 5 (SQLite FTS5)<br/>analyst confirms, removes, adds"]
+  ROWS["Build rows<br/>requirement x component, about 100 rows"]
+  QS["Quote search per row<br/>BM25 over that component's quotes, top k"]
+  S1["Step 1: relevance filter (GPU)<br/>Qwen3-4B + LoRA adapter, reasoning off<br/>1 token, read P(yes) from logprobs"]
+  NB["Saved as 'no bearing'<br/>(about half the rows)"]
+  S2["Step 2: labelling (GPU)<br/>v1 Qwen3-4B / v2 Qwen3-30B-A3B<br/>reasoning on, greedy, max 1,500 tokens<br/>shared rules + 12 examples first (prefix cache)<br/>final answer forced to JSON schema"]
+  CHK["Output checks (code)<br/>schema valid, label allowed,<br/>quote exists, belongs to component,<br/>permitted for this user, evidence rule"]
+  FAIL["Saved as 'failed: output'<br/>or 'failed: evidence'"]
+  SAVE["Row result saved<br/>(ON CONFLICT DO NOTHING)"]
+  DRAFT["Draft: grouped by profile,<br/>conflicts and gaps first, content hash"]
+  FLAG["Needs attention<br/>(over 10% rows failed)"]
+  IN --> PERM --> CAND --> ROWS --> QS --> S1
+  S1 -- "P(yes) below threshold" --> NB --> SAVE
+  S1 -- "P(yes) at or above threshold" --> S2 --> CHK
+  CHK -- "pass" --> SAVE
+  CHK -- "fail" --> FAIL --> SAVE
+  SAVE --> DRAFT
+  DRAFT -. "failed rows over 10%" .-> FLAG

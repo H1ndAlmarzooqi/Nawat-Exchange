@@ -1,0 +1,3257 @@
+[
+ {
+  "row_id": "G1-R1-P31-C31.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "hybrid first-principles plus AI yield models",
+  "part_passage_ids": [
+   "Q31.3",
+   "Q31.4",
+   "Q31.5"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q31.4",
+  "gold_reason": "Yield models feed multi-refinery planning and would be recalibrated with the group's plant data.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "G1-R2-P31-C31.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "hybrid first-principles plus AI yield models",
+  "part_passage_ids": [
+   "Q31.3",
+   "Q31.4",
+   "Q31.5"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q31.4",
+  "gold_reason": "Models are calibrated with actual plant data, so they would be recalibrated on the group's own plants.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "G1-R3-P31-C31.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "hybrid first-principles plus AI yield models",
+  "part_passage_ids": [
+   "Q31.3",
+   "Q31.4",
+   "Q31.5"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Yield model; no bearing on network telemetry anomalies.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R4-P31-C31.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "hybrid first-principles plus AI yield models",
+  "part_passage_ids": [
+   "Q31.3",
+   "Q31.4",
+   "Q31.5"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Where the hybrid models run is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R5-P31-C31.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "hybrid first-principles plus AI yield models",
+  "part_passage_ids": [
+   "Q31.3",
+   "Q31.4",
+   "Q31.5"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q31.8",
+  "gold_reason": "Model updates are automated, reducing manual tuning.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R1-P31-C31.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "multi-site, multi-period planning optimiser",
+  "part_passage_ids": [
+   "Q31.2"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q31.2",
+  "gold_reason": "Multi-site, multi-period optimisation model for refinery planning.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R2-P31-C31.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "multi-site, multi-period planning optimiser",
+  "part_passage_ids": [
+   "Q31.2"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Optimiser consumes yield models; calibration is a property of the yield models.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R3-P31-C31.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "multi-site, multi-period planning optimiser",
+  "part_passage_ids": [
+   "Q31.2"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Planning optimiser; no bearing on network telemetry.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R4-P31-C31.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "multi-site, multi-period planning optimiser",
+  "part_passage_ids": [
+   "Q31.2"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Where the optimiser runs is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R5-P31-C31.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "multi-site, multi-period planning optimiser",
+  "part_passage_ids": [
+   "Q31.2"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Model updates are automated somewhere, but whether the optimiser updates when units are modified is not stated.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "G1-R1-P31-C31.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "plugged into the existing planning framework",
+  "part_passage_ids": [
+   "Q31.1",
+   "Q31.9"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q31.1",
+  "gold_reason": "Plugged into existing planning framework; would connect to the group's planning system.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R2-P31-C31.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "plugged into the existing planning framework",
+  "part_passage_ids": [
+   "Q31.1",
+   "Q31.9"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Integration; calibration is a model property.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R3-P31-C31.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "plugged into the existing planning framework",
+  "part_passage_ids": [
+   "Q31.1",
+   "Q31.9"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Planning integration; no bearing on telemetry anomalies.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R4-P31-C31.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "plugged into the existing planning framework",
+  "part_passage_ids": [
+   "Q31.1",
+   "Q31.9"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Deployment location of the AspenTech suites is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R5-P31-C31.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "plugged into the existing planning framework",
+  "part_passage_ids": [
+   "Q31.1",
+   "Q31.9"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Integration; model updates belong to the yield models.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R1-P31-C31.4",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "prediction accuracy",
+  "part_passage_ids": [
+   "Q31.7"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Accuracy evaluation asset; no bearing on this requirement.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R2-P31-C31.4",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "prediction accuracy",
+  "part_passage_ids": [
+   "Q31.7"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Accuracy evaluation asset; no bearing on this requirement.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R3-P31-C31.4",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "prediction accuracy",
+  "part_passage_ids": [
+   "Q31.7"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Accuracy evaluation asset; no bearing on this requirement.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R4-P31-C31.4",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "prediction accuracy",
+  "part_passage_ids": [
+   "Q31.7"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Accuracy evaluation asset; no bearing on this requirement.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R5-P31-C31.4",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P31 · Refinery planning with hybrid models (\"Company Najd Energy\", second capability)",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "prediction accuracy",
+  "part_passage_ids": [
+   "Q31.7"
+  ],
+  "passages": {
+   "Q31.1": "integration of Emerson’s Aspen Hybrid Models™ into Aramco’s existing refinery planning framework",
+   "Q31.2": "one of the world’s largest multi-site, multi-period optimization models",
+   "Q31.3": "Aspen Hybrid Models™ capture nonlinear relationships in yield and quality responses",
+   "Q31.4": "rigorous first-principles models calibrated with actual plant data",
+   "Q31.5": "using thousands of converged simulation cases",
+   "Q31.6": "Continuous Catalyst Regeneration (CCR) and Platformer Units",
+   "Q31.7": "yield and quality prediction accuracy of up to 98.5% in key refinery units",
+   "Q31.8": "Automating model updates and reducing manual tuning requirements",
+   "Q31.9": "built and deployed in Emerson’s AspenTech Performance Engineering and Manufacturing and Supply Chain product suites"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Accuracy evaluation asset; no bearing on this requirement.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R1-P19-C19.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "model",
+  "part_description": "anomaly detection on network KPIs",
+  "part_passage_ids": [
+   "Q19.1",
+   "Q19.2"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Network anomaly model; no bearing on refinery planning.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R2-P19-C19.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "model",
+  "part_description": "anomaly detection on network KPIs",
+  "part_passage_ids": [
+   "Q19.1",
+   "Q19.2"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Network anomaly model; no bearing on yield models.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R3-P19-C19.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "model",
+  "part_description": "anomaly detection on network KPIs",
+  "part_passage_ids": [
+   "Q19.1",
+   "Q19.2"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q19.2",
+  "gold_reason": "Detects network irregularities quickly; would be retrained on plant network telemetry.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R4-P19-C19.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "model",
+  "part_description": "anomaly detection on network KPIs",
+  "part_passage_ids": [
+   "Q19.1",
+   "Q19.2"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "Q19.1",
+  "gold_reason": "The ML product runs on Google Cloud, a public cloud.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R5-P19-C19.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "model",
+  "part_description": "anomaly detection on network KPIs",
+  "part_passage_ids": [
+   "Q19.1",
+   "Q19.2"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Self-updating on equipment changes is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R1-P19-C19.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "data pipeline",
+  "part_description": "streaming multi-vendor network data",
+  "part_passage_ids": [
+   "Q19.3",
+   "Q19.4"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Telemetry pipeline; no bearing on planning.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R2-P19-C19.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "data pipeline",
+  "part_description": "streaming multi-vendor network data",
+  "part_passage_ids": [
+   "Q19.3",
+   "Q19.4"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Telemetry pipeline; no bearing on yield models.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R3-P19-C19.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "data pipeline",
+  "part_description": "streaming multi-vendor network data",
+  "part_passage_ids": [
+   "Q19.3",
+   "Q19.4"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q19.3",
+  "gold_reason": "Streams multi-vendor network data; would connect to plant telemetry sources.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R4-P19-C19.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "data pipeline",
+  "part_description": "streaming multi-vendor network data",
+  "part_passage_ids": [
+   "Q19.3",
+   "Q19.4"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Data streams to an analytics platform whose hosting is not stated for this pipeline.",
+  "confidence": "low"
+ },
+ {
+  "row_id": "G1-R5-P19-C19.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "data pipeline",
+  "part_description": "streaming multi-vendor network data",
+  "part_passage_ids": [
+   "Q19.3",
+   "Q19.4"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Data pipeline; no bearing on model updates.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R1-P19-C19.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "architecture",
+  "part_description": "public-cloud service scaled across countries",
+  "part_passage_ids": [
+   "Q19.1",
+   "Q19.5",
+   "Q19.6"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Cloud hosting architecture; no bearing on planning.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R2-P19-C19.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "architecture",
+  "part_description": "public-cloud service scaled across countries",
+  "part_passage_ids": [
+   "Q19.1",
+   "Q19.5",
+   "Q19.6"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Cloud hosting architecture; no bearing on yield models.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R3-P19-C19.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "architecture",
+  "part_description": "public-cloud service scaled across countries",
+  "part_passage_ids": [
+   "Q19.1",
+   "Q19.5",
+   "Q19.6"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Hosting and scaling architecture; detection itself is the model.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R4-P19-C19.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "architecture",
+  "part_description": "public-cloud service scaled across countries",
+  "part_passage_ids": [
+   "Q19.1",
+   "Q19.5",
+   "Q19.6"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "Q19.1",
+  "gold_reason": "Service runs on Google Cloud, a public cloud.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R5-P19-C19.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P19 · Mobile network anomaly detection (\"Company Tower\")",
+  "maturity": "live in one country",
+  "part_kind": "architecture",
+  "part_description": "public-cloud service scaled across countries",
+  "part_passage_ids": [
+   "Q19.1",
+   "Q19.5",
+   "Q19.6"
+  ],
+  "passages": {
+   "Q19.1": "a jointly developed machine learning (ML) product, running on Google Cloud",
+   "Q19.2": "quickly detects and troubleshoots irregularities, such as mobile site congestion and interference",
+   "Q19.3": "allows the streaming of network data to Vodafone’s data analytics platform",
+   "Q19.4": "enabling analysis simultaneously of data across multi-vendor environments",
+   "Q19.5": "an initial deployment in Italy on more than 60,000 4G cells",
+   "Q19.6": "extend the service to all its European markets by early 2022",
+   "Q19.7": "around 80 percent of all its anomalous mobile network issues and capacity demands will be automatically detected",
+   "Q19.8": "there are plans to eventually apply Anomaly Detection Service to Vodafone's 5G and core networks"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Hosting architecture; no bearing on model updates.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R1-P14-C14.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "model",
+  "part_description": "peak-load forecasting from smart meters",
+  "part_passage_ids": [
+   "Q14.1",
+   "Q14.2"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Load forecasting; no bearing on crude allocation.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R2-P14-C14.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "model",
+  "part_description": "peak-load forecasting from smart meters",
+  "part_passage_ids": [
+   "Q14.1",
+   "Q14.2"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Load forecasting on meter data; no bearing on refinery yield models.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R3-P14-C14.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "model",
+  "part_description": "peak-load forecasting from smart meters",
+  "part_passage_ids": [
+   "Q14.1",
+   "Q14.2"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Detects faulty devices on LV networks, but real-time anomaly detection on plant network telemetry is not stated.",
+  "confidence": "low"
+ },
+ {
+  "row_id": "G1-R4-P14-C14.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "model",
+  "part_description": "peak-load forecasting from smart meters",
+  "part_passage_ids": [
+   "Q14.1",
+   "Q14.2"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Cloud or on-premise hosting is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R5-P14-C14.1",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "model",
+  "part_description": "peak-load forecasting from smart meters",
+  "part_passage_ids": [
+   "Q14.1",
+   "Q14.2"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Self-updating on equipment changes is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R1-P14-C14.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "model",
+  "part_description": "solar output forecasting with RNN/LSTM/XGBoost/UNET",
+  "part_passage_ids": [
+   "Q14.4",
+   "Q14.5"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Solar forecasting; no bearing on crude allocation.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R2-P14-C14.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "model",
+  "part_description": "solar output forecasting with RNN/LSTM/XGBoost/UNET",
+  "part_passage_ids": [
+   "Q14.4",
+   "Q14.5"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Solar forecasting; no bearing on refinery yield models.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R3-P14-C14.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "model",
+  "part_description": "solar output forecasting with RNN/LSTM/XGBoost/UNET",
+  "part_passage_ids": [
+   "Q14.4",
+   "Q14.5"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Solar forecasting; no bearing on telemetry anomalies.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R4-P14-C14.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "model",
+  "part_description": "solar output forecasting with RNN/LSTM/XGBoost/UNET",
+  "part_passage_ids": [
+   "Q14.4",
+   "Q14.5"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Cloud or on-premise hosting is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R5-P14-C14.2",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "model",
+  "part_description": "solar output forecasting with RNN/LSTM/XGBoost/UNET",
+  "part_passage_ids": [
+   "Q14.4",
+   "Q14.5"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Self-updating on changes is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R1-P14-C14.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "data pipeline",
+  "part_description": "cloud and fog detection from sky cameras and satellites",
+  "part_passage_ids": [
+   "Q14.6",
+   "Q14.7"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Cloud and fog image detection; no bearing on planning.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R2-P14-C14.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "data pipeline",
+  "part_description": "cloud and fog detection from sky cameras and satellites",
+  "part_passage_ids": [
+   "Q14.6",
+   "Q14.7"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Image detection; no bearing on yield models.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R3-P14-C14.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "data pipeline",
+  "part_description": "cloud and fog detection from sky cameras and satellites",
+  "part_passage_ids": [
+   "Q14.6",
+   "Q14.7"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Weather image detection; not network telemetry.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R4-P14-C14.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "data pipeline",
+  "part_description": "cloud and fog detection from sky cameras and satellites",
+  "part_passage_ids": [
+   "Q14.6",
+   "Q14.7"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Cloud or on-premise hosting is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R5-P14-C14.3",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "data pipeline",
+  "part_description": "cloud and fog detection from sky cameras and satellites",
+  "part_passage_ids": [
+   "Q14.6",
+   "Q14.7"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Image pipeline; no bearing on model updates.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R1-P14-C14.4",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Plan crude allocation across several refineries over several periods",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "integration",
+  "part_description": "feeds storage and load distribution",
+  "part_passage_ids": [
+   "Q14.8"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Feeds storage and load distribution; no bearing on crude allocation.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R2-P14-C14.4",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Yield models are calibrated on the group's own plant data",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "integration",
+  "part_description": "feeds storage and load distribution",
+  "part_passage_ids": [
+   "Q14.8"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Integration; no bearing on yield models.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R3-P14-C14.4",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Detect anomalies in plant network telemetry as they happen",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "integration",
+  "part_description": "feeds storage and load distribution",
+  "part_passage_ids": [
+   "Q14.8"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Integration; no bearing on telemetry anomalies.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R4-P14-C14.4",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Everything must run in the group's own data centre, with no public cloud",
+  "mandatory": true,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "integration",
+  "part_description": "feeds storage and load distribution",
+  "part_passage_ids": [
+   "Q14.8"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Cloud or on-premise hosting is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G1-R5-P14-C14.4",
+  "brief_description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirement": "Models update themselves when units are modified",
+  "mandatory": false,
+  "system": "P14 · Load and solar forecasting (\"Company Sun Grid\")",
+  "maturity": "R&D",
+  "part_kind": "integration",
+  "part_description": "feeds storage and load distribution",
+  "part_passage_ids": [
+   "Q14.8"
+  ],
+  "passages": {
+   "Q14.1": "The Centre uses smart meter data with machine learning to provide insights into the LV networks.",
+   "Q14.2": "detect faulty devices and forecast peak load periods and profiles.",
+   "Q14.3": "Solar Resources and Forecasting programme",
+   "Q14.4": "The programme develops multiple models for evaluating solar resources, the amount of solar radiation",
+   "Q14.5": "Recurrent Neural Network (RNN), Long short-term memory (LSTM) networks, XGBoost, and UNET.",
+   "Q14.6": "Deep Learning and neural networks are applied to detect clouds and fog from sky cameras and satellite images",
+   "Q14.7": "identifies how these impact DEWA’s peak power demand.",
+   "Q14.8": "These technologies allow improved energy storage and load distribution management",
+   "Q14.9": "It also increases the efficiency of energy generation reserve, reduces carbon dioxide emissions and saves 20% on costs."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Integration; no bearing on model updates.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R1-P22-C22.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "model",
+  "part_description": "chest X-ray normal/abnormal classifier",
+  "part_passage_ids": [
+   "Q22.3",
+   "Q22.4",
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q22.5",
+  "gold_reason": "Distinguishes normal from abnormal chest X-rays and flags abnormal ones for radiologists.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R2-P22-C22.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Flag lung nodules as well as signs of TB",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "model",
+  "part_description": "chest X-ray normal/abnormal classifier",
+  "part_passage_ids": [
+   "Q22.3",
+   "Q22.4",
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "TB screening is stated; nodule detection is not.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R3-P22-C22.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Must be in full production, not a trial",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "model",
+  "part_description": "chest X-ray normal/abnormal classifier",
+  "part_passage_ids": [
+   "Q22.3",
+   "Q22.4",
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "Q22.9",
+  "gold_reason": "Still in the testing phase, not fully rolled out.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R4-P22-C22.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sensitivity of at least 99%, with a reported false-negative rate",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "model",
+  "part_description": "chest X-ray normal/abnormal classifier",
+  "part_passage_ids": [
+   "Q22.3",
+   "Q22.4",
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q22.6",
+  "gold_reason": "Sensitivity 99.73%; false-negative rate 0.26% reported in Q22.7.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R5-P22-C22.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Results appear in the radiologists' PACS worklist",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "model",
+  "part_description": "chest X-ray normal/abnormal classifier",
+  "part_passage_ids": [
+   "Q22.3",
+   "Q22.4",
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Abnormal X-rays go to radiologists, but integration with the PACS worklist is not stated.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "G2-R6-P22-C22.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Runs on hardware inside each hospital",
+  "mandatory": false,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "model",
+  "part_description": "chest X-ray normal/abnormal classifier",
+  "part_passage_ids": [
+   "Q22.3",
+   "Q22.4",
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Where the model runs is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R1-P22-C22.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "architecture",
+  "part_description": "human-in-the-loop triage to radiologists",
+  "part_passage_ids": [
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q22.5",
+  "gold_reason": "Abnormal X-rays are flagged for radiologist evaluation.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R2-P22-C22.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Flag lung nodules as well as signs of TB",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "architecture",
+  "part_description": "human-in-the-loop triage to radiologists",
+  "part_passage_ids": [
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Routing architecture; findings detected are a model property.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R3-P22-C22.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Must be in full production, not a trial",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "architecture",
+  "part_description": "human-in-the-loop triage to radiologists",
+  "part_passage_ids": [
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "Q22.9",
+  "gold_reason": "Still in the testing phase, not fully rolled out.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R4-P22-C22.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sensitivity of at least 99%, with a reported false-negative rate",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "architecture",
+  "part_description": "human-in-the-loop triage to radiologists",
+  "part_passage_ids": [
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Routing architecture; no bearing on sensitivity.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R5-P22-C22.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Results appear in the radiologists' PACS worklist",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "architecture",
+  "part_description": "human-in-the-loop triage to radiologists",
+  "part_passage_ids": [
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "How results reach radiologists, e.g. PACS worklist, is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R6-P22-C22.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Runs on hardware inside each hospital",
+  "mandatory": false,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "architecture",
+  "part_description": "human-in-the-loop triage to radiologists",
+  "part_passage_ids": [
+   "Q22.5"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Hosting location is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R1-P22-C22.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "evaluation asset",
+  "part_description": "sensitivity, false-negative rate and workload",
+  "part_passage_ids": [
+   "Q22.6",
+   "Q22.7",
+   "Q22.8"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Evaluation asset; no bearing on triage routing.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R2-P22-C22.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Flag lung nodules as well as signs of TB",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "evaluation asset",
+  "part_description": "sensitivity, false-negative rate and workload",
+  "part_passage_ids": [
+   "Q22.6",
+   "Q22.7",
+   "Q22.8"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Evaluation asset; no bearing on findings detected.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R3-P22-C22.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Must be in full production, not a trial",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "evaluation asset",
+  "part_description": "sensitivity, false-negative rate and workload",
+  "part_passage_ids": [
+   "Q22.6",
+   "Q22.7",
+   "Q22.8"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Evaluation asset; maturity applies to the system components.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R4-P22-C22.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sensitivity of at least 99%, with a reported false-negative rate",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "evaluation asset",
+  "part_description": "sensitivity, false-negative rate and workload",
+  "part_passage_ids": [
+   "Q22.6",
+   "Q22.7",
+   "Q22.8"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q22.6",
+  "gold_reason": "Sensitivity 99.73% reported, with false-negative rate 0.26% (Q22.7).",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R5-P22-C22.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Results appear in the radiologists' PACS worklist",
+  "mandatory": true,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "evaluation asset",
+  "part_description": "sensitivity, false-negative rate and workload",
+  "part_passage_ids": [
+   "Q22.6",
+   "Q22.7",
+   "Q22.8"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Evaluation asset; no bearing on PACS.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R6-P22-C22.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Runs on hardware inside each hospital",
+  "mandatory": false,
+  "system": "P22 · Chest X-ray TB screening (\"Company Corniche Health\")",
+  "maturity": "testing",
+  "part_kind": "evaluation asset",
+  "part_description": "sensitivity, false-negative rate and workload",
+  "part_passage_ids": [
+   "Q22.6",
+   "Q22.7",
+   "Q22.8"
+  ],
+  "passages": {
+   "Q22.1": "is now able to conduct 2,000 AI-assisted chest X-rays daily to screen for TB",
+   "Q22.2": "a 10-fold increase compared with traditional methods.",
+   "Q22.3": "AIRIS-TB, a pioneering AI-powered chest X-ray for tuberculosis (TB) in May 2024.",
+   "Q22.4": "Trained on millions of historical X-rays",
+   "Q22.5": "easily distinguishes between normal and abnormal chest X-rays, flagging any abnormalities for radiologist evaluation",
+   "Q22.6": "flagging any abnormalities for radiologist evaluation with a sensitivity of 99.73 percent.",
+   "Q22.7": "The results to date show a false negative rate of just 0.26 percent",
+   "Q22.8": "a workload reduction of 37 percent.",
+   "Q22.9": "still in the testing phase and yet to be rolled out fully across CHSC"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Evaluation asset; no bearing on hardware.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R1-P5-C5.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "model",
+  "part_description": "SSD object detectors for defects",
+  "part_passage_ids": [
+   "Q5.2"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q5.2",
+  "gold_reason": "SSD detectors could be retrained on chest X-rays; routing to radiologists not covered.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R2-P5-C5.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Flag lung nodules as well as signs of TB",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "model",
+  "part_description": "SSD object detectors for defects",
+  "part_passage_ids": [
+   "Q5.2"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q5.2",
+  "gold_reason": "SSD object detectors could be retrained to detect nodules and TB signs.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R3-P5-C5.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Must be in full production, not a trial",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "model",
+  "part_description": "SSD object detectors for defects",
+  "part_passage_ids": [
+   "Q5.2"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "MATURITY",
+  "gold_reason": "Profile is a prototype reference design, not production.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R4-P5-C5.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sensitivity of at least 99%, with a reported false-negative rate",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "model",
+  "part_description": "SSD object detectors for defects",
+  "part_passage_ids": [
+   "Q5.2"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "No accuracy or sensitivity figures are given.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R5-P5-C5.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Results appear in the radiologists' PACS worklist",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "model",
+  "part_description": "SSD object detectors for defects",
+  "part_passage_ids": [
+   "Q5.2"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Model; no bearing on PACS integration.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R6-P5-C5.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Runs on hardware inside each hospital",
+  "mandatory": false,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "model",
+  "part_description": "SSD object detectors for defects",
+  "part_passage_ids": [
+   "Q5.2"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q5.1",
+  "gold_reason": "The models run on an on-site edge computer.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "G2-R1-P5-C5.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "architecture",
+  "part_description": "edge inference with cloud device management, tolerant to network loss; needs on-site GPU hardware",
+  "part_passage_ids": [
+   "Q5.1",
+   "Q5.3",
+   "Q5.4",
+   "Q5.5"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Edge hosting architecture; no bearing on triage logic.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R2-P5-C5.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Flag lung nodules as well as signs of TB",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "architecture",
+  "part_description": "edge inference with cloud device management, tolerant to network loss; needs on-site GPU hardware",
+  "part_passage_ids": [
+   "Q5.1",
+   "Q5.3",
+   "Q5.4",
+   "Q5.5"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Edge hosting architecture; no bearing on findings.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R3-P5-C5.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Must be in full production, not a trial",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "architecture",
+  "part_description": "edge inference with cloud device management, tolerant to network loss; needs on-site GPU hardware",
+  "part_passage_ids": [
+   "Q5.1",
+   "Q5.3",
+   "Q5.4",
+   "Q5.5"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "MATURITY",
+  "gold_reason": "Profile is a prototype reference design, not production.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R4-P5-C5.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sensitivity of at least 99%, with a reported false-negative rate",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "architecture",
+  "part_description": "edge inference with cloud device management, tolerant to network loss; needs on-site GPU hardware",
+  "part_passage_ids": [
+   "Q5.1",
+   "Q5.3",
+   "Q5.4",
+   "Q5.5"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Hosting architecture; no bearing on sensitivity.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R5-P5-C5.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Results appear in the radiologists' PACS worklist",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "architecture",
+  "part_description": "edge inference with cloud device management, tolerant to network loss; needs on-site GPU hardware",
+  "part_passage_ids": [
+   "Q5.1",
+   "Q5.3",
+   "Q5.4",
+   "Q5.5"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Hosting architecture; worklist integration is separate.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R6-P5-C5.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Runs on hardware inside each hospital",
+  "mandatory": false,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "architecture",
+  "part_description": "edge inference with cloud device management, tolerant to network loss; needs on-site GPU hardware",
+  "part_passage_ids": [
+   "Q5.1",
+   "Q5.3",
+   "Q5.4",
+   "Q5.5"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q5.1",
+  "gold_reason": "Inference runs on a local Jetson edge computer, tolerant to network loss.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R1-P5-C5.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "integration",
+  "part_description": "open-source central dashboard",
+  "part_passage_ids": [
+   "Q5.6"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Dashboard; no bearing on triage logic.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R2-P5-C5.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Flag lung nodules as well as signs of TB",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "integration",
+  "part_description": "open-source central dashboard",
+  "part_passage_ids": [
+   "Q5.6"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Dashboard; no bearing on findings.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R3-P5-C5.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Must be in full production, not a trial",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "integration",
+  "part_description": "open-source central dashboard",
+  "part_passage_ids": [
+   "Q5.6"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "MATURITY",
+  "gold_reason": "Prototype; dashboard is only planned (\"going to use\").",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R4-P5-C5.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sensitivity of at least 99%, with a reported false-negative rate",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "integration",
+  "part_description": "open-source central dashboard",
+  "part_passage_ids": [
+   "Q5.6"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Dashboard; no bearing on sensitivity.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R5-P5-C5.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Results appear in the radiologists' PACS worklist",
+  "mandatory": true,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "integration",
+  "part_description": "open-source central dashboard",
+  "part_passage_ids": [
+   "Q5.6"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q5.6",
+  "gold_reason": "Results go to a dashboard; would connect to PACS worklist instead.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R6-P5-C5.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Runs on hardware inside each hospital",
+  "mandatory": false,
+  "system": "P5 · Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "integration",
+  "part_description": "open-source central dashboard",
+  "part_passage_ids": [
+   "Q5.6"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Where the central dashboard runs is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R1-P21-C21.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "deep-learning flare-stack monitoring",
+  "part_passage_ids": [
+   "Q21.2"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Flare-stack video monitoring has nothing to do with chest X-ray triage.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R2-P21-C21.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Flag lung nodules as well as signs of TB",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "deep-learning flare-stack monitoring",
+  "part_passage_ids": [
+   "Q21.2"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "A flare-stack monitoring model has no bearing on detecting lung nodules or TB.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R3-P21-C21.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Must be in full production, not a trial",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "deep-learning flare-stack monitoring",
+  "part_passage_ids": [
+   "Q21.2"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q21.9",
+  "gold_reason": "The flare monitoring solutions are live in production at the company's facilities.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R4-P21-C21.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sensitivity of at least 99%, with a reported false-negative rate",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "deep-learning flare-stack monitoring",
+  "part_passage_ids": [
+   "Q21.2"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "A flare-stack video model's accuracy has nothing to do with X-ray triage sensitivity.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "G2-R5-P21-C21.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Results appear in the radiologists' PACS worklist",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "deep-learning flare-stack monitoring",
+  "part_passage_ids": [
+   "Q21.2"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Model; no bearing on PACS integration.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R6-P21-C21.1",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Runs on hardware inside each hospital",
+  "mandatory": false,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "deep-learning flare-stack monitoring",
+  "part_passage_ids": [
+   "Q21.2"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "A flare-stack vision model has nothing to do with deploying a chest X-ray system on hospital hardware.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "G2-R1-P21-C21.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "edge inference on site, independent of the cloud",
+  "part_passage_ids": [
+   "Q21.4",
+   "Q21.5",
+   "Q21.7"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Edge hosting architecture; no bearing on triage logic.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R2-P21-C21.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Flag lung nodules as well as signs of TB",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "edge inference on site, independent of the cloud",
+  "part_passage_ids": [
+   "Q21.4",
+   "Q21.5",
+   "Q21.7"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Edge hosting architecture; no bearing on findings.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R3-P21-C21.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Must be in full production, not a trial",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "edge inference on site, independent of the cloud",
+  "part_passage_ids": [
+   "Q21.4",
+   "Q21.5",
+   "Q21.7"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q21.9",
+  "gold_reason": "The edge solutions are live in production at the company's facilities.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R4-P21-C21.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sensitivity of at least 99%, with a reported false-negative rate",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "edge inference on site, independent of the cloud",
+  "part_passage_ids": [
+   "Q21.4",
+   "Q21.5",
+   "Q21.7"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Hosting architecture; no bearing on sensitivity.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R5-P21-C21.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Results appear in the radiologists' PACS worklist",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "edge inference on site, independent of the cloud",
+  "part_passage_ids": [
+   "Q21.4",
+   "Q21.5",
+   "Q21.7"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Hosting architecture; worklist integration is separate.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R6-P21-C21.2",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Runs on hardware inside each hospital",
+  "mandatory": false,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "edge inference on site, independent of the cloud",
+  "part_passage_ids": [
+   "Q21.4",
+   "Q21.5",
+   "Q21.7"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q21.5",
+  "gold_reason": "Intelligence embedded locally, at or near the data source.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R1-P21-C21.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "existing CCTV video streams",
+  "part_passage_ids": [
+   "Q21.1"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: CCTV video pipeline; no bearing on X-ray triage.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R2-P21-C21.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Flag lung nodules as well as signs of TB",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "existing CCTV video streams",
+  "part_passage_ids": [
+   "Q21.1"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: CCTV video pipeline; no bearing on findings.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R3-P21-C21.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Must be in full production, not a trial",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "existing CCTV video streams",
+  "part_passage_ids": [
+   "Q21.1"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q21.9",
+  "gold_reason": "The camera pipeline is in live use at the company's facilities, so it is in production.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "G2-R4-P21-C21.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sensitivity of at least 99%, with a reported false-negative rate",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "existing CCTV video streams",
+  "part_passage_ids": [
+   "Q21.1"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Video pipeline; no bearing on sensitivity.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R5-P21-C21.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Results appear in the radiologists' PACS worklist",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "existing CCTV video streams",
+  "part_passage_ids": [
+   "Q21.1"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Input pipeline; no bearing on worklist output.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R6-P21-C21.3",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Runs on hardware inside each hospital",
+  "mandatory": false,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "existing CCTV video streams",
+  "part_passage_ids": [
+   "Q21.1"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Plant CCTV video streams have nothing to do with running on hospital hardware.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "G2-R1-P21-C21.4",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "insights to flare gas recovery",
+  "part_passage_ids": [
+   "Q21.3"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Flare gas recovery integration; no bearing on triage logic.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R2-P21-C21.4",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Flag lung nodules as well as signs of TB",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "insights to flare gas recovery",
+  "part_passage_ids": [
+   "Q21.3"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Integration; no bearing on findings.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R3-P21-C21.4",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Must be in full production, not a trial",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "insights to flare gas recovery",
+  "part_passage_ids": [
+   "Q21.3"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q21.9",
+  "gold_reason": "The solutions are live at facilities, enabling real-time responses.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R4-P21-C21.4",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Sensitivity of at least 99%, with a reported false-negative rate",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "insights to flare gas recovery",
+  "part_passage_ids": [
+   "Q21.3"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: Integration; no bearing on sensitivity.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R5-P21-C21.4",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Results appear in the radiologists' PACS worklist",
+  "mandatory": true,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "insights to flare gas recovery",
+  "part_passage_ids": [
+   "Q21.3"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q21.3",
+  "gold_reason": "Sends insights to downstream systems; would connect to PACS worklist instead.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "G2-R6-P21-C21.4",
+  "brief_description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirement": "Runs on hardware inside each hospital",
+  "mandatory": false,
+  "system": "P21 · Flare-stack camera monitoring at the edge (\"Company Najd Energy\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "insights to flare gas recovery",
+  "part_passage_ids": [
+   "Q21.3"
+  ],
+  "passages": {
+   "Q21.1": "The computer vision solution streams live closed-circuit video from standard surveillance cameras through AI software",
+   "Q21.2": "Aramco can enable intelligent monitoring of flare stacks in real time, powered by AI and deep learning techniques.",
+   "Q21.3": "provides valuable insights that can be used for flare gas recovery systems",
+   "Q21.4": "edge computing is required to cost-effectively process and infer data from these types of high-bandwidth sensors",
+   "Q21.5": "embedding intelligence locally, at or near the source of streaming sensor, video and control data",
+   "Q21.6": "collects, validates, and enriches sensor data to identify patterns and create models that predict and mitigate problems",
+   "Q21.7": "providing unprecedented low latency for onsite image processing and analysis",
+   "Q21.8": "deploy effective camera-based monitoring solutions across multiple plant and rig locations",
+   "Q21.9": "Our FogHorn-powered solutions enable real-time responses and help optimize production and safety at our facilities."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Where the flare gas recovery integration runs is not stated.",
+  "confidence": "low"
+ }
+]

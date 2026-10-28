@@ -1,0 +1,527 @@
+[
+ {
+  "row_id": "B10-R1-P9-C9.1",
+  "label": "adaptable",
+  "evidence": "Q9.3",
+  "rationale": "An LLM chatbot already serves customer self-service; it would need wiring to the operator channels.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P9-C9.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Languages and dialect handling are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P9-C9.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Grounding in tariff or policy documents is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P9-C9.1",
+  "label": "conflict",
+  "evidence": "Q9.3",
+  "rationale": "Built with Microsoft AI Foundry, not the operator own AWS account.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P9-C9.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Voice support for the chatbot is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P9-C9.2",
+  "label": "reusable",
+  "evidence": "Q9.2",
+  "rationale": "Joins app, web and WhatsApp on one platform, matching the channel requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P9-C9.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P9-C9.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P9-C9.2",
+  "label": "conflict",
+  "evidence": "Q9.1",
+  "rationale": "Built on Microsoft Dynamics 365, so not in an own AWS account.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P9-C9.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Whether the omnichannel platform handles voice calls is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P9-C9.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting of the staffing logic is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P2-C2.1",
+  "label": "adaptable",
+  "evidence": "Q2.3",
+  "rationale": "An LLM on Bedrock could power an assistant, but channels are not shown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P2-C2.1",
+  "label": "adaptable",
+  "evidence": "Q2.5",
+  "rationale": "Interprets Arabic dialects, though the three named dialects and English are not confirmed.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P2-C2.1",
+  "label": "adaptable",
+  "evidence": "Q2.3",
+  "rationale": "Hosted LLM could be grounded on tariff documents by adding retrieval; none is shown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P2-C2.1",
+  "label": "adaptable",
+  "evidence": "Q2.3",
+  "rationale": "Runs on AWS Bedrock; deployment into the operator account would be configuration.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P2-C2.2",
+  "label": "adaptable",
+  "evidence": "Q2.6",
+  "rationale": "Spelling correction of Arabic queries supports Arabic understanding if retargeted.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P2-C2.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting of the correction step is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P2-C2.3",
+  "label": "adaptable",
+  "evidence": "Q2.4",
+  "rationale": "Access runs through an AWS VPC; moving it to the operator account is configuration.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P2-C2.4",
+  "label": "adaptable",
+  "evidence": "Q2.5",
+  "rationale": "Arabic accuracy test approach can be rerun on the three dialects and English.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P6-C6.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Channels the assistant serves are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P6-C6.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Languages are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P6-C6.1",
+  "label": "adaptable",
+  "evidence": "Q6.2",
+  "rationale": "Used with retrieval over its own content; could be pointed at tariff documents.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P6-C6.1",
+  "label": "conflict",
+  "evidence": "Q6.1",
+  "rationale": "Uses Azure OpenAI, not AWS.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P6-C6.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P6-C6.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Channels served are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P6-C6.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P6-C6.2",
+  "label": "adaptable",
+  "evidence": "Q6.2",
+  "rationale": "Retrieval over airline content could be pointed at tariff and policy documents.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P6-C6.2",
+  "label": "conflict",
+  "evidence": "Q6.3",
+  "rationale": "Azure-only deployment, hosted in Azure Central India.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P6-C6.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P6-C6.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P6-C6.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P6-C6.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P6-C6.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P6-C6.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P7-C7.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Channels are not stated for the language model.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P7-C7.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Languages are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P7-C7.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Document grounding sits outside this component and is not stated here.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P7-C7.1",
+  "label": "conflict",
+  "evidence": "Q7.1",
+  "rationale": "Uses Azure OpenAI, not AWS.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P7-C7.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P7-C7.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Channels served are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P7-C7.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P7-C7.2",
+  "label": "adaptable",
+  "evidence": "Q7.4",
+  "rationale": "Retrieval step could be pointed at tariff and policy documents.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P7-C7.2",
+  "label": "conflict",
+  "evidence": "Q7.2",
+  "rationale": "Built on Azure services (Cosmos DB, AKS, AI Search), not AWS.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P7-C7.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P7-C7.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P7-C7.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P7-C7.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P7-C7.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting of the workflows is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P7-C7.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R1-P7-C7.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R2-P7-C7.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Languages supported by text-to-speech are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R3-P7-C7.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P7-C7.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting of the voice channel is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P7-C7.4",
+  "label": "adaptable",
+  "evidence": "Q7.5",
+  "rationale": "Voice output exists; calls would need telephony and speech input added.",
+  "optional_flag": false
+ }
+]

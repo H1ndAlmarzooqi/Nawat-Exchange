@@ -1,0 +1,562 @@
+[
+ {
+  "row_id": "B3-R1-P10-C10.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P10-C10.1",
+  "label": "reusable",
+  "evidence": "Q10.2",
+  "rationale": "OCR service already read old hand-filled forms.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P10-C10.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P10-C10.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "2M+ documents digitised overall; yearly throughput of the OCR step is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P10-C10.1",
+  "label": "conflict",
+  "evidence": "Q10.2",
+  "rationale": "Azure Form Recognizer is a third-party cloud model service, not self-hosted or open-weight.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P10-C10.2",
+  "label": "adaptable",
+  "evidence": "Q10.4",
+  "rationale": "Classifies into 50 types; can be reconfigured to about 40 types.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P10-C10.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P10-C10.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P10-C10.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "2M+ documents digitised overall; yearly throughput of the classifier is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P10-C10.2",
+  "label": "conflict",
+  "evidence": "Q10.1",
+  "rationale": "Built on Azure OpenAI Service, a third-party model API.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P10-C10.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "2M+ documents indexed in total; sustained annual volume is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P11-C11.1",
+  "label": "adaptable",
+  "evidence": "Q11.2",
+  "rationale": "LLM classification exists; number of types unstated, adaptable to about 40 types.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P11-C11.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Handwritten or stamped form reading is not mentioned.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P11-C11.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P11-C11.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "60M+ documents a year is only projected, not demonstrated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P11-C11.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Model name and hosting are not stated, so self-hosting cannot be judged.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P11-C11.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P11-C11.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P11-C11.2",
+  "label": "reusable",
+  "evidence": "Q11.6",
+  "rationale": "Flags missing or incomplete information at the point of submission.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P11-C11.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Projected 60M+ documents a year is a projection, not shown as achieved.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P11-C11.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P11-C11.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Volume of 60M+ documents a year is projected only.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P11-C11.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Group cloud provider is named but whether models are self-hosted is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P12-C12.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P12-C12.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Reads forms and signatures, but handwriting and stamps are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P12-C12.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P12-C12.1",
+  "label": "reusable",
+  "evidence": "Q12.7",
+  "rationale": "Production workload scaling to 20 million documents a month.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P12-C12.1",
+  "label": "conflict",
+  "evidence": "Q12.4",
+  "rationale": "Uses Amazon Textract, a third-party managed model service.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P12-C12.2",
+  "label": "reusable",
+  "evidence": "Q12.2",
+  "rationale": "Already classifies 250+ document types, covering a 40-type need.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P12-C12.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P12-C12.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P12-C12.2",
+  "label": "reusable",
+  "evidence": "Q12.7",
+  "rationale": "Production workload scaling to 20 million documents a month.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P12-C12.2",
+  "label": "conflict",
+  "evidence": "Q12.6",
+  "rationale": "Uses Amazon Nova and Claude via Bedrock, third-party model APIs.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P12-C12.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P12-C12.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P12-C12.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P12-C12.3",
+  "label": "reusable",
+  "evidence": "Q12.7",
+  "rationale": "Serverless pipeline scaled to 20 million documents a month.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P12-C12.3",
+  "label": "conflict",
+  "evidence": "Q12.4",
+  "rationale": "Pipeline depends on Textract and Bedrock managed model services.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P12-C12.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P12-C12.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P12-C12.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P12-C12.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P12-C12.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P1-C1.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P1-C1.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Layout and signature detection shown; handwriting and stamps not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P1-C1.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P1-C1.1",
+  "label": "reusable",
+  "evidence": "Q1.1",
+  "rationale": "100,000-300,000 tickets a month is roughly 1.2-3.6M a year.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P1-C1.1",
+  "label": "conflict",
+  "evidence": "Q1.4",
+  "rationale": "OCR uses Amazon Textract, a third-party managed model service.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P1-C1.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P1-C1.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P1-C1.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P1-C1.2",
+  "label": "reusable",
+  "evidence": "Q1.1",
+  "rationale": "LLM extraction serves 100,000-300,000 tickets a month, over 2M a year.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P1-C1.2",
+  "label": "conflict",
+  "evidence": "Q1.6",
+  "rationale": "Extraction runs on Amazon Bedrock, a third-party model API.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P1-C1.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P1-C1.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P1-C1.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P1-C1.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P1-C1.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R2-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R3-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R4-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ }
+]

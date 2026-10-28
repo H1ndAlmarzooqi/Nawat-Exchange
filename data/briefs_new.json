@@ -1,0 +1,131 @@
+[
+ {
+  "id": "N1",
+  "title": "Permit and licence applications for a municipality (\"Company Al Dhafra Municipality\")",
+  "sector": "Government services · UAE",
+  "description": "A municipality receives building-permit and trade-licence applications as scanned forms, some filled in by hand, and wants them sorted, checked for missing information, and applicants answered on WhatsApp in Arabic.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Classify each incoming application into one of about 30 permit and licence types",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Read handwritten Arabic entries on scanned forms",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Tell the applicant about missing documents at the moment they submit",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Applicants can ask about the status of their application on WhatsApp, in Arabic",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "All applicant data is kept in a UAE government cloud",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P10",
+   "P11",
+   "P9"
+  ],
+  "near_misses": [
+   "P1",
+   "P8"
+  ],
+  "split": "test2"
+ },
+ {
+  "id": "N2",
+  "title": "Ground operations at an international airport (\"Company Dalma Airports\")",
+  "sector": "Aviation & transport · UAE",
+  "description": "An airport operator wants arriving aircraft assigned to stands automatically, baggage-conveyor motors watched for early signs of failure, and spare parts for the baggage system ordered before they run out.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Assign each arriving flight to a stand using live flight and runway data",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Predict baggage-conveyor motor failures from vibration readings",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Forecast spare-parts use for the baggage system and raise purchase requests automatically",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Every system must be hosted in the airport's own data centre",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Only systems already running in live operation elsewhere are acceptable",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P29",
+   "P18",
+   "P13"
+  ],
+  "near_misses": [
+   "P30",
+   "P4"
+  ],
+  "split": "test2"
+ },
+ {
+  "id": "N3",
+  "title": "Grocery delivery app (\"Company Tamr Fresh\")",
+  "sector": "Retail & e-commerce · Saudi Arabia",
+  "description": "An online grocery app wants a personalised home screen, search that understands Arabic dialects and misspellings, and card payments screened for fraud before they go through.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Home-screen product suggestions update with what the shopper clicks during the session",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Search understands Gulf and Egyptian Arabic and corrects misspellings",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Every card payment is scored for fraud before it is approved",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Customer data is processed inside Saudi Arabia only",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Gains are proven with A/B tests against the current home screen",
+    "mandatory": false
+   }
+  ],
+  "relevant": [
+   "P28",
+   "P2",
+   "P23"
+  ],
+  "near_misses": [
+   "P27",
+   "P25"
+  ],
+  "split": "test2"
+ }
+]

@@ -1,0 +1,1681 @@
+[
+ {
+  "row_id": "B2-R2-P6-C6.2",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "The assistant must understand Arabic and English",
+  "mandatory": true,
+  "system": "P6 \u00b7 Airline RAG assistant (\"Company Monsoon\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "RAG over airline content with vector and conversation store, Azure-only",
+  "part_passage_ids": [
+   "Q6.2",
+   "Q6.3",
+   "Q6.4",
+   "Q6.S1"
+  ],
+  "passages": {
+   "Q6.1": "When OpenAI models were offered on Azure, we didn\u2019t have a second thought.",
+   "Q6.2": "AI Search works with Azure OpenAI to support RAG",
+   "Q6.3": "All are deployed using Azure App Service.",
+   "Q6.4": "delivers scalable storage of virtual assistant conversations, user states, and vectors.",
+   "Q6.5": "AI.g handles an average of 30,000 questions per day across 1,300 topic areas",
+   "Q6.6": "To date, AI.g has successfully handled nearly 4 million customer queries, 97% of them with full automation.",
+   "Q6.7": "But the call volume in our contact center remains the same\u2014about 9,000 queries daily.",
+   "Q6.8": "That saves us several million dollars a year.",
+   "Q6.S1": "[synthetic] The assistant and its conversation data are hosted in the Azure Central India region."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: RAG architecture has no bearing on language understanding.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B5-R4-P13-C13.3",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Alerts open work orders in the airline's AMOS maintenance system",
+  "mandatory": true,
+  "system": "P13 \u00b7 Airport spare-parts forecasting (\"Company Sky Gate\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "accuracy, stock and service-level gains",
+  "part_passage_ids": [
+   "Q13.4",
+   "Q13.5",
+   "Q13.6"
+  ],
+  "passages": {
+   "Q13.1": "a sophisticated Material Requirement Planning (MRP) tool",
+   "Q13.2": "powered by artificial intelligence and machine learning",
+   "Q13.3": "helps the inventory team predict future spare parts consumption",
+   "Q13.4": "has improved forecast accuracy by 30%",
+   "Q13.5": "reducing excess stock by 12%",
+   "Q13.6": "Improved forecasting has led to a 24% increase in service levels",
+   "Q13.7": "The reduction of ageing work orders by 82%",
+   "Q13.8": "The automation of the inventory ordering process has improved efficiency by 400%",
+   "Q13.9": "seamlessly integrating the creation of purchase requisitions"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: evaluation asset has no bearing on integration.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R2-P9-C9.4",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "The assistant must understand Arabic and English",
+  "mandatory": true,
+  "system": "P9 \u00b7 Telecom omnichannel chatbot (\"Company Pearl Telecom\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "handling and response time figures",
+  "part_passage_ids": [
+   "Q9.5",
+   "Q9.6"
+  ],
+  "passages": {
+   "Q9.1": "The company selected Microsoft Dynamics 365 as the foundation, leveraging its robust omnichannel capabilities",
+   "Q9.2": "bring together applications, web, WhatsApp, and social channels",
+   "Q9.3": "Ooredoo\u2019s AI chatbot developed using Microsoft AI Foundry",
+   "Q9.4": "a substantial number of customer queries now resolved by",
+   "Q9.5": "The average handling time for customer interactions fell from seven minutes to five",
+   "Q9.6": "Response times on WhatsApp dropped dramatically",
+   "Q9.7": "match staffing levels to customer demand in real time, regardless of channel",
+   "Q9.8": "Customers could now start a conversation on one channel and continue it on another",
+   "Q9.9": "powered by GPT-4o at the Web Summit Qatar 2025"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: handling/response-time figures have no bearing on this requirement.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B6-R1-P13-C13.3",
+  "brief_description": "A power and water utility wants day-ahead forecasts of peak load and solar output to plan reserves, with honest uncertainty ranges and a way to handle seasonal shocks such as Ramadan.",
+  "requirement": "Day-ahead peak-load forecasts from smart-meter data",
+  "mandatory": true,
+  "system": "P13 \u00b7 Airport spare-parts forecasting (\"Company Sky Gate\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "accuracy, stock and service-level gains",
+  "part_passage_ids": [
+   "Q13.4",
+   "Q13.5",
+   "Q13.6"
+  ],
+  "passages": {
+   "Q13.1": "a sophisticated Material Requirement Planning (MRP) tool",
+   "Q13.2": "powered by artificial intelligence and machine learning",
+   "Q13.3": "helps the inventory team predict future spare parts consumption",
+   "Q13.4": "has improved forecast accuracy by 30%",
+   "Q13.5": "reducing excess stock by 12%",
+   "Q13.6": "Improved forecasting has led to a 24% increase in service levels",
+   "Q13.7": "The reduction of ageing work orders by 82%",
+   "Q13.8": "The automation of the inventory ordering process has improved efficiency by 400%",
+   "Q13.9": "seamlessly integrating the creation of purchase requisitions"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: inventory metrics have no bearing on load forecasting.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B1-R2-P5-C5.3",
+  "brief_description": "A Gulf logistics and ports group wants to automate shipping documents that arrive by email in Arabic and English, and to predict quay-crane failures from sensors it already has.",
+  "requirement": "Handle documents in both Arabic and English",
+  "mandatory": true,
+  "system": "P5 \u00b7 Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "integration",
+  "part_description": "open-source central dashboard",
+  "part_passage_ids": [
+   "Q5.6"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: IoT dashboard has no bearing on document languages.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R1-P8-C8.3",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Patients book, change and cancel appointments through WhatsApp",
+  "mandatory": true,
+  "system": "P8 \u00b7 WhatsApp appointment bot (\"Company Oasis Health\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "FAQ answering for simple questions",
+  "part_passage_ids": [
+   "Q8.5"
+  ],
+  "passages": {
+   "Q8.1": "use the novomind iAGENT omni-channel customer service platform to schedule appointments",
+   "Q8.2": "The Chatbot, which is integrated into WhatsApp and SEHA HIS Cerner platform",
+   "Q8.3": "enables real-time access to the vaccination appointment and consultation calendars of doctors and hospital staff",
+   "Q8.4": "This allows automated booking, modification, and cancellation of appointments.",
+   "Q8.5": "Simple patient questions can also be answered by the digital assistant AI-based FAQ section",
+   "Q8.6": "integrated the verified WhatsApp Business API as the channel of novomind iAGENT",
+   "Q8.7": "ensuring all appointments booked, changed, or cancelled are immediately reflected across those integral touchpoints.",
+   "Q8.8": "The 13 hospitals and 46 clinics operated by the Abu Dhabi Health Services Company"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: FAQ answering has no bearing on booking actions.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R3-P9-C9.4",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Bookings are written straight into the group's Cerner system",
+  "mandatory": true,
+  "system": "P9 \u00b7 Telecom omnichannel chatbot (\"Company Pearl Telecom\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "handling and response time figures",
+  "part_passage_ids": [
+   "Q9.5",
+   "Q9.6"
+  ],
+  "passages": {
+   "Q9.1": "The company selected Microsoft Dynamics 365 as the foundation, leveraging its robust omnichannel capabilities",
+   "Q9.2": "bring together applications, web, WhatsApp, and social channels",
+   "Q9.3": "Ooredoo\u2019s AI chatbot developed using Microsoft AI Foundry",
+   "Q9.4": "a substantial number of customer queries now resolved by",
+   "Q9.5": "The average handling time for customer interactions fell from seven minutes to five",
+   "Q9.6": "Response times on WhatsApp dropped dramatically",
+   "Q9.7": "match staffing levels to customer demand in real time, regardless of channel",
+   "Q9.8": "Customers could now start a conversation on one channel and continue it on another",
+   "Q9.9": "powered by GPT-4o at the Web Summit Qatar 2025"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: handling/response-time figures have no bearing on this requirement.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R4-P26-C26.3",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Uplift is measured with A/B tests against current campaigns",
+  "mandatory": true,
+  "system": "P26 \u00b7 Bank propensity-based offers (\"Company Creek Bank\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "real-time decisioning engine",
+  "part_passage_ids": [
+   "Q26.5",
+   "Q26.6"
+  ],
+  "passages": {
+   "Q26.1": "serves more than 14 million customers",
+   "Q26.2": "integrating data across all systems and applications to create a unified and robust Enterprise Data Platform (EDP)",
+   "Q26.3": "customer behavior and spending patterns are analyzed to allow Emirates NBD to make better product recommendations.",
+   "Q26.4": "Right targeting based on propensity models",
+   "Q26.5": "SAS Advanced Analytics and Decisioning platform are used in conjunction to build and deploy machine learning models",
+   "Q26.6": "provide intelligent decisions in real time to manage on-boarding strategies",
+   "Q26.7": "Conversions have increased by 10%.",
+   "Q26.8": "Debit card retention campaigns based on this approach have generated 33% incremental spends",
+   "Q26.9": "foreign exchange activation models for affluent customers have captured 60% of activations from just 30% of customers."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: decisioning engine has no stated bearing on A/B testing.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R3-P28-C28.4",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Offer content is shown in Arabic or English",
+  "mandatory": true,
+  "system": "P28 \u00b7 Marketplace homepage recommendations (\"Company Sneaker\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "A/B test design and engagement result",
+  "part_passage_ids": [
+   "Q28.7",
+   "Q28.8",
+   "Q28.9"
+  ],
+  "passages": {
+   "Q28.1": "added a Recommended For You product row to the homepage using Amazon Personalize",
+   "Q28.2": "we found that HRNN delivered the ideal balance between implementation simplicity and recommendation quality.",
+   "Q28.3": "an automated Python ETL pipeline to query our clickstream data source and product catalog",
+   "Q28.4": "The clickstream source pushes events in real-time to a Lambda function",
+   "Q28.5": "We chose a serverless solution in AWS Lambda to wrap the getRecommendations API in Amazon Personalize.",
+   "Q28.6": "These events are added to the dataset and shift recommendations in seconds.",
+   "Q28.7": "We eventually ramped the test to 60% of users, with 30% seeing the old experience",
+   "Q28.8": "Our overall customer engagement with the homepage increased 50%",
+   "Q28.9": "which ultimately became the top-performing homepage row"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: evaluation asset has no bearing on content language.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R3-P2-C2.3",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Bookings are written straight into the group's Cerner system",
+  "mandatory": true,
+  "system": "P2 \u00b7 Arabic dialect search (\"Company Dune\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "model access through a private cloud network",
+  "part_passage_ids": [
+   "Q2.4"
+  ],
+  "passages": {
+   "Q2.1": "Search functionality didn't consider the city's cultural mix and the variety of Arabic dialects used by residents.",
+   "Q2.2": "With our in-house search model processing data in English,",
+   "Q2.3": "Places tested multiple large language models (LLMs) on Amazon Bedrock before adopting Claude 3.5 Sonnet.",
+   "Q2.4": "Moreover, with Amazon Bedrock operating over an Amazon Virtual Private Cloud",
+   "Q2.5": "our app could interpret nuanced phrases in Arabic with an impressive 92 percent accuracy",
+   "Q2.6": "corrected misspelled data with 95 percent accuracy."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: private network access has no bearing on Cerner integration.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R3-P6-C6.3",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Bookings are written straight into the group's Cerner system",
+  "mandatory": true,
+  "system": "P6 \u00b7 Airline RAG assistant (\"Company Monsoon\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "automation rate and contact-centre volume",
+  "part_passage_ids": [
+   "Q6.6",
+   "Q6.7"
+  ],
+  "passages": {
+   "Q6.1": "When OpenAI models were offered on Azure, we didn\u2019t have a second thought.",
+   "Q6.2": "AI Search works with Azure OpenAI to support RAG",
+   "Q6.3": "All are deployed using Azure App Service.",
+   "Q6.4": "delivers scalable storage of virtual assistant conversations, user states, and vectors.",
+   "Q6.5": "AI.g handles an average of 30,000 questions per day across 1,300 topic areas",
+   "Q6.6": "To date, AI.g has successfully handled nearly 4 million customer queries, 97% of them with full automation.",
+   "Q6.7": "But the call volume in our contact center remains the same\u2014about 9,000 queries daily.",
+   "Q6.8": "That saves us several million dollars a year.",
+   "Q6.S1": "[synthetic] The assistant and its conversation data are hosted in the Azure Central India region."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: automation-rate figures have no bearing on this requirement.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B3-R3-P11-C11.3",
+  "brief_description": "A free-zone authority receives invoices, certificates of origin, permits and handwritten declarations from thousands of companies, and wants them sorted, read and checked for completeness automatically.",
+  "requirement": "Missing fields are flagged to the submitter at upload",
+  "mandatory": true,
+  "system": "P11 \u00b7 Health insurance document processing (\"Company Falaj Health\")",
+  "maturity": "live, figures projected",
+  "part_kind": "integration",
+  "part_description": "feeds core policy workflows",
+  "part_passage_ids": [
+   "Q11.7"
+  ],
+  "passages": {
+   "Q11.1": "PureHealth has launched an AI-powered solution to streamline document processing",
+   "Q11.2": "Harnessing large language models, intelligent classification and structured data extraction",
+   "Q11.3": "convert more than 80 per cent of documents into structured digital data",
+   "Q11.4": "The solution will process more than 60 million documents each year",
+   "Q11.5": "reducing processing times from days to minutes",
+   "Q11.6": "identifying missing or incomplete information at the point of submission",
+   "Q11.7": "digitises and integrates policy applications into core workflows",
+   "Q11.8": "Manual rework is set to decrease by over 50 per cent",
+   "Q11.9": "a cloud and technology services provider and PureHealth subsidiary"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: downstream integration has no bearing on flagging at upload.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R4-P28-C28.2",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Uplift is measured with A/B tests against current campaigns",
+  "mandatory": true,
+  "system": "P28 \u00b7 Marketplace homepage recommendations (\"Company Sneaker\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "clickstream and catalogue ETL plus real-time events",
+  "part_passage_ids": [
+   "Q28.3",
+   "Q28.4",
+   "Q28.6"
+  ],
+  "passages": {
+   "Q28.1": "added a Recommended For You product row to the homepage using Amazon Personalize",
+   "Q28.2": "we found that HRNN delivered the ideal balance between implementation simplicity and recommendation quality.",
+   "Q28.3": "an automated Python ETL pipeline to query our clickstream data source and product catalog",
+   "Q28.4": "The clickstream source pushes events in real-time to a Lambda function",
+   "Q28.5": "We chose a serverless solution in AWS Lambda to wrap the getRecommendations API in Amazon Personalize.",
+   "Q28.6": "These events are added to the dataset and shift recommendations in seconds.",
+   "Q28.7": "We eventually ramped the test to 60% of users, with 30% seeing the old experience",
+   "Q28.8": "Our overall customer engagement with the homepage increased 50%",
+   "Q28.9": "which ultimately became the top-performing homepage row"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: data pipeline has no bearing on A/B test design.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R3-P9-C9.1",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Bookings are written straight into the group's Cerner system",
+  "mandatory": true,
+  "system": "P9 \u00b7 Telecom omnichannel chatbot (\"Company Pearl Telecom\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "GPT-4o chatbot",
+  "part_passage_ids": [
+   "Q9.3",
+   "Q9.9"
+  ],
+  "passages": {
+   "Q9.1": "The company selected Microsoft Dynamics 365 as the foundation, leveraging its robust omnichannel capabilities",
+   "Q9.2": "bring together applications, web, WhatsApp, and social channels",
+   "Q9.3": "Ooredoo\u2019s AI chatbot developed using Microsoft AI Foundry",
+   "Q9.4": "a substantial number of customer queries now resolved by",
+   "Q9.5": "The average handling time for customer interactions fell from seven minutes to five",
+   "Q9.6": "Response times on WhatsApp dropped dramatically",
+   "Q9.7": "match staffing levels to customer demand in real time, regardless of channel",
+   "Q9.8": "Customers could now start a conversation on one channel and continue it on another",
+   "Q9.9": "powered by GPT-4o at the Web Summit Qatar 2025"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "A GPT-4o chatbot model does not itself write bookings into a hospital system; that is an integration concern.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "B5-R1-P13-C13.2",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Predict component faults from aircraft sensor data",
+  "mandatory": true,
+  "system": "P13 \u00b7 Airport spare-parts forecasting (\"Company Sky Gate\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "automatic purchase requisitions",
+  "part_passage_ids": [
+   "Q13.8",
+   "Q13.9"
+  ],
+  "passages": {
+   "Q13.1": "a sophisticated Material Requirement Planning (MRP) tool",
+   "Q13.2": "powered by artificial intelligence and machine learning",
+   "Q13.3": "helps the inventory team predict future spare parts consumption",
+   "Q13.4": "has improved forecast accuracy by 30%",
+   "Q13.5": "reducing excess stock by 12%",
+   "Q13.6": "Improved forecasting has led to a 24% increase in service levels",
+   "Q13.7": "The reduction of ageing work orders by 82%",
+   "Q13.8": "The automation of the inventory ordering process has improved efficiency by 400%",
+   "Q13.9": "seamlessly integrating the creation of purchase requisitions"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: purchase requisitions have no bearing on fault prediction.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R1-P28-C28.4",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Pick the next best offer for each customer from their transactions and behaviour",
+  "mandatory": true,
+  "system": "P28 \u00b7 Marketplace homepage recommendations (\"Company Sneaker\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "A/B test design and engagement result",
+  "part_passage_ids": [
+   "Q28.7",
+   "Q28.8",
+   "Q28.9"
+  ],
+  "passages": {
+   "Q28.1": "added a Recommended For You product row to the homepage using Amazon Personalize",
+   "Q28.2": "we found that HRNN delivered the ideal balance between implementation simplicity and recommendation quality.",
+   "Q28.3": "an automated Python ETL pipeline to query our clickstream data source and product catalog",
+   "Q28.4": "The clickstream source pushes events in real-time to a Lambda function",
+   "Q28.5": "We chose a serverless solution in AWS Lambda to wrap the getRecommendations API in Amazon Personalize.",
+   "Q28.6": "These events are added to the dataset and shift recommendations in seconds.",
+   "Q28.7": "We eventually ramped the test to 60% of users, with 30% seeing the old experience",
+   "Q28.8": "Our overall customer engagement with the homepage increased 50%",
+   "Q28.9": "which ultimately became the top-performing homepage row"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: evaluation asset does not select offers."
+ },
+ {
+  "row_id": "B8-R5-P28-C28.4",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Customer data must not be sent to a third-party managed service",
+  "mandatory": true,
+  "system": "P28 \u00b7 Marketplace homepage recommendations (\"Company Sneaker\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "A/B test design and engagement result",
+  "part_passage_ids": [
+   "Q28.7",
+   "Q28.8",
+   "Q28.9"
+  ],
+  "passages": {
+   "Q28.1": "added a Recommended For You product row to the homepage using Amazon Personalize",
+   "Q28.2": "we found that HRNN delivered the ideal balance between implementation simplicity and recommendation quality.",
+   "Q28.3": "an automated Python ETL pipeline to query our clickstream data source and product catalog",
+   "Q28.4": "The clickstream source pushes events in real-time to a Lambda function",
+   "Q28.5": "We chose a serverless solution in AWS Lambda to wrap the getRecommendations API in Amazon Personalize.",
+   "Q28.6": "These events are added to the dataset and shift recommendations in seconds.",
+   "Q28.7": "We eventually ramped the test to 60% of users, with 30% seeing the old experience",
+   "Q28.8": "Our overall customer engagement with the homepage increased 50%",
+   "Q28.9": "which ultimately became the top-performing homepage row"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: hosting requirement does not apply to an evaluation asset.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B1-R6-P1-C1.1",
+  "brief_description": "A Gulf logistics and ports group wants to automate shipping documents that arrive by email in Arabic and English, and to predict quay-crane failures from sensors it already has.",
+  "requirement": "Predict quay-crane failures from existing sensor data and raise alerts",
+  "mandatory": true,
+  "system": "P1 \u00b7 Shipping-ticket extraction (\"Company Quarry\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "email intake, OCR with layout and signatures, markdown conversion; AWS-native services",
+  "part_passage_ids": [
+   "Q1.3",
+   "Q1.4",
+   "Q1.5",
+   "Q1.S1"
+  ],
+  "passages": {
+   "Q1.1": "The company was processing 100,000\u2013300,000 ship tickets per month across more than 200 facilities.",
+   "Q1.2": "It could only accurately read 30\u201340% of the documents",
+   "Q1.3": "The end-to-end workflow uses Amazon Simple Email Service (Amazon SES) to receive ship tickets",
+   "Q1.4": "The system sends PDF files to Amazon Textract using the Start Document Analysis API with Layout and Signature features.",
+   "Q1.5": "Amazon Textract results are processed by an AWS Lambda microservice.",
+   "Q1.6": "The markdown is passed to Amazon Bedrock, which efficiently extracts key values from the markdown text.",
+   "Q1.7": "The orchestrator saves the results to their Amazon Relational Database Service (Amazon RDS) for PostgreSQL database.",
+   "Q1.8": "With this approach, Oldcastle can process documents at less than $0.04 per page",
+   "Q1.9": "Oldcastle is exploring potential expansion to other use cases such as AP invoice processing",
+   "Q1.S1": "[synthetic] All ship tickets processed by the system are in English."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: document pipeline has no bearing on crane failure prediction.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R2-P8-C8.1",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "The assistant must understand Arabic and English",
+  "mandatory": true,
+  "system": "P8 \u00b7 WhatsApp appointment bot (\"Company Oasis Health\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "two-way link to the Cerner hospital system",
+  "part_passage_ids": [
+   "Q8.2",
+   "Q8.3",
+   "Q8.7"
+  ],
+  "passages": {
+   "Q8.1": "use the novomind iAGENT omni-channel customer service platform to schedule appointments",
+   "Q8.2": "The Chatbot, which is integrated into WhatsApp and SEHA HIS Cerner platform",
+   "Q8.3": "enables real-time access to the vaccination appointment and consultation calendars of doctors and hospital staff",
+   "Q8.4": "This allows automated booking, modification, and cancellation of appointments.",
+   "Q8.5": "Simple patient questions can also be answered by the digital assistant AI-based FAQ section",
+   "Q8.6": "integrated the verified WhatsApp Business API as the channel of novomind iAGENT",
+   "Q8.7": "ensuring all appointments booked, changed, or cancelled are immediately reflected across those integral touchpoints.",
+   "Q8.8": "The 13 hospitals and 46 clinics operated by the Abu Dhabi Health Services Company"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: system integration has no bearing on language understanding.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R4-P9-C9.4",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Patient data is required to stay inside the UAE",
+  "mandatory": true,
+  "system": "P9 \u00b7 Telecom omnichannel chatbot (\"Company Pearl Telecom\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "handling and response time figures",
+  "part_passage_ids": [
+   "Q9.5",
+   "Q9.6"
+  ],
+  "passages": {
+   "Q9.1": "The company selected Microsoft Dynamics 365 as the foundation, leveraging its robust omnichannel capabilities",
+   "Q9.2": "bring together applications, web, WhatsApp, and social channels",
+   "Q9.3": "Ooredoo\u2019s AI chatbot developed using Microsoft AI Foundry",
+   "Q9.4": "a substantial number of customer queries now resolved by",
+   "Q9.5": "The average handling time for customer interactions fell from seven minutes to five",
+   "Q9.6": "Response times on WhatsApp dropped dramatically",
+   "Q9.7": "match staffing levels to customer demand in real time, regardless of channel",
+   "Q9.8": "Customers could now start a conversation on one channel and continue it on another",
+   "Q9.9": "powered by GPT-4o at the Web Summit Qatar 2025"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: handling/response-time figures have no bearing on this requirement.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R1-P26-C26.4",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Pick the next best offer for each customer from their transactions and behaviour",
+  "mandatory": true,
+  "system": "P26 \u00b7 Bank propensity-based offers (\"Company Creek Bank\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "campaign results",
+  "part_passage_ids": [
+   "Q26.7",
+   "Q26.8",
+   "Q26.9"
+  ],
+  "passages": {
+   "Q26.1": "serves more than 14 million customers",
+   "Q26.2": "integrating data across all systems and applications to create a unified and robust Enterprise Data Platform (EDP)",
+   "Q26.3": "customer behavior and spending patterns are analyzed to allow Emirates NBD to make better product recommendations.",
+   "Q26.4": "Right targeting based on propensity models",
+   "Q26.5": "SAS Advanced Analytics and Decisioning platform are used in conjunction to build and deploy machine learning models",
+   "Q26.6": "provide intelligent decisions in real time to manage on-boarding strategies",
+   "Q26.7": "Conversions have increased by 10%.",
+   "Q26.8": "Debit card retention campaigns based on this approach have generated 33% incremental spends",
+   "Q26.9": "foreign exchange activation models for affluent customers have captured 60% of activations from just 30% of customers."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: evaluation results do not select offers.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B3-R3-P12-C12.1",
+  "brief_description": "A free-zone authority receives invoices, certificates of origin, permits and handwritten declarations from thousands of companies, and wants them sorted, read and checked for completeness automatically.",
+  "requirement": "Missing fields are flagged to the submitter at upload",
+  "mandatory": true,
+  "system": "P12 \u00b7 Construction-lending document intelligence (\"Company Keystone\")",
+  "maturity": "live, scaling",
+  "part_kind": "data pipeline",
+  "part_description": "OCR with tables, forms and signatures",
+  "part_passage_ids": [
+   "Q12.4"
+  ],
+  "passages": {
+   "Q12.1": "AI-powered financial operations platform for the real estate and construction industries",
+   "Q12.2": "Built processes more than 250 document types across construction lending",
+   "Q12.3": "draw packages, loan agreements, invoices, insurance certificates, inspection reports",
+   "Q12.4": "AWS Lambda triggers Amazon Textract to extract text, tables, forms, signatures, and structural hierarchy",
+   "Q12.5": "teams may select smaller, faster models such as Amazon Nova Lite",
+   "Q12.6": "such as Anthropic Claude available through Amazon Bedrock",
+   "Q12.7": "Production workload is being scaled to 20 million documents per month",
+   "Q12.8": "Classification and extraction workflows that previously took 3\u20139 days can now be completed in minutes per package.",
+   "Q12.9": "Built required over 95 percent confidence in classification and extraction workflows"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: back-office OCR has no bearing on flagging at upload.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B5-R3-P13-C13.1",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Evidence of fewer unscheduled maintenance events from a live deployment is required",
+  "mandatory": true,
+  "system": "P13 \u00b7 Airport spare-parts forecasting (\"Company Sky Gate\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "spare-parts consumption forecasting",
+  "part_passage_ids": [
+   "Q13.2",
+   "Q13.3"
+  ],
+  "passages": {
+   "Q13.1": "a sophisticated Material Requirement Planning (MRP) tool",
+   "Q13.2": "powered by artificial intelligence and machine learning",
+   "Q13.3": "helps the inventory team predict future spare parts consumption",
+   "Q13.4": "has improved forecast accuracy by 30%",
+   "Q13.5": "reducing excess stock by 12%",
+   "Q13.6": "Improved forecasting has led to a 24% increase in service levels",
+   "Q13.7": "The reduction of ageing work orders by 82%",
+   "Q13.8": "The automation of the inventory ordering process has improved efficiency by 400%",
+   "Q13.9": "seamlessly integrating the creation of purchase requisitions"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: inventory forecasting model has no bearing on unscheduled-maintenance evidence.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B6-R5-P15-C15.2",
+  "brief_description": "A power and water utility wants day-ahead forecasts of peak load and solar output to plan reserves, with honest uncertainty ranges and a way to handle seasonal shocks such as Ramadan.",
+  "requirement": "Adjusts for demand shifts during Ramadan and public holidays",
+  "mandatory": false,
+  "system": "P15 \u00b7 Factory demand forecasting (\"Company Circuit\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "daily sales history by category",
+  "part_passage_ids": [
+   "Q15.3"
+  ],
+  "passages": {
+   "Q15.1": "Our factory in Mexico assembles and ships electronics equipment to all regions in North and South America.",
+   "Q15.2": "Forecasting short-term demand allows us to staff for daily and weekly production requirements.",
+   "Q15.3": "we used a 3-year history of daily sales across nine different product categories.",
+   "Q15.4": "The AutoML tool tries to fit several different algorithms to the data",
+   "Q15.5": "Based on our evaluations, the best model for our use case was CNN-QR.",
+   "Q15.6": "uses Amazon API Gateway to allow users to visualize and interact with the forecast results",
+   "Q15.7": "Long-term forecasts are used to inform hiring decisions aimed at meeting demand in the upcoming months.",
+   "Q15.8": "The new solution improved our forecast accuracy by 8%, saving an estimated $553,000 per year.",
+   "Q15.9": "our team was able to build a custom forecasting application in only two months."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: sales history pipeline has no stated bearing on holiday adjustment.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B3-R3-P1-C1.2",
+  "brief_description": "A free-zone authority receives invoices, certificates of origin, permits and handwritten declarations from thousands of companies, and wants them sorted, read and checked for completeness automatically.",
+  "requirement": "Missing fields are flagged to the submitter at upload",
+  "mandatory": true,
+  "system": "P1 \u00b7 Shipping-ticket extraction (\"Company Quarry\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "LLM extraction of key values from the markdown; model not named",
+  "part_passage_ids": [
+   "Q1.6",
+   "Q1.8",
+   "Q1.S1"
+  ],
+  "passages": {
+   "Q1.1": "The company was processing 100,000\u2013300,000 ship tickets per month across more than 200 facilities.",
+   "Q1.2": "It could only accurately read 30\u201340% of the documents",
+   "Q1.3": "The end-to-end workflow uses Amazon Simple Email Service (Amazon SES) to receive ship tickets",
+   "Q1.4": "The system sends PDF files to Amazon Textract using the Start Document Analysis API with Layout and Signature features.",
+   "Q1.5": "Amazon Textract results are processed by an AWS Lambda microservice.",
+   "Q1.6": "The markdown is passed to Amazon Bedrock, which efficiently extracts key values from the markdown text.",
+   "Q1.7": "The orchestrator saves the results to their Amazon Relational Database Service (Amazon RDS) for PostgreSQL database.",
+   "Q1.8": "With this approach, Oldcastle can process documents at less than $0.04 per page",
+   "Q1.9": "Oldcastle is exploring potential expansion to other use cases such as AP invoice processing",
+   "Q1.S1": "[synthetic] All ship tickets processed by the system are in English."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: extraction model has no bearing on flagging at upload.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B3-R2-P12-C12.2",
+  "brief_description": "A free-zone authority receives invoices, certificates of origin, permits and handwritten declarations from thousands of companies, and wants them sorted, read and checked for completeness automatically.",
+  "requirement": "Needs to read handwritten and stamped forms",
+  "mandatory": true,
+  "system": "P12 \u00b7 Construction-lending document intelligence (\"Company Keystone\")",
+  "maturity": "live, scaling",
+  "part_kind": "model",
+  "part_description": "two-tier LLM routing by task difficulty",
+  "part_passage_ids": [
+   "Q12.5",
+   "Q12.6"
+  ],
+  "passages": {
+   "Q12.1": "AI-powered financial operations platform for the real estate and construction industries",
+   "Q12.2": "Built processes more than 250 document types across construction lending",
+   "Q12.3": "draw packages, loan agreements, invoices, insurance certificates, inspection reports",
+   "Q12.4": "AWS Lambda triggers Amazon Textract to extract text, tables, forms, signatures, and structural hierarchy",
+   "Q12.5": "teams may select smaller, faster models such as Amazon Nova Lite",
+   "Q12.6": "such as Anthropic Claude available through Amazon Bedrock",
+   "Q12.7": "Production workload is being scaled to 20 million documents per month",
+   "Q12.8": "Classification and extraction workflows that previously took 3\u20139 days can now be completed in minutes per package.",
+   "Q12.9": "Built required over 95 percent confidence in classification and extraction workflows"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: reading handwriting is the OCR component's job."
+ },
+ {
+  "row_id": "B1-R4-P5-C5.3",
+  "brief_description": "A Gulf logistics and ports group wants to automate shipping documents that arrive by email in Arabic and English, and to predict quay-crane failures from sensors it already has.",
+  "requirement": "Send extracted fields to the group's SAP S/4HANA system",
+  "mandatory": true,
+  "system": "P5 \u00b7 Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "integration",
+  "part_description": "open-source central dashboard",
+  "part_passage_ids": [
+   "Q5.6"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: sensor dashboard has no bearing on SAP document integration.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R4-P2-C2.4",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Patient data is required to stay inside the UAE",
+  "mandatory": true,
+  "system": "P2 \u00b7 Arabic dialect search (\"Company Dune\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "model selection by comparing several LLMs, plus the two accuracy figures",
+  "part_passage_ids": [
+   "Q2.3",
+   "Q2.5",
+   "Q2.6"
+  ],
+  "passages": {
+   "Q2.1": "Search functionality didn't consider the city's cultural mix and the variety of Arabic dialects used by residents.",
+   "Q2.2": "With our in-house search model processing data in English,",
+   "Q2.3": "Places tested multiple large language models (LLMs) on Amazon Bedrock before adopting Claude 3.5 Sonnet.",
+   "Q2.4": "Moreover, with Amazon Bedrock operating over an Amazon Virtual Private Cloud",
+   "Q2.5": "our app could interpret nuanced phrases in Arabic with an impressive 92 percent accuracy",
+   "Q2.6": "corrected misspelled data with 95 percent accuracy."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: model-selection evaluation has no bearing on data residency.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R4-P27-C27.3",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Uplift is measured with A/B tests against current campaigns",
+  "mandatory": true,
+  "system": "P27 \u00b7 Arabic streaming content discovery (\"Company Majlis Media\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "vendor-managed SaaS on AWS",
+  "part_passage_ids": [
+   "Q27.2",
+   "Q27.3"
+  ],
+  "passages": {
+   "Q27.1": "OSN has gone live with Think360 from ThinkAnalytics on its streaming service in more than 20 markets",
+   "Q27.2": "OSN is using Think360 with a fully managed service from ThinkAnalytics running on AWS",
+   "Q27.3": "It is using the very latest cloud-native version of the Think360 content discovery platform",
+   "Q27.4": "ThinkComposer UX engine and editorial campaign management with ThinkEditorial",
+   "Q27.5": "underpinned by machine learning and artificial intelligence that works seamlessly on any connected device",
+   "Q27.6": "support for multiple languages including Arabic for search, recommendations and content intelligence",
+   "Q27.7": "multiple profiles for friends and family, children's profiles with parental control, and improved search and discovery",
+   "Q27.8": "across mobile devices, smart TVs, and through the web"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: hosting architecture has no bearing on A/B test design.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R3-P27-C27.3",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Offer content is shown in Arabic or English",
+  "mandatory": true,
+  "system": "P27 \u00b7 Arabic streaming content discovery (\"Company Majlis Media\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "vendor-managed SaaS on AWS",
+  "part_passage_ids": [
+   "Q27.2",
+   "Q27.3"
+  ],
+  "passages": {
+   "Q27.1": "OSN has gone live with Think360 from ThinkAnalytics on its streaming service in more than 20 markets",
+   "Q27.2": "OSN is using Think360 with a fully managed service from ThinkAnalytics running on AWS",
+   "Q27.3": "It is using the very latest cloud-native version of the Think360 content discovery platform",
+   "Q27.4": "ThinkComposer UX engine and editorial campaign management with ThinkEditorial",
+   "Q27.5": "underpinned by machine learning and artificial intelligence that works seamlessly on any connected device",
+   "Q27.6": "support for multiple languages including Arabic for search, recommendations and content intelligence",
+   "Q27.7": "multiple profiles for friends and family, children's profiles with parental control, and improved search and discovery",
+   "Q27.8": "across mobile devices, smart TVs, and through the web"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: architecture passages say nothing bearing on language.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B5-R5-P17-C17.3",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Spare-parts demand is forecast from predicted faults",
+  "mandatory": false,
+  "system": "P17 \u00b7 Aircraft fault prognostics (\"Company Saker Air\")",
+  "maturity": "live, benefits expected",
+  "part_kind": "architecture",
+  "part_description": "vendor-run service across a mixed fleet",
+  "part_passage_ids": [
+   "Q17.6",
+   "Q17.8",
+   "Q17.9"
+  ],
+  "passages": {
+   "Q17.1": "technology company Taleris to launch groundbreaking new technology which can help predict potential maintenance faults",
+   "Q17.2": "for passengers and freight customers as the technology continuously analyses data from multiple sensors",
+   "Q17.3": "on aircraft components and systems, and warns of imminent problems.",
+   "Q17.4": "The new Taleris-developed prognostics use unique data analytics based on the already established global",
+   "Q17.5": "Probabilistic Diagnostic and Prognostic System (ProDaPS) technology standard which monitors engineering systems anomalies and overall systems health.",
+   "Q17.6": "for the commercial airline industry and will be used to monitor Etihad Airways' fleet of Airbus and Boeing aircraft.",
+   "Q17.7": "The expected benefits include a reduction of unscheduled maintenance, fewer delays and cancellations,",
+   "Q17.8": "Taleris is a joint venture company between GE Aviation and Accenture",
+   "Q17.9": "being used to monitor Etihad Airways\u2019 fleet of more than 80 aircraft"
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: vendor service structure has no bearing on spare-parts forecasting.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B1-R4-P4-C4.2",
+  "brief_description": "A Gulf logistics and ports group wants to automate shipping documents that arrive by email in Arabic and English, and to predict quay-crane failures from sensors it already has.",
+  "requirement": "Send extracted fields to the group's SAP S/4HANA system",
+  "mandatory": true,
+  "system": "P4 \u00b7 Power-plant equipment failure prediction (\"Company Turbine\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "sensor data processed with Spark on a managed service",
+  "part_passage_ids": [
+   "Q4.3",
+   "Q4.5"
+  ],
+  "passages": {
+   "Q4.1": "Robin Analytics is aimed at equipment within the Group's thermal power plants",
+   "Q4.2": "a great diversity of types of equipment, including several types of valves, pumps, and heat exchangers",
+   "Q4.3": "take advantage of the data generated by IoT sensors",
+   "Q4.4": "Amazon SageMaker is a key service for us.",
+   "Q4.5": "AWS Glue allows us to run Spark easily and inexpensively with dynamic scalability.",
+   "Q4.6": "the Common Data Hub, the Group's distributed data lake on which Agathe and Robin Analytics now operate",
+   "Q4.7": "More than 1,000 prediction models developed and trained in a short time",
+   "Q4.8": "Estimated savings of \u20ac800,000 per year for the Group's business units",
+   "Q4.S1": "[synthetic] The data hub and all prediction workloads are hosted in the AWS Europe (Ireland) region."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: sensor pipeline has no bearing on SAP document integration.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R1-P2-C2.3",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Patients book, change and cancel appointments through WhatsApp",
+  "mandatory": true,
+  "system": "P2 \u00b7 Arabic dialect search (\"Company Dune\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "model access through a private cloud network",
+  "part_passage_ids": [
+   "Q2.4"
+  ],
+  "passages": {
+   "Q2.1": "Search functionality didn't consider the city's cultural mix and the variety of Arabic dialects used by residents.",
+   "Q2.2": "With our in-house search model processing data in English,",
+   "Q2.3": "Places tested multiple large language models (LLMs) on Amazon Bedrock before adopting Claude 3.5 Sonnet.",
+   "Q2.4": "Moreover, with Amazon Bedrock operating over an Amazon Virtual Private Cloud",
+   "Q2.5": "our app could interpret nuanced phrases in Arabic with an impressive 92 percent accuracy",
+   "Q2.6": "corrected misspelled data with 95 percent accuracy."
+  },
+  "gold_label": "no_bearing",
+  "gold_evidence": null,
+  "gold_reason": "Excluded: private network access has no bearing on booking.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R1-P8-C8.4",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Patients book, change and cancel appointments through WhatsApp",
+  "mandatory": true,
+  "system": "P8 \u00b7 WhatsApp appointment bot (\"Company Oasis Health\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "automated booking workflow",
+  "part_passage_ids": [
+   "Q8.4"
+  ],
+  "passages": {
+   "Q8.1": "use the novomind iAGENT omni-channel customer service platform to schedule appointments",
+   "Q8.2": "The Chatbot, which is integrated into WhatsApp and SEHA HIS Cerner platform",
+   "Q8.3": "enables real-time access to the vaccination appointment and consultation calendars of doctors and hospital staff",
+   "Q8.4": "This allows automated booking, modification, and cancellation of appointments.",
+   "Q8.5": "Simple patient questions can also be answered by the digital assistant AI-based FAQ section",
+   "Q8.6": "integrated the verified WhatsApp Business API as the channel of novomind iAGENT",
+   "Q8.7": "ensuring all appointments booked, changed, or cancelled are immediately reflected across those integral touchpoints.",
+   "Q8.8": "The 13 hospitals and 46 clinics operated by the Abu Dhabi Health Services Company"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q8.4",
+  "gold_reason": "Workflow automates booking, modification and cancellation of appointments.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B3-R4-P12-C12.3",
+  "brief_description": "A free-zone authority receives invoices, certificates of origin, permits and handwritten declarations from thousands of companies, and wants them sorted, read and checked for completeness automatically.",
+  "requirement": "Must handle at least 2 million documents a year",
+  "mandatory": true,
+  "system": "P12 \u00b7 Construction-lending document intelligence (\"Company Keystone\")",
+  "maturity": "live, scaling",
+  "part_kind": "architecture",
+  "part_description": "serverless pipeline at high volume on AWS",
+  "part_passage_ids": [
+   "Q12.4",
+   "Q12.7"
+  ],
+  "passages": {
+   "Q12.1": "AI-powered financial operations platform for the real estate and construction industries",
+   "Q12.2": "Built processes more than 250 document types across construction lending",
+   "Q12.3": "draw packages, loan agreements, invoices, insurance certificates, inspection reports",
+   "Q12.4": "AWS Lambda triggers Amazon Textract to extract text, tables, forms, signatures, and structural hierarchy",
+   "Q12.5": "teams may select smaller, faster models such as Amazon Nova Lite",
+   "Q12.6": "such as Anthropic Claude available through Amazon Bedrock",
+   "Q12.7": "Production workload is being scaled to 20 million documents per month",
+   "Q12.8": "Classification and extraction workflows that previously took 3\u20139 days can now be completed in minutes per package.",
+   "Q12.9": "Built required over 95 percent confidence in classification and extraction workflows"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q12.7",
+  "gold_reason": "Production workload is being scaled to 20M documents per month."
+ },
+ {
+  "row_id": "B8-R4-P28-C28.4",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Uplift is measured with A/B tests against current campaigns",
+  "mandatory": true,
+  "system": "P28 \u00b7 Marketplace homepage recommendations (\"Company Sneaker\")",
+  "maturity": "live",
+  "part_kind": "evaluation asset",
+  "part_description": "A/B test design and engagement result",
+  "part_passage_ids": [
+   "Q28.7",
+   "Q28.8",
+   "Q28.9"
+  ],
+  "passages": {
+   "Q28.1": "added a Recommended For You product row to the homepage using Amazon Personalize",
+   "Q28.2": "we found that HRNN delivered the ideal balance between implementation simplicity and recommendation quality.",
+   "Q28.3": "an automated Python ETL pipeline to query our clickstream data source and product catalog",
+   "Q28.4": "The clickstream source pushes events in real-time to a Lambda function",
+   "Q28.5": "We chose a serverless solution in AWS Lambda to wrap the getRecommendations API in Amazon Personalize.",
+   "Q28.6": "These events are added to the dataset and shift recommendations in seconds.",
+   "Q28.7": "We eventually ramped the test to 60% of users, with 30% seeing the old experience",
+   "Q28.8": "Our overall customer engagement with the homepage increased 50%",
+   "Q28.9": "which ultimately became the top-performing homepage row"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q28.7",
+  "gold_reason": "A/B test ramped to 60% of users against the old experience."
+ },
+ {
+  "row_id": "B5-R1-P17-C17.2",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Predict component faults from aircraft sensor data",
+  "mandatory": true,
+  "system": "P17 \u00b7 Aircraft fault prognostics (\"Company Saker Air\")",
+  "maturity": "live, benefits expected",
+  "part_kind": "data pipeline",
+  "part_description": "continuous multi-sensor aircraft data",
+  "part_passage_ids": [
+   "Q17.2",
+   "Q17.3"
+  ],
+  "passages": {
+   "Q17.1": "technology company Taleris to launch groundbreaking new technology which can help predict potential maintenance faults",
+   "Q17.2": "for passengers and freight customers as the technology continuously analyses data from multiple sensors",
+   "Q17.3": "on aircraft components and systems, and warns of imminent problems.",
+   "Q17.4": "The new Taleris-developed prognostics use unique data analytics based on the already established global",
+   "Q17.5": "Probabilistic Diagnostic and Prognostic System (ProDaPS) technology standard which monitors engineering systems anomalies and overall systems health.",
+   "Q17.6": "for the commercial airline industry and will be used to monitor Etihad Airways' fleet of Airbus and Boeing aircraft.",
+   "Q17.7": "The expected benefits include a reduction of unscheduled maintenance, fewer delays and cancellations,",
+   "Q17.8": "Taleris is a joint venture company between GE Aviation and Accenture",
+   "Q17.9": "being used to monitor Etihad Airways\u2019 fleet of more than 80 aircraft"
+  },
+  "gold_label": "reusable",
+  "gold_evidence": "Q17.2",
+  "gold_reason": "Continuously analyses data from multiple aircraft component sensors."
+ },
+ {
+  "row_id": "B5-R1-P4-C4.1",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Predict component faults from aircraft sensor data",
+  "mandatory": true,
+  "system": "P4 \u00b7 Power-plant equipment failure prediction (\"Company Turbine\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "many per-equipment failure-prediction models; trained per equipment type",
+  "part_passage_ids": [
+   "Q4.2",
+   "Q4.7"
+  ],
+  "passages": {
+   "Q4.1": "Robin Analytics is aimed at equipment within the Group's thermal power plants",
+   "Q4.2": "a great diversity of types of equipment, including several types of valves, pumps, and heat exchangers",
+   "Q4.3": "take advantage of the data generated by IoT sensors",
+   "Q4.4": "Amazon SageMaker is a key service for us.",
+   "Q4.5": "AWS Glue allows us to run Spark easily and inexpensively with dynamic scalability.",
+   "Q4.6": "the Common Data Hub, the Group's distributed data lake on which Agathe and Robin Analytics now operate",
+   "Q4.7": "More than 1,000 prediction models developed and trained in a short time",
+   "Q4.8": "Estimated savings of \u20ac800,000 per year for the Group's business units",
+   "Q4.S1": "The data hub and all prediction workloads are hosted in the AWS Europe (Ireland) region."
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q4.7",
+  "gold_reason": "Per-equipment failure models for power plants; same approach retrained on aircraft sensor data."
+ },
+ {
+  "row_id": "B5-R4-P18-C18.3",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Alerts open work orders in the airline's AMOS maintenance system",
+  "mandatory": true,
+  "system": "P18 \u00b7 Dairy plant vibration monitoring (\"Company Alpine Dairy\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "maintenance recommendations to staff",
+  "part_passage_ids": [
+   "Q18.6"
+  ],
+  "passages": {
+   "Q18.1": "Senseye Predictive Maintenance, a cloud-based platform, automatically analyzes the current and future condition of machinery",
+   "Q18.2": "Senseye utilizes AI algorithms to identify both immediate and future machine issues",
+   "Q18.3": "which allows proactive maintenance to be performed and prevents downtime",
+   "Q18.4": "utilized new sensors along with the SIPLUS CMS1200 condition monitoring system for vibration monitoring",
+   "Q18.5": "defined the right data points for predicting failure scenarios",
+   "Q18.6": "recommendations for data-driven maintenance provided by the Maintenance Copilot Senseye",
+   "Q18.7": "processes about 4.6 million liters of milk per day",
+   "Q18.8": "Significant cost savings in the lower six figures."
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q18.6",
+  "gold_reason": "Recommendations go to staff; would need connecting to AMOS to open work orders.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B5-R1-P4-C4.2",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Predict component faults from aircraft sensor data",
+  "mandatory": true,
+  "system": "P4 \u00b7 Power-plant equipment failure prediction (\"Company Turbine\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "sensor data processed with Spark on a managed service",
+  "part_passage_ids": [
+   "Q4.3",
+   "Q4.5"
+  ],
+  "passages": {
+   "Q4.1": "Robin Analytics is aimed at equipment within the Group's thermal power plants",
+   "Q4.2": "a great diversity of types of equipment, including several types of valves, pumps, and heat exchangers",
+   "Q4.3": "take advantage of the data generated by IoT sensors",
+   "Q4.4": "Amazon SageMaker is a key service for us.",
+   "Q4.5": "AWS Glue allows us to run Spark easily and inexpensively with dynamic scalability.",
+   "Q4.6": "the Common Data Hub, the Group's distributed data lake on which Agathe and Robin Analytics now operate",
+   "Q4.7": "More than 1,000 prediction models developed and trained in a short time",
+   "Q4.8": "Estimated savings of \u20ac800,000 per year for the Group's business units",
+   "Q4.S1": "[synthetic] The data hub and all prediction workloads are hosted in the AWS Europe (Ireland) region."
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q4.3",
+  "gold_reason": "Spark pipeline for IoT sensor data could ingest aircraft sensor data instead.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R1-P26-C26.2",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Pick the next best offer for each customer from their transactions and behaviour",
+  "mandatory": true,
+  "system": "P26 \u00b7 Bank propensity-based offers (\"Company Creek Bank\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "enterprise data platform joining all systems",
+  "part_passage_ids": [
+   "Q26.2"
+  ],
+  "passages": {
+   "Q26.1": "serves more than 14 million customers",
+   "Q26.2": "integrating data across all systems and applications to create a unified and robust Enterprise Data Platform (EDP)",
+   "Q26.3": "customer behavior and spending patterns are analyzed to allow Emirates NBD to make better product recommendations.",
+   "Q26.4": "Right targeting based on propensity models",
+   "Q26.5": "SAS Advanced Analytics and Decisioning platform are used in conjunction to build and deploy machine learning models",
+   "Q26.6": "provide intelligent decisions in real time to manage on-boarding strategies",
+   "Q26.7": "Conversions have increased by 10%.",
+   "Q26.8": "Debit card retention campaigns based on this approach have generated 33% incremental spends",
+   "Q26.9": "foreign exchange activation models for affluent customers have captured 60% of activations from just 30% of customers."
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q26.2",
+  "gold_reason": "The unified data platform pattern would need connecting to the bank's own transaction and behaviour systems.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "B3-R1-P12-C12.4",
+  "brief_description": "A free-zone authority receives invoices, certificates of origin, permits and handwritten declarations from thousands of companies, and wants them sorted, read and checked for completeness automatically.",
+  "requirement": "Sort incoming documents into about 40 document types",
+  "mandatory": true,
+  "system": "P12 \u00b7 Construction-lending document intelligence (\"Company Keystone\")",
+  "maturity": "live, scaling",
+  "part_kind": "evaluation asset",
+  "part_description": "confidence requirement and time-to-process",
+  "part_passage_ids": [
+   "Q12.8",
+   "Q12.9"
+  ],
+  "passages": {
+   "Q12.1": "AI-powered financial operations platform for the real estate and construction industries",
+   "Q12.2": "Built processes more than 250 document types across construction lending",
+   "Q12.3": "draw packages, loan agreements, invoices, insurance certificates, inspection reports",
+   "Q12.4": "AWS Lambda triggers Amazon Textract to extract text, tables, forms, signatures, and structural hierarchy",
+   "Q12.5": "teams may select smaller, faster models such as Amazon Nova Lite",
+   "Q12.6": "such as Anthropic Claude available through Amazon Bedrock",
+   "Q12.7": "Production workload is being scaled to 20 million documents per month",
+   "Q12.8": "Classification and extraction workflows that previously took 3\u20139 days can now be completed in minutes per package.",
+   "Q12.9": "Built required over 95 percent confidence in classification and extraction workflows"
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q12.9",
+  "gold_reason": "Classification confidence threshold could be applied to test sorting into the free zone's 40 types; it only measures, not sorts.",
+  "confidence": "medium"
+ },
+ {
+  "row_id": "B5-R4-P13-C13.2",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Alerts open work orders in the airline's AMOS maintenance system",
+  "mandatory": true,
+  "system": "P13 \u00b7 Airport spare-parts forecasting (\"Company Sky Gate\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "automatic purchase requisitions",
+  "part_passage_ids": [
+   "Q13.8",
+   "Q13.9"
+  ],
+  "passages": {
+   "Q13.1": "a sophisticated Material Requirement Planning (MRP) tool",
+   "Q13.2": "powered by artificial intelligence and machine learning",
+   "Q13.3": "helps the inventory team predict future spare parts consumption",
+   "Q13.4": "has improved forecast accuracy by 30%",
+   "Q13.5": "reducing excess stock by 12%",
+   "Q13.6": "Improved forecasting has led to a 24% increase in service levels",
+   "Q13.7": "The reduction of ageing work orders by 82%",
+   "Q13.8": "The automation of the inventory ordering process has improved efficiency by 400%",
+   "Q13.9": "seamlessly integrating the creation of purchase requisitions"
+  },
+  "gold_label": "adaptable",
+  "gold_evidence": "Q13.9",
+  "gold_reason": "Automatically creates purchase requisitions; could be connected to AMOS to open work orders.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R4-P6-C6.1",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Patient data is required to stay inside the UAE",
+  "mandatory": true,
+  "system": "P6 \u00b7 Airline RAG assistant (\"Company Monsoon\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "hosted LLM answering customer questions",
+  "part_passage_ids": [
+   "Q6.1",
+   "Q6.6"
+  ],
+  "passages": {
+   "Q6.1": "When OpenAI models were offered on Azure, we didn\u2019t have a second thought.",
+   "Q6.2": "AI Search works with Azure OpenAI to support RAG",
+   "Q6.3": "All are deployed using Azure App Service.",
+   "Q6.4": "delivers scalable storage of virtual assistant conversations, user states, and vectors.",
+   "Q6.5": "AI.g handles an average of 30,000 questions per day across 1,300 topic areas",
+   "Q6.6": "To date, AI.g has successfully handled nearly 4 million customer queries, 97% of them with full automation.",
+   "Q6.7": "But the call volume in our contact center remains the same\u2014about 9,000 queries daily.",
+   "Q6.8": "That saves us several million dollars a year.",
+   "Q6.S1": "[synthetic] The assistant and its conversation data are hosted in the Azure Central India region."
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "Q6.S1",
+  "gold_reason": "Assistant and conversation data are hosted in Azure Central India, not the UAE.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B6-R1-P16-C16.1",
+  "brief_description": "A power and water utility wants day-ahead forecasts of peak load and solar output to plan reserves, with honest uncertainty ranges and a way to handle seasonal shocks such as Ramadan.",
+  "requirement": "Day-ahead peak-load forecasts from smart-meter data",
+  "mandatory": true,
+  "system": "P16 \u00b7 Booking lead-time forecasting (\"Company Hearth\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "Bayesian Dirichlet ARMA with shock term",
+  "part_passage_ids": [
+   "Q16.1",
+   "Q16.3",
+   "Q16.5"
+  ],
+  "passages": {
+   "Q16.1": "We developed a family of models called B-DARMA (Bayesian Dirichlet Auto-Regressive Moving Average)",
+   "Q16.2": "This is a compositional time series, a vector of proportions which must sum to one.",
+   "Q16.3": "The core model treats the lead-time composition as Dirichlet-distributed",
+   "Q16.4": "It learns temporal dependencies between the proportions and produces honest uncertainty bands, not just point forecasts.",
+   "Q16.5": "Instead of a binary before/after indicator, it learns a smooth S-shaped curve that ramps from 0 to 1 over a window of time.",
+   "Q16.6": "When we applied this approach to booking data across four major U.S. cities from 2018 to 2022",
+   "Q16.7": "The intervention model reduced Aitchison distance (the natural error metric for compositional data) by 31%",
+   "Q16.8": "Coverage of nominal 80% prediction intervals improves from 53.6% (baseline) to 79.6%, while Aitchison distance falls 24%.",
+   "Q16.9": "At Airbnb, lead-time distributions feed directly into revenue forecasting, cash flow planning, and capacity decisions."
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "Q16.2",
+  "gold_reason": "The model forecasts proportions summing to one, so peak-load levels would need a different core model."
+ },
+ {
+  "row_id": "B3-R5-P12-C12.3",
+  "brief_description": "A free-zone authority receives invoices, certificates of origin, permits and handwritten declarations from thousands of companies, and wants them sorted, read and checked for completeness automatically.",
+  "requirement": "Only self-hosted or open-weight models may be used; no third-party model APIs",
+  "mandatory": true,
+  "system": "P12 \u00b7 Construction-lending document intelligence (\"Company Keystone\")",
+  "maturity": "live, scaling",
+  "part_kind": "architecture",
+  "part_description": "serverless pipeline at high volume on AWS",
+  "part_passage_ids": [
+   "Q12.4",
+   "Q12.7"
+  ],
+  "passages": {
+   "Q12.1": "AI-powered financial operations platform for the real estate and construction industries",
+   "Q12.2": "Built processes more than 250 document types across construction lending",
+   "Q12.3": "draw packages, loan agreements, invoices, insurance certificates, inspection reports",
+   "Q12.4": "AWS Lambda triggers Amazon Textract to extract text, tables, forms, signatures, and structural hierarchy",
+   "Q12.5": "teams may select smaller, faster models such as Amazon Nova Lite",
+   "Q12.6": "such as Anthropic Claude available through Amazon Bedrock",
+   "Q12.7": "Production workload is being scaled to 20 million documents per month",
+   "Q12.8": "Classification and extraction workflows that previously took 3\u20139 days can now be completed in minutes per package.",
+   "Q12.9": "Built required over 95 percent confidence in classification and extraction workflows"
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "Q12.4",
+  "gold_reason": "Pipeline triggers Amazon Textract, a third-party managed model API."
+ },
+ {
+  "row_id": "B1-R5-P5-C5.1",
+  "brief_description": "A Gulf logistics and ports group wants to automate shipping documents that arrive by email in Arabic and English, and to predict quay-crane failures from sensors it already has.",
+  "requirement": "Run only on the group's Microsoft Azure tenant",
+  "mandatory": true,
+  "system": "P5 \u00b7 Edge defect inspection (\"Company Forge\")",
+  "maturity": "prototype",
+  "part_kind": "model",
+  "part_description": "SSD object detectors for defects",
+  "part_passage_ids": [
+   "Q5.2"
+  ],
+  "passages": {
+   "Q5.1": "we use a Jetson Xavier AGX edge computer with two ML models",
+   "Q5.2": "We have trained Single Shot Multibox Detector (SSD) algorithms using Amazon SageMaker",
+   "Q5.3": "deployed on the edge using AWS IoT Core",
+   "Q5.4": "to prevent issues that can be generated by external network disconnection",
+   "Q5.5": "The current inference rate is under 200ms per image",
+   "Q5.6": "we are going to use Thingsboard, an open-source IoT platform for data visualization"
+  },
+  "gold_label": "conflict",
+  "gold_evidence": "Q5.2",
+  "gold_reason": "Models are trained using Amazon SageMaker, an AWS service, not Azure."
+ },
+ {
+  "row_id": "B6-R5-P15-C15.1",
+  "brief_description": "A power and water utility wants day-ahead forecasts of peak load and solar output to plan reserves, with honest uncertainty ranges and a way to handle seasonal shocks such as Ramadan.",
+  "requirement": "Adjusts for demand shifts during Ramadan and public holidays",
+  "mandatory": false,
+  "system": "P15 \u00b7 Factory demand forecasting (\"Company Circuit\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "CNN-QR demand forecast chosen by AutoML",
+  "part_passage_ids": [
+   "Q15.4",
+   "Q15.5"
+  ],
+  "passages": {
+   "Q15.1": "Our factory in Mexico assembles and ships electronics equipment to all regions in North and South America.",
+   "Q15.2": "Forecasting short-term demand allows us to staff for daily and weekly production requirements.",
+   "Q15.3": "we used a 3-year history of daily sales across nine different product categories.",
+   "Q15.4": "The AutoML tool tries to fit several different algorithms to the data",
+   "Q15.5": "Based on our evaluations, the best model for our use case was CNN-QR.",
+   "Q15.6": "uses Amazon API Gateway to allow users to visualize and interact with the forecast results",
+   "Q15.7": "Long-term forecasts are used to inform hiring decisions aimed at meeting demand in the upcoming months.",
+   "Q15.8": "The new solution improved our forecast accuracy by 8%, saving an estimated $553,000 per year.",
+   "Q15.9": "our team was able to build a custom forecasting application in only two months."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Handling of holiday or seasonal shocks is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R1-P27-C27.3",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "Pick the next best offer for each customer from their transactions and behaviour",
+  "mandatory": true,
+  "system": "P27 \u00b7 Arabic streaming content discovery (\"Company Majlis Media\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "vendor-managed SaaS on AWS",
+  "part_passage_ids": [
+   "Q27.2",
+   "Q27.3"
+  ],
+  "passages": {
+   "Q27.1": "OSN has gone live with Think360 from ThinkAnalytics on its streaming service in more than 20 markets",
+   "Q27.2": "OSN is using Think360 with a fully managed service from ThinkAnalytics running on AWS",
+   "Q27.3": "It is using the very latest cloud-native version of the Think360 content discovery platform",
+   "Q27.4": "ThinkComposer UX engine and editorial campaign management with ThinkEditorial",
+   "Q27.5": "underpinned by machine learning and artificial intelligence that works seamlessly on any connected device",
+   "Q27.6": "support for multiple languages including Arabic for search, recommendations and content intelligence",
+   "Q27.7": "multiple profiles for friends and family, children's profiles with parental control, and improved search and discovery",
+   "Q27.8": "across mobile devices, smart TVs, and through the web"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Whether the vendor content-discovery platform can ingest transaction data and recommend bank offers is not stated.",
+  "confidence": "low"
+ },
+ {
+  "row_id": "B6-R5-P13-C13.1",
+  "brief_description": "A power and water utility wants day-ahead forecasts of peak load and solar output to plan reserves, with honest uncertainty ranges and a way to handle seasonal shocks such as Ramadan.",
+  "requirement": "Adjusts for demand shifts during Ramadan and public holidays",
+  "mandatory": false,
+  "system": "P13 \u00b7 Airport spare-parts forecasting (\"Company Sky Gate\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "spare-parts consumption forecasting",
+  "part_passage_ids": [
+   "Q13.2",
+   "Q13.3"
+  ],
+  "passages": {
+   "Q13.1": "a sophisticated Material Requirement Planning (MRP) tool",
+   "Q13.2": "powered by artificial intelligence and machine learning",
+   "Q13.3": "helps the inventory team predict future spare parts consumption",
+   "Q13.4": "has improved forecast accuracy by 30%",
+   "Q13.5": "reducing excess stock by 12%",
+   "Q13.6": "Improved forecasting has led to a 24% increase in service levels",
+   "Q13.7": "The reduction of ageing work orders by 82%",
+   "Q13.8": "The automation of the inventory ordering process has improved efficiency by 400%",
+   "Q13.9": "seamlessly integrating the creation of purchase requisitions"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Handling of holiday or seasonal shocks is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R2-P27-C27.3",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "The offer is decided at app login, in under half a second",
+  "mandatory": true,
+  "system": "P27 \u00b7 Arabic streaming content discovery (\"Company Majlis Media\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "vendor-managed SaaS on AWS",
+  "part_passage_ids": [
+   "Q27.2",
+   "Q27.3"
+  ],
+  "passages": {
+   "Q27.1": "OSN has gone live with Think360 from ThinkAnalytics on its streaming service in more than 20 markets",
+   "Q27.2": "OSN is using Think360 with a fully managed service from ThinkAnalytics running on AWS",
+   "Q27.3": "It is using the very latest cloud-native version of the Think360 content discovery platform",
+   "Q27.4": "ThinkComposer UX engine and editorial campaign management with ThinkEditorial",
+   "Q27.5": "underpinned by machine learning and artificial intelligence that works seamlessly on any connected device",
+   "Q27.6": "support for multiple languages including Arabic for search, recommendations and content intelligence",
+   "Q27.7": "multiple profiles for friends and family, children's profiles with parental control, and improved search and discovery",
+   "Q27.8": "across mobile devices, smart TVs, and through the web"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "No latency figure is stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B8-R2-P3-C3.2",
+  "brief_description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirement": "The offer is decided at app login, in under half a second",
+  "mandatory": true,
+  "system": "P3 \u00b7 Destination suggestions (\"Company Falcon\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "feature set from location, time and interaction history; needs per-user location history",
+  "part_passage_ids": [
+   "Q3.3"
+  ],
+  "passages": {
+   "Q3.1": "we simply give them a shortlist of most probable locations to choose from.",
+   "Q3.2": "CatBoost comes into play with its superpower of handling categorical features.",
+   "Q3.3": "the most relevant features are location, time, and users' interactions with the location at particular times of day.",
+   "Q3.4": "in all 15 of the countries in which we're present",
+   "Q3.5": "exceeds all expectations providing our customers with a single-digit response time."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "How quickly the location and interaction features are available at login is not stated.",
+  "confidence": "low"
+ },
+ {
+  "row_id": "B2-R5-P9-C9.3",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "A patient can be handed to a human agent without repeating themselves",
+  "mandatory": false,
+  "system": "P9 \u00b7 Telecom omnichannel chatbot (\"Company Pearl Telecom\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "real-time staffing to demand across channels",
+  "part_passage_ids": [
+   "Q9.7"
+  ],
+  "passages": {
+   "Q9.1": "The company selected Microsoft Dynamics 365 as the foundation, leveraging its robust omnichannel capabilities",
+   "Q9.2": "bring together applications, web, WhatsApp, and social channels",
+   "Q9.3": "Ooredoo\u2019s AI chatbot developed using Microsoft AI Foundry",
+   "Q9.4": "a substantial number of customer queries now resolved by",
+   "Q9.5": "The average handling time for customer interactions fell from seven minutes to five",
+   "Q9.6": "Response times on WhatsApp dropped dramatically",
+   "Q9.7": "match staffing levels to customer demand in real time, regardless of channel",
+   "Q9.8": "Customers could now start a conversation on one channel and continue it on another",
+   "Q9.9": "powered by GPT-4o at the Web Summit Qatar 2025"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Human agents are staffed, but handover without repetition is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B5-R4-P4-C4.3",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Alerts open work orders in the airline's AMOS maintenance system",
+  "mandatory": true,
+  "system": "P4 \u00b7 Power-plant equipment failure prediction (\"Company Turbine\")",
+  "maturity": "live",
+  "part_kind": "architecture",
+  "part_description": "shared group data lake that several applications run on; hosted in the EU (synthetic)",
+  "part_passage_ids": [
+   "Q4.6",
+   "Q4.S1"
+  ],
+  "passages": {
+   "Q4.1": "Robin Analytics is aimed at equipment within the Group's thermal power plants",
+   "Q4.2": "a great diversity of types of equipment, including several types of valves, pumps, and heat exchangers",
+   "Q4.3": "take advantage of the data generated by IoT sensors",
+   "Q4.4": "Amazon SageMaker is a key service for us.",
+   "Q4.5": "AWS Glue allows us to run Spark easily and inexpensively with dynamic scalability.",
+   "Q4.6": "the Common Data Hub, the Group's distributed data lake on which Agathe and Robin Analytics now operate",
+   "Q4.7": "More than 1,000 prediction models developed and trained in a short time",
+   "Q4.8": "Estimated savings of \u20ac800,000 per year for the Group's business units",
+   "Q4.S1": "The data hub and all prediction workloads are hosted in the AWS Europe (Ireland) region."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Integration with a maintenance or work-order system is not stated."
+ },
+ {
+  "row_id": "B5-R5-P17-C17.1",
+  "brief_description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirement": "Spare-parts demand is forecast from predicted faults",
+  "mandatory": false,
+  "system": "P17 \u00b7 Aircraft fault prognostics (\"Company Saker Air\")",
+  "maturity": "live, benefits expected",
+  "part_kind": "model",
+  "part_description": "probabilistic fault prognostics",
+  "part_passage_ids": [
+   "Q17.1",
+   "Q17.5"
+  ],
+  "passages": {
+   "Q17.1": "technology company Taleris to launch groundbreaking new technology which can help predict potential maintenance faults",
+   "Q17.2": "for passengers and freight customers as the technology continuously analyses data from multiple sensors",
+   "Q17.3": "on aircraft components and systems, and warns of imminent problems.",
+   "Q17.4": "The new Taleris-developed prognostics use unique data analytics based on the already established global",
+   "Q17.5": "Probabilistic Diagnostic and Prognostic System (ProDaPS) technology standard which monitors engineering systems anomalies and overall systems health.",
+   "Q17.6": "for the commercial airline industry and will be used to monitor Etihad Airways' fleet of Airbus and Boeing aircraft.",
+   "Q17.7": "The expected benefits include a reduction of unscheduled maintenance, fewer delays and cancellations,",
+   "Q17.8": "Taleris is a joint venture company between GE Aviation and Accenture",
+   "Q17.9": "being used to monitor Etihad Airways\u2019 fleet of more than 80 aircraft"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Whether fault predictions feed spare-parts forecasting is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B2-R4-P9-C9.2",
+  "brief_description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirement": "Patient data is required to stay inside the UAE",
+  "mandatory": true,
+  "system": "P9 \u00b7 Telecom omnichannel chatbot (\"Company Pearl Telecom\")",
+  "maturity": "live",
+  "part_kind": "integration",
+  "part_description": "CRM-based omnichannel routing across app, web, WhatsApp and social",
+  "part_passage_ids": [
+   "Q9.1",
+   "Q9.2",
+   "Q9.8"
+  ],
+  "passages": {
+   "Q9.1": "The company selected Microsoft Dynamics 365 as the foundation, leveraging its robust omnichannel capabilities",
+   "Q9.2": "bring together applications, web, WhatsApp, and social channels",
+   "Q9.3": "Ooredoo\u2019s AI chatbot developed using Microsoft AI Foundry",
+   "Q9.4": "a substantial number of customer queries now resolved by",
+   "Q9.5": "The average handling time for customer interactions fell from seven minutes to five",
+   "Q9.6": "Response times on WhatsApp dropped dramatically",
+   "Q9.7": "match staffing levels to customer demand in real time, regardless of channel",
+   "Q9.8": "Customers could now start a conversation on one channel and continue it on another",
+   "Q9.9": "powered by GPT-4o at the Web Summit Qatar 2025"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Hosting region is not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B3-R5-P11-C11.1",
+  "brief_description": "A free-zone authority receives invoices, certificates of origin, permits and handwritten declarations from thousands of companies, and wants them sorted, read and checked for completeness automatically.",
+  "requirement": "Only self-hosted or open-weight models may be used; no third-party model APIs",
+  "mandatory": true,
+  "system": "P11 \u00b7 Health insurance document processing (\"Company Falaj Health\")",
+  "maturity": "live, figures projected",
+  "part_kind": "model",
+  "part_description": "LLM classification and extraction",
+  "part_passage_ids": [
+   "Q11.2",
+   "Q11.3"
+  ],
+  "passages": {
+   "Q11.1": "PureHealth has launched an AI-powered solution to streamline document processing",
+   "Q11.2": "Harnessing large language models, intelligent classification and structured data extraction",
+   "Q11.3": "convert more than 80 per cent of documents into structured digital data",
+   "Q11.4": "The solution will process more than 60 million documents each year",
+   "Q11.5": "reducing processing times from days to minutes",
+   "Q11.6": "identifying missing or incomplete information at the point of submission",
+   "Q11.7": "digitises and integrates policy applications into core workflows",
+   "Q11.8": "Manual rework is set to decrease by over 50 per cent",
+   "Q11.9": "a cloud and technology services provider and PureHealth subsidiary"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Model name and whether it is self-hosted or a third-party API are not stated.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B6-R2-P13-C13.1",
+  "brief_description": "A power and water utility wants day-ahead forecasts of peak load and solar output to plan reserves, with honest uncertainty ranges and a way to handle seasonal shocks such as Ramadan.",
+  "requirement": "Forecast output from the utility's solar PV plants",
+  "mandatory": true,
+  "system": "P13 \u00b7 Airport spare-parts forecasting (\"Company Sky Gate\")",
+  "maturity": "live",
+  "part_kind": "model",
+  "part_description": "spare-parts consumption forecasting",
+  "part_passage_ids": [
+   "Q13.2",
+   "Q13.3"
+  ],
+  "passages": {
+   "Q13.1": "a sophisticated Material Requirement Planning (MRP) tool",
+   "Q13.2": "powered by artificial intelligence and machine learning",
+   "Q13.3": "helps the inventory team predict future spare parts consumption",
+   "Q13.4": "has improved forecast accuracy by 30%",
+   "Q13.5": "reducing excess stock by 12%",
+   "Q13.6": "Improved forecasting has led to a 24% increase in service levels",
+   "Q13.7": "The reduction of ageing work orders by 82%",
+   "Q13.8": "The automation of the inventory ordering process has improved efficiency by 400%",
+   "Q13.9": "seamlessly integrating the creation of purchase requisitions"
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Model type is not stated, so retraining on PV output cannot be judged.",
+  "confidence": "high"
+ },
+ {
+  "row_id": "B1-R2-P1-C1.1",
+  "brief_description": "A Gulf logistics and ports group wants to automate shipping documents that arrive by email in Arabic and English, and to predict quay-crane failures from sensors it already has.",
+  "requirement": "Handle documents in both Arabic and English",
+  "mandatory": true,
+  "system": "P1 \u00b7 Shipping-ticket extraction (\"Company Quarry\")",
+  "maturity": "live",
+  "part_kind": "data pipeline",
+  "part_description": "email intake, OCR with layout and signatures, markdown conversion; AWS-native services",
+  "part_passage_ids": [
+   "Q1.3",
+   "Q1.4",
+   "Q1.5",
+   "Q1.S1"
+  ],
+  "passages": {
+   "Q1.1": "The company was processing 100,000\u2013300,000 ship tickets per month across more than 200 facilities.",
+   "Q1.2": "It could only accurately read 30\u201340% of the documents",
+   "Q1.3": "The end-to-end workflow uses Amazon Simple Email Service (Amazon SES) to receive ship tickets",
+   "Q1.4": "The system sends PDF files to Amazon Textract using the Start Document Analysis API with Layout and Signature features.",
+   "Q1.5": "Amazon Textract results are processed by an AWS Lambda microservice.",
+   "Q1.6": "The markdown is passed to Amazon Bedrock, which efficiently extracts key values from the markdown text.",
+   "Q1.7": "The orchestrator saves the results to their Amazon Relational Database Service (Amazon RDS) for PostgreSQL database.",
+   "Q1.8": "With this approach, Oldcastle can process documents at less than $0.04 per page",
+   "Q1.9": "Oldcastle is exploring potential expansion to other use cases such as AP invoice processing",
+   "Q1.S1": "All ship tickets processed by the system are in English."
+  },
+  "gold_label": "unknown",
+  "gold_evidence": null,
+  "gold_reason": "Only English tickets are processed (Q1.S1); whether the OCR handles Arabic is not stated."
+ }
+]

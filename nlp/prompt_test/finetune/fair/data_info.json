@@ -1,0 +1,59 @@
+{
+ "dev_briefs": [
+  "B3",
+  "B6",
+  "B8"
+ ],
+ "fair_dev_rows": 224,
+ "dropped_example_rows": [
+  "B6-R1-P16-C16.3"
+ ],
+ "fair_train_rows": 466,
+ "fair_val_rows": 61,
+ "train_briefs": [
+  "B1",
+  "B2",
+  "B5",
+  "B10",
+  "B11",
+  "B12",
+  "B13"
+ ],
+ "fair_dev_mix": {
+  "no_bearing": 117,
+  "reusable": 22,
+  "unknown": 44,
+  "conflict": 19,
+  "adaptable": 22
+ },
+ "fair_train_mix": {
+  "reusable": 16,
+  "unknown": 80,
+  "no_bearing": 276,
+  "conflict": 32,
+  "adaptable": 62
+ },
+ "fair_val_mix": {
+  "no_bearing": 36,
+  "reusable": 3,
+  "adaptable": 8,
+  "conflict": 4,
+  "unknown": 10
+ },
+ "label_repeats": {
+  "no_bearing": 1,
+  "reusable": 8,
+  "adaptable": 2,
+  "conflict": 4,
+  "unknown": 2
+ },
+ "label_train_examples": 816,
+ "bearing_bal_mix": {
+  "yes": 380,
+  "no": 276
+ },
+ "quotes_per_row_full": 8.64,
+ "quotes_per_row_searched": 3.78,
+ "search_keeps_gold_quote_train": "120/125",
+ "search_keeps_gold_quote_dev": "49/57"
+}

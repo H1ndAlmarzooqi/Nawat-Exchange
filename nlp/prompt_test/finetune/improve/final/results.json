@@ -1,0 +1,411 @@
+{
+ "base_N": {
+  "rows": 175,
+  "accuracy": 0.68,
+  "accuracy_count": "119/175",
+  "macro_f1": 0.554,
+  "f1_per_label": {
+   "no_bearing": 0.829,
+   "reusable": 0.478,
+   "adaptable": 0.278,
+   "conflict": 0.615,
+   "unknown": 0.571
+  },
+  "recall_per_label": {
+   "no_bearing": "85/113",
+   "reusable": "11/18",
+   "adaptable": "5/11",
+   "conflict": "4/6",
+   "unknown": "14/27"
+  },
+  "evidence_match": "14/35",
+  "unparseable": 1,
+  "median_seconds_per_row": 6.72,
+  "predicted": {
+   "adaptable": 25,
+   "unknown": 22,
+   "UNPARSEABLE": 1,
+   "reusable": 28,
+   "no_bearing": 92,
+   "conflict": 7
+  },
+  "confusion": {
+   "no_bearing": {
+    "adaptable": 14,
+    "unknown": 7,
+    "reusable": 7,
+    "no_bearing": 85
+   },
+   "reusable": {
+    "reusable": 11,
+    "adaptable": 3,
+    "unknown": 1,
+    "no_bearing": 3
+   },
+   "adaptable": {
+    "adaptable": 5,
+    "reusable": 5,
+    "no_bearing": 1
+   },
+   "conflict": {
+    "conflict": 4,
+    "no_bearing": 2
+   },
+   "unknown": {
+    "adaptable": 3,
+    "UNPARSEABLE": 1,
+    "reusable": 5,
+    "unknown": 14,
+    "conflict": 3,
+    "no_bearing": 1
+   }
+  },
+  "seconds_per_brief": {
+   "N1": 394,
+   "N2": 282,
+   "N3": 250
+  },
+  "mean_gen_tokens_step2": 460
+ },
+ "moe_N": {
+  "rows": 175,
+  "accuracy": 0.686,
+  "accuracy_count": "120/175",
+  "macro_f1": 0.572,
+  "f1_per_label": {
+   "no_bearing": 0.831,
+   "reusable": 0.483,
+   "adaptable": 0.45,
+   "conflict": 0.615,
+   "unknown": 0.483
+  },
+  "recall_per_label": {
+   "no_bearing": "86/113",
+   "reusable": "7/18",
+   "adaptable": "9/11",
+   "conflict": "4/6",
+   "unknown": "14/27"
+  },
+  "evidence_match": "15/35",
+  "unparseable": 3,
+  "median_seconds_per_row": 7.4,
+  "predicted": {
+   "adaptable": 29,
+   "no_bearing": 94,
+   "conflict": 7,
+   "unknown": 31,
+   "reusable": 11,
+   "UNPARSEABLE": 3
+  },
+  "confusion": {
+   "no_bearing": {
+    "adaptable": 12,
+    "no_bearing": 86,
+    "unknown": 12,
+    "reusable": 3
+   },
+   "reusable": {
+    "UNPARSEABLE": 2,
+    "reusable": 7,
+    "unknown": 3,
+    "adaptable": 3,
+    "no_bearing": 3
+   },
+   "adaptable": {
+    "adaptable": 9,
+    "no_bearing": 1,
+    "reusable": 1
+   },
+   "conflict": {
+    "conflict": 4,
+    "unknown": 2
+   },
+   "unknown": {
+    "adaptable": 5,
+    "conflict": 3,
+    "unknown": 14,
+    "UNPARSEABLE": 1,
+    "no_bearing": 4
+   }
+  },
+  "seconds_per_brief": {
+   "N1": 437,
+   "N2": 387,
+   "N3": 266
+  },
+  "mean_gen_tokens_step2": 587
+ },
+ "base_G": {
+  "rows": 115,
+  "accuracy": 0.504,
+  "accuracy_count": "58/115",
+  "macro_f1": 0.383,
+  "f1_per_label": {
+   "no_bearing": 0.683,
+   "reusable": 0.438,
+   "adaptable": 0.0,
+   "conflict": 0.545,
+   "unknown": 0.25
+  },
+  "recall_per_label": {
+   "no_bearing": "41/65",
+   "reusable": "7/13",
+   "adaptable": "0/9",
+   "conflict": "6/7",
+   "unknown": "4/21"
+  },
+  "evidence_match": "12/29",
+  "unparseable": 0,
+  "median_seconds_per_row": 7.21,
+  "predicted": {
+   "reusable": 19,
+   "unknown": 11,
+   "no_bearing": 55,
+   "adaptable": 15,
+   "conflict": 15
+  },
+  "confusion": {
+   "no_bearing": {
+    "unknown": 6,
+    "reusable": 3,
+    "no_bearing": 41,
+    "conflict": 5,
+    "adaptable": 10
+   },
+   "reusable": {
+    "unknown": 1,
+    "reusable": 7,
+    "no_bearing": 3,
+    "adaptable": 2
+   },
+   "adaptable": {
+    "reusable": 3,
+    "conflict": 2,
+    "no_bearing": 4
+   },
+   "conflict": {
+    "conflict": 6,
+    "no_bearing": 1
+   },
+   "unknown": {
+    "reusable": 6,
+    "no_bearing": 6,
+    "unknown": 4,
+    "adaptable": 3,
+    "conflict": 2
+   }
+  },
+  "seconds_per_brief": {
+   "G1": 365,
+   "G2": 403
+  },
+  "mean_gen_tokens_step2": 539
+ },
+ "moe_G": {
+  "rows": 115,
+  "accuracy": 0.617,
+  "accuracy_count": "71/115",
+  "macro_f1": 0.526,
+  "f1_per_label": {
+   "no_bearing": 0.758,
+   "reusable": 0.48,
+   "adaptable": 0.174,
+   "conflict": 0.706,
+   "unknown": 0.513
+  },
+  "recall_per_label": {
+   "no_bearing": "47/65",
+   "reusable": "6/13",
+   "adaptable": "2/9",
+   "conflict": "6/7",
+   "unknown": "10/21"
+  },
+  "evidence_match": "15/29",
+  "unparseable": 2,
+  "median_seconds_per_row": 7.4,
+  "predicted": {
+   "adaptable": 14,
+   "reusable": 12,
+   "unknown": 18,
+   "no_bearing": 59,
+   "UNPARSEABLE": 2,
+   "conflict": 10
+  },
+  "confusion": {
+   "no_bearing": {
+    "adaptable": 5,
+    "reusable": 3,
+    "no_bearing": 47,
+    "UNPARSEABLE": 2,
+    "unknown": 6,
+    "conflict": 2
+   },
+   "reusable": {
+    "unknown": 1,
+    "reusable": 6,
+    "no_bearing": 4,
+    "adaptable": 2
+   },
+   "adaptable": {
+    "adaptable": 2,
+    "reusable": 2,
+    "conflict": 1,
+    "no_bearing": 3,
+    "unknown": 1
+   },
+   "conflict": {
+    "conflict": 6,
+    "adaptable": 1
+   },
+   "unknown": {
+    "unknown": 10,
+    "no_bearing": 5,
+    "conflict": 1,
+    "adaptable": 4,
+    "reusable": 1
+   }
+  },
+  "seconds_per_brief": {
+   "G1": 358,
+   "G2": 407
+  },
+  "mean_gen_tokens_step2": 514
+ },
+ "base_H": {
+  "rows": 163,
+  "accuracy": 0.472,
+  "accuracy_count": "77/163",
+  "macro_f1": 0.472,
+  "f1_per_label": {
+   "no_bearing": 0.583,
+   "reusable": 0.521,
+   "adaptable": 0.275,
+   "conflict": 0.8,
+   "unknown": 0.182
+  },
+  "recall_per_label": {
+   "no_bearing": "35/78",
+   "reusable": "25/29",
+   "adaptable": "7/16",
+   "conflict": "6/6",
+   "unknown": "4/34"
+  },
+  "evidence_match": "28/51",
+  "unparseable": 0,
+  "median_seconds_per_row": 7.06,
+  "predicted": {
+   "reusable": 67,
+   "unknown": 10,
+   "no_bearing": 42,
+   "conflict": 9,
+   "adaptable": 35
+  },
+  "confusion": {
+   "no_bearing": {
+    "reusable": 18,
+    "no_bearing": 35,
+    "adaptable": 19,
+    "unknown": 6
+   },
+   "reusable": {
+    "reusable": 25,
+    "no_bearing": 1,
+    "conflict": 1,
+    "adaptable": 2
+   },
+   "adaptable": {
+    "reusable": 6,
+    "no_bearing": 2,
+    "adaptable": 7,
+    "conflict": 1
+   },
+   "conflict": {
+    "conflict": 6
+   },
+   "unknown": {
+    "reusable": 18,
+    "unknown": 4,
+    "adaptable": 7,
+    "no_bearing": 4,
+    "conflict": 1
+   }
+  },
+  "seconds_per_brief": {
+   "B4": 300,
+   "B7": 448,
+   "B9": 373
+  },
+  "mean_gen_tokens_step2": 0
+ },
+ "moe_H": {
+  "rows": 163,
+  "accuracy": 0.534,
+  "accuracy_count": "87/163",
+  "macro_f1": 0.571,
+  "f1_per_label": {
+   "no_bearing": 0.605,
+   "reusable": 0.588,
+   "adaptable": 0.345,
+   "conflict": 0.833,
+   "unknown": 0.485
+  },
+  "recall_per_label": {
+   "no_bearing": "36/78",
+   "reusable": "20/29",
+   "adaptable": "10/16",
+   "conflict": "5/6",
+   "unknown": "16/34"
+  },
+  "evidence_match": "28/51",
+  "unparseable": 3,
+  "median_seconds_per_row": 8.48,
+  "predicted": {
+   "reusable": 39,
+   "unknown": 32,
+   "adaptable": 42,
+   "UNPARSEABLE": 3,
+   "no_bearing": 41,
+   "conflict": 6
+  },
+  "confusion": {
+   "no_bearing": {
+    "adaptable": 18,
+    "reusable": 10,
+    "no_bearing": 36,
+    "unknown": 13,
+    "UNPARSEABLE": 1
+   },
+   "reusable": {
+    "reusable": 20,
+    "UNPARSEABLE": 1,
+    "no_bearing": 2,
+    "unknown": 1,
+    "adaptable": 4,
+    "conflict": 1
+   },
+   "adaptable": {
+    "reusable": 3,
+    "adaptable": 10,
+    "UNPARSEABLE": 1,
+    "no_bearing": 1,
+    "unknown": 1
+   },
+   "conflict": {
+    "conflict": 5,
+    "unknown": 1
+   },
+   "unknown": {
+    "reusable": 6,
+    "unknown": 16,
+    "adaptable": 10,
+    "no_bearing": 2
+   }
+  },
+  "seconds_per_brief": {
+   "B4": 364,
+   "B7": 544,
+   "B9": 440
+  },
+  "mean_gen_tokens_step2": 556
+ }
+}

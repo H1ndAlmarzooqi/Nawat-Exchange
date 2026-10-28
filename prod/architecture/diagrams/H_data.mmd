@@ -1,0 +1,44 @@
+erDiagram
+  user ||--o{ access_grant : has
+  company ||--o{ access_grant : "visible via"
+  snapshot ||--o{ profile : contains
+  company ||--o{ profile : owns
+  profile ||--o{ component : has
+  component ||--o{ quote : "evidenced by"
+  initiative ||--o{ initiative_version : versions
+  initiative_version ||--o{ assessment : "assessed in"
+  snapshot ||--o{ assessment : "frozen data"
+  release ||--o{ assessment : "produced by"
+  assessment ||--o{ assessment_candidate : "candidate set"
+  assessment ||--o{ row_result : "row checkpoints"
+  quote ||--o{ row_result : "cited by"
+  assessment ||--o{ review : "decided by"
+  user ||--o{ review : reviewer
+  assessment {
+    text assessment_id PK
+    text iv_id FK
+    text snapshot_id FK
+    text release_id FK
+    text status
+    text lease_owner
+    timestamptz lease_until
+    text content_hash
+  }
+  row_result {
+    text assessment_id PK
+    text row_key PK
+    text label
+    text evidence_quote_id FK
+    text status
+    int tokens_out
+  }
+  release {
+    text release_id PK
+    jsonb manifest
+    text status
+  }
+  review {
+    text review_id PK
+    text decision
+    text content_hash
+  }

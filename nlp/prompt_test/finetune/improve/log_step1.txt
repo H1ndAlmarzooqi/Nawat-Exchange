@@ -1,0 +1,6 @@
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2593.88it/s]
+F1 {'threshold': 0.4073, 'val_related_kept': '24/25', 'val_no_bearing_caught': '13/36', 'source': 'fair round'} kept 154/224
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1633.37it/s]
+F2 {'threshold': 0.2689, 'val_related_kept': '25/27', 'val_no_bearing_caught': '9/34'} kept 182/235
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1780.77it/s]
+F3 {'threshold': 0.2942, 'val_related_kept': '24/26', 'val_no_bearing_caught': '13/33'} kept 212/281

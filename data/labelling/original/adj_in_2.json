@@ -1,0 +1,795 @@
+[
+{
+"row_id": "B1-R6-P4-C4.1",
+"A": {
+"label": "adaptable",
+"evidence": "Q4.2",
+"reason": "Per-equipment-type failure models from IoT data; same model type could be retrained on crane sensor data."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q4.7",
+"reason": "Same model type is retrained per equipment type, so it can be retrained on crane sensor data."
+}
+},
+{
+"row_id": "B1-R7-P5-C5.3",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Whether the central dashboard works when a site is offline is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Nothing in this component relates to this requirement."
+}
+},
+{
+"row_id": "B2-R5-P8-C8.2",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Whether the channel supports handover to a human agent is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Nothing in this component relates to this requirement."
+}
+},
+{
+"row_id": "B2-R5-P9-C9.2",
+"A": {
+"label": "adaptable",
+"evidence": "Q9.8",
+"reason": "Conversation continues across channels; context carry-over could be configured for human handover."
+},
+"B": {
+"label": "unknown",
+"evidence": null,
+"reason": "Cross-channel continuity is stated, but handover to a human is not."
+}
+},
+{
+"row_id": "B2-R1-P6-C6.2",
+"A": {
+"label": "adaptable",
+"evidence": "Q6.3",
+"reason": "RAG assistant on Azure App Service could add WhatsApp and booking integrations."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Nothing in this component relates to this requirement."
+}
+},
+{
+"row_id": "B2-R2-P2-C2.4",
+"A": {
+"label": "adaptable",
+"evidence": "Q2.3",
+"reason": "Multi-LLM comparison could be rerun on Arabic and English patient messages."
+},
+"B": {
+"label": "reusable",
+"evidence": "Q2.5",
+"reason": "Measured 92 percent accuracy on Arabic dialect queries supports the language requirement."
+}
+},
+{
+"row_id": "B2-R3-P7-C7.2",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Core-system integrations are not stated, so Cerner write-back is unknown."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Nothing in this component relates to this requirement."
+}
+},
+{
+"row_id": "B3-R5-P11-C11.2",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Whether the check uses a self-hosted or third-party model is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B3-R1-P12-C12.4",
+"A": {
+"label": "adaptable",
+"evidence": "Q12.9",
+"reason": "95% confidence requirement could be applied to classification of the free zone's types."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B4-R2-P23-C23.1",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Real-time scoring covers new accounts and transactions; network-level mule detection by this model is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B4-R4-P23-C23.2",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Whether network analysis detects SIM-swap or takeover attempts is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B4-R4-P23-C23.3",
+"A": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Excluded: data combination alone has no bearing on SIM-swap detection capability."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q23.1",
+"reason": "Combines internal and third-party data; telco SIM data could be connected."
+}
+},
+{
+"row_id": "B4-R1-P25-C25.3",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Streaming is real time, but latency and blocking before completion are not stated."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q25.3",
+"reason": "Real-time streaming alerts; scoring before payment completion would need integration."
+}
+},
+{
+"row_id": "B5-R2-P17-C17.2",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Sensor feeds stated for Airbus and Boeing only; ATR not mentioned."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q17.3",
+"reason": "Sensor pipeline covers Airbus and Boeing components; ATR sensor feeds would need connecting."
+}
+},
+{
+"row_id": "B5-R5-P18-C18.1",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Whether predictions feed spare-parts forecasting is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B5-R5-P18-C18.3",
+"A": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Excluded: recommendation delivery has no bearing on spare-parts forecasting."
+},
+"B": {
+"label": "unknown",
+"evidence": null,
+"reason": "Recommendations are described, but spare-parts demand forecasting is not mentioned."
+}
+},
+{
+"row_id": "B6-R2-P14-C14.3",
+"A": {
+"label": "adaptable",
+"evidence": "Q14.6",
+"reason": "Cloud/fog detection supports solar forecasting; needs the utility's camera and satellite feeds."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B6-R1-P15-C15.1",
+"A": {
+"label": "adaptable",
+"evidence": "Q15.4",
+"reason": "AutoML forecasting (CNN-QR) on sales; retrain on smart-meter load with day-ahead horizon."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q15.5",
+"reason": "Demand-forecast model type could be retrained on smart-meter data for peak load."
+}
+},
+{
+"row_id": "B6-R3-P15-C15.2",
+"A": {
+"label": "reusable",
+"evidence": "MATURITY",
+"reason": "Profile maturity is live; the forecasting application is in use."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B6-R1-P13-C13.1",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Model type is not stated, so retraining on smart-meter load cannot be judged."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q13.3",
+"reason": "ML consumption forecasting could be retrained for smart-meter peak load."
+}
+},
+{
+"row_id": "B7-R2-P21-C21.1",
+"A": {
+"label": "reusable",
+"evidence": "Q21.5",
+"reason": "Intelligence is embedded locally at or near the video source."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B7-R2-P21-C21.2",
+"A": {
+"label": "reusable",
+"evidence": "Q21.5",
+"reason": "Processing is embedded locally at the source rather than in the cloud."
+},
+"B": {
+"label": "reusable",
+"evidence": "Q21.4",
+"reason": "Inference runs at the edge near the source, independent of cloud."
+}
+},
+{
+"row_id": "B7-R2-P21-C21.3",
+"A": {
+"label": "reusable",
+"evidence": "Q21.5",
+"reason": "Video data is processed locally at or near the source."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B7-R5-P21-C21.3",
+"A": {
+"label": "reusable",
+"evidence": "Q21.9",
+"reason": "Camera pipeline is in live use at facilities."
+},
+"B": {
+"label": "reusable",
+"evidence": "MATURITY",
+"reason": "Marked live, so proven in deployment."
+}
+},
+{
+"row_id": "B7-R1-P5-C5.2",
+"A": {
+"label": "adaptable",
+"evidence": "Q5.1",
+"reason": "Edge computer setup could host a flare/smoke model fed by CCTV."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B7-R1-P20-C20.1",
+"A": {
+"label": "adaptable",
+"evidence": "Q20.3",
+"reason": "Deep-learning video analytics could be retrained on flare/smoke, but built for container/plate recognition."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B7-R3-P20-C20.2",
+"A": {
+"label": "adaptable",
+"evidence": "Q20.4",
+"reason": "Hardware-agnostic software could run on existing cameras with a PPE model."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B7-R2-P20-C20.3",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Whether the TOS link needs a cloud connection is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B7-R5-P20-C20.4",
+"A": {
+"label": "reusable",
+"evidence": "Q20.7",
+"reason": "All three lanes are now supervised remotely in live operation."
+},
+"B": {
+"label": "reusable",
+"evidence": "MATURITY",
+"reason": "Marked live, so proven in deployment."
+}
+},
+{
+"row_id": "B8-R5-P26-C26.1",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Built on SAS platform; whether hosted as a third-party managed service is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B8-R2-P28-C28.1",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Recommendation response time is not stated; Q28.6 covers update speed only."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B8-R3-P27-C27.1",
+"A": {
+"label": "reusable",
+"evidence": "Q27.6",
+"reason": "Recommendations and search support multiple languages including Arabic."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B8-R5-P27-C27.2",
+"A": {
+"label": "conflict",
+"evidence": "Q27.2",
+"reason": "Data is processed in a vendor fully managed service."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B8-R3-P27-C27.4",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Language support of the UX and editorial tools is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B8-R2-P3-C3.1",
+"A": {
+"label": "reusable",
+"evidence": "Q3.5",
+"reason": "Single-digit response time reported; unit not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B8-R1-P3-C3.3",
+"A": {
+"label": "adaptable",
+"evidence": "Q3.5",
+"reason": "Online prediction service could serve offer rankings instead of destinations."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B9-R3-P30-C30.3",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Terminal operating system integration is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B9-R1-P29-C29.1",
+"A": {
+"label": "adaptable",
+"evidence": "Q29.2",
+"reason": "Automated assignment by shortest travel could be reformulated for crane-to-demand dispatch."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B9-R3-P29-C29.2",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Whether data can flow into a TOS is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B9-R5-P29-C29.3",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "How the tool was rolled out is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B10-R5-P2-C2.1",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "No passage covers voice input or output."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Nothing in this component relates to the requirement."
+}
+},
+{
+"row_id": "B10-R4-P6-C6.2",
+"A": {
+"label": "conflict",
+"evidence": "Q6.S1",
+"reason": "Assistant and data hosted in Azure Central India, not the operator's AWS account."
+},
+"B": {
+"label": "conflict",
+"evidence": "Q6.3",
+"reason": "Azure-only deployment, hosted in Azure Central India."
+}
+},
+{
+"row_id": "B10-R5-P7-C7.1",
+"A": {
+"label": "adaptable",
+"evidence": "Q7.5",
+"reason": "Same model already serves voice interactions via text-to-speech; call handling needs channel integration."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Nothing in this component relates to the requirement."
+}
+},
+{
+"row_id": "B11-R3-P16-C16.1",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Model has a shock term, but handling of seasonality or moving holidays like Ramadan and Eid is not stated."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q16.5",
+"reason": "Shock term handles disruptions; Ramadan and Eid effects are not shown and need adding."
+}
+},
+{
+"row_id": "B11-R2-P3-C3.2",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Features rely on per-user location history; whether hotel app users have such data is not stated."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q3.3",
+"reason": "Features from user interaction history can be rebuilt from app user data."
+}
+},
+{
+"row_id": "B11-R4-P2-C2.2",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Spelling correction accuracy given, but its language coverage is not stated."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q2.6",
+"reason": "Spelling correction helps Arabic search once applied to hotel listings."
+}
+},
+{
+"row_id": "B12-R2-P18-C18.1",
+"A": {
+"label": "adaptable",
+"evidence": "Q18.2",
+"reason": "AI predicts machine issues from vibration monitoring; configuring for pumps and fans is data work."
+},
+"B": {
+"label": "reusable",
+"evidence": "Q18.2",
+"reason": "AI algorithms identify current and future machine issues from vibration monitoring."
+}
+},
+{
+"row_id": "B12-R3-P4-C4.1",
+"A": {
+"label": "conflict",
+"evidence": "Q4.4",
+"reason": "Models are trained on Amazon SageMaker, a public cloud service."
+},
+"B": {
+"label": "conflict",
+"evidence": "Q4.S1",
+"reason": "All prediction workloads are hosted in AWS Ireland, a public cloud."
+}
+},
+{
+"row_id": "B13-R1-P11-C11.1",
+"A": {
+"label": "adaptable",
+"evidence": "Q11.2",
+"reason": "LLM extraction of structured data from policyholder documents; needs configuring for claim forms and attachments."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q11.3",
+"reason": "LLM extraction of structured data from documents; reconfigure for claim forms and attachments."
+}
+},
+{
+"row_id": "B13-R3-P11-C11.3",
+"A": {
+"label": "adaptable",
+"evidence": "Q11.7",
+"reason": "Feeds core workflows at intake; could route flags into the pre-payment claims workflow."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "This component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B13-R5-P24-C24.1",
+"A": {
+"label": "reusable",
+"evidence": "Q24.7",
+"reason": "Model produces leads; users decide which cases to pursue."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "This component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B13-R4-P24-C24.3",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Language of the lead queue is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "This component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "B13-R2-P23-C23.1",
+"A": {
+"label": "adaptable",
+"evidence": "Q23.5",
+"reason": "Real-time ML scoring of bank accounts; same model type retrained on provider billing data."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q23.2",
+"reason": "Real-time ML fraud scoring could be retrained on provider claims data."
+}
+},
+{
+"row_id": "B13-R2-P23-C23.2",
+"A": {
+"label": "adaptable",
+"evidence": "Q23.4",
+"reason": "Network analysis of mule accounts; could be applied to provider billing networks."
+},
+"B": {
+"label": "adaptable",
+"evidence": "Q23.3",
+"reason": "Network analysis could be applied to provider billing links instead of mule accounts."
+}
+},
+{
+"row_id": "B13-R5-P23-C23.2",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Ad-hoc analysis suggests analyst use, but decision ownership is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "This component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "G1-R2-P31-C31.1",
+"A": {
+"label": "adaptable",
+"evidence": "Q31.4",
+"reason": "Calibrated with actual plant data; would be recalibrated on the group's plant data."
+},
+"B": {
+"label": "reusable",
+"evidence": "Q31.4",
+"reason": "First-principles models are calibrated with actual plant data, as the requirement asks."
+}
+},
+{
+"row_id": "G1-R3-P14-C14.1",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Detects faulty devices on LV networks, but real-time anomaly detection on plant telemetry is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "This component has nothing to do with this requirement."
+}
+},
+{
+"row_id": "G2-R1-P21-C21.1",
+"A": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Excluded: Flare-stack video monitoring; a different model task from X-ray triage."
+},
+"B": {
+"label": "unknown",
+"evidence": null,
+"reason": "Model type and whether it suits medical images are not stated."
+}
+},
+{
+"row_id": "G2-R4-P21-C21.1",
+"A": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "Excluded: No relevant accuracy; different task."
+},
+"B": {
+"label": "unknown",
+"evidence": null,
+"reason": "No sensitivity or false-negative figures are given."
+}
+},
+{
+"row_id": "G2-R3-P21-C21.3",
+"A": {
+"label": "reusable",
+"evidence": "Q21.1",
+"reason": "Live CCTV streaming pipeline in operation."
+},
+"B": {
+"label": "reusable",
+"evidence": "MATURITY",
+"reason": "Marked live, so it meets the production requirement."
+}
+},
+{
+"row_id": "G2-R6-P21-C21.4",
+"A": {
+"label": "unknown",
+"evidence": null,
+"reason": "Where the integration runs is not stated."
+},
+"B": {
+"label": "no_bearing",
+"evidence": null,
+"reason": "This component has nothing to do with this requirement."
+}
+}
+]

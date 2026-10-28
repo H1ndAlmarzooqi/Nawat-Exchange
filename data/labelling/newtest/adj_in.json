@@ -1,0 +1,210 @@
+[
+ {
+  "row_id": "N1-R3-P11-C11.2",
+  "A": {
+   "label": "adaptable",
+   "evidence": "Q11.6",
+   "reason": "Flags missing information at submission; needs municipal document rules and applicant messaging configured."
+  },
+  "B": {
+   "label": "reusable",
+   "evidence": "Q11.6",
+   "reason": "It identifies missing or incomplete information at the point of submission."
+  }
+ },
+ {
+  "row_id": "N2-R4-P29-C29.2",
+  "A": {
+   "label": "conflict",
+   "evidence": "Q29.1",
+   "reason": "Built on Azure public cloud, not hosted in the airport's own data centre."
+  },
+  "B": {
+   "label": "unknown",
+   "evidence": null,
+   "reason": "Where the data pipeline runs is not stated."
+  }
+ },
+ {
+  "row_id": "N2-R1-P29-C29.3",
+  "A": {
+   "label": "reusable",
+   "evidence": "Q29.1",
+   "reason": "Hosts the live gate-assignment program."
+  },
+  "B": {
+   "label": "no_bearing",
+   "evidence": null,
+   "reason": "Component has nothing to do with this requirement."
+  }
+ },
+ {
+  "row_id": "N2-R2-P18-C18.1",
+  "A": {
+   "label": "adaptable",
+   "evidence": "Q18.2",
+   "reason": "AI predicts machine failures from vibration; needs training on conveyor-motor data."
+  },
+  "B": {
+   "label": "reusable",
+   "evidence": "Q18.2",
+   "reason": "AI algorithms identify current and future machine issues from vibration monitoring."
+  }
+ },
+ {
+  "row_id": "N2-R2-P18-C18.2",
+  "A": {
+   "label": "adaptable",
+   "evidence": "Q18.4",
+   "reason": "Vibration sensors and condition monitoring can be retrofitted to conveyor motors."
+  },
+  "B": {
+   "label": "reusable",
+   "evidence": "Q18.4",
+   "reason": "Vibration sensors and condition monitoring supply the failure-prediction data."
+  }
+ },
+ {
+  "row_id": "N2-R2-P18-C18.3",
+  "A": {
+   "label": "adaptable",
+   "evidence": "Q18.6",
+   "reason": "Maintenance recommendations can be delivered for conveyor motors once connected."
+  },
+  "B": {
+   "label": "no_bearing",
+   "evidence": null,
+   "reason": "Component has nothing to do with this requirement."
+  }
+ },
+ {
+  "row_id": "N2-R4-P18-C18.3",
+  "A": {
+   "label": "conflict",
+   "evidence": "Q18.1",
+   "reason": "Runs on a vendor cloud platform, not in the airport's own data centre."
+  },
+  "B": {
+   "label": "unknown",
+   "evidence": null,
+   "reason": "Where recommendations are hosted is not stated."
+  }
+ },
+ {
+  "row_id": "N2-R2-P18-C18.4",
+  "A": {
+   "label": "adaptable",
+   "evidence": "Q18.1",
+   "reason": "Platform analyses future machine condition; needs connecting to conveyor sensors."
+  },
+  "B": {
+   "label": "no_bearing",
+   "evidence": null,
+   "reason": "Component has nothing to do with this requirement."
+  }
+ },
+ {
+  "row_id": "N2-R3-P13-C13.1",
+  "A": {
+   "label": "reusable",
+   "evidence": "Q13.3",
+   "reason": "Forecasts spare-parts consumption for an airport operator."
+  },
+  "B": {
+   "label": "adaptable",
+   "evidence": "Q13.3",
+   "reason": "Forecasts airport spare-parts consumption; baggage-system data would need to be used."
+  }
+ },
+ {
+  "row_id": "N3-R1-P28-C28.1",
+  "A": {
+   "label": "adaptable",
+   "evidence": "Q28.2",
+   "reason": "Session-based HRNN recommender can be retrained on grocery data."
+  },
+  "B": {
+   "label": "reusable",
+   "evidence": "Q28.6",
+   "reason": "Click events shift recommendations within seconds."
+  }
+ },
+ {
+  "row_id": "N3-R1-P28-C28.2",
+  "A": {
+   "label": "adaptable",
+   "evidence": "Q28.6",
+   "reason": "Real-time click events shift recommendations in seconds; needs grocery clickstream connected."
+  },
+  "B": {
+   "label": "reusable",
+   "evidence": "Q28.4",
+   "reason": "Clickstream events are pushed in real time and update recommendations."
+  }
+ },
+ {
+  "row_id": "N3-R1-P28-C28.3",
+  "A": {
+   "label": "adaptable",
+   "evidence": "Q28.5",
+   "reason": "Serverless serving wrapper can serve the grocery home screen with reconfiguration."
+  },
+  "B": {
+   "label": "no_bearing",
+   "evidence": null,
+   "reason": "Component has nothing to do with this requirement."
+  }
+ },
+ {
+  "row_id": "N3-R2-P2-C2.1",
+  "A": {
+   "label": "unknown",
+   "evidence": null,
+   "reason": "Handles Arabic dialects, but whether Gulf and Egyptian dialects specifically are covered is not stated."
+  },
+  "B": {
+   "label": "adaptable",
+   "evidence": "Q2.5",
+   "reason": "Interprets Arabic dialect phrases at 92% accuracy; Gulf and Egyptian coverage is not specified."
+  }
+ },
+ {
+  "row_id": "N3-R3-P23-C23.1",
+  "A": {
+   "label": "adaptable",
+   "evidence": "Q23.6",
+   "reason": "Real-time ML transaction scoring before approval; needs retraining on grocery card payments."
+  },
+  "B": {
+   "label": "reusable",
+   "evidence": "Q23.6",
+   "reason": "Transactions are scored by ML in real time and approved within seconds."
+  }
+ },
+ {
+  "row_id": "N3-R3-P23-C23.2",
+  "A": {
+   "label": "unknown",
+   "evidence": null,
+   "reason": "Network analysis targets mule accounts; whether it scores card payments before approval is not stated."
+  },
+  "B": {
+   "label": "no_bearing",
+   "evidence": null,
+   "reason": "Component has nothing to do with this requirement."
+  }
+ },
+ {
+  "row_id": "N3-R3-P23-C23.3",
+  "A": {
+   "label": "adaptable",
+   "evidence": "Q23.1",
+   "reason": "Data pipeline combining internal and third-party data can be connected to payment data."
+  },
+  "B": {
+   "label": "no_bearing",
+   "evidence": null,
+   "reason": "Component has nothing to do with this requirement."
+  }
+ }
+]

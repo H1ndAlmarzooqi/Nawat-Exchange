@@ -1,0 +1,76 @@
+import json
+def B(id, title, sector, desc, reqs, rel, near, split='train'):
+    return dict(id=id, title=title, sector=sector, description=desc,
+        requirements=[dict(id=f'R{i+1}', text=t, mandatory=m) for i,(t,m) in enumerate(reqs)],
+        relevant=rel, near_misses=near, split=split)
+Y,N=True,False
+briefs=[
+B('B1','Port documents and crane maintenance ("Company Harbour")','Logistics & ports · Gulf',
+ 'A Gulf logistics and ports group wants to automate shipping documents that arrive by email in Arabic and English, and to predict quay-crane failures from sensors it already has.',
+ [('Extract key fields from scanned PDFs received by email, including whether the document is signed',Y),('Handle documents in both Arabic and English',Y),('All document and sensor data must be processed and stored inside the UAE',Y),("Send extracted fields to the group's SAP S/4HANA system",Y),("Run only on the group's Microsoft Azure tenant",Y),('Predict quay-crane failures from existing sensor data and raise alerts',Y),("Alerts keep working when a site's network connection is down",N)],
+ ['P1','P4','P5'],['P2','P3']),
+B('B2','Patient assistant for a hospital group ("Company Liwa Care")','Healthcare · UAE',
+ 'A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.',
+ [('Patients book, change and cancel appointments through WhatsApp',Y),('The assistant must understand Arabic and English',Y),("Bookings are written straight into the group's Cerner system",Y),('Patient data is required to stay inside the UAE',Y),('A patient can be handed to a human agent without repeating themselves',N)],
+ ['P8','P9','P6','P2','P7'],['P22','P11']),
+B('B3','Trade document intake for a free zone ("Company Saadiyat Free Zone")','Logistics & ports · UAE',
+ 'A free-zone authority receives invoices, certificates of origin, permits and handwritten declarations from thousands of companies, and wants them sorted, read and checked for completeness automatically.',
+ [('Sort incoming documents into about 40 document types',Y),('Needs to read handwritten and stamped forms',Y),('Missing fields are flagged to the submitter at upload',Y),('Must handle at least 2 million documents a year',Y),('Only self-hosted or open-weight models may be used; no third-party model APIs',Y)],
+ ['P10','P11','P12','P1'],['P20','P2']),
+B('B4',"Fraud screening for a telco's mobile wallet (\"Company Hijaz Pay\")",'Financial services / telecom · Saudi Arabia',
+ 'The payments arm of a telecom group runs a mobile wallet and wants to stop fraudulent payments, mule accounts and SIM-swap takeovers without blocking good customers.',
+ [('Every wallet payment is scored before it completes',Y),('Networks of mule accounts must be detected',Y),("Meets the Saudi Central Bank's fraud requirements",Y),('Detects SIM-swap and account-takeover attempts',Y),('All customer data is processed inside Saudi Arabia',Y),('Fewer false positives than the current rule-based checks',N)],
+ ['P23','P25'],['P19','P24','P26'],'test'),
+B('B5','Maintenance prediction for a regional airline ("Company Hajar Air")','Aviation & transport · Oman',
+ 'A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.',
+ [('Predict component faults from aircraft sensor data',Y),('Has to cover the ATR turboprop fleet as well as Airbus',Y),('Evidence of fewer unscheduled maintenance events from a live deployment is required',Y),("Alerts open work orders in the airline's AMOS maintenance system",Y),('Spare-parts demand is forecast from predicted faults',N)],
+ ['P17','P4','P18','P13'],['P29','P3']),
+B('B6','Load and solar forecasting for a utility ("Company Barakah Power")','Energy & utilities · UAE',
+ 'A power and water utility wants day-ahead forecasts of peak load and solar output to plan reserves, with honest uncertainty ranges and a way to handle seasonal shocks such as Ramadan.',
+ [('Day-ahead peak-load forecasts from smart-meter data',Y),("Forecast output from the utility's solar PV plants",Y),('The forecasting system must already run in production somewhere',Y),('Forecasts come with uncertainty ranges, not only point values',Y),('Adjusts for demand shifts during Ramadan and public holidays',N)],
+ ['P14','P16','P15','P13'],['P4','P31']),
+B('B7','Safety cameras at a petrochemical plant ("Company Jubail Chemicals")','Industrials & manufacturing · Saudi Arabia',
+ 'A petrochemical plant wants its existing CCTV to spot flare and smoke anomalies and workers without protective equipment, running on site because parts of the plant have no reliable network.',
+ [('Detect abnormal flare and smoke from the existing CCTV cameras',Y),('Must run on site with no dependence on a cloud connection',Y),('Detect workers not wearing helmets or vests',Y),('Each frame is analysed in under 300 ms',Y),('Only systems proven in a live deployment are acceptable',Y)],
+ ['P21','P5','P20'],['P22','P18'],'test'),
+B('B8','Personalised offers in a bank app ("Company Gulf Crescent Bank")','Financial services · Kuwait',
+ 'A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.',
+ [('Pick the next best offer for each customer from their transactions and behaviour',Y),('The offer is decided at app login, in under half a second',Y),('Offer content is shown in Arabic or English',Y),('Uplift is measured with A/B tests against current campaigns',Y),('Customer data must not be sent to a third-party managed service',Y)],
+ ['P26','P28','P27','P3'],['P23','P7']),
+B('B9','Yard and gate automation at a container terminal ("Company Khor Terminals")','Logistics & ports · UAE',
+ 'A container terminal wants faster truck turnaround: cranes dispatched by demand, containers and trucks recognised at the gate, and everything flowing into its terminal operating system.',
+ [('Yard cranes are dispatched according to demand',Y),('Container numbers and truck plates are read automatically at the gate',Y),("Data flows into the terminal's Navis N4 operating system",Y),("Dispatch decisions must use a model that learns from the terminal's own history",Y),('Rollout starts with one yard block before the whole terminal',N)],
+ ['P30','P20','P29'],['P1','P31'],'test'),
+B('B10','Customer assistant for a telecom operator ("Company Dana Telecom")','Telecom & media · Bahrain',
+ 'A mobile operator wants one LLM assistant across its app, website and WhatsApp that understands Gulf, Levantine and Egyptian Arabic and answers from its own tariff and policy documents.',
+ [('One LLM assistant across the app, website and WhatsApp',Y),('Understands Gulf, Levantine and Egyptian Arabic as well as English',Y),("Answers come from the operator's tariff and policy documents",Y),("It has to run in the operator's own AWS account",Y),('Voice calls are supported',N)],
+ ['P9','P2','P6','P7'],['P19','P27']),
+B('B11','Forecasting and recommendations for a hotel group ("Company Corniche Hospitality")','Real estate, retail & tourism · Qatar',
+ 'A hotel and resort group wants to forecast how far ahead guests book at each property and to suggest destinations and packages to app users, with Arabic search.',
+ [('Forecast the booking lead-time pattern for each hotel',Y),('Suggest destinations and packages to each app user',Y),('Forecasts must reflect Gulf seasonality, including Ramadan and Eid',Y),('Guests can search listings in Arabic',Y),('Models are built in-house or on open-source tools',N)],
+ ['P16','P3','P28','P2'],['P13','P12']),
+B('B12','Demand and maintenance at an aluminium smelter ("Company Taweelah Metals")','Industrials & manufacturing · UAE',
+ 'An aluminium smelter wants weekly demand forecasts by product line to plan shifts, and vibration-based failure prediction for pumps and fans, with all plant data kept on its own servers.',
+ [('Weekly demand forecasts by product line to plan shifts',Y),('Predict pump and fan failures from vibration data',Y),('Plant data must stay on premises; no public cloud',Y),('Alerts create work orders in SAP Plant Maintenance',Y),('Sensors can be retrofitted to older equipment',N)],
+ ['P15','P18','P4'],['P21','P5']),
+B('B13','Claims intake and fraud checks for a health insurer ("Company Al Ain Mutual")','Healthcare · UAE',
+ 'A health insurer wants claim forms and attachments read automatically, unusual provider billing detected, and suspicious claims stopped before payment, with investigators keeping the final say.',
+ [('Extract data from claim forms and their attachments',Y),('Detect unusual billing patterns by providers',Y),('Suspicious claims are flagged before they are paid',Y),('Claims arrive in Arabic and English, and both must be handled',Y),('Investigators make the final decision on every case',N)],
+ ['P11','P24','P10','P23'],['P22','P8']),
+B('G1','Refinery planning and plant network monitoring ("Company Ruwais Energy")','Energy & utilities · UAE',
+ 'An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.',
+ [('Plan crude allocation across several refineries over several periods',Y),("Yield models are calibrated on the group's own plant data",Y),('Detect anomalies in plant network telemetry as they happen',Y),("Everything must run in the group's own data centre, with no public cloud",Y),('Models update themselves when units are modified',N)],
+ ['P31','P19','P14'],['P21','P4'],'gate'),
+B('G2','Chest X-ray triage for a hospital network ("Company Sharjah Medical")','Healthcare · UAE',
+ 'A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.',
+ [('Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist',Y),('Flag lung nodules as well as signs of TB',Y),('Must be in full production, not a trial',Y),('Sensitivity of at least 99%, with a reported false-negative rate',Y),("Results appear in the radiologists' PACS worklist",Y),('Runs on hardware inside each hospital',N)],
+ ['P22','P5','P21'],['P8','P11'],'gate'),
+]
+json.dump(briefs, open('briefs.json','w'), indent=1, ensure_ascii=False)
+from collections import Counter
+P=json.load(open('profiles.json'))
+tot=0
+for b in briefs:
+    n=sum(len(P[p]['components']) for p in b['relevant'])*len(b['requirements']); tot+= n if b['split']!='gate' else 0
+    print(b['id'], b['split'], n)
+print('NLP raw rows', tot)
