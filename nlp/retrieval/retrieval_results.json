@@ -5,7 +5,7 @@
   "embedding_model": "all-MiniLM-L6-v2 (ONNX)",
   "dense_chunks": 173,
   "chunks_truncated_at_256_tokens": 0,
-  "index_build_seconds": 4.41
+  "index_build_seconds": 4.2
  },
  "briefs": [
   {
@@ -20,7 +20,7 @@
     "P2",
     "P3"
    ],
-   "query_ms": 110.3,
+   "query_ms": 17.1,
    "labelled_rows": 77,
    "bm25": {
     "top5": [
@@ -98,7 +98,7 @@
     "P22",
     "P11"
    ],
-   "query_ms": 15.6,
+   "query_ms": 12.9,
    "labelled_rows": 95,
    "bm25": {
     "top5": [
@@ -173,7 +173,7 @@
     "P20",
     "P2"
    ],
-   "query_ms": 16.5,
+   "query_ms": 14.0,
    "labelled_rows": 80,
    "bm25": {
     "top5": [
@@ -237,7 +237,7 @@
     "P24",
     "P26"
    ],
-   "query_ms": 15.3,
+   "query_ms": 13.3,
    "labelled_rows": 48,
    "bm25": {
     "top5": [
@@ -307,7 +307,7 @@
     "P29",
     "P3"
    ],
-   "query_ms": 14.2,
+   "query_ms": 13.0,
    "labelled_rows": 70,
    "bm25": {
     "top5": [
@@ -368,7 +368,7 @@
     "P4",
     "P31"
    ],
-   "query_ms": 16.9,
+   "query_ms": 13.4,
    "labelled_rows": 70,
    "bm25": {
     "top5": [
@@ -443,7 +443,7 @@
     "P22",
     "P18"
    ],
-   "query_ms": 12.8,
+   "query_ms": 19.2,
    "labelled_rows": 55,
    "bm25": {
     "top5": [
@@ -514,7 +514,7 @@
     "P23",
     "P7"
    ],
-   "query_ms": 15.7,
+   "query_ms": 14.2,
    "labelled_rows": 75,
    "bm25": {
     "top5": [
@@ -600,7 +600,7 @@
     "P1",
     "P31"
    ],
-   "query_ms": 15.4,
+   "query_ms": 12.1,
    "labelled_rows": 60,
    "bm25": {
     "top5": [
@@ -665,7 +665,7 @@
     "P19",
     "P27"
    ],
-   "query_ms": 20.2,
+   "query_ms": 12.3,
    "labelled_rows": 75,
    "bm25": {
     "top5": [
@@ -728,7 +728,7 @@
     "P13",
     "P12"
    ],
-   "query_ms": 19.9,
+   "query_ms": 11.7,
    "labelled_rows": 70,
    "bm25": {
     "top5": [
@@ -796,7 +796,7 @@
     "P21",
     "P5"
    ],
-   "query_ms": 12.7,
+   "query_ms": 18.1,
    "labelled_rows": 60,
    "bm25": {
     "top5": [
@@ -857,7 +857,7 @@
     "P22",
     "P8"
    ],
-   "query_ms": 12.7,
+   "query_ms": 11.3,
    "labelled_rows": 80,
    "bm25": {
     "top5": [
@@ -929,7 +929,7 @@
     "P21",
     "P4"
    ],
-   "query_ms": 14.0,
+   "query_ms": 13.5,
    "labelled_rows": 55,
    "bm25": {
     "top5": [
@@ -1000,7 +1000,7 @@
     "P8",
     "P11"
    ],
-   "query_ms": 13.0,
+   "query_ms": 13.9,
    "labelled_rows": 60,
    "bm25": {
     "top5": [
@@ -1080,7 +1080,7 @@
     "P1",
     "P8"
    ],
-   "query_ms": 14.3,
+   "query_ms": 13.8,
    "labelled_rows": 60,
    "bm25": {
     "top5": [
@@ -1121,8 +1121,8 @@
      "P10"
     ],
     "missed_rank": {
-     "P10": 7,
-     "P9": 8
+     "P9": 8,
+     "P10": 7
     },
     "rows_if_assessed": 100
    },
@@ -1161,7 +1161,7 @@
     "P30",
     "P4"
    ],
-   "query_ms": 13.1,
+   "query_ms": 14.0,
    "labelled_rows": 55,
    "bm25": {
     "top5": [

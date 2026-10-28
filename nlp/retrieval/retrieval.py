@@ -166,7 +166,7 @@ def main():
                 "all_relevant_in_top5": rel <= set(top),
                 "near_misses_in_top5": sorted(near & set(top)),
                 "missed": sorted(rel - set(top), key=lambda p: int(p[1:])),
-                "missed_rank": {p: r.index(p) + 1 if p in r else None for p in rel - set(top)},
+                "missed_rank": {p: r.index(p) + 1 if p in r else None for p in sorted(rel - set(top), key=lambda p: int(p[1:]))},
                 "rows_if_assessed": n_req * sum(len(profiles[p]["components"]) for p in top),
             }
         out["briefs"].append(row)
