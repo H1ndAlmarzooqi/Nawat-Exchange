@@ -1,0 +1,422 @@
+[
+ {
+  "row_id": "N1-R1-P10-C10.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Handwriting OCR is shown, but whether it reads Arabic handwriting is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Region and hosting location are not stated; Azure use alone does not show UAE government cloud or not.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P10-C10.2",
+  "label": "adaptable",
+  "evidence": "Q10.4",
+  "rationale": "Classifies documents into 50 types; can be retargeted to about 30 permit and licence types with new data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Region and hosting location are not stated; Azure use alone does not show UAE government cloud or not.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Region and hosting location are not stated; Azure use alone does not show UAE government cloud or not.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.1",
+  "label": "adaptable",
+  "evidence": "Q11.2",
+  "rationale": "LLM document classification can be reconfigured for permit and licence types.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Handwriting and Arabic support are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region is not stated; an in-group cloud provider is not shown to be a UAE government cloud.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.2",
+  "label": "adaptable",
+  "evidence": "Q11.6",
+  "rationale": "Flags missing information at submission; needs municipal document rules and applicant messaging configured.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region is not stated; an in-group cloud provider is not shown to be a UAE government cloud.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Integrates with core workflows, but whether status can be exposed to WhatsApp is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region is not stated; an in-group cloud provider is not shown to be a UAE government cloud.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region is not stated; an in-group cloud provider is not shown to be a UAE government cloud.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Chatbot exists, but Arabic support and application-status lookup are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region and cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.2",
+  "label": "adaptable",
+  "evidence": "Q9.2",
+  "rationale": "WhatsApp channel already runs on the CRM; it would need connecting to the permit system.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region and cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region and cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ }
+]

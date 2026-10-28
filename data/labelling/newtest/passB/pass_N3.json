@@ -1,0 +1,422 @@
+[
+ {
+  "row_id": "N3-R1-P28-C28.1",
+  "label": "reusable",
+  "evidence": "Q28.6",
+  "rationale": "Click events shift recommendations within seconds.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.2",
+  "label": "reusable",
+  "evidence": "Q28.4",
+  "rationale": "Clickstream events are pushed in real time and update recommendations.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "AWS managed service; region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.4",
+  "label": "reusable",
+  "evidence": "Q28.7",
+  "rationale": "Recommendations were A/B tested, with 30% seeing the old experience.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.1",
+  "label": "adaptable",
+  "evidence": "Q2.5",
+  "rationale": "Interprets Arabic dialect phrases at 92% accuracy; Gulf and Egyptian coverage is not specified.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Third-party hosted model; processing region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.2",
+  "label": "reusable",
+  "evidence": "Q2.6",
+  "rationale": "Corrects misspelled search data with 95% accuracy.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Processing region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Runs over a private cloud network, but region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.1",
+  "label": "reusable",
+  "evidence": "Q23.6",
+  "rationale": "Transactions are scored by ML in real time and approved within seconds.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud and region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud and region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud and region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ }
+]

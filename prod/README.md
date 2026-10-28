@@ -1,6 +1,8 @@
 # AI in Production
 
-Architecture validation experiments (section L of the architecture document, October 2026).
+Architecture document (assignment 2, submitted 26 Oct 2026): `architecture/Nawat_Exchange_Architecture_FINAL.pdf`. The figures are drawn from the Mermaid files in `architecture/diagrams/`, and `architecture/build/` holds the script that turned the document into the PDF.
+
+Architecture validation experiments (Section L of the architecture document, October 2026).
 
 | Experiment | Question | Folder | Results |
 |---|---|---|---|

@@ -1,0 +1,422 @@
+[
+ {
+  "row_id": "B9-R1-P30-C30.1",
+  "label": "reusable",
+  "evidence": "Q30.3",
+  "rationale": "Dispatches yard cranes by demand.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P30-C30.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P30-C30.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Terminal operating system integration is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P30-C30.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Source does not say whether the optimiser learns from history.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P30-C30.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P30-C30.2",
+  "label": "reusable",
+  "evidence": "Q30.4",
+  "rationale": "Real-time yard data feeds accurate dispatch decisions.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P30-C30.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P30-C30.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Terminal operating system integration is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P30-C30.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P30-C30.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P30-C30.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P30-C30.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P30-C30.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P30-C30.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P30-C30.3",
+  "label": "reusable",
+  "evidence": "Q30.5",
+  "rationale": "Rollout began in a small section of the yard.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P30-C30.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P30-C30.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P30-C30.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P30-C30.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P30-C30.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P20-C20.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P20-C20.1",
+  "label": "reusable",
+  "evidence": "Q20.2",
+  "rationale": "Cameras and deep learning read container number and truck plate at the gate.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P20-C20.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P20-C20.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P20-C20.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P20-C20.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P20-C20.2",
+  "label": "reusable",
+  "evidence": "Q20.4",
+  "rationale": "Hardware-agnostic deep-learning software replaces OCR rigs for recognition.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P20-C20.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P20-C20.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P20-C20.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P20-C20.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P20-C20.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P20-C20.3",
+  "label": "adaptable",
+  "evidence": "Q20.5",
+  "rationale": "Real-time link to a terminal operating system could be pointed at Navis N4.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P20-C20.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P20-C20.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P20-C20.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P20-C20.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P20-C20.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P20-C20.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P20-C20.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P29-C29.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P29-C29.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P29-C29.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P29-C29.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Not stated whether the optimiser learns from history.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P29-C29.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P29-C29.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P29-C29.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P29-C29.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P29-C29.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P29-C29.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P29-C29.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P29-C29.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P29-C29.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P29-C29.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P29-C29.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P29-C29.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R2-P29-C29.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P29-C29.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R4-P29-C29.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P29-C29.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ }
+]

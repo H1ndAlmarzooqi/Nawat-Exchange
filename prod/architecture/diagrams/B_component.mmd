@@ -1,0 +1,42 @@
+flowchart TB
+  BR["Browser"]
+  subgraph APPS["App server (Docker Compose)"]
+    CADDY["Caddy 2<br/>reverse proxy, TLS, rate limits<br/>:443"]
+    PORTAL["Portal<br/>React 19 static build"]
+    API["API<br/>FastAPI, Python 3.12<br/>:8000"]
+    RET1["Retrieval<br/>SQLite FTS5 BM25<br/>(in process)"]
+    W["Assessment worker x2<br/>asyncio, httpx"]
+    ROUTER["Model router<br/>(module in worker)"]
+    PG[("PostgreSQL 16<br/>records + job queue<br/>:5432")]
+    PROM["Prometheus :9090"]
+    GRAF["Grafana :3000"]
+    MLF["MLflow :5000"]
+    BK["Backup job<br/>pg_dump + cron"]
+  end
+  subgraph GPUS["University GPU node (via login node)"]
+    V1["vLLM step 1, A100 #0<br/>Qwen3-4B + LoRA :8001"]
+    V2["vLLM step 2 (v2 only), A100 #1<br/>Qwen3-30B-A3B GPTQ :8002"]
+    DCGM["GPU metrics exporter :9400"]
+  end
+  subgraph MACS["Mac (backup)"]
+    MLX["mlx_lm wrapper :8080"]
+  end
+  BR -- "HTTPS" --> CADDY
+  CADDY --> PORTAL
+  CADDY -- "I1 REST /v1" --> API
+  API -- "I2 SQL" --> PG
+  API --- RET1
+  W -- "I2 SQL: claim, save rows, finalize" --> PG
+  W --- ROUTER
+  ROUTER -- "I3 HTTP over SSH tunnel" --> V1
+  ROUTER -- "I3 HTTP over SSH tunnel" --> V2
+  ROUTER -- "I4 HTTPS/Tailscale" --> MLX
+  ROUTER -. "I5 GET /health every 5 s" .-> V1
+  ROUTER -. "I5" .-> MLX
+  PROM -. "I6 GET /metrics every 15 s" .-> API
+  PROM -. "I6" .-> W
+  PROM -. "I6" .-> V1
+  PROM -. "I6" .-> DCGM
+  GRAF --> PROM
+  BK -- "SQL dump" --> PG
+  W -- "trace + run logs" --> MLF

@@ -1,0 +1,387 @@
+[
+ {
+  "row_id": "G1-R1-P31-C31.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Yield models feed planning but are not the allocation planner itself.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P31-C31.1",
+  "label": "reusable",
+  "evidence": "Q31.4",
+  "rationale": "First-principles models are calibrated with actual plant data, as the requirement asks.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P31-C31.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P31-C31.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting and cloud for the hybrid models are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P31-C31.1",
+  "label": "reusable",
+  "evidence": "Q31.8",
+  "rationale": "Model updates are automated, reducing manual tuning.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R1-P31-C31.2",
+  "label": "reusable",
+  "evidence": "Q31.2",
+  "rationale": "Already a large multi-site, multi-period optimisation model.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P31-C31.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P31-C31.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P31-C31.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the optimiser runs is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P31-C31.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R1-P31-C31.3",
+  "label": "adaptable",
+  "evidence": "Q31.1",
+  "rationale": "Plugs into one existing planning framework; could be connected to the group's own planning system.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P31-C31.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P31-C31.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P31-C31.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Product suites are named but hosting is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P31-C31.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R1-P31-C31.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P31-C31.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P31-C31.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P31-C31.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P31-C31.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R1-P19-C19.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P19-C19.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P19-C19.1",
+  "label": "adaptable",
+  "evidence": "Q19.2",
+  "rationale": "Detects congestion and interference in network data; retrain on plant network telemetry.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P19-C19.1",
+  "label": "conflict",
+  "evidence": "Q19.1",
+  "rationale": "Runs on Google Cloud, a public cloud, contradicting the no-public-cloud rule.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P19-C19.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Whether the models update themselves is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R1-P19-C19.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P19-C19.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P19-C19.2",
+  "label": "adaptable",
+  "evidence": "Q19.3",
+  "rationale": "Streams network data to an analytics platform; could be pointed at plant telemetry sources.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P19-C19.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Streams to the operator's analytics platform; its hosting is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P19-C19.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R1-P19-C19.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P19-C19.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P19-C19.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P19-C19.3",
+  "label": "conflict",
+  "evidence": "Q19.1",
+  "rationale": "Public-cloud service on Google Cloud contradicts the own-data-centre requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P19-C19.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R1-P14-C14.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P14-C14.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P14-C14.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P14-C14.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting and cloud are not stated for this R&D work.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P14-C14.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Self-updating of models is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R1-P14-C14.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P14-C14.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P14-C14.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P14-C14.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting and cloud are not stated for this R&D work.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P14-C14.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Self-updating of models is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R1-P14-C14.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P14-C14.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P14-C14.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P14-C14.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting and cloud are not stated for this R&D work.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P14-C14.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R1-P14-C14.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P14-C14.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P14-C14.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R4-P14-C14.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting and cloud are not stated for this R&D work.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R5-P14-C14.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ }
+]

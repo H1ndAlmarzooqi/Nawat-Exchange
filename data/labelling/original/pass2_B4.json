@@ -1,0 +1,338 @@
+[
+ {
+  "row_id": "B4-R1-P23-C23.1",
+  "label": "reusable",
+  "evidence": "Q23.6",
+  "rationale": "ML models score transactions in real time, approving 98% within seconds.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R2-P23-C23.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R3-P23-C23.1",
+  "label": "reusable",
+  "evidence": "Q23.7",
+  "rationale": "Source states compliance with the Saudi Central Bank fraud requirements.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R4-P23-C23.1",
+  "label": "adaptable",
+  "evidence": "Q23.2",
+  "rationale": "Detects fraud at account level; SIM-swap signals would need adding via data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R5-P23-C23.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud and region are not stated, so data residency is unknown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R6-P23-C23.1",
+  "label": "reusable",
+  "evidence": "Q23.8",
+  "rationale": "False positives were reduced by 50%.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R1-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R2-P23-C23.2",
+  "label": "reusable",
+  "evidence": "Q23.4",
+  "rationale": "Network analysis used to find and close mule accounts.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R3-P23-C23.2",
+  "label": "reusable",
+  "evidence": "Q23.7",
+  "rationale": "Source states compliance with the Saudi Central Bank fraud requirements.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R4-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R5-P23-C23.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud and region are not stated, so data residency is unknown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R6-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R1-P23-C23.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R2-P23-C23.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R3-P23-C23.3",
+  "label": "reusable",
+  "evidence": "Q23.7",
+  "rationale": "Source states compliance with the Saudi Central Bank fraud requirements.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R4-P23-C23.3",
+  "label": "adaptable",
+  "evidence": "Q23.1",
+  "rationale": "Combines internal and third-party data; telco SIM data could be connected.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R5-P23-C23.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Data hosting location is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R6-P23-C23.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R1-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R2-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R3-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R4-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R5-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R6-P23-C23.4",
+  "label": "reusable",
+  "evidence": "Q23.8",
+  "rationale": "Shows a 50% reduction in false positives.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R1-P25-C25.1",
+  "label": "adaptable",
+  "evidence": "Q25.3",
+  "rationale": "Real-time ML fraud alerts; would need wiring into pre-completion payment scoring.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R2-P25-C25.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Fraud types listed do not include mule account networks.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R3-P25-C25.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "No mention of Saudi Central Bank requirements.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R4-P25-C25.1",
+  "label": "adaptable",
+  "evidence": "Q25.8",
+  "rationale": "Covers illegal unlocks and identity theft; adaptable to SIM-swap and takeover.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R5-P25-C25.1",
+  "label": "conflict",
+  "evidence": "Q25.S1",
+  "rationale": "Models run in a US East cloud region, outside Saudi Arabia.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R6-P25-C25.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Fraud fell 80% but false-positive rates are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R1-P25-C25.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R2-P25-C25.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R3-P25-C25.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "No mention of Saudi Central Bank requirements.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R4-P25-C25.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R5-P25-C25.2",
+  "label": "conflict",
+  "evidence": "Q25.S1",
+  "rationale": "Lakehouse runs in a US East cloud region, outside Saudi Arabia.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R6-P25-C25.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R1-P25-C25.3",
+  "label": "adaptable",
+  "evidence": "Q25.3",
+  "rationale": "Real-time streaming alerts; scoring before payment completion would need integration.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R2-P25-C25.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R3-P25-C25.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "No mention of Saudi Central Bank requirements.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R4-P25-C25.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R5-P25-C25.3",
+  "label": "conflict",
+  "evidence": "Q25.S1",
+  "rationale": "Pipeline runs in a US East cloud region, outside Saudi Arabia.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R6-P25-C25.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R1-P25-C25.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R2-P25-C25.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R3-P25-C25.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R4-P25-C25.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R5-P25-C25.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R6-P25-C25.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ }
+]

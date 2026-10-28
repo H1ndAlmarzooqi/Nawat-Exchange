@@ -2,3 +2,6 @@
 .DS_Store
 *.safetensors
 *.jsonl
+.venv-ce/
+__pycache__/
+*.partial.json

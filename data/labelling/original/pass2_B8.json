@@ -1,0 +1,527 @@
+[
+ {
+  "row_id": "B8-R1-P26-C26.1",
+  "label": "reusable",
+  "evidence": "Q26.4",
+  "rationale": "Propensity models on behaviour and spending pick offers per customer.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P26-C26.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P26-C26.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P26-C26.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P26-C26.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P26-C26.2",
+  "label": "reusable",
+  "evidence": "Q26.2",
+  "rationale": "Unified data platform brings all customer systems together for modelling.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P26-C26.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P26-C26.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P26-C26.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P26-C26.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the platform is hosted is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P26-C26.3",
+  "label": "adaptable",
+  "evidence": "Q26.5",
+  "rationale": "Decisioning platform builds and deploys ML models and could serve offers.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P26-C26.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Real-time decisions are stated for onboarding but no latency figure or login use.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P26-C26.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P26-C26.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P26-C26.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting of the SAS platform is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P26-C26.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P26-C26.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P26-C26.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P26-C26.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Campaign uplift is reported but testing method is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P26-C26.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P28-C28.1",
+  "label": "adaptable",
+  "evidence": "Q28.2",
+  "rationale": "Session-based recommender could be retrained on bank transactions and behaviour.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P28-C28.1",
+  "label": "conflict",
+  "evidence": "Q28.1",
+  "rationale": "Model runs inside Amazon Personalize, a third-party managed service.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P28-C28.2",
+  "label": "adaptable",
+  "evidence": "Q28.3",
+  "rationale": "ETL could be pointed at bank transaction and behaviour data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P28-C28.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Seconds-level updates are stated but not decision latency at serving.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P28-C28.2",
+  "label": "conflict",
+  "evidence": "Q28.6",
+  "rationale": "Events are added to the Personalize dataset, a managed third-party service.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P28-C28.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Serving response time is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P28-C28.3",
+  "label": "conflict",
+  "evidence": "Q28.5",
+  "rationale": "Wraps Amazon Personalize, a third-party managed service.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P28-C28.4",
+  "label": "reusable",
+  "evidence": "Q28.7",
+  "rationale": "A/B test ramped to 60% of users against the old experience.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P27-C27.1",
+  "label": "adaptable",
+  "evidence": "Q27.5",
+  "rationale": "ML recommender could be retrained on bank data in place of content data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P27-C27.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Recommendation latency is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P27-C27.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P27-C27.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P27-C27.1",
+  "label": "conflict",
+  "evidence": "Q27.2",
+  "rationale": "Fully managed vendor service on AWS, a third-party managed service.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P27-C27.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P27-C27.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P27-C27.2",
+  "label": "reusable",
+  "evidence": "Q27.6",
+  "rationale": "Arabic and other languages are supported for search and recommendations.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P27-C27.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P27-C27.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P27-C27.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P27-C27.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Latency is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P27-C27.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P27-C27.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P27-C27.3",
+  "label": "conflict",
+  "evidence": "Q27.2",
+  "rationale": "Fully managed vendor service on AWS, a third-party managed service.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P27-C27.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P27-C27.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P27-C27.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P27-C27.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P27-C27.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P3-C3.1",
+  "label": "adaptable",
+  "evidence": "Q3.2",
+  "rationale": "Gradient-boosted ranker could be retrained on bank transactions to rank offers.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P3-C3.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P3-C3.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P3-C3.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P3-C3.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P3-C3.2",
+  "label": "adaptable",
+  "evidence": "Q3.3",
+  "rationale": "Feature set could be rebuilt from transaction and interaction history.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P3-C3.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P3-C3.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P3-C3.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P3-C3.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where features and data are hosted is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P3-C3.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P3-C3.3",
+  "label": "reusable",
+  "evidence": "Q3.5",
+  "rationale": "Online prediction gives single-digit response time.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P3-C3.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R4-P3-C3.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P3-C3.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting is not stated.",
+  "optional_flag": false
+ }
+]

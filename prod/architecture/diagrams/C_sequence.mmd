@@ -1,0 +1,38 @@
+sequenceDiagram
+  autonumber
+  actor A as Analyst
+  participant P as Portal
+  participant API as API
+  participant DB as PostgreSQL
+  participant W as Worker + router
+  participant V as vLLM (GPU)
+  participant M as Mac backup
+  A->>P: Click Run
+  P->>API: POST /v1/assessments (I1, HTTPS, Idempotency-Key)
+  API->>DB: INSERT job + candidate set + 100 planned rows (one transaction)
+  API-->>P: 201 Created {assessment_id, status: queued}
+  W->>DB: claim job: UPDATE ... FOR UPDATE SKIP LOCKED, lease 60 s (I2)
+  loop every 20 s while running
+    W->>DB: renew lease
+  end
+  W->>V: step 1: POST /v1/completions x100 at once, max_tokens 1, logprobs (I3)
+  V-->>W: P(yes) per row
+  W->>DB: save rows below threshold as "no bearing" (ON CONFLICT DO NOTHING)
+  W->>V: step 2: POST /v1/chat/completions for about 50 rows at once, json_schema (I3)
+  V-->>W: label, quote ID, reason (per row, as each finishes)
+  W->>W: check schema, quote exists, quote permitted
+  W->>DB: INSERT row result (one per row, ON CONFLICT DO NOTHING)
+  W->>DB: finalize: draft + content hash + status + audit (one transaction)
+  P->>API: GET /v1/assessments/{id} every 2 s
+  API-->>P: 200 {status: draft, rows_done: 100}
+  alt Failure 1: model server error
+    V--xW: timeout or 5xx
+    W->>V: retry after 1 s, then 4 s
+    W->>M: after 3 failed health checks, remaining rows go to the Mac (I4)
+    M-->>W: answers (checked the same way)
+  else Failure 2: worker crash after 60 of 100 rows
+    Note over W,DB: worker dies, lease not renewed, expires after at most 60 s
+    W->>DB: another worker claims the expired job (SKIP LOCKED)
+    W->>DB: reads 60 saved rows, sends only the other 40
+    W->>DB: finalize once, a stalled old worker's writes are refused (lease check)
+  end

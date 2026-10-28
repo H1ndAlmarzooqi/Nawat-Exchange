@@ -1,0 +1,122 @@
+microsoft/deberta-v3-base|1.5e-05|F1: train 527 rows, score 224
+W1024 20:06:38.752000 28166 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+/Users/hindalimohammedjamanalmarzooqi/Desktop/NLP/Project/.venv-ce/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 53585.77it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  epoch 1/10 loss 1.5425 44s
+    F1 epoch 1 macro-F1 0.137
+  epoch 2/10 loss 1.4811 44s
+    F1 epoch 2 macro-F1 0.137
+  epoch 3/10 loss 1.4603 47s
+    F1 epoch 3 macro-F1 0.137
+  epoch 4/10 loss 1.4428 62s
+    F1 epoch 4 macro-F1 0.137
+  epoch 5/10 loss 1.4336 116s
+    F1 epoch 5 macro-F1 0.137
+  epoch 6/10 loss 1.3826 103s
+    F1 epoch 6 macro-F1 0.137
+  epoch 7/10 loss 1.3615 106s
+    F1 epoch 7 macro-F1 0.137
+  epoch 8/10 loss 1.3039 203s
+    F1 epoch 8 macro-F1 0.137
+  epoch 9/10 loss 1.2614 306s
+    F1 epoch 9 macro-F1 0.137
+  epoch 10/10 loss 1.2304 577s
+    F1 epoch 10 macro-F1 0.137
+microsoft/deberta-v3-base|1.5e-05|F2: train 510 rows, score 235
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 34178.62it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  epoch 1/10 loss nan 275s
+    F2 epoch 1 macro-F1 0.149
+  epoch 2/10 loss nan 250s
+    F2 epoch 2 macro-F1 0.149
+  epoch 3/10 loss nan 237s
+    F2 epoch 3 macro-F1 0.149
+  epoch 4/10 loss nan 220s
+    F2 epoch 4 macro-F1 0.149
+  epoch 5/10 loss nan 225s
+    F2 epoch 5 macro-F1 0.149
+  epoch 6/10 loss nan 208s
+    F2 epoch 6 macro-F1 0.149
+  epoch 7/10 loss nan 206s
+    F2 epoch 7 macro-F1 0.149
+  epoch 8/10 loss nan 251s
+    F2 epoch 8 macro-F1 0.149
+  epoch 9/10 loss nan 301s
+    F2 epoch 9 macro-F1 0.149
+  epoch 10/10 loss nan 204s
+    F2 epoch 10 macro-F1 0.149
+microsoft/deberta-v3-base|1.5e-05|F3: train 467 rows, score 281
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 30405.75it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  epoch 1/10 loss nan 246s
+    F3 epoch 1 macro-F1 0.152
+  epoch 2/10 loss nan 234s
+    F3 epoch 2 macro-F1 0.152
+/Users/hindalimohammedjamanalmarzooqi/miniconda3/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-3eb9lqmo'}
+  warnings.warn(

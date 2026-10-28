@@ -1,0 +1,26 @@
+flowchart LR
+  AN["Portfolio analyst"]:::person
+  RV["Reviewer"]:::person
+  AD["Administrator (me)"]:::person
+  subgraph NAWAT["Nawat system boundary"]
+    APP["App server<br/>portal, API, workers, PostgreSQL,<br/>monitoring, MLflow"]
+    GPU["University GPU cluster<br/>vLLM on A100 40 GB GPUs"]
+    MAC["Mac backup model server<br/>mlx_lm, M4 Max 36 GB"]
+  end
+  SRC["Portfolio companies'<br/>public reports"]:::ext
+  HF["Hugging Face Hub<br/>(model weights)"]:::ext
+  GH["GitHub: code, Actions CI,<br/>container registry"]:::ext
+  S3["S3-compatible object storage<br/>(backups, adapter)"]:::ext
+  SMTP["SMTP service<br/>(alert email)"]:::ext
+  AN -- "HTTPS 443: create initiative, run, review draft" --> APP
+  RV -- "HTTPS 443: approve or reject one draft version" --> APP
+  AD -- "HTTPS 443: promote or roll back release, dashboards" --> APP
+  APP -- "I3: SSH tunnel via login node (VPN off campus), OpenAI-compatible API" --> GPU
+  APP -- "I4: HTTPS over Tailscale (failover only)" --> MAC
+  SRC -. "manual curation into a frozen snapshot (Git)" .-> APP
+  HF -. "HTTPS, only when a release is built" .-> GPU
+  GH -. "image pull by digest (HTTPS)" .-> APP
+  APP -- "nightly pg_dump (HTTPS)" --> S3
+  APP -- "SMTP/TLS alerts" --> SMTP
+  classDef person fill:#e7f1fb,stroke:#3b6ea5;
+  classDef ext fill:#f0efec,stroke:#888,stroke-dasharray:4 3;

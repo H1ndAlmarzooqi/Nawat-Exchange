@@ -1,0 +1,541 @@
+[
+ {
+  "row_id": "B1-R1-P1-C1.1",
+  "label": "reusable",
+  "evidence": "Q1.4",
+  "rationale": "Email intake and OCR with signature detection extract fields and signing status from PDFs.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P1-C1.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Only English tickets are stated; Arabic handling is not described.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P1-C1.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "The AWS region of the pipeline is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P1-C1.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P1-C1.1",
+  "label": "conflict",
+  "evidence": "Q1.3",
+  "rationale": "Built on Amazon AWS services, not the required Microsoft Azure tenant.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P1-C1.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P1-C1.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R1-P1-C1.2",
+  "label": "reusable",
+  "evidence": "Q1.6",
+  "rationale": "The LLM pulls key values from the converted document text.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P1-C1.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Model is unnamed and only English tickets are stated, so Arabic ability is unknown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P1-C1.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the extraction model runs is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P1-C1.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P1-C1.2",
+  "label": "conflict",
+  "evidence": "Q1.6",
+  "rationale": "Runs on Amazon Bedrock, an AWS service, not Azure.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P1-C1.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P1-C1.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R1-P1-C1.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P1-C1.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P1-C1.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Region of the database is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P1-C1.3",
+  "label": "adaptable",
+  "evidence": "Q1.7",
+  "rationale": "Writes results to a database; the output integration could be pointed at SAP instead.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P1-C1.3",
+  "label": "conflict",
+  "evidence": "Q1.7",
+  "rationale": "Uses Amazon RDS on AWS, not Azure.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P1-C1.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P1-C1.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R1-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P1-C1.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R1-P4-C4.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P4-C4.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P4-C4.1",
+  "label": "conflict",
+  "evidence": "Q4.S1",
+  "rationale": "All prediction workloads are hosted in AWS Ireland, outside the UAE.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P4-C4.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P4-C4.1",
+  "label": "conflict",
+  "evidence": "Q4.4",
+  "rationale": "Models are trained on Amazon SageMaker, an AWS service.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P4-C4.1",
+  "label": "adaptable",
+  "evidence": "Q4.7",
+  "rationale": "Same model type is retrained per equipment type, so it can be retrained on crane sensor data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P4-C4.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R1-P4-C4.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P4-C4.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P4-C4.2",
+  "label": "conflict",
+  "evidence": "Q4.S1",
+  "rationale": "Data processing runs in the AWS Ireland region, outside the UAE.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P4-C4.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P4-C4.2",
+  "label": "conflict",
+  "evidence": "Q4.5",
+  "rationale": "Uses AWS Glue, an AWS service, not Azure.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P4-C4.2",
+  "label": "adaptable",
+  "evidence": "Q4.3",
+  "rationale": "Sensor-data processing can be pointed at crane sensor feeds.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P4-C4.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R1-P4-C4.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P4-C4.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P4-C4.3",
+  "label": "conflict",
+  "evidence": "Q4.S1",
+  "rationale": "The data hub is hosted in AWS Ireland, outside the UAE.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P4-C4.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P4-C4.3",
+  "label": "conflict",
+  "evidence": "Q4.S1",
+  "rationale": "Hub is hosted on AWS, not the group's Azure tenant.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P4-C4.3",
+  "label": "adaptable",
+  "evidence": "Q4.6",
+  "rationale": "The shared hub hosts prediction applications that could run on crane data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P4-C4.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Behaviour during site network loss is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R1-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P4-C4.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R1-P5-C5.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P5-C5.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P5-C5.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the model is trained and hosted is not stated beyond AWS.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P5-C5.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P5-C5.1",
+  "label": "conflict",
+  "evidence": "Q5.2",
+  "rationale": "Trained with Amazon SageMaker on AWS, not Azure.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P5-C5.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P5-C5.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R1-P5-C5.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P5-C5.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P5-C5.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud region for device management is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P5-C5.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P5-C5.2",
+  "label": "conflict",
+  "evidence": "Q5.3",
+  "rationale": "Cloud device management uses AWS IoT Core, not Azure.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P5-C5.2",
+  "label": "adaptable",
+  "evidence": "Q5.1",
+  "rationale": "Edge inference setup could host a different model, but the shown model is defect detection.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P5-C5.2",
+  "label": "reusable",
+  "evidence": "Q5.4",
+  "rationale": "Edge design is built to keep working when the external network disconnects.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R1-P5-C5.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R2-P5-C5.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R3-P5-C5.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting location of the dashboard is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R4-P5-C5.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R5-P5-C5.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Open-source dashboard hosting is not stated, so Azure fit is unknown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R6-P5-C5.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P5-C5.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ }
+]

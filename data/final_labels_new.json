@@ -1,0 +1,1752 @@
+[
+ {
+  "row_id": "N1-R1-P10-C10.1",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.1",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Handwriting OCR is shown, but whether it reads Arabic handwriting is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.1",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.1",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.1",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Region and hosting location are not stated; Azure use alone does not show UAE government cloud or not.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P10-C10.2",
+  "brief": "N1",
+  "label": "adaptable",
+  "evidence": "Q10.4",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Classifies documents into 50 types; can be retargeted to about 30 permit and licence types with new data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.2",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.2",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.2",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.2",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Region and hosting location are not stated; Azure use alone does not show UAE government cloud or not.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P10-C10.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.3",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Region and hosting location are not stated; Azure use alone does not show UAE government cloud or not.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P10-C10.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P10-C10.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P10-C10.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P10-C10.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P10-C10.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.1",
+  "brief": "N1",
+  "label": "adaptable",
+  "evidence": "Q11.2",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "LLM document classification can be reconfigured for permit and licence types.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.1",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Handwriting and Arabic support are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.1",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.1",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.1",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting region is not stated; an in-group cloud provider is not shown to be a UAE government cloud.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.2",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.2",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.2",
+  "brief": "N1",
+  "label": "adaptable",
+  "evidence": "Q11.6",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Flags missing information at submission for insurance documents; municipal document rules and applicant notification need configuring.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.2",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.2",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting region is not stated; an in-group cloud provider is not shown to be a UAE government cloud.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.3",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Integrates with core workflows, but whether status can be exposed to WhatsApp is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.3",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting region is not stated; an in-group cloud provider is not shown to be a UAE government cloud.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P11-C11.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P11-C11.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P11-C11.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P11-C11.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P11-C11.4",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting region is not stated; an in-group cloud provider is not shown to be a UAE government cloud.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.1",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.1",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.1",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.1",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Chatbot exists, but Arabic support and application-status lookup are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.1",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting region and cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.2",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.2",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.2",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.2",
+  "brief": "N1",
+  "label": "adaptable",
+  "evidence": "Q9.2",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "WhatsApp channel already runs on the CRM; it would need connecting to the permit system.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.2",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting region and cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.3",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.3",
+  "brief": "N1",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting region and cloud are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R1-P9-C9.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R2-P9-C9.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R3-P9-C9.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R4-P9-C9.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N1-R5-P9-C9.4",
+  "brief": "N1",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P29-C29.1",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "Q29.2",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Automatically assigns arriving aircraft to the nearest free gate.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P29-C29.1",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P29-C29.1",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P29-C29.1",
+  "brief": "N2",
+  "label": "conflict",
+  "evidence": "Q29.1",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Built on Azure public cloud, not hosted in the airport's own data centre.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P29-C29.1",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Running live at several hubs.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P29-C29.2",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "Q29.3",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Uses live flight status and runway assignment data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P29-C29.2",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P29-C29.2",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P29-C29.2",
+  "brief": "N2",
+  "label": "conflict",
+  "evidence": "Q29.1",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The whole gating program is built on Azure, not hosted in the airport's own data centre.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P29-C29.2",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Running live at several hubs.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P29-C29.3",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "Q29.1",
+  "source": "tie-break",
+  "confidence": "low",
+  "reason": "Architecture hosts the live tool that automatically assigns arriving aircraft using flight and runway data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P29-C29.3",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P29-C29.3",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P29-C29.3",
+  "brief": "N2",
+  "label": "conflict",
+  "evidence": "Q29.1",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Built on Azure public cloud, not hosted in the airport's own data centre.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P29-C29.3",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Running live at several hubs.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P29-C29.4",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P29-C29.4",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P29-C29.4",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P29-C29.4",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P29-C29.4",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P18-C18.1",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P18-C18.1",
+  "brief": "N2",
+  "label": "adaptable",
+  "evidence": "Q18.2",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "AI predicts machine issues from vibration data; needs applying to conveyor-motor data rather than dairy machinery.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P18-C18.1",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P18-C18.1",
+  "brief": "N2",
+  "label": "conflict",
+  "evidence": "Q18.1",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Runs on a vendor cloud platform, not in the airport's own data centre.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P18-C18.1",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Running live at the dairy plant.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P18-C18.2",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P18-C18.2",
+  "brief": "N2",
+  "label": "adaptable",
+  "evidence": "Q18.4",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Retrofitted vibration sensors and condition monitoring can be installed on conveyor motors with chosen data points.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P18-C18.2",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P18-C18.2",
+  "brief": "N2",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Sensors are on site, but where the collected data is processed beyond the cloud platform is unclear.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P18-C18.2",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Running live at the dairy plant.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P18-C18.3",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P18-C18.3",
+  "brief": "N2",
+  "label": "adaptable",
+  "evidence": "Q18.6",
+  "source": "tie-break",
+  "confidence": "low",
+  "reason": "Delivers failure-based maintenance recommendations to staff; needs connecting to conveyor-motor predictions.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P18-C18.3",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P18-C18.3",
+  "brief": "N2",
+  "label": "conflict",
+  "evidence": "Q18.1",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Recommendations come from a cloud-based vendor platform, not the airport's own data centre.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P18-C18.3",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Running live at the dairy plant.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P18-C18.4",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P18-C18.4",
+  "brief": "N2",
+  "label": "adaptable",
+  "evidence": "Q18.1",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Cloud platform analyses future machine condition; needs connecting to conveyor-motor vibration data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P18-C18.4",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P18-C18.4",
+  "brief": "N2",
+  "label": "conflict",
+  "evidence": "Q18.1",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Runs on a vendor cloud platform, not in the airport's own data centre.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P18-C18.4",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Running live at the dairy plant.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P13-C13.1",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P13-C13.1",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P13-C13.1",
+  "brief": "N2",
+  "label": "adaptable",
+  "evidence": "Q13.3",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Forecasts airport spare-parts consumption; scope to baggage-system parts is not shown and would need data configuration.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P13-C13.1",
+  "brief": "N2",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting location of the MRP tool is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P13-C13.1",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "In live use at an airport.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P13-C13.2",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P13-C13.2",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P13-C13.2",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "Q13.9",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Creates purchase requisitions automatically.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P13-C13.2",
+  "brief": "N2",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting location of the MRP tool is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P13-C13.2",
+  "brief": "N2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "In live use at an airport.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R1-P13-C13.3",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R2-P13-C13.3",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R3-P13-C13.3",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R4-P13-C13.3",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N2-R5-P13-C13.3",
+  "brief": "N2",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.1",
+  "brief": "N3",
+  "label": "reusable",
+  "evidence": "Q28.6",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Session-based HRNN recommender already shifts homepage recommendations within seconds of click events.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.1",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.1",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.1",
+  "brief": "N3",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Cloud region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.1",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.2",
+  "brief": "N3",
+  "label": "reusable",
+  "evidence": "Q28.6",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Real-time clickstream events are added and shift homepage recommendations in seconds.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.2",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.2",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.2",
+  "brief": "N3",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Cloud region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.2",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.3",
+  "brief": "N3",
+  "label": "reusable",
+  "evidence": "Q28.5",
+  "source": "tie-break",
+  "confidence": "low",
+  "reason": "Serverless wrapper serves the live homepage recommendations that update with session clicks.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.3",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.3",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.3",
+  "brief": "N3",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Cloud region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.3",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.4",
+  "brief": "N3",
+  "label": "reusable",
+  "evidence": "Q28.7",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "A/B test against the old homepage experience is already designed and run.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.1",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.1",
+  "brief": "N3",
+  "label": "unknown",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Interprets Arabic dialect phrases, but whether Gulf and Egyptian dialects are covered is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.1",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.1",
+  "brief": "N3",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Region of the managed cloud and private network is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.1",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.2",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.2",
+  "brief": "N3",
+  "label": "reusable",
+  "evidence": "Q2.6",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Corrects misspelled queries with 95 percent accuracy.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.2",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.2",
+  "brief": "N3",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Region of the managed cloud and private network is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.2",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.3",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.3",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.3",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.3",
+  "brief": "N3",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Region of the managed cloud and private network is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.3",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.1",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.1",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.1",
+  "brief": "N3",
+  "label": "adaptable",
+  "evidence": "Q23.6",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Bank ML scores transactions in real time before approval; needs integrating and training on grocery card payments.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.1",
+  "brief": "N3",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Bank is Saudi, but cloud and processing region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.1",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.2",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.2",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.2",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Network analysis targets mule accounts, not scoring individual card payments before approval.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.2",
+  "brief": "N3",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Bank is Saudi, but cloud and processing region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.2",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.3",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.3",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.3",
+  "brief": "N3",
+  "label": "adaptable",
+  "evidence": "Q23.1",
+  "source": "tie-break",
+  "confidence": "low",
+  "reason": "Pipeline combining internal and third-party data for fraud models can be connected to card payment data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.3",
+  "brief": "N3",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Bank is Saudi, but cloud and processing region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.3",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.4",
+  "brief": "N3",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ }
+]

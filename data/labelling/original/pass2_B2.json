@@ -1,0 +1,667 @@
+[
+ {
+  "row_id": "B2-R1-P8-C8.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P8-C8.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P8-C8.1",
+  "label": "reusable",
+  "evidence": "Q8.7",
+  "rationale": "Two-way link to the Cerner platform reflects every booked, changed or cancelled appointment immediately.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P8-C8.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Data hosting location is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P8-C8.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P8-C8.2",
+  "label": "reusable",
+  "evidence": "Q8.6",
+  "rationale": "Verified WhatsApp Business API channel is already in live use.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P8-C8.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P8-C8.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P8-C8.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where WhatsApp conversation data is stored is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P8-C8.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P8-C8.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P8-C8.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Languages of the FAQ assistant are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P8-C8.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P8-C8.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the FAQ model runs is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P8-C8.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P8-C8.4",
+  "label": "reusable",
+  "evidence": "Q8.4",
+  "rationale": "Automated booking, modification and cancellation of appointments is live.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P8-C8.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P8-C8.4",
+  "label": "reusable",
+  "evidence": "Q8.7",
+  "rationale": "Booked, changed or cancelled appointments are immediately reflected in connected systems including Cerner.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P8-C8.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the workflow runs is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P8-C8.4",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Handover to a human agent is not described.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P9-C9.1",
+  "label": "adaptable",
+  "evidence": "Q9.3",
+  "rationale": "Chatbot could be configured for appointment tasks, but booking is not shown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P9-C9.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Languages are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P9-C9.1",
+  "label": "adaptable",
+  "evidence": "Q9.3",
+  "rationale": "Chatbot would need an integration to Cerner; none is shown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P9-C9.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the model is hosted is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P9-C9.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P9-C9.2",
+  "label": "adaptable",
+  "evidence": "Q9.2",
+  "rationale": "WhatsApp is already an integrated channel; booking flows would need adding.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P9-C9.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P9-C9.2",
+  "label": "adaptable",
+  "evidence": "Q9.1",
+  "rationale": "Built on a Microsoft CRM; could be connected to Cerner instead.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P9-C9.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Hosting region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P9-C9.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cross-channel continuity is stated, but handover to a human is not.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P9-C9.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P9-C9.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Staffing to demand is stated; handover without repetition is not.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P9-C9.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P6-C6.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P6-C6.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Languages of the assistant are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P6-C6.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P6-C6.1",
+  "label": "conflict",
+  "evidence": "Q6.S1",
+  "rationale": "Assistant and conversation data are hosted in Azure Central India, outside the UAE.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P6-C6.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P6-C6.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P6-C6.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P6-C6.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P6-C6.2",
+  "label": "conflict",
+  "evidence": "Q6.S1",
+  "rationale": "Conversation data is hosted in Azure Central India, outside the UAE.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P6-C6.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Human handover is not described.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P6-C6.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P6-C6.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P6-C6.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P6-C6.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P6-C6.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P2-C2.1",
+  "label": "reusable",
+  "evidence": "Q2.5",
+  "rationale": "LLM interprets nuanced Arabic dialect phrases with 92 percent accuracy; English was the prior baseline.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P2-C2.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Model hosting region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P2-C2.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Language of spelling correction is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P2-C2.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the correction runs is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P2-C2.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Private network is stated but the region is not.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P2-C2.4",
+  "label": "reusable",
+  "evidence": "Q2.5",
+  "rationale": "Measured 92 percent accuracy on Arabic dialect queries supports the language requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P7-C7.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P7-C7.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Languages are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P7-C7.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P7-C7.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Azure region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P7-C7.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P7-C7.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P7-C7.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P7-C7.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P7-C7.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Azure region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P7-C7.2",
+  "label": "adaptable",
+  "evidence": "Q7.2",
+  "rationale": "Persistent conversation memory could carry context to a human agent.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P7-C7.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P7-C7.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P7-C7.3",
+  "label": "adaptable",
+  "evidence": "Q7.8",
+  "rationale": "Transactional workflows exist for banking systems; they could be connected to Cerner.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P7-C7.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the workflows run is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P7-C7.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P7-C7.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P7-C7.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P7-C7.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R4-P7-C7.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P7-C7.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to this requirement.",
+  "optional_flag": false
+ }
+]

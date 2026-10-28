@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph CTRL["Deterministic workflow controller (custom Python worker)"]
+    direction TB
+    CL["claim job<br/>(SKIP LOCKED, lease 60 s)"] --> AP["allowed_profiles(user)<br/>reads access table"]
+    AP --> PC["propose_candidates<br/>BM25"] --> BR["build_rows"] --> SQ["search_quotes(row)<br/>that component only"]
+    SQ --> S1["step1(row)<br/>MODEL: returns a number"]
+    S1 --> S2["step2(row)<br/>MODEL: returns JSON"]
+    S2 --> CK["check(answer, row, user)"]
+    CK --> SR["save_row<br/>insert once, lease-checked"]
+    SR --> FN["finalize(job)<br/>one transaction"]
+  end
+  DB[("PostgreSQL<br/>jobs, row checkpoints,<br/>drafts, audit log")]
+  HUM["Human approval<br/>reviewer approves exact draft hash;<br/>admin promotes releases"]
+  TR["Tracing: trace ID per job,<br/>Prometheus step timings"]
+  SR -- "checkpoint per row" --> DB
+  FN --> DB
+  CL --> DB
+  DB --> HUM
+  CTRL -.-> TR

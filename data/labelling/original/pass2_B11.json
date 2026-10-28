@@ -1,0 +1,492 @@
+[
+ {
+  "row_id": "B11-R1-P16-C16.1",
+  "label": "adaptable",
+  "evidence": "Q16.3",
+  "rationale": "Forecasts lead-time composition for cities; retrain on per-hotel data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P16-C16.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P16-C16.1",
+  "label": "adaptable",
+  "evidence": "Q16.5",
+  "rationale": "Shock term handles disruptions; Ramadan and Eid effects are not shown and need adding.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P16-C16.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P16-C16.1",
+  "label": "reusable",
+  "evidence": "Q16.1",
+  "rationale": "The team developed the model itself.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R1-P16-C16.2",
+  "label": "reusable",
+  "evidence": "Q16.8",
+  "rationale": "Aitchison distance and interval coverage suit evaluating lead-time forecasts.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P16-C16.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P16-C16.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P16-C16.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P16-C16.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R1-P16-C16.3",
+  "label": "adaptable",
+  "evidence": "Q16.9",
+  "rationale": "Forecasts feed planning systems; connect to the hotel group systems instead.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P16-C16.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P16-C16.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P16-C16.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P16-C16.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R1-P3-C3.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P3-C3.1",
+  "label": "adaptable",
+  "evidence": "Q3.1",
+  "rationale": "Ranks likely destinations; retrain on app user data for destinations and packages.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P3-C3.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P3-C3.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P3-C3.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Whether the model is in-house or open-source is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R1-P3-C3.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P3-C3.2",
+  "label": "adaptable",
+  "evidence": "Q3.3",
+  "rationale": "Features from user interaction history can be rebuilt from app user data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P3-C3.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P3-C3.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P3-C3.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R1-P3-C3.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P3-C3.3",
+  "label": "adaptable",
+  "evidence": "Q3.5",
+  "rationale": "Low-latency online serving could host a destination recommender.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P3-C3.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P3-C3.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P3-C3.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R1-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P28-C28.1",
+  "label": "adaptable",
+  "evidence": "Q28.2",
+  "rationale": "Session-based recommender can be retrained on hotel clickstream data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P28-C28.1",
+  "label": "conflict",
+  "evidence": "Q28.1",
+  "rationale": "Uses the managed Amazon Personalize service, not in-house or open-source.",
+  "optional_flag": true
+ },
+ {
+  "row_id": "B11-R1-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P28-C28.2",
+  "label": "adaptable",
+  "evidence": "Q28.3",
+  "rationale": "Clickstream and catalogue ETL can be pointed at hotel and package data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P28-C28.2",
+  "label": "reusable",
+  "evidence": "Q28.3",
+  "rationale": "The ETL pipeline is Python built by the team.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R1-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P28-C28.3",
+  "label": "adaptable",
+  "evidence": "Q28.5",
+  "rationale": "Serverless serving wrapper can serve recommendations for hotels.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P28-C28.3",
+  "label": "conflict",
+  "evidence": "Q28.5",
+  "rationale": "Wraps a managed AWS service rather than in-house or open-source tools.",
+  "optional_flag": true
+ },
+ {
+  "row_id": "B11-R1-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P28-C28.4",
+  "label": "adaptable",
+  "evidence": "Q28.7",
+  "rationale": "The A/B test design can be reused to validate package recommendations.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R1-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P2-C2.1",
+  "label": "reusable",
+  "evidence": "Q2.5",
+  "rationale": "Interprets Arabic dialect queries with 92 percent accuracy in a discovery app.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P2-C2.1",
+  "label": "conflict",
+  "evidence": "Q2.3",
+  "rationale": "Relies on a third-party hosted model (Claude on Bedrock), not in-house or open-source.",
+  "optional_flag": true
+ },
+ {
+  "row_id": "B11-R1-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P2-C2.2",
+  "label": "adaptable",
+  "evidence": "Q2.6",
+  "rationale": "Spelling correction helps Arabic search once applied to hotel listings.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R1-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R1-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P2-C2.4",
+  "label": "adaptable",
+  "evidence": "Q2.5",
+  "rationale": "Arabic accuracy testing approach can be rerun on hotel listing searches.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R5-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Nothing in this component relates to the requirement.",
+  "optional_flag": false
+ }
+]

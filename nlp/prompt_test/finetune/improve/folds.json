@@ -1,0 +1,54 @@
+{
+ "F1": {
+  "held_out": [
+   "B3",
+   "B6",
+   "B8"
+  ],
+  "rows": 224,
+  "mix": {
+   "no_bearing": 117,
+   "reusable": 22,
+   "unknown": 44,
+   "conflict": 19,
+   "adaptable": 22
+  }
+ },
+ "F2": {
+  "held_out": [
+   "B1",
+   "B2",
+   "B5"
+  ],
+  "rows": 235,
+  "mix": {
+   "reusable": 10,
+   "unknown": 49,
+   "no_bearing": 139,
+   "conflict": 15,
+   "adaptable": 22
+  },
+  "train_rows": 449,
+  "val_rows": 61,
+  "train_examples": 642
+ },
+ "F3": {
+  "held_out": [
+   "B10",
+   "B11",
+   "B12",
+   "B13"
+  ],
+  "rows": 281,
+  "mix": {
+   "adaptable": 44,
+   "unknown": 39,
+   "conflict": 19,
+   "no_bearing": 172,
+   "reusable": 7
+  },
+  "train_rows": 408,
+  "val_rows": 59,
+  "train_examples": 408
+ }
+}

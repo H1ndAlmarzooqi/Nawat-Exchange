@@ -1,0 +1,490 @@
+[
+ {
+  "row_id": "B1-R6-P4-C4.1",
+  "label": "adaptable",
+  "evidence": "Q4.7",
+  "reason": "Many models trained per equipment type; the same approach can be retrained on the group's crane sensor data.",
+  "confidence": "high",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B1-R7-P5-C5.3",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Whether the planned central dashboard keeps showing or raising alerts during a site network outage is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P8-C8.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "The WhatsApp channel runs on a customer-service platform, but handover to a human agent with context is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R5-P9-C9.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Conversations continue across channels, but handover from the bot to a human agent with context is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R1-P6-C6.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "RAG question answering is shown; WhatsApp channel and booking back-end integrations are not stated.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R2-P2-C2.4",
+  "label": "adaptable",
+  "evidence": "Q2.5",
+  "reason": "Evaluation measured Arabic understanding; it could be rerun on Arabic and English patient messages, but it does not itself understand language.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B2-R3-P7-C7.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Agent memory, retrieval and scaling are described, but writing records into external core systems like Cerner is not stated.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R5-P11-C11.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Whether the completeness check relies on a third-party hosted model or a self-hosted one is not stated.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B3-R1-P12-C12.4",
+  "label": "adaptable",
+  "evidence": "Q12.9",
+  "reason": "Classification confidence threshold could be applied to test sorting into the free zone's 40 types; it only measures, not sorts.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R2-P23-C23.1",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "New accounts are scored in real time, but whether this model detects networks of linked mule accounts is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R4-P23-C23.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Network analysis targets mule rings; whether it detects SIM-swap or account-takeover attempts is not stated.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R4-P23-C23.3",
+  "label": "adaptable",
+  "evidence": "Q23.1",
+  "reason": "Pipeline already combines third-party data, so telco SIM-change signals could be added as a data source.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B4-R1-P25-C25.3",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Streaming drives real-time alerts, but whether scoring happens inline before a payment completes is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R2-P17-C17.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Sensor data is stated only for Airbus and Boeing aircraft; whether ATR turboprop data can be ingested is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P18-C18.1",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Model predicts machine issues, but whether its predictions feed spare-parts demand forecasting is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B5-R5-P18-C18.3",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Maintenance recommendations are delivered to staff; whether they include spare-parts demand is not stated.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B6-R2-P14-C14.3",
+  "label": "adaptable",
+  "evidence": "Q14.6",
+  "reason": "Cloud and fog detection from sky cameras and satellites is an input to solar forecasting; needs the utility's own feeds.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B6-R1-P15-C15.1",
+  "label": "adaptable",
+  "evidence": "Q15.4",
+  "reason": "AutoML-selected CNN-QR forecaster could be retrained on smart-meter load with a day-ahead horizon.",
+  "confidence": "high",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B6-R3-P15-C15.2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "reason": "Profile maturity is live, so this forecasting pipeline already runs in production.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B6-R1-P13-C13.1",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Model type and horizon of the spare-parts forecaster are not stated, so fitness for day-ahead load cannot be judged.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B7-R2-P21-C21.1",
+  "label": "reusable",
+  "evidence": "Q21.5",
+  "reason": "The flare monitoring model runs embedded locally at or near the video source, not in the cloud.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B7-R2-P21-C21.2",
+  "label": "reusable",
+  "evidence": "Q21.5",
+  "reason": "Intelligence is embedded locally at or near the source, giving on-site processing independent of the cloud.",
+  "confidence": "high",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B7-R2-P21-C21.3",
+  "label": "reusable",
+  "evidence": "Q21.5",
+  "reason": "Camera video is processed locally at or near the source rather than sent to the cloud.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B7-R5-P21-C21.3",
+  "label": "reusable",
+  "evidence": "Q21.9",
+  "reason": "Camera-based solutions are in use at the company's facilities, and maturity is live.",
+  "confidence": "high",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B7-R1-P5-C5.2",
+  "label": "adaptable",
+  "evidence": "Q5.1",
+  "reason": "Edge computer hosting vision models could run a flare and smoke detector on CCTV feeds without architecture change.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B7-R1-P20-C20.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "reason": "Model recognises container numbers and plates; flare and smoke detection is a different model task entirely.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B7-R3-P20-C20.2",
+  "label": "adaptable",
+  "evidence": "Q20.4",
+  "reason": "Hardware-agnostic deep-learning software could run a PPE detection model on existing cameras.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B7-R2-P20-C20.3",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Whether the real-time terminal operating system link needs a cloud connection is not stated.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B7-R5-P20-C20.4",
+  "label": "reusable",
+  "evidence": "Q20.7",
+  "reason": "All three gate lanes are now supervised remotely in live operation.",
+  "confidence": "high",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P26-C26.1",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Models are built on the SAS platform, but whether it is hosted by a third-party managed service is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P28-C28.1",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Recommendation response latency is not stated; Q28.6 covers how fast new events shift recommendations.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P27-C27.1",
+  "label": "reusable",
+  "evidence": "Q27.6",
+  "reason": "Recommendations and search support multiple languages including Arabic.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R5-P27-C27.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Pipeline holds content metadata inside a vendor-managed service; whether customer data passes through it is not stated.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R3-P27-C27.4",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Language support of the UX engine and editorial tools is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R2-P3-C3.1",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "A single-digit response time is reported but its unit is not stated, so the half-second limit cannot be confirmed.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B8-R1-P3-C3.3",
+  "label": "adaptable",
+  "evidence": "Q3.5",
+  "reason": "Low-latency online prediction service could serve per-customer offer rankings instead of destinations.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P30-C30.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "reason": "A phased rollout approach has nothing to do with sending data into Navis N4.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R1-P29-C29.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "reason": "Aircraft gate assignment by taxi time is a different optimisation task from demand-based yard crane dispatch.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R3-P29-C29.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "reason": "Flight, aircraft and runway data feeds have nothing to do with a terminal operating system.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B9-R5-P29-C29.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "reason": "Azure hosting of the tool has nothing to do with phasing a rollout by yard block.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P2-C2.1",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "The model handles text search queries; support for voice input or calls is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R4-P6-C6.2",
+  "label": "conflict",
+  "evidence": "Q6.3",
+  "reason": "Everything is deployed on Azure App Service, contradicting the mandatory operator AWS account.",
+  "confidence": "high",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B10-R5-P7-C7.1",
+  "label": "adaptable",
+  "evidence": "Q7.5",
+  "reason": "The same assistant already serves voice interactions via text-to-speech; phone calls need channel integration only.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R3-P16-C16.1",
+  "label": "adaptable",
+  "evidence": "Q16.5",
+  "reason": "Intervention term learns ramps over time windows; Ramadan and Eid windows could be added as configured interventions.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R2-P3-C3.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Features need per-user location history; whether hotel app users have such data is not stated.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B11-R4-P2-C2.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Spelling correction accuracy is given, but whether it works on Arabic text is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B12-R2-P18-C18.1",
+  "label": "adaptable",
+  "evidence": "Q18.2",
+  "reason": "AI predicts machine issues from vibration monitoring; it needs setting up on the smelter's pumps and fans.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B12-R3-P4-C4.1",
+  "label": "conflict",
+  "evidence": "Q4.S1",
+  "reason": "All prediction workloads are hosted in AWS Ireland, a public cloud, contradicting on-premises only.",
+  "confidence": "high",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B13-R1-P11-C11.1",
+  "label": "adaptable",
+  "evidence": "Q11.2",
+  "reason": "LLM classification and structured extraction can be configured for claim forms and attachments.",
+  "confidence": "high",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B13-R3-P11-C11.3",
+  "label": "adaptable",
+  "evidence": "Q11.7",
+  "reason": "Integration into core workflows could be pointed at the claims workflow to hold flagged claims before payment.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B13-R5-P24-C24.1",
+  "label": "reusable",
+  "evidence": "Q24.7",
+  "reason": "The model only produces leads; users decide which cases to pursue.",
+  "confidence": "high",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B13-R4-P24-C24.3",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Language support of the human-reviewed lead queue is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B13-R2-P23-C23.1",
+  "label": "adaptable",
+  "evidence": "Q23.6",
+  "reason": "Real-time ML fraud models on transactions could be retrained on provider billing data.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B13-R2-P23-C23.2",
+  "label": "adaptable",
+  "evidence": "Q23.4",
+  "reason": "Ad-hoc network analysis could be applied to provider billing relationships instead of mule accounts.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "B13-R5-P23-C23.2",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Network analysis is ad hoc, but who makes the final decision on cases is not stated.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R2-P31-C31.1",
+  "label": "adaptable",
+  "evidence": "Q31.4",
+  "reason": "Models are calibrated with actual plant data, so they would be recalibrated on the group's own plants.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G1-R3-P14-C14.1",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Detects faulty devices on LV networks, but real-time anomaly detection on plant network telemetry is not stated.",
+  "confidence": "low",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R1-P21-C21.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "reason": "Flare-stack video monitoring has nothing to do with chest X-ray triage.",
+  "confidence": "high",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P21-C21.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "reason": "A flare-stack video model's accuracy has nothing to do with X-ray triage sensitivity.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P21-C21.3",
+  "label": "reusable",
+  "evidence": "Q21.9",
+  "reason": "The camera pipeline is in live use at the company's facilities, so it is in production.",
+  "confidence": "medium",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P21-C21.4",
+  "label": "unknown",
+  "evidence": null,
+  "reason": "Where the flare gas recovery integration runs is not stated.",
+  "confidence": "low",
+  "optional_flag": false
+ }
+]

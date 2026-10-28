@@ -1,0 +1,34 @@
+flowchart LR
+  subgraph RAW["Raw (Git)"]
+    PUB["Public sources:<br/>case studies, model cards, notes"]
+  end
+  subgraph PROC["Processed (Git, checksummed)"]
+    SNAP["Capability snapshot JSON<br/>31 profiles, components, quotes"]
+  end
+  subgraph SERV["Serving stores (app server)"]
+    PG[("PostgreSQL<br/>snapshot tables, jobs, rows,<br/>drafts, reviews, audit")]
+    FTS[("SQLite FTS5<br/>BM25 index")]
+  end
+  subgraph MODEL["Model artifacts"]
+    W["Weights (HF, pinned revision)<br/>step-1 adapter (object storage)"]
+    PR["Prompts, examples, threshold<br/>(Git, in release manifest)"]
+  end
+  subgraph EVAL["Training / evaluation (Git, read-only)"]
+    LS["Labelled sets:<br/>G1/G2, locked test set"]
+  end
+  subgraph TRACK["Lifecycle records"]
+    ML["MLflow runs + gate results"]
+    REL["release table"]
+  end
+  BK[("Object storage<br/>nightly dumps, 30 days")]
+  PUB -- "manual curation" --> SNAP
+  SNAP -- "load: schema + SHA-256 check" --> PG
+  SNAP -- "index build" --> FTS
+  PG -- "rows" --> INF["Model inference<br/>(vLLM / MLX)"]
+  FTS -- "candidates, quotes" --> INF
+  W --> INF
+  PR --> INF
+  INF -- "checked answers" --> PG
+  PG -- "reviewer corrections" --> LS
+  LS -- "gate runs" --> ML --> REL --> PG
+  PG -- "pg_dump" --> BK

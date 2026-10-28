@@ -1,0 +1,19 @@
+flowchart LR
+  DEV["Develop on branch<br/>(Mac, mock model, MLX)"] --> PRQ["Pull request"]
+  PRQ --> CI["GitHub Actions CI<br/>lint, types, unit, contract,<br/>integration, fault suite,<br/>security scan, image build"]
+  CI -- "fail" --> DEV
+  CI -- "pass, merge, tag" --> IMG["Images to GHCR<br/>by digest"]
+  IMG --> CD["Deploy job (manual approval)<br/>compose pull + up, Alembic"]
+  NEWREL["New candidate release (run on serving hardware, serving batch mode)<br/>model / adapter / prompt / threshold /<br/>retrieval / serving setting"] --> GATE
+  subgraph GATE["Release gate"]
+    direction TB
+    G1["1 contract tests"] --> G2["2 quality: LOCKED.md rule"] --> G3["3 hardware equivalence"] --> G4["4 fault suite"] --> G5["5 performance"] --> G6["6 admin sign-off"]
+  end
+  GATE -- "logged" --> MLF["MLflow: params, metrics,<br/>manifest, confusion tables"]
+  GATE -- "fail" --> NEWREL
+  GATE -- "pass" --> PROMO["Promote: move release pointer"]
+  PROMO --> WATCH["2-hour watch window"]
+  WATCH -- "failed rows > 5%, errors > 1%,<br/>or P95 over target" --> RB["Roll back pointer<br/>(under 5 min)"]
+  WATCH -- "healthy" --> MON["Monitoring: Prometheus + Grafana<br/>latency, cache, failed rows,<br/>label mix, reviewer changes"]
+  MON -- "drift or quality alert;<br/>about 100 reviewer corrections" --> NEWREL
+  CD --> MON

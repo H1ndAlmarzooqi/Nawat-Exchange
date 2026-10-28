@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph APP["App server"]
+    W["Workers + router<br/>(CPU, 2 vCPU, 8 GB)<br/>caps rows in flight"]
+  end
+  subgraph GPU["University GPU node gpu-01"]
+    direction TB
+    GI["8x A100-SXM4 40 GB, NVLink between all pairs<br/>v1 uses 1 GPU, v2 uses 2; the rest are spare copies"]
+    subgraph G0["A100 #0: vLLM :8001"]
+      M1["Qwen3-4B BF16, about 8 GB<br/>+ step-1 LoRA adapter<br/>KV cache about 26 GB<br/>v1: both steps, about 90 step-2 rows<br/>v2: step 1 only"]
+    end
+    subgraph G1["A100 #1: vLLM :8002 (v2 only)"]
+      M2["Qwen3-30B-A3B GPTQ 4-bit, about 17 GB<br/>KV cache about 17 GB, about 85 rows<br/>all 128 experts on this one GPU<br/>8 experts per token, routed inside the device"]
+    end
+  end
+  subgraph MAC["Mac backup"]
+    M3["M4 Max, 36 GB unified,<br/>about 29 GB usable by the GPU<br/>MLX 4-bit copy of the active release<br/>one row at a time"]
+  end
+  W -- "data-parallel copy 1: HTTPS over SSH tunnel<br/>via login node, about 2 MB of text per assessment" --> GPU
+  W -- "data-parallel copy 2 (failover):<br/>HTTPS over Tailscale" --> MAC
+  NOTE["Tensor parallelism: optional test only (NVLink makes it cheap).<br/>Pipeline, expert, context, multi-node: not used.<br/>No all-to-all; step 1 and step 2 exchange nothing directly,<br/>the worker passes text between them."]
+  GPU ~~~ NOTE

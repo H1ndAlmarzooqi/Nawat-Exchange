@@ -1,0 +1,422 @@
+[
+ {
+  "row_id": "G2-R1-P22-C22.1",
+  "label": "reusable",
+  "evidence": "Q22.5",
+  "rationale": "Distinguishes normal from abnormal chest X-rays and flags abnormalities for radiologists.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R2-P22-C22.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Only TB screening is described; nodule detection is not mentioned.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P22-C22.1",
+  "label": "conflict",
+  "evidence": "Q22.9",
+  "rationale": "Still in testing and not yet rolled out fully.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P22-C22.1",
+  "label": "reusable",
+  "evidence": "Q22.6",
+  "rationale": "Reports 99.73% sensitivity and a 0.26% false-negative rate.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R5-P22-C22.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P22-C22.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the model runs is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R1-P22-C22.2",
+  "label": "reusable",
+  "evidence": "Q22.5",
+  "rationale": "Abnormal scans are flagged for radiologist evaluation, human in the loop.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R2-P22-C22.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P22-C22.2",
+  "label": "conflict",
+  "evidence": "Q22.9",
+  "rationale": "Still in testing and not yet rolled out fully.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P22-C22.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R5-P22-C22.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "PACS or worklist integration is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P22-C22.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Deployment architecture is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R1-P22-C22.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R2-P22-C22.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P22-C22.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P22-C22.3",
+  "label": "reusable",
+  "evidence": "Q22.6",
+  "rationale": "Sensitivity 99.73% with reported false-negative rate 0.26%.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R5-P22-C22.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P22-C22.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R1-P5-C5.1",
+  "label": "adaptable",
+  "evidence": "Q5.2",
+  "rationale": "Trainable detector; retrain on chest X-rays, though built for factory defects.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R2-P5-C5.1",
+  "label": "adaptable",
+  "evidence": "Q5.2",
+  "rationale": "Object detector could be retrained to localise nodules and TB signs on X-rays.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P5-C5.1",
+  "label": "conflict",
+  "evidence": "MATURITY",
+  "rationale": "Reference design at prototype stage, not production.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P5-C5.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "No sensitivity or false-negative figures are given.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R5-P5-C5.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P5-C5.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R1-P5-C5.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R2-P5-C5.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P5-C5.2",
+  "label": "conflict",
+  "evidence": "MATURITY",
+  "rationale": "Reference design at prototype stage, not production.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P5-C5.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R5-P5-C5.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P5-C5.2",
+  "label": "reusable",
+  "evidence": "Q5.1",
+  "rationale": "Inference runs on an on-site edge computer.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R1-P5-C5.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R2-P5-C5.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P5-C5.3",
+  "label": "conflict",
+  "evidence": "MATURITY",
+  "rationale": "Reference design at prototype stage, not production.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P5-C5.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R5-P5-C5.3",
+  "label": "adaptable",
+  "evidence": "Q5.6",
+  "rationale": "Dashboard integration could be replaced by a PACS worklist feed.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P5-C5.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Where the central dashboard runs is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R1-P21-C21.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Model type and whether it suits medical images are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R2-P21-C21.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Not stated whether the model could be retrained for nodules or TB.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P21-C21.1",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "rationale": "Marked live, so it meets the production requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P21-C21.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "No sensitivity or false-negative figures are given.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R5-P21-C21.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P21-C21.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R1-P21-C21.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R2-P21-C21.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P21-C21.2",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "rationale": "Marked live, so it meets the production requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P21-C21.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R5-P21-C21.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P21-C21.2",
+  "label": "reusable",
+  "evidence": "Q21.5",
+  "rationale": "Inference runs locally at or near the source.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R1-P21-C21.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R2-P21-C21.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P21-C21.3",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "rationale": "Marked live, so it meets the production requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P21-C21.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R5-P21-C21.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P21-C21.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R1-P21-C21.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R2-P21-C21.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R3-P21-C21.4",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "rationale": "Marked live, so it meets the production requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R4-P21-C21.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R5-P21-C21.4",
+  "label": "adaptable",
+  "evidence": "Q21.3",
+  "rationale": "Insights feed another system; could be connected to a PACS worklist.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "G2-R6-P21-C21.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "This component has nothing to do with this requirement.",
+  "optional_flag": false
+ }
+]

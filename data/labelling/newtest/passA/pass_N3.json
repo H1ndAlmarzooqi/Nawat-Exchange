@@ -1,0 +1,422 @@
+[
+ {
+  "row_id": "N3-R1-P28-C28.1",
+  "label": "adaptable",
+  "evidence": "Q28.2",
+  "rationale": "Session-based HRNN recommender can be retrained on grocery data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.2",
+  "label": "adaptable",
+  "evidence": "Q28.6",
+  "rationale": "Real-time click events shift recommendations in seconds; needs grocery clickstream connected.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.3",
+  "label": "adaptable",
+  "evidence": "Q28.5",
+  "rationale": "Serverless serving wrapper can serve the grocery home screen with reconfiguration.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Cloud region is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P28-C28.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P28-C28.4",
+  "label": "reusable",
+  "evidence": "Q28.7",
+  "rationale": "A/B test against the old homepage experience is already designed and run.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Handles Arabic dialects, but whether Gulf and Egyptian dialects specifically are covered is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Region of the managed cloud and private network is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.2",
+  "label": "reusable",
+  "evidence": "Q2.6",
+  "rationale": "Corrects misspelled queries with 95 percent accuracy.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Region of the managed cloud and private network is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Region of the managed cloud and private network is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P2-C2.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.1",
+  "label": "adaptable",
+  "evidence": "Q23.6",
+  "rationale": "Real-time ML transaction scoring before approval; needs retraining on grocery card payments.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.1",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Bank is Saudi, but cloud and processing region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.1",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Network analysis targets mule accounts; whether it scores card payments before approval is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.2",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Bank is Saudi, but cloud and processing region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.2",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.3",
+  "label": "adaptable",
+  "evidence": "Q23.1",
+  "rationale": "Data pipeline combining internal and third-party data can be connected to payment data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.3",
+  "label": "unknown",
+  "evidence": null,
+  "rationale": "Bank is Saudi, but cloud and processing region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.3",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R1-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R2-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R3-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R4-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N3-R5-P23-C23.4",
+  "label": "no_bearing",
+  "evidence": null,
+  "rationale": "Component is unrelated to this requirement.",
+  "optional_flag": false
+ }
+]

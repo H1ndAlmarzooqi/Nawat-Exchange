@@ -1,0 +1,455 @@
+{
+ "chosen": {
+  "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+  "lr": 6e-05,
+  "epochs": 9,
+  "pooled_macro_f1": 0.293,
+  "per_fold": {
+   "F1": 0.276,
+   "F2": 0.25,
+   "F3": 0.245
+  }
+ },
+ "all": [
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 6e-05,
+   "epochs": 9,
+   "pooled_macro_f1": 0.293,
+   "per_fold": {
+    "F1": 0.276,
+    "F2": 0.25,
+    "F3": 0.245
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 6e-05,
+   "epochs": 10,
+   "pooled_macro_f1": 0.288,
+   "per_fold": {
+    "F1": 0.271,
+    "F2": 0.272,
+    "F3": 0.224
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 4e-05,
+   "epochs": 10,
+   "pooled_macro_f1": 0.283,
+   "per_fold": {
+    "F1": 0.265,
+    "F2": 0.254,
+    "F3": 0.328
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 4e-05,
+   "epochs": 9,
+   "pooled_macro_f1": 0.281,
+   "per_fold": {
+    "F1": 0.26,
+    "F2": 0.249,
+    "F3": 0.326
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 4e-05,
+   "epochs": 8,
+   "pooled_macro_f1": 0.277,
+   "per_fold": {
+    "F1": 0.263,
+    "F2": 0.294,
+    "F3": 0.276
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 2e-05,
+   "epochs": 4,
+   "pooled_macro_f1": 0.275,
+   "per_fold": {
+    "F1": 0.216,
+    "F2": 0.282,
+    "F3": 0.287
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 4e-05,
+   "epochs": 7,
+   "pooled_macro_f1": 0.275,
+   "per_fold": {
+    "F1": 0.233,
+    "F2": 0.314,
+    "F3": 0.241
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 2e-05,
+   "epochs": 5,
+   "pooled_macro_f1": 0.272,
+   "per_fold": {
+    "F1": 0.253,
+    "F2": 0.296,
+    "F3": 0.256
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 6e-05,
+   "epochs": 8,
+   "pooled_macro_f1": 0.27,
+   "per_fold": {
+    "F1": 0.273,
+    "F2": 0.213,
+    "F3": 0.249
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 3e-05,
+   "epochs": 8,
+   "pooled_macro_f1": 0.264,
+   "per_fold": {
+    "F1": 0.285,
+    "F2": 0.271,
+    "F3": 0.243
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 2e-05,
+   "epochs": 10,
+   "pooled_macro_f1": 0.261,
+   "per_fold": {
+    "F1": 0.24,
+    "F2": 0.22,
+    "F3": 0.284
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 2e-05,
+   "epochs": 7,
+   "pooled_macro_f1": 0.26,
+   "per_fold": {
+    "F1": 0.256,
+    "F2": 0.231,
+    "F3": 0.241
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 4e-05,
+   "epochs": 4,
+   "pooled_macro_f1": 0.257,
+   "per_fold": {
+    "F1": 0.228,
+    "F2": 0.327,
+    "F3": 0.176
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 2e-05,
+   "epochs": 9,
+   "pooled_macro_f1": 0.257,
+   "per_fold": {
+    "F1": 0.23,
+    "F2": 0.222,
+    "F3": 0.283
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 4e-05,
+   "epochs": 6,
+   "pooled_macro_f1": 0.256,
+   "per_fold": {
+    "F1": 0.266,
+    "F2": 0.279,
+    "F3": 0.196
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 2e-05,
+   "epochs": 2,
+   "pooled_macro_f1": 0.253,
+   "per_fold": {
+    "F1": 0.181,
+    "F2": 0.288,
+    "F3": 0.23
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 2e-05,
+   "epochs": 3,
+   "pooled_macro_f1": 0.251,
+   "per_fold": {
+    "F1": 0.178,
+    "F2": 0.329,
+    "F3": 0.219
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 4e-05,
+   "epochs": 5,
+   "pooled_macro_f1": 0.251,
+   "per_fold": {
+    "F1": 0.225,
+    "F2": 0.288,
+    "F3": 0.186
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 2e-05,
+   "epochs": 6,
+   "pooled_macro_f1": 0.251,
+   "per_fold": {
+    "F1": 0.253,
+    "F2": 0.188,
+    "F3": 0.278
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 3e-05,
+   "epochs": 9,
+   "pooled_macro_f1": 0.245,
+   "per_fold": {
+    "F1": 0.206,
+    "F2": 0.25,
+    "F3": 0.257
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 2e-05,
+   "epochs": 8,
+   "pooled_macro_f1": 0.244,
+   "per_fold": {
+    "F1": 0.198,
+    "F2": 0.235,
+    "F3": 0.3
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 3e-05,
+   "epochs": 10,
+   "pooled_macro_f1": 0.244,
+   "per_fold": {
+    "F1": 0.208,
+    "F2": 0.245,
+    "F3": 0.256
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 3e-05,
+   "epochs": 7,
+   "pooled_macro_f1": 0.242,
+   "per_fold": {
+    "F1": 0.209,
+    "F2": 0.23,
+    "F3": 0.291
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 4e-05,
+   "epochs": 3,
+   "pooled_macro_f1": 0.237,
+   "per_fold": {
+    "F1": 0.226,
+    "F2": 0.213,
+    "F3": 0.217
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 6e-05,
+   "epochs": 7,
+   "pooled_macro_f1": 0.233,
+   "per_fold": {
+    "F1": 0.2,
+    "F2": 0.178,
+    "F3": 0.239
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 6e-05,
+   "epochs": 5,
+   "pooled_macro_f1": 0.23,
+   "per_fold": {
+    "F1": 0.215,
+    "F2": 0.195,
+    "F3": 0.277
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 3e-05,
+   "epochs": 6,
+   "pooled_macro_f1": 0.23,
+   "per_fold": {
+    "F1": 0.268,
+    "F2": 0.221,
+    "F3": 0.172
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 4e-05,
+   "epochs": 2,
+   "pooled_macro_f1": 0.225,
+   "per_fold": {
+    "F1": 0.136,
+    "F2": 0.306,
+    "F3": 0.21
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 4e-05,
+   "epochs": 1,
+   "pooled_macro_f1": 0.216,
+   "per_fold": {
+    "F1": 0.203,
+    "F2": 0.264,
+    "F3": 0.152
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 6e-05,
+   "epochs": 4,
+   "pooled_macro_f1": 0.203,
+   "per_fold": {
+    "F1": 0.217,
+    "F2": 0.149,
+    "F3": 0.197
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 6e-05,
+   "epochs": 6,
+   "pooled_macro_f1": 0.202,
+   "per_fold": {
+    "F1": 0.236,
+    "F2": 0.149,
+    "F3": 0.171
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 3e-05,
+   "epochs": 5,
+   "pooled_macro_f1": 0.174,
+   "per_fold": {
+    "F1": 0.159,
+    "F2": 0.155,
+    "F3": 0.152
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 3e-05,
+   "epochs": 1,
+   "pooled_macro_f1": 0.167,
+   "per_fold": {
+    "F1": 0.166,
+    "F2": 0.149,
+    "F3": 0.152
+   }
+  },
+  {
+   "base": "BAAI/bge-reranker-base",
+   "lr": 2e-05,
+   "epochs": 1,
+   "pooled_macro_f1": 0.154,
+   "per_fold": {
+    "F1": 0.137,
+    "F2": 0.153,
+    "F3": 0.164
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 6e-05,
+   "epochs": 1,
+   "pooled_macro_f1": 0.147,
+   "per_fold": {
+    "F1": 0.137,
+    "F2": 0.149,
+    "F3": 0.152
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 3e-05,
+   "epochs": 2,
+   "pooled_macro_f1": 0.147,
+   "per_fold": {
+    "F1": 0.137,
+    "F2": 0.149,
+    "F3": 0.152
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 6e-05,
+   "epochs": 2,
+   "pooled_macro_f1": 0.147,
+   "per_fold": {
+    "F1": 0.137,
+    "F2": 0.149,
+    "F3": 0.152
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 3e-05,
+   "epochs": 3,
+   "pooled_macro_f1": 0.147,
+   "per_fold": {
+    "F1": 0.137,
+    "F2": 0.149,
+    "F3": 0.152
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 6e-05,
+   "epochs": 3,
+   "pooled_macro_f1": 0.147,
+   "per_fold": {
+    "F1": 0.137,
+    "F2": 0.149,
+    "F3": 0.152
+   }
+  },
+  {
+   "base": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+   "lr": 3e-05,
+   "epochs": 4,
+   "pooled_macro_f1": 0.147,
+   "per_fold": {
+    "F1": 0.137,
+    "F2": 0.149,
+    "F3": 0.152
+   }
+  }
+ ]
+}
