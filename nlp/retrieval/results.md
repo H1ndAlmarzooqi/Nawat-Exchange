@@ -34,6 +34,19 @@ The two retrievers mostly miss the same profiles. Dense finds 3 relevant profile
 
 The deeper reason is the data. The briefs were written with the profiles in view, so they use the same words. That is exactly where BM25 is strong. The case the proposal gives for embeddings, capabilities "expressed differently", hardly occurs in these 18 briefs. So this test cannot show the benefit hybrid is meant to bring. It does not show that hybrid is useless. I did not change the fusion weights, because choosing a weight on these same 18 briefs would be tuning on the test.
 
+## Sensitivity check: a stronger embedding model (29 Oct)
+
+A fair question is whether dense retrieval lost only because MiniLM is the smallest standard model. To test this I re-ran the comparison once with BAAI/bge-base-en-v1.5, using its own retrieval instruction as a query prefix. It is a larger model that does well on retrieval benchmarks. The model was chosen before the run, and nothing else changed: same chunks, same best-chunk scoring, same fusion. It ran on Hind's Mac, because this cloud machine cannot reach Hugging Face. Output: `sensitivity_bge_base/retrieval_results.json`.
+
+| | BM25 | Dense | Hybrid |
+|---|---|---|---|
+| Recall@5, MiniLM (main run) | 0.86 (53/62) | 0.81 (50/62) | 0.85 (52/62) |
+| Recall@5, bge-base | 0.86 (53/62) | **0.77 (48/62)** | 0.86 (53/62) |
+| Briefs with all relevant found, bge-base | 10 | 8 | 11 |
+| Near-misses in top 5, bge-base | 7 | 15 | 13 |
+
+**Plain reading:** the conclusion does not depend on the embedding model. With the stronger model, dense alone is still below BM25, and in fact slightly worse than MiniLM. Hybrid again ties BM25. It now gains B13 (finds P23) and loses G2 (drops P5). Report MiniLM as the main result, as fixed in advance, and this run as the robustness check.
+
 ## Where retrieval fails (short error note)
 
 BM25 misses 9 relevant profiles, hybrid 10 and dense 12. Most misses share one pattern. The missed profile is relevant because of **one requirement**, not because of the brief's overall topic:
@@ -66,4 +79,5 @@ From the repo root: `pip install -r nlp/retrieval/requirements.txt`, `./nlp/retr
 - `retrieval.py`: the experiment (one script).
 - `retrieval_results.json`: the top 5 for every brief and method, the missed profiles and their ranks, the row counts, and a summary block (totals, hybrid vs BM25, profiles found by only one retriever).
 - `requirements.txt`, `get_model.sh`: pinned packages and the model download.
+- `sensitivity_bge_base/retrieval_results.json`: the bge-base run (`--st-model BAAI/bge-base-en-v1.5 --query-prefix "Represent this sentence for searching relevant passages: "`; needs sentence-transformers and Hugging Face access).
 - Embedding model: all-MiniLM-L6-v2 ONNX export (Chroma's mirror, sha256 of the tar 913d7300…ec3), run with onnxruntime. Packages: faiss-cpu, onnxruntime, tokenizers, numpy.
