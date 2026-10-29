@@ -82,15 +82,19 @@ class BM25:
 class Dense:
     def __init__(self, model_dir, profiles):
         self.tok = Tokenizer.from_file(str(Path(model_dir) / "tokenizer.json"))
-        self.tok.enable_truncation(256)
+        self.max_len = 256
+        self.tok.enable_truncation(self.max_len)
         self.tok.enable_padding()
         self.sess = ort.InferenceSession(str(Path(model_dir) / "model.onnx"), providers=["CPUExecutionProvider"])
+        self.build(profiles)
+
+    def build(self, profiles):
         self.owner, texts = [], []
         for pid, p in profiles.items():
             for ch in profile_chunks(p):
                 self.owner.append(pid)
                 texts.append(ch)
-        self.truncated = sum(len(self.tok.encode(t).ids) >= 256 for t in texts)
+        self.truncated = sum(self.n_tokens(t) >= self.max_len for t in texts)
         vecs = self.embed(texts)
         self.index = faiss.IndexFlatIP(vecs.shape[1])
         self.index.add(vecs)
@@ -105,12 +109,38 @@ class Dense:
         v = (hidden * m).sum(1) / m.sum(1)
         return (v / np.linalg.norm(v, axis=1, keepdims=True)).astype(np.float32)
 
+    def n_tokens(self, text):
+        return len(self.tok.encode(text).ids)
+
+    def embed_query(self, query):
+        return self.embed([query])
+
     def rank(self, query):
-        scores, idx = self.index.search(self.embed([query]), self.index.ntotal)
+        scores, idx = self.index.search(self.embed_query(query), self.index.ntotal)
         best = {}
         for s, i in zip(scores[0], idx[0]):
             best.setdefault(self.owner[i], float(s))
         return sorted(best, key=best.get, reverse=True)
+
+
+class DenseST(Dense):
+    """Sensitivity check only: any sentence-transformers model (needs Hugging Face access).
+    Same chunks, same best-chunk scoring and fusion as the main run; only the encoder changes."""
+
+    def __init__(self, name, profiles, query_prefix=""):
+        from sentence_transformers import SentenceTransformer
+        self.st, self.query_prefix = SentenceTransformer(name), query_prefix
+        self.max_len = self.st.max_seq_length
+        self.build(profiles)
+
+    def n_tokens(self, text):
+        return len(self.st.tokenizer(text)["input_ids"])
+
+    def embed(self, texts):
+        return np.asarray(self.st.encode(texts, normalize_embeddings=True), dtype=np.float32)
+
+    def embed_query(self, query):
+        return self.embed([self.query_prefix + query])
 
 
 def rrf(*rankings):
@@ -131,6 +161,8 @@ def main():
     ap.add_argument("--labels", nargs="+", default=existing("final_labels.json", "final_labels_new.json"))
     ap.add_argument("--model", default=str(here / "model"))
     ap.add_argument("--out", default=str(here))
+    ap.add_argument("--st-model", help="sentence-transformers model name, replaces MiniLM ONNX (sensitivity check)")
+    ap.add_argument("--query-prefix", default="", help="text put before each query, e.g. a bge instruction")
     a = ap.parse_args()
 
     profiles = json.load(open(a.profiles))
@@ -141,11 +173,13 @@ def main():
         labelled_rows[r["brief"]] = labelled_rows.get(r["brief"], 0) + 1
 
     t0 = time.time()
-    bm25, dense = BM25(profiles), Dense(a.model, profiles)
+    bm25 = BM25(profiles)
+    dense = DenseST(a.st_model, profiles, a.query_prefix) if a.st_model else Dense(a.model, profiles)
     build_s = time.time() - t0
 
-    out = {"settings": {"k": K, "rrf_k": RRF_K, "embedding_model": "all-MiniLM-L6-v2 (ONNX)",
-                        "dense_chunks": len(dense.owner), "chunks_truncated_at_256_tokens": dense.truncated,
+    out = {"settings": {"k": K, "rrf_k": RRF_K, "embedding_model": a.st_model or "all-MiniLM-L6-v2 (ONNX)",
+                        "query_prefix": a.query_prefix,
+                        "dense_chunks": len(dense.owner), "chunks_truncated": dense.truncated, "max_tokens": dense.max_len,
                         "index_build_seconds": round(build_s, 2)},
            "briefs": []}
     for b in briefs:
