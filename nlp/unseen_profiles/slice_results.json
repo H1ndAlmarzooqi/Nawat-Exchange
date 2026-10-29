@@ -1,0 +1,586 @@
+{
+ "train_profiles": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7",
+  "P8",
+  "P9",
+  "P10",
+  "P11",
+  "P12",
+  "P13",
+  "P14",
+  "P15",
+  "P16",
+  "P17",
+  "P18",
+  "P23",
+  "P24",
+  "P26",
+  "P27",
+  "P28"
+ ],
+ "slices": {
+  "MoE (Qwen3-30B-A3B)": {
+   "all": {
+    "rows": 163,
+    "accuracy_count": "87/163",
+    "macro_f1": 0.571,
+    "balanced_accuracy": 0.616,
+    "f1_per_label": {
+     "no_bearing": 0.605,
+     "reusable": 0.588,
+     "adaptable": 0.345,
+     "conflict": 0.833,
+     "unknown": 0.485
+    },
+    "recall_per_label": {
+     "no_bearing": "36/78",
+     "reusable": "20/29",
+     "adaptable": "10/16",
+     "conflict": "5/6",
+     "unknown": "16/34"
+    },
+    "evidence_right_with_right_label": "26/51",
+    "confusion": {
+     "no_bearing": {
+      "adaptable": 18,
+      "reusable": 10,
+      "no_bearing": 36,
+      "unknown": 13,
+      "UNPARSEABLE": 1
+     },
+     "reusable": {
+      "reusable": 20,
+      "UNPARSEABLE": 1,
+      "no_bearing": 2,
+      "unknown": 1,
+      "adaptable": 4,
+      "conflict": 1
+     },
+     "adaptable": {
+      "reusable": 3,
+      "adaptable": 10,
+      "UNPARSEABLE": 1,
+      "no_bearing": 1,
+      "unknown": 1
+     },
+     "conflict": {
+      "conflict": 5,
+      "unknown": 1
+     },
+     "unknown": {
+      "reusable": 6,
+      "unknown": 16,
+      "adaptable": 10,
+      "no_bearing": 2
+     }
+    }
+   },
+   "unseen": {
+    "rows": 124,
+    "accuracy_count": "64/124",
+    "macro_f1": 0.551,
+    "balanced_accuracy": 0.579,
+    "f1_per_label": {
+     "no_bearing": 0.608,
+     "reusable": 0.6,
+     "adaptable": 0.273,
+     "conflict": 0.8,
+     "unknown": 0.473
+    },
+    "recall_per_label": {
+     "no_bearing": "31/67",
+     "reusable": "12/18",
+     "adaptable": "6/10",
+     "conflict": "2/3",
+     "unknown": "13/26"
+    },
+    "evidence_right_with_right_label": "12/31",
+    "confusion": {
+     "no_bearing": {
+      "adaptable": 15,
+      "reusable": 7,
+      "unknown": 13,
+      "no_bearing": 31,
+      "UNPARSEABLE": 1
+     },
+     "reusable": {
+      "reusable": 12,
+      "unknown": 1,
+      "adaptable": 4,
+      "no_bearing": 1
+     },
+     "adaptable": {
+      "adaptable": 6,
+      "UNPARSEABLE": 1,
+      "no_bearing": 1,
+      "unknown": 1,
+      "reusable": 1
+     },
+     "conflict": {
+      "conflict": 2,
+      "unknown": 1
+     },
+     "unknown": {
+      "adaptable": 9,
+      "unknown": 13,
+      "reusable": 2,
+      "no_bearing": 2
+     }
+    }
+   },
+   "seen": {
+    "rows": 39,
+    "accuracy_count": "23/39",
+    "macro_f1": 0.627,
+    "balanced_accuracy": 0.645,
+    "f1_per_label": {
+     "no_bearing": 0.588,
+     "reusable": 0.571,
+     "adaptable": 0.571,
+     "conflict": 0.857,
+     "unknown": 0.545
+    },
+    "recall_per_label": {
+     "no_bearing": "5/11",
+     "reusable": "8/11",
+     "adaptable": "4/6",
+     "conflict": "3/3",
+     "unknown": "3/8"
+    },
+    "evidence_right_with_right_label": "14/20",
+    "confusion": {
+     "no_bearing": {
+      "adaptable": 3,
+      "reusable": 3,
+      "no_bearing": 5
+     },
+     "reusable": {
+      "reusable": 8,
+      "UNPARSEABLE": 1,
+      "no_bearing": 1,
+      "conflict": 1
+     },
+     "adaptable": {
+      "reusable": 2,
+      "adaptable": 4
+     },
+     "conflict": {
+      "conflict": 3
+     },
+     "unknown": {
+      "reusable": 4,
+      "unknown": 3,
+      "adaptable": 1
+     }
+    }
+   }
+  },
+  "Qwen3-4B (frozen setup)": {
+   "all": {
+    "rows": 163,
+    "accuracy_count": "77/163",
+    "macro_f1": 0.472,
+    "balanced_accuracy": 0.573,
+    "f1_per_label": {
+     "no_bearing": 0.583,
+     "reusable": 0.521,
+     "adaptable": 0.275,
+     "conflict": 0.8,
+     "unknown": 0.182
+    },
+    "recall_per_label": {
+     "no_bearing": "35/78",
+     "reusable": "25/29",
+     "adaptable": "7/16",
+     "conflict": "6/6",
+     "unknown": "4/34"
+    },
+    "evidence_right_with_right_label": "23/51",
+    "confusion": {
+     "no_bearing": {
+      "reusable": 18,
+      "no_bearing": 35,
+      "adaptable": 19,
+      "unknown": 6
+     },
+     "reusable": {
+      "reusable": 25,
+      "no_bearing": 1,
+      "conflict": 1,
+      "adaptable": 2
+     },
+     "adaptable": {
+      "reusable": 6,
+      "no_bearing": 2,
+      "adaptable": 7,
+      "conflict": 1
+     },
+     "conflict": {
+      "conflict": 6
+     },
+     "unknown": {
+      "reusable": 18,
+      "unknown": 4,
+      "adaptable": 7,
+      "no_bearing": 4,
+      "conflict": 1
+     }
+    }
+   },
+   "unseen": {
+    "rows": 124,
+    "accuracy_count": "55/124",
+    "macro_f1": 0.453,
+    "balanced_accuracy": 0.571,
+    "f1_per_label": {
+     "no_bearing": 0.569,
+     "reusable": 0.515,
+     "adaptable": 0.205,
+     "conflict": 0.857,
+     "unknown": 0.118
+    },
+    "recall_per_label": {
+     "no_bearing": "29/67",
+     "reusable": "17/18",
+     "adaptable": "4/10",
+     "conflict": "3/3",
+     "unknown": "2/26"
+    },
+    "evidence_right_with_right_label": "10/31",
+    "confusion": {
+     "no_bearing": {
+      "adaptable": 18,
+      "reusable": 14,
+      "no_bearing": 29,
+      "unknown": 6
+     },
+     "reusable": {
+      "reusable": 17,
+      "adaptable": 1
+     },
+     "adaptable": {
+      "reusable": 4,
+      "no_bearing": 2,
+      "adaptable": 4
+     },
+     "conflict": {
+      "conflict": 3
+     },
+     "unknown": {
+      "reusable": 13,
+      "adaptable": 6,
+      "no_bearing": 4,
+      "unknown": 2,
+      "conflict": 1
+     }
+    }
+   },
+   "seen": {
+    "rows": 39,
+    "accuracy_count": "22/39",
+    "macro_f1": 0.57,
+    "balanced_accuracy": 0.605,
+    "f1_per_label": {
+     "no_bearing": 0.667,
+     "reusable": 0.533,
+     "adaptable": 0.5,
+     "conflict": 0.75,
+     "unknown": 0.4
+    },
+    "recall_per_label": {
+     "no_bearing": "6/11",
+     "reusable": "8/11",
+     "adaptable": "3/6",
+     "conflict": "3/3",
+     "unknown": "2/8"
+    },
+    "evidence_right_with_right_label": "13/20",
+    "confusion": {
+     "no_bearing": {
+      "reusable": 4,
+      "no_bearing": 6,
+      "adaptable": 1
+     },
+     "reusable": {
+      "reusable": 8,
+      "no_bearing": 1,
+      "conflict": 1,
+      "adaptable": 1
+     },
+     "adaptable": {
+      "reusable": 2,
+      "conflict": 1,
+      "adaptable": 3
+     },
+     "conflict": {
+      "conflict": 3
+     },
+     "unknown": {
+      "reusable": 5,
+      "unknown": 2,
+      "adaptable": 1
+     }
+    }
+   }
+  },
+  "cross-encoder (MiniLM-L-12)": {
+   "all": {
+    "rows": 163,
+    "accuracy_count": "80/163",
+    "macro_f1": 0.17,
+    "balanced_accuracy": 0.239,
+    "f1_per_label": {
+     "no_bearing": 0.706,
+     "reusable": 0.0,
+     "adaptable": 0.0,
+     "conflict": 0.091,
+     "unknown": 0.053
+    },
+    "recall_per_label": {
+     "no_bearing": "78/78",
+     "reusable": "0/29",
+     "adaptable": "0/16",
+     "conflict": "1/6",
+     "unknown": "1/34"
+    },
+    "evidence_right_with_right_label": "0/51",
+    "confusion": {
+     "no_bearing": {
+      "no_bearing": 78
+     },
+     "reusable": {
+      "no_bearing": 17,
+      "conflict": 11,
+      "unknown": 1
+     },
+     "adaptable": {
+      "no_bearing": 16
+     },
+     "conflict": {
+      "no_bearing": 3,
+      "conflict": 1,
+      "unknown": 2
+     },
+     "unknown": {
+      "no_bearing": 29,
+      "unknown": 1,
+      "conflict": 4
+     }
+    }
+   },
+   "unseen": {
+    "rows": 124,
+    "accuracy_count": "69/124",
+    "macro_f1": 0.191,
+    "balanced_accuracy": 0.274,
+    "f1_per_label": {
+     "no_bearing": 0.775,
+     "reusable": 0.0,
+     "adaptable": 0.0,
+     "conflict": 0.111,
+     "unknown": 0.069
+    },
+    "recall_per_label": {
+     "no_bearing": "67/67",
+     "reusable": "0/18",
+     "adaptable": "0/10",
+     "conflict": "1/3",
+     "unknown": "1/26"
+    },
+    "evidence_right_with_right_label": "0/31",
+    "confusion": {
+     "no_bearing": {
+      "no_bearing": 67
+     },
+     "reusable": {
+      "no_bearing": 7,
+      "conflict": 10,
+      "unknown": 1
+     },
+     "adaptable": {
+      "no_bearing": 10
+     },
+     "conflict": {
+      "no_bearing": 1,
+      "conflict": 1,
+      "unknown": 1
+     },
+     "unknown": {
+      "no_bearing": 21,
+      "unknown": 1,
+      "conflict": 4
+     }
+    }
+   },
+   "seen": {
+    "rows": 39,
+    "accuracy_count": "11/39",
+    "macro_f1": 0.092,
+    "balanced_accuracy": 0.2,
+    "f1_per_label": {
+     "no_bearing": 0.458,
+     "reusable": 0.0,
+     "adaptable": 0.0,
+     "conflict": 0.0,
+     "unknown": 0.0
+    },
+    "recall_per_label": {
+     "no_bearing": "11/11",
+     "reusable": "0/11",
+     "adaptable": "0/6",
+     "conflict": "0/3",
+     "unknown": "0/8"
+    },
+    "evidence_right_with_right_label": "0/20",
+    "confusion": {
+     "no_bearing": {
+      "no_bearing": 11
+     },
+     "reusable": {
+      "no_bearing": 10,
+      "conflict": 1
+     },
+     "adaptable": {
+      "no_bearing": 6
+     },
+     "conflict": {
+      "no_bearing": 2,
+      "unknown": 1
+     },
+     "unknown": {
+      "no_bearing": 8
+     }
+    }
+   }
+  },
+  "majority label (always no_bearing)": {
+   "all": {
+    "rows": 163,
+    "accuracy_count": "78/163",
+    "macro_f1": 0.129,
+    "balanced_accuracy": 0.2,
+    "f1_per_label": {
+     "no_bearing": 0.647,
+     "reusable": 0.0,
+     "adaptable": 0.0,
+     "conflict": 0.0,
+     "unknown": 0.0
+    },
+    "recall_per_label": {
+     "no_bearing": "78/78",
+     "reusable": "0/29",
+     "adaptable": "0/16",
+     "conflict": "0/6",
+     "unknown": "0/34"
+    },
+    "evidence_right_with_right_label": "0/51",
+    "confusion": {
+     "no_bearing": {
+      "no_bearing": 78
+     },
+     "reusable": {
+      "no_bearing": 29
+     },
+     "adaptable": {
+      "no_bearing": 16
+     },
+     "conflict": {
+      "no_bearing": 6
+     },
+     "unknown": {
+      "no_bearing": 34
+     }
+    }
+   },
+   "unseen": {
+    "rows": 124,
+    "accuracy_count": "67/124",
+    "macro_f1": 0.14,
+    "balanced_accuracy": 0.2,
+    "f1_per_label": {
+     "no_bearing": 0.702,
+     "reusable": 0.0,
+     "adaptable": 0.0,
+     "conflict": 0.0,
+     "unknown": 0.0
+    },
+    "recall_per_label": {
+     "no_bearing": "67/67",
+     "reusable": "0/18",
+     "adaptable": "0/10",
+     "conflict": "0/3",
+     "unknown": "0/26"
+    },
+    "evidence_right_with_right_label": "0/31",
+    "confusion": {
+     "no_bearing": {
+      "no_bearing": 67
+     },
+     "reusable": {
+      "no_bearing": 18
+     },
+     "adaptable": {
+      "no_bearing": 10
+     },
+     "conflict": {
+      "no_bearing": 3
+     },
+     "unknown": {
+      "no_bearing": 26
+     }
+    }
+   },
+   "seen": {
+    "rows": 39,
+    "accuracy_count": "11/39",
+    "macro_f1": 0.088,
+    "balanced_accuracy": 0.2,
+    "f1_per_label": {
+     "no_bearing": 0.44,
+     "reusable": 0.0,
+     "adaptable": 0.0,
+     "conflict": 0.0,
+     "unknown": 0.0
+    },
+    "recall_per_label": {
+     "no_bearing": "11/11",
+     "reusable": "0/11",
+     "adaptable": "0/6",
+     "conflict": "0/3",
+     "unknown": "0/8"
+    },
+    "evidence_right_with_right_label": "0/20",
+    "confusion": {
+     "no_bearing": {
+      "no_bearing": 11
+     },
+     "reusable": {
+      "no_bearing": 11
+     },
+     "adaptable": {
+      "no_bearing": 6
+     },
+     "conflict": {
+      "no_bearing": 3
+     },
+     "unknown": {
+      "no_bearing": 8
+     }
+    }
+   }
+  }
+ },
+ "unseen_profiles": [
+  "P20",
+  "P21",
+  "P25",
+  "P29",
+  "P30"
+ ]
+}
