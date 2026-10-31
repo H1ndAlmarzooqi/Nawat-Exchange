@@ -15,17 +15,17 @@ flowchart TB
       GRAF["grafana :3000"]
       BK["backup (cron)"]
     end
-    TUN["autossh tunnel<br/>local :8001 :8002 :9400"]
+    TUN["reverse tunnel endpoint<br/>local :18431 :18432 :9400"]
     TS1["Tailscale"]
   end
   subgraph UNI["University cluster"]
-    LOGIN["login node program-login<br/>SSH :22 only, VPN when off campus"]
-    subgraph GPUS["GPU node gpu-01"]
-      GI["Ubuntu 20.04, 8x A100 40 GB, NVLink,<br/>driver 535 / CUDA 12.2,<br/>Slurm job, Python venv (no Docker)"]
-      VA["vLLM step 1 :8001, GPU 0"]
-      VB["vLLM step 2 :8002, GPU 1 (v2)"]
+    LOGIN["login node program-login<br/>private VPN address, SSH for admin access"]
+    subgraph GPUS["GPU node gpu-02"]
+      GI["Ubuntu 20.04, 8x A100 80 GB, NVLink,<br/>driver up to CUDA 12.6, no scheduler,<br/>Python venv, vLLM 0.13.0; autossh -R to the app server"]
+      VA["vLLM step 1 :18431, one GPU, 20%"]
+      VB["vLLM step 2 :18432, same GPU, 45%"]
       DC["GPU metrics exporter :9400"]
-      VOL[("weights in home/scratch, about 30 GB")]
+      VOL[("weights in /data/nawat, about 25 GB")]
     end
   end
   subgraph MACS["Mac"]
@@ -37,10 +37,10 @@ flowchart TB
   NET -- "HTTPS 443 only" --> CADDY
   CADDY -- "HTTP, internal" --> API
   WK --> TUN
-  TUN == "SSH :22, key auth" ==> LOGIN
-  LOGIN -- "forwarded to node ports" --> VA
-  LOGIN --> VB
-  LOGIN --> DC
+  GI == "reverse SSH tunnel, opened from the cluster, key auth" ==> TUN
+  TUN -- "forwarded to node ports" --> VA
+  TUN --> VB
+  TUN --> DC
   WK --> TS1
   TS1 == "encrypted tunnel" ==> TS2 --> MLX
   BK -- "HTTPS" --> S3

@@ -4,7 +4,7 @@ flowchart LR
   AD["Administrator (me)"]:::person
   subgraph NAWAT["Nawat system boundary"]
     APP["App server<br/>portal, API, workers, PostgreSQL,<br/>monitoring, MLflow"]
-    GPU["University GPU cluster<br/>vLLM on A100 40 GB GPUs"]
+    GPU["University GPU cluster<br/>vLLM on one A100 80 GB GPU"]
     MAC["Mac backup model server<br/>mlx_lm, M4 Max 36 GB"]
   end
   SRC["Portfolio companies'<br/>public reports"]:::ext
@@ -15,7 +15,7 @@ flowchart LR
   AN -- "HTTPS 443: create initiative, run, review draft" --> APP
   RV -- "HTTPS 443: approve or reject one draft version" --> APP
   AD -- "HTTPS 443: promote or roll back release, dashboards" --> APP
-  APP -- "I3: SSH tunnel via login node (VPN off campus), OpenAI-compatible API" --> GPU
+  APP -- "I3: reverse SSH tunnel opened from the cluster, OpenAI-compatible API" --> GPU
   APP -- "I4: HTTPS over Tailscale (failover only)" --> MAC
   SRC -. "manual curation into a frozen snapshot (Git)" .-> APP
   HF -. "HTTPS, only when a release is built" .-> GPU

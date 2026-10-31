@@ -3,7 +3,7 @@ flowchart LR
   W --> AC{"Admission control<br/>rows in flight under cap?<br/>queue under limit?"}
   AC -- "no: wait, or 503 queue full at the API" --> JOBS
   AC -- "yes" --> R{"Router<br/>GPU healthy?"}
-  R -- "yes" --> V["vLLM 0.32.0 on A100 40 GB (step 2 on its own GPU for v2)<br/>continuous batching, chunked prefill,<br/>prefix cache (shared rules + examples),<br/>LoRA step 1, json_schema output"]
+  R -- "yes" --> V["vLLM 0.13.0 on one A100 80 GB (step 1 and step 2 side by side)<br/>continuous batching, chunked prefill,<br/>prefix cache (shared rules + examples),<br/>LoRA step 1, json_schema output"]
   R -- "no (3 failed checks)" --> M["Mac mlx_lm<br/>one row at a time"]
   V -- "/metrics: TTFT, tokens/s,<br/>KV use, prefix hit rate" --> PR["Prometheus"]
   M --> PR

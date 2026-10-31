@@ -13,9 +13,9 @@ flowchart TB
     MLF["MLflow :5000"]
     BK["Backup job<br/>pg_dump + cron"]
   end
-  subgraph GPUS["University GPU node (via login node)"]
-    V1["vLLM step 1, A100 #0<br/>Qwen3-4B + LoRA :8001"]
-    V2["vLLM step 2 (v2 only), A100 #1<br/>Qwen3-30B-A3B GPTQ :8002"]
+  subgraph GPUS["University GPU node gpu-02, one A100 80 GB"]
+    V1["vLLM step 1, 20% of GPU memory<br/>Qwen3-4B + LoRA :18431"]
+    V2["vLLM step 2, 45% of GPU memory<br/>Qwen3-30B-A3B GPTQ :18432"]
     DCGM["GPU metrics exporter :9400"]
   end
   subgraph MACS["Mac (backup)"]
@@ -28,8 +28,8 @@ flowchart TB
   API --- RET1
   W -- "I2 SQL: claim, save rows, finalize" --> PG
   W --- ROUTER
-  ROUTER -- "I3 HTTP over SSH tunnel" --> V1
-  ROUTER -- "I3 HTTP over SSH tunnel" --> V2
+  ROUTER -- "I3 HTTP over reverse SSH tunnel" --> V1
+  ROUTER -- "I3 HTTP over reverse SSH tunnel" --> V2
   ROUTER -- "I4 HTTPS/Tailscale" --> MLX
   ROUTER -. "I5 GET /health every 5 s" .-> V1
   ROUTER -. "I5" .-> MLX
