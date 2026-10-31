@@ -8,7 +8,10 @@ Architecture validation experiments (Section L of the architecture document, Oct
 |---|---|---|---|
 | 1. Batching on the Mac | How much faster is one 100-row assessment when rows are batched instead of run one at a time (v1 and v2)? Is the Mac a usable backup? | `exp1_batching/` (`exp1.py`, `run_all.sh`) | `exp1_batching/results.md`, `results_*.json` |
 | 2. Crash and stall recovery | Does the worker finish an assessment with no lost or duplicated rows after a crash or freeze, and how long does recovery take? | `exp2_recovery/` (`schema.sql`, `worker.py`, `run_exp.py`, `run_all.sh`) | `exp2_recovery/results.md`, `results/`, `run_all.log` |
+| 3. v2 on one university GPU | Does v2 keep its Mac quality on an A100 80 GB, and how long does one assessment take? | `exp3_gpu/` (`prepare.py`, `run.sh`, `client.py`, `calibrate.py`, `score.py`, `check3.py`) | `exp3_gpu/README.md`, `exp3_gpu/results/` |
 
 Experiment 1 was run from the NLP project folder on the Mac as `prompt_test/arch_exp1/`. It imports the NLP code in `prompt_test/finetune/` (`improve.py`, `fair.py`) through relative paths, so copy it back to that location to rerun it: `.venv/bin/python prompt_test/arch_exp1/exp1.py --release v1 --mode seq --batch-size 1`.
 
 Experiment 2 needs PostgreSQL 16 (default connection: socket in /tmp, port 5433; set `DSN` to change it) and Python 3.12+ with `psycopg[binary,pool]` 3.3. Run `./run_all.sh`.
+
+Experiment 3 runs partly on the Mac and partly on the GPU node; see `exp3_gpu/README.md` for the steps.
