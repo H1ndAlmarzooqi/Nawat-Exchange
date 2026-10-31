@@ -1,4 +1,4 @@
-# Experiment 3: v2 on one A100 80 GB (gpu-02), vLLM 0.32.0
+# Experiment 3: v2 on one A100 80 GB (gpu-02), vLLM 0.13.0
 
 ## Time per assessment (brief B13, 100 rows)
 
