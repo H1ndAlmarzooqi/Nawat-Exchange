@@ -2,6 +2,7 @@
 
 Newest first. Each line is a decision Hind made, with the date.
 
+- 2026-11-01: Replace release check 2 for every release after v2 (the 0.02 limit on G1/G2 cannot be measured on 115 rows). New rule: all 453 untuned rows pooled, both releases once on the serving GPU, higher macro-F1 (or a declared speed path), at most 1 fewer conflict of 19, at most 14 fewer correct rows; speed only in check 5. Rule: `prod/release_rules/CHECK2_RULE.md`.
 - 2026-10-28: Ship v2: the bigger MoE (Qwen3-30B-A3B, 4-bit) for step 2. The scores and the speed check are re-done on the GPU in batched serving mode before release, because batching on the Mac changed 15 to 22 of 100 labels. If v2 fails there, v1 comes back. Production needs a GPU with about 40 to 48 GB (v2 peaks at 20.8 GB on the Mac, v1 at 5.9 GB). Full note: `data/test_new_LOCKED.md`.
 - 2026-10-28: Sync all project work for both courses into this repo. The retrieval code goes in through its own pull request.
 - 2026-10-25: Put the architecture experiment code in this repo (`prod/`), and keep it in the PDF appendix as well.

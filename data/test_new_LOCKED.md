@@ -23,3 +23,6 @@ Check 4 was ambiguous because the rule did not name a set: N +18% (fail), G 0%, 
 Hind decided on 28 Oct to ship the bigger MoE (Qwen3-30B-A3B-4bit for step 2) as v2.
 Conditions: the speed check and the scores are re-done on the real GPU in the batched serving mode before release (mlx batching changed 15-22 of 100 labels, so Mac one-at-a-time scores don't carry over). If v2 fails there, v1 comes back (rollback).
 Knock-on: production needs a GPU with about 40-48 GB (v2 peaks at 20.8 GB on the Mac vs 5.9 GB for v1).
+
+## Update 2026-11-01: check 2 replaced for future releases (Hind approved)
+The 0.02 limit on G1/G2 (115 rows) is far below the measuring error there (95% interval width about 0.19), so check 2 is replaced by `prod/release_rules/CHECK2_RULE.md` for every release after v2: all 453 untuned rows (G1/G2 + N + H) pooled, both releases run once on the serving GPU, pass = higher macro-F1 (or the written-in-advance speed path), conflicts at most 1 fewer of 19, at most 14 fewer correct rows; speed judged only in the GPU performance check. v2's ship decision (28 Oct) is not re-judged.

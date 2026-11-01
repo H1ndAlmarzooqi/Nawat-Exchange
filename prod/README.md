@@ -14,4 +14,6 @@ Experiment 1 was run from the NLP project folder on the Mac as `prompt_test/arch
 
 Experiment 2 needs PostgreSQL 16 (default connection: socket in /tmp, port 5433; set `DSN` to change it) and Python 3.12+ with `psycopg[binary,pool]` 3.3. Run `./run_all.sh`.
 
+Release check 2 (new release vs live release), revised 1 Nov 2026: `release_rules/CHECK2_RULE.md`, with the noise check `release_rules/check2_noise.py`. Release check 3 (GPU vs Mac): `exp3_gpu/CHECK3_RULE.md`.
+
 Experiment 3 runs partly on the Mac and partly on the GPU node; see `exp3_gpu/README.md` for the steps.
