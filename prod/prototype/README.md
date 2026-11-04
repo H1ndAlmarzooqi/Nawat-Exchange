@@ -1,0 +1,109 @@
+# Nawat prototype
+
+The Nawat portal from the architecture document: an analyst turns an AI initiative into a
+reuse assessment against the five closest capability profiles, corrects it, and a reviewer
+approves one exact version. The administrator can promote or roll back a release.
+
+All six screens, the API, the job queue and two workers work end to end. Where labels come
+from is set by `NAWAT_BACKEND`:
+
+| Value | Labels from |
+| --- | --- |
+| `replay` (default) | Saved answers from Architecture Experiment 1. Only example brief **B13** with its BM25 top 5 (P24, P11, P1, P10, P2) gets labels; any other row is shown as **failed** with the reason, never as "unknown". A banner says replay mode is on. |
+| `gpu` | vLLM on the university A100, through an SSH tunnel (ports 18431 step 1 + v1, 18432 v2) |
+| `mac` | The Mac model server, `macserver/serve.py` (MLX, one row at a time) |
+| `auto` | The GPU when its health check passes, otherwise the Mac. A row whose GPU call fails is retried on the Mac. |
+
+Each assessment records how long each stage took (build rows, wait for a worker, step 1, step 2,
+save). The assessment page shows them under the draft, the admin page shows the 7-day medians.
+
+## Run it (Mac, Docker Desktop)
+
+```
+docker compose up --build
+```
+
+Open http://localhost:8080. Demo accounts (password `nawat-demo`):
+
+| Account | Role |
+| --- | --- |
+| analyst@nawat.test | analyst (runs and corrects) |
+| analyst2@nawat.test | a second analyst (to show owners-only rules) |
+| reviewer@nawat.test | reviewer (approves or rejects) |
+| admin@nawat.test | administrator (releases and health) |
+
+A demo run: sign in as the analyst, create an initiative, choose "Load example brief → B13",
+confirm, keep the five proposed profiles, Run. Correct a label, send for review, then sign in
+as the reviewer and approve.
+
+## Live mode (once, on the Mac)
+
+If the files were copied with private permissions, make the data folder readable for the
+containers first: `chmod -R a+rX data`.
+
+
+The worker builds the prompts itself and sends token IDs, so it needs the two tokenizers the
+experiments used. From the NLP project folder (the one with `.venv` and `prompt_test/`):
+
+```
+.venv/bin/python <prototype>/macserver/serve.py --export-tokenizers <prototype>/data/tokenizers
+```
+
+`api/tests/test_prompts.py` then checks the 100 B13 prompts are token-for-token the ones
+Experiment 3 sent to vLLM.
+
+Mac model server (keep it running; it loads step 1 and v2, about 21 GB):
+
+```
+.venv/bin/python <prototype>/macserver/serve.py --port 18500
+```
+
+GPU: start the two vLLM servers on gpu-02 as in Experiment 3, check `nvidia-smi` first for a
+free GPU, then open the tunnel from the Mac (VPN on):
+
+```
+ssh -N -L 18431:localhost:18431 -L 18432:localhost:18432 nawat-gpu02
+```
+
+Then:
+
+```
+NAWAT_BACKEND=auto NAWAT_GPU_KEY=<vLLM API key> docker compose up --build
+```
+
+The containers reach the Mac server and the tunnel through `host.docker.internal`.
+
+## Parts
+
+| Folder | What |
+| --- | --- |
+| `api/nawat/api.py` | FastAPI: login and roles, initiative versions, BM25 candidates, jobs, corrections, approval, releases |
+| `api/nawat/worker.py` | Job worker: SKIP LOCKED claim, renewed lease, each row saved once, lease-checked finalize (same logic as Experiment 2) |
+| `api/nawat/backends.py` | Where a row gets its label: replay, GPU, Mac, and the GPU-then-Mac router |
+| `api/nawat/prompts.py` | The step 1 and step 2 prompts, copied exactly from the experiments |
+| `macserver/serve.py` | Mac model server: the same API as vLLM, answered by MLX |
+| `api/nawat/snapshot.py` | The 31 profiles, BM25 (SQLite FTS5, same query as the NLP retrieval stage), row building |
+| `api/nawat/schema.sql` | PostgreSQL tables (architecture Section H.2) |
+| `web/` | React portal, served with the API behind Caddy on one port |
+| `data/` | Frozen snapshot, example briefs (gold labels removed), replay answers. Rebuilt by `tools/build_data.py` |
+
+Settings are environment variables (`api/nawat/config.py`); the important one is
+`NAWAT_BACKEND` = `replay` | `gpu` | `mac` | `auto`.
+
+## Tests
+
+```
+cd api
+NAWAT_DSN="host=localhost port=5432 user=nawat password=nawat dbname=nawat" NAWAT_DATA=../data NAWAT_REPLAY_DELAY=0 pytest -q
+```
+
+The test wipes the database it points at. It covers the whole flow (run, repeat Run returns the
+same job, 100 rows with the same label counts as Experiment 1, correction changes the hash,
+stale-hash approval refused, owner cannot approve, rollback and promote), rows without a saved
+answer failing visibly, and cancelling a running job. `test_live.py` runs the live path against
+stand-in model servers: GPU only, GPU down from the start (all rows on the Mac), and the GPU
+failing part-way (the rest finish on the Mac).
+
+## Not yet in
+
+Grafana and Prometheus, the backup service and restore drill, HTTPS and hosting for colleagues.

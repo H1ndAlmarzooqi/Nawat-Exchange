@@ -1,0 +1,62 @@
+# Nawat prototype: portal, API, two workers and PostgreSQL on one machine.
+# Answers come from NAWAT_BACKEND: replay (saved answers, brief B13), gpu, mac, or auto
+# (GPU when its health check passes, else the Mac model server in macserver/serve.py).
+#
+#   docker compose up --build                          replay mode, open http://localhost:8080
+#   NAWAT_BACKEND=auto NAWAT_GPU_KEY=... docker compose up --build   live (see README)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: nawat
+      POSTGRES_PASSWORD: nawat
+      POSTGRES_DB: nawat
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nawat"]
+      interval: 2s
+      retries: 30
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment: &env
+      NAWAT_DSN: host=db port=5432 user=nawat password=nawat dbname=nawat
+      NAWAT_DATA: /data
+      NAWAT_BACKEND: ${NAWAT_BACKEND:-replay}
+      NAWAT_MAC_URL: ${NAWAT_MAC_URL:-http://host.docker.internal:18500}
+      NAWAT_GPU_STEP1_URL: ${NAWAT_GPU_STEP1_URL:-http://host.docker.internal:18431}
+      NAWAT_GPU_STEP2_URL: ${NAWAT_GPU_STEP2_URL:-http://host.docker.internal:18432}
+      NAWAT_GPU_KEY: ${NAWAT_GPU_KEY:-}
+      NAWAT_DEMO_PASSWORD: ${NAWAT_DEMO_PASSWORD:-nawat-demo}
+    volumes:
+      - ./data:/data:ro
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  worker:
+    build: ./api
+    command: ["python", "-m", "nawat.worker"]
+    restart: unless-stopped
+    environment: *env
+    volumes:
+      - ./data:/data:ro
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      db: {condition: service_healthy}
+    # Four worker processes: each runs one assessment at a time, so at most 4 run at once per GPU
+    # (admission limit), and model calls come from 4 processes. One client process was CPU-bound
+    # in the capacity test (step 1: 87 s from one process, 8-9 s from several).
+    deploy:
+      replicas: 4
+
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    depends_on: [api]
+
+volumes:
+  pgdata:

@@ -1,0 +1,912 @@
+{
+ "meta": {
+  "release": "v2",
+  "step1_model": "mlx-community/Qwen3-4B-4bit + fair/adapters_bearing_bal",
+  "step1_threshold": 0.4073,
+  "step2_model": "mlx-community/Qwen3-30B-A3B-4bit",
+  "total_seconds": 489.6,
+  "source": "Architecture Experiment 1, brief B13, one row at a time on the Mac"
+ },
+ "answers": {
+  "extract data from claim forms and their attachments|C24.1": {
+   "source_row": "B13-R1-P24-C24.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (claims anomaly detection) can be reused for the requirement of extracting data from claim forms and their attachments.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about extracting data from forms and attachments, while the part mentioned is claims anomaly detection. Anomaly detection is more about identifying unusual patterns rather than extracting data from documents. So, the first question is whether the part is the kind of thing the requirement is about. Since the part is about detecting anomalies, not extracting data, maybe it's not directly related. But I need to check the quotes to confirm.\n\nLooking at the quotes provided:\n- Q24.3 mentions using predictive analytics to find unusual scenarios, which is about anomaly detection.\n- Q24.4 talks about FraudScope using AI to identify fraud, which is similar to anomaly detection.\n- Q24.1 says they send paid claims data to FraudScope, which might involve some data processing but not necessarily extraction.\n- Q24.5 mentions AI analyzing data in real-time, but again, not specifically about extracting fields from forms.\n\nThe quotes don't mention anything about extracting data from forms or attachments. The part's focus is on detecting anomalies, not on document processing. So, the answer would be that it's not directly reusable. But maybe it's adaptable? The next step is to check if the quotes show that the part can be adapted with new data or settings. However, since the part is for anomaly detection, adapting it for data extraction would require changes. The quotes don't mention any data extraction capabilities, so it's not clear. Therefore, the answer might be \"unknown\" because the evidence isn't there. But wait, the user's previous examples show that if the part does the same job but for another company's data, it's not reusable. Here, the part is for anomaly detection, not data extraction. So the answer would be \"no_bearing\" because the part isn't about data extraction. But I need to check the steps again.\n\nStep 1: Is the part about the requirement? The requirement is data extraction from forms, the part is anomaly detection. So no. Therefore, the answer is \"no_bearing\". But the user's previous example with a similar case had \"no_bearing\" when the part wasn't related. So the correct label here would be \"no_bearing\" because the part's purpose (anomaly detection) isn't the same as the requirement (data extraction). The evidence would be null since none of the quotes talk about data extraction.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 561
+  },
+  "extract data from claim forms and their attachments|C24.2": {
+   "source_row": "B13-R1-P24-C24.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (the data pipeline) can be reused for the requirement of extracting data from claim forms and their attachments.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about extracting data from claim forms and attachments. The part in question is a \"fortnightly batch export of paid claims to a third party.\" The quotes mention that they send paid claims data to FraudScope, which uses AI to detect fraud. However, the part here is about exporting data, not about extracting data from forms. The quotes don't mention anything about processing forms or attachments. \n\nSo, the first question: Is the part about the requirement? The part is about exporting data, not extracting from forms. So maybe \"no_bearing\"? But wait, the requirement is about extracting data from forms, and the part's quotes talk about sending paid claims data. But the system's purpose is to detect fraud by analyzing claims, which might involve extracting data from forms. However, the quotes don't explicitly say that they extract data from forms. They just mention sending paid claims data. \n\nSo, the part's quotes don't mention extracting data from forms or attachments. They mention sending data to a third party for fraud detection. So the part's function is data export, not data extraction. Therefore, the answer might be \"no_bearing\" because the part isn't about extracting data from forms. But I need to check the steps again.\n\nStep 1: Is the part the kind of thing the requirement is about? The requirement is about extracting data from forms. The part is about exporting data. So not directly related. So answer would be \"no_bearing\". But wait, maybe the data pipeline includes extracting data? The part's description is \"fortnightly batch export of paid claims to a third party.\" The quotes mention sending data to FraudScope, which uses AI. But the part's own quotes don't mention extracting data from forms. They just mention exporting paid claims. So the part's function is exporting, not extracting. Therefore, the answer is \"no_bearing\" because the part isn't about extracting data from forms. But I need to check if any quotes show that they do extract data. The quotes don't mention forms or attachments. So the answer is \"no_bearing\".\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 506
+  },
+  "extract data from claim forms and their attachments|C24.3": {
+   "source_row": "B13-R1-P24-C24.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "extract data from claim forms and their attachments|C24.4": {
+   "source_row": "B13-R1-P24-C24.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "extract data from claim forms and their attachments|C11.1": {
+   "source_row": "B13-R1-P11-C11.1",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "reusable",
+   "evidence": "Q11.2",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the model) can be reused for the requirement of extracting data from claim forms and their attachments. The system in question is P11, \"Health insurance document processing\" by Company Falaj Health, with a maturity of live and figures projected. The part in question is the model, which uses LLM classification and extraction.\n\nFirst, I need to check if the part is the kind of thing the requirement is about. The requirement is about extracting data from documents, and the part is a model that does classification and extraction. So, that seems to align. So, not no_bearing.\n\nNext, do the quotes or maturity line contradict a must-have requirement? The requirement is to extract data from claim forms and attachments. The quotes mention that they use LLMs for intelligent classification and structured data extraction, converting over 80% of documents into structured data. There's no mention of cloud services or specific constraints that would conflict. The maturity is live, which is okay. So no conflict here.\n\nThird, do the quotes show that the part already meets the exact requirement? The quotes say they use LLMs for classification and extraction, and that they convert documents into structured data. The requirement is to extract data from claim forms and attachments. The quotes don't specify if the documents are in Arabic or English, but the client brief mentions that the insurer wants it in Arabic and English. However, the quotes don't mention language support. But the question is about whether the part meets the requirement as built. Since the part is using LLMs for extraction, and the requirement is about extracting data, it seems to meet the requirement. However, the quotes don't explicitly mention handling attachments, just documents. But maybe \"documents\" includes attachments. So maybe it's reusable.\n\nBut wait, the user's previous examples show that if the part does the same job but for another company's data, it's not reusable. However, here, the part is for Falaj Health's system. The requirement is for the health insurer's claim forms. But the quotes don't mention if it's specific to Falaj's data or if it's general. Since the quotes are about their own system, maybe it's reusable. But the answer depends on whether the quotes show that it's already handling the exact requirement. Since the quotes mention \"structured data extraction\" and \"convert more than 80% of documents into structured digital data,\" that seems to meet the requirement. So the answer would be reusable. But wait, the user's previous example with the hotel group had a similar case where the answer was adaptable. Wait, but in that case, the part was for a different system. Here, the part is part of the system that's supposed to handle the requirement. So maybe it's reusable. But the quotes don't mention if it's handling attachments. The requirement says \"claim forms and their attachments.\" The quotes mention \"documents,\" which might include attachments. But maybe the system is only handling forms, not attachments. However, the quotes don't specify. So maybe it's unknown. But the user's previous answer for a similar case was \"reusable\" when the quotes mentioned the same kind of job. So here, since the part is using LLMs for classification and extraction, which is exactly what the requirement needs, the answer would be reusable. But the evidence would be Q11.2 or Q11.3. The user's previous answer for a similar case used the quote that directly mentions the action. So here, Q11.2 says \"Harnessing large language models, intelligent classification and structured data extraction\" which directly relates to the requirement. So the answer is reusable with evidence Q11.2.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q11.2\"}",
+   "tokens_out": 803
+  },
+  "extract data from claim forms and their attachments|C11.2": {
+   "source_row": "B13-R1-P11-C11.2",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "extract data from claim forms and their attachments|C11.3": {
+   "source_row": "B13-R1-P11-C11.3",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "reusable",
+   "evidence": "Q11.2",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the integration that feeds core policy workflows) can be reused for the requirement of extracting data from claim forms and their attachments.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about extracting data from claim forms and attachments, and the part in question is an integration that feeds core policy workflows. The quotes mention \"digitises and integrates policy applications into core workflows\" and \"intelligent classification and structured data extraction.\" That seems relevant because extracting data from forms would be part of integrating into workflows.\n\nNext, check for contradictions. The quotes don't mention anything conflicting. The system is live and the part is about integration, which aligns with the requirement. \n\nThen, do the quotes show that the part already meets the requirement? The quote [Q11.2] talks about structured data extraction, which is exactly what's needed. However, the question is whether it's already doing it for this client's systems. The quote says \"intelligent classification and structured data extraction,\" which implies that the system does extract data from forms. Since the system is for health insurance document processing, and the part is feeding core workflows, it's likely that the data extraction is part of that integration. \n\nBut wait, the user's requirement is about extracting data from claim forms and attachments. The quotes mention \"digitises and integrates policy applications into core workflows\" which might be about policy applications, not claim forms. However, the second quote [Q11.2] mentions \"intelligent classification and structured data extraction,\" which could apply to claim forms. \n\nSince the part is an integration that feeds core policy workflows, and the quotes mention structured data extraction, it's possible that the part already does the required data extraction. Therefore, the answer would be reusable. But I need to make sure there's a direct quote that confirms this. The evidence would be [Q11.2] because it mentions structured data extraction, which is part of the requirement. \n\nSo the label should be \"reusable\" with evidence from Q11.2.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q11.2\"}",
+   "tokens_out": 465
+  },
+  "extract data from claim forms and their attachments|C11.4": {
+   "source_row": "B13-R1-P11-C11.4",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "reusable",
+   "evidence": "Q11.2",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically, the architecture that runs on an in-group cloud provider) can be reused for the requirement of extracting data from claim forms and their attachments.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about extracting data from documents, and the part's architecture is about running on an in-group cloud. The quotes mention using large language models and structured data extraction, which are relevant to document processing. So, the part does relate to the requirement.\n\nNext, check for contradictions. The requirement says the system must extract data from forms and attachments. The quotes mention \"intelligent classification and structured data extraction,\" which aligns with the requirement. There's no mention of using a public cloud, which the client might have issues with, but the part is said to run on an in-group cloud provider. However, the quotes don't explicitly state that the cloud provider is the group's own. The quote [Q11.9] mentions it's a subsidiary, which might be part of the group, but it's not clear. However, since the requirement is about the system running on the group's cloud, and the part is described as \"run by an in-group cloud provider,\" that might fit. But the quotes don't explicitly confirm that the data extraction is done on the group's cloud. The evidence here is the quotes about using LLMs and data extraction, which are part of the architecture.\n\nThe key is whether the quotes show that the part already meets the requirement. The requirement is to extract data from forms and attachments. The quotes mention \"structured data extraction\" and \"intelligent classification,\" which are part of the process. However, the quotes don't explicitly state that the data is being extracted from claim forms and attachments. They mention \"large language models\" and \"structured data extraction,\" which could be applicable, but it's not directly stated. \n\nSince the part is about the architecture running on an in-group cloud, but the requirement is about the data extraction functionality, the quotes show that the part does have the necessary components (LLMs, structured extraction) but it's not explicitly stated that they are used for claim forms. However, the system is named \"Health insurance document processing,\" which implies that it's handling such documents. \n\nSo, the answer would be \"reusable\" if the quotes show that the part already meets the requirement. But since the quotes don't explicitly mention claim forms, but the system's purpose is health insurance document processing, it's possible that the part is already doing the required data extraction. Therefore, the evidence would be the quotes about structured data extraction and LLMs, which are part of the architecture. However, the exact match isn't there, so maybe \"adaptable\" if it needs some adjustments. But the user's previous examples show that if the part does the same job, even if not explicitly stated, it's considered reusable. \n\nBut the user's instructions say to use only the quotes. Since the quotes mention \"structured data extraction\" and the system is for health insurance documents, it's reasonable to infer that it's extracting data from forms. Therefore, the answer is reusable with evidence from the quotes about structured data extraction.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q11.2\"}",
+   "tokens_out": 697
+  },
+  "extract data from claim forms and their attachments|C1.1": {
+   "source_row": "B13-R1-P1-C1.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "adaptable",
+   "evidence": "Q1.4",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the data pipeline) can be reused for the requirement of extracting data from claim forms and their attachments. The system in question is P1 · Shipping-ticket extraction (\"Company Quarry\") with a maturity of live. The part in focus is the data pipeline that uses email intake, OCR with layout and signatures, markdown conversion, and AWS-native services.\n\nFirst, I need to check if the part is the kind of thing the requirement is about. The requirement is about extracting data from claim forms and attachments, which involves processing documents. The part's description includes OCR with layout and signatures, which is relevant. So, the first check (question 1) might be okay.\n\nNext, check if any quotes or the maturity line contradict the requirement. The requirement is a must-have, so any contradiction would mean \"conflict\". The quotes mention using Amazon Textract and AWS Lambda, which are AWS services. The system is live, but the requirement is about extracting data from claims, which the part does as part of its workflow. No direct contradiction here.\n\nThen, check if the quotes show the part already meets the exact requirement. The part processes shipping tickets via email, uses Textract for OCR, and converts to markdown. The requirement is for claim forms and attachments. The part's data pipeline is similar but for shipping tickets. However, the quotes don't mention claim forms specifically. But the part does handle document processing, which is the same as the requirement. However, the client's requirement is for health insurer claims, while the system is for shipping tickets. So, the data pipeline's functionality is similar but applied to different documents. The quotes don't explicitly say it's used for claims, so maybe it's not a direct fit.\n\nThen, check if the quotes show a close fit that only needs new data or settings. The part uses AWS services, which might be adaptable if the new data (claims) can be processed with the same pipeline. Since the part's pipeline is designed for document processing, it might be adaptable by retraining or adjusting the OCR models for claim forms. The quotes mention using Textract and Lambda, which are flexible, so maybe adaptable.\n\nBut the answer given earlier was \"adaptable\" with evidence Q1.4. The user's previous example for a similar case used the quote about Textract. So here, Q1.4 mentions using Textract with Layout and Signature features, which is part of the data pipeline. Since the requirement is about extracting data from forms (like claims), and the part uses Textract for similar purposes, it's adaptable because the same technology can be applied to claims, even if the current use is for shipping tickets. So the answer would be adaptable, with evidence from Q1.4.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q1.4\"}",
+   "tokens_out": 601
+  },
+  "extract data from claim forms and their attachments|C1.2": {
+   "source_row": "B13-R1-P1-C1.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "adaptable",
+   "evidence": "Q1.6",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the model for LLM extraction) can be reused for the health insurer's requirement to extract data from claim forms and attachments.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about extracting data from claim forms and attachments, and the part in question is an LLM model that extracts key values from markdown. The quotes mention that the system uses Amazon Bedrock for this extraction. \n\nNext, I need to see if the quotes show that the part already meets the requirement. The quotes mention that the model extracts key values from markdown, but the requirement is about claim forms and attachments. The quotes don't specify if the model handles attachments or if it's designed for claim forms. The synthetic quote mentions ship tickets in English, which might not be relevant here. \n\nThe part is a model for LLM extraction, which is similar to the requirement. However, the quotes don't explicitly state that the model is used for claim forms or attachments. They mention markdown, but it's unclear if that's the same as claim forms. Since the requirement is about claim forms and attachments, and the quotes don't confirm that the model handles those specific documents, it might not be a direct fit. \n\nBut since the model is for extracting key values from documents (markdown), and the requirement is about extracting data from forms and attachments, it's a close fit. The quotes don't mention any contradictions, so it's adaptable. The evidence would be the quote about passing markdown to Amazon Bedrock for extraction. So the answer is adaptable.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q1.6\"}",
+   "tokens_out": 360
+  },
+  "extract data from claim forms and their attachments|C1.3": {
+   "source_row": "B13-R1-P1-C1.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "extract data from claim forms and their attachments|C1.4": {
+   "source_row": "B13-R1-P1-C1.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "extract data from claim forms and their attachments|C10.1": {
+   "source_row": "B13-R1-P10-C10.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "reusable",
+   "evidence": "Q10.2",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (data pipeline with OCR including handwriting) can be reused for the requirement of extracting data from claim forms and their attachments. The system in question is P10, KYC document digitisation by Company Jebel Bank, which is live.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about extracting data from claim forms and attachments, which involves OCR, including handwriting. The part mentioned is the data pipeline with OCR, so that's a match. So, the first check (1) is yes, it's about the same thing.\n\nNext, check if there are any contradictions. The quotes mention Azure Form Recognizer used on old, hand-filled forms (Q10.2) and Azure OpenAI Service for document intelligence (Q10.1). There's no mention of the system not handling attachments or specific issues with the requirement. The maturity is live, so it's operational. No conflicts here.\n\nThen, do the quotes show that the part already meets the exact requirement? The part does OCR including handwriting, which is needed for the claim forms. The system is already digitizing documents, which aligns with extracting data. However, the quotes mention \"account opening forms\" (Q10.2) and \"digitize and index over 2 million documents\" (Q10.3). The requirement is for claim forms and attachments. The quotes don't explicitly say they handle attachments, just that they digitize documents. But since the part is about OCR including handwriting, and the requirement is about extracting data from forms and attachments, it's possible that the existing OCR pipeline can be used. However, the quotes don't mention attachments specifically. But since the part is about the data pipeline with OCR, which includes handling forms, it's likely reusable. But wait, the user's previous examples show that if the part does the same job but for another company's data, it's not reusable. However, here the client is a health insurer, and the system is for KYC document digitisation. The quotes don't specify if the system is used for claims, but the part's purpose is OCR for documents. Since the requirement is about extracting data from claim forms, and the part is an OCR pipeline, it's a fit. So the answer would be reusable. But the previous example with the hotel group had a similar case where the answer was adaptable. Wait, but in this case, the quotes do mention OCR including handwriting, which is exactly what's needed. So the evidence would be Q10.2 or Q10.1. But the user's previous answer for a similar case was \"reusable\" when the quotes showed the part meets the requirement. So here, since the part's data pipeline includes OCR with handwriting, which is needed for the claim forms, it's reusable. But the quotes don't mention handling attachments. However, the requirement is about extracting data from forms and their attachments. The part's OCR might handle the forms, but attachments might be a different type of document. But the quotes don't specify. However, since the part is about the data pipeline for OCR, and the requirement is about extracting data from forms (which includes attachments), maybe it's considered reusable. Alternatively, if the part is designed for KYC documents, but the requirement is for claim forms, but the OCR is general. The answer would depend on whether the quotes show that the part is already handling similar documents. Since the quotes mention \"account opening forms\" (Q10.2), which are similar to claim forms, and the system is live, it's reusable. So the answer is reusable with evidence Q10.2.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q10.2\"}",
+   "tokens_out": 793
+  },
+  "extract data from claim forms and their attachments|C10.2": {
+   "source_row": "B13-R1-P10-C10.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "adaptable",
+   "evidence": "Q10.1",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (LLM classification into 50 document types) can be reused for the requirement of extracting data from claim forms and their attachments.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about extracting data from documents, and the part uses an LLM to classify documents into 50 types. Classification is part of document processing, so it's somewhat related. But the key here is whether the system actually extracts data from the documents. The quotes mention classification, not extraction. \n\nLooking at the quotes: Q10.1 mentions Azure OpenAI for document intelligence, which might include extraction. Q10.4 says it classifies into 50 types. Q10.2 refers to using Azure Form Recognizer on old forms, which might involve extraction. However, the part's description says it's for classification, not extraction. \n\nThe requirement is about extracting data, not just classifying. So even if the model is used for classification, the actual extraction isn't mentioned. The quotes don't explicitly state that data fields are extracted. Therefore, the part might not directly meet the requirement. \n\nNext, check for conflicts. The quotes don't mention any contradictions. The system is live, and the part is about classification. Since the requirement is about extraction, which isn't explicitly covered, it's not a conflict but maybe not a direct fit. \n\nIs it adaptable? If the LLM is used for classification, maybe it can be adapted for extraction with retraining or different prompts. But the quotes don't mention extraction. So the answer might be adaptable if the model can be repurposed. However, the evidence here is about classification, not extraction. \n\nThe user's previous examples show that if the part does the same job but for another company's data, it's not reusable. But here, the job is classification, while the requirement is extraction. So it's a different task. Therefore, the answer might be adaptable if the model can be adjusted, but the evidence isn't there. \n\nSince the quotes don't show that the part extracts data, but the model is an LLM which can be used for extraction, the answer might be adaptable. However, the evidence is based on classification. So the answer is adaptable because the LLM can be used for extraction with some changes, but the quotes only mention classification. Hence, the evidence is Q10.4, but the answer is adaptable because the model's capability is there, even if not explicitly stated.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q10.1\"}",
+   "tokens_out": 557
+  },
+  "extract data from claim forms and their attachments|C10.3": {
+   "source_row": "B13-R1-P10-C10.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "extract data from claim forms and their attachments|C10.4": {
+   "source_row": "B13-R1-P10-C10.4",
+   "p_yes": 0.2689414213699951,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "extract data from claim forms and their attachments|C2.1": {
+   "source_row": "B13-R1-P2-C2.1",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "extract data from claim forms and their attachments|C2.2": {
+   "source_row": "B13-R1-P2-C2.2",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "extract data from claim forms and their attachments|C2.3": {
+   "source_row": "B13-R1-P2-C2.3",
+   "p_yes": 0.320821300824607,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "extract data from claim forms and their attachments|C2.4": {
+   "source_row": "B13-R1-P2-C2.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C24.1": {
+   "source_row": "B13-R2-P24-C24.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "reusable",
+   "evidence": "Q24.3",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (claims anomaly detection) can be reused for the requirement of detecting unusual billing patterns by providers. The client is a health insurer, and the requirement is a must-have.\n\nFirst, I need to check if the part is related to the requirement. The part is a model for claims anomaly detection, which is exactly what the requirement is about—detecting unusual billing patterns. So, the first question (1) is satisfied because the part is about detecting anomalies, which aligns with the requirement.\n\nNext, check if there's any contradiction. The quotes mention using predictive analytics and AI to find unusual scenarios, which matches the requirement. There's no mention of using a third-party service or any restrictions that would conflict. So no conflict here.\n\nThen, do the quotes show that the part already meets the requirement? The quotes say they use AI to identify fraud, which is the same as detecting unusual billing patterns. The part is already doing this, so it should be reusable. However, the quotes don't specify if it's for providers' billing patterns specifically. But since the requirement is about detecting unusual billing, and the part's model is for claims anomaly detection, which would include provider billing, it's a fit.\n\nBut wait, the quotes mention \"unusual scenarios\" and \"fraud waste and abuse,\" which is broader than just provider billing. However, the requirement is specifically about detecting unusual billing patterns by providers. The part's model might be general enough to cover that. Since the quotes don't specify that it's not for provider billing, and the model's purpose is anomaly detection, which would include billing patterns, it's reasonable to say it's reusable.\n\nSo the answer should be reusable, with evidence from Q24.3 or Q24.4. But the user's previous examples show that if the quotes directly mention the requirement, then reusable. Here, Q24.3 says \"using predictive analytics look for unusual scenarios that maybe some of our rules based platforms would not identify.\" That's about detecting anomalies, which is the requirement. So evidence is Q24.3.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q24.3\"}",
+   "tokens_out": 468
+  },
+  "detect unusual billing patterns by providers|C24.2": {
+   "source_row": "B13-R2-P24-C24.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (the data pipeline) can be reused for the requirement of detecting unusual billing patterns by providers. The requirement is a must-have, so we need to check if the existing system meets that.\n\nFirst, looking at the quotes provided. The relevant ones are Q24.1, Q24.2, Q24.3, and Q24.4. \n\nQ24.1 says they send paid claims data to FraudScope every two weeks. Q24.3 mentions using predictive analytics to find unusual scenarios that rules-based systems might miss. Q24.4 states that FraudScope uses AI for fraud detection. \n\nThe requirement is about detecting unusual billing patterns. The existing system uses FraudScope with AI to identify fraud, which aligns with the requirement. However, the quotes don't explicitly mention that the system is detecting unusual billing patterns by providers. They talk about predictive analytics and AI, but not specifically about provider billing patterns. \n\nThe part in question is the data pipeline that exports claims data to a third party. The quotes show that the data is sent fortnightly, and that FraudScope uses AI for fraud detection. But does this mean the current system meets the requirement? The requirement is about detecting unusual billing patterns, which is part of fraud detection. Since FraudScope is using AI for this, it's possible that the existing system does meet the requirement. However, the quotes don't explicitly state that the system is detecting unusual billing patterns by providers. They mention \"unusual scenarios\" but not specifically provider-based billing. \n\nSo, the answer depends on whether the existing system's use of AI in FraudScope is sufficient. Since the quotes don't explicitly confirm that the system detects unusual billing patterns by providers, but they do mention AI for fraud detection, which includes such patterns, it's a bit ambiguous. However, since the requirement is about detecting unusual billing patterns, and the system uses AI for fraud detection, which would include that, it might be considered adaptable. But the quotes don't directly state that the system is doing that. Therefore, the answer might be \"unknown\" because the evidence isn't explicit. However, the user's previous examples show that if the quotes show the part does the same job, even if not explicitly stated, it might be adaptable. But in this case, the quotes don't directly address provider billing patterns. So, the answer is \"unknown\" because the evidence isn't there.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 532
+  },
+  "detect unusual billing patterns by providers|C24.3": {
+   "source_row": "B13-R2-P24-C24.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C24.4": {
+   "source_row": "B13-R2-P24-C24.4",
+   "p_yes": 0.320821300824607,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C11.1": {
+   "source_row": "B13-R2-P11-C11.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "adaptable",
+   "evidence": "Q11.2",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the model) can be reused for the requirement of detecting unusual billing patterns by providers. The system in question is P11, Health insurance document processing by Company Falaj Health. The requirement is a must-have, so we need to check if the quotes provided show that the part already meets this exact requirement.\n\nFirst, looking at the quotes. The relevant ones are Q11.2, Q11.3, Q11.7, and Q11.9. \n\nQ11.2 mentions using large language models for classification and structured data extraction. That's about processing documents, but does it specifically mention detecting unusual billing patterns? Not directly. It says \"intelligent classification,\" which could include detecting anomalies, but it's not explicit.\n\nQ11.3 talks about converting 80% of documents into structured data. That's about data extraction, not specifically detecting unusual patterns.\n\nQ11.7 mentions integrating policy applications into workflows, which seems more about workflow integration than detecting billing issues.\n\nQ11.9 states that the company is a subsidiary of a cloud and tech services provider. That's about the company's structure, not the model's capabilities.\n\nThe requirement is to detect unusual billing patterns. The quotes don't explicitly mention this. The model is used for classification and extraction, which might involve some anomaly detection, but the quotes don't confirm that. Since the answer needs to be based solely on the provided quotes, and there's no direct mention of detecting unusual billing patterns, it's not a direct fit. However, since the model uses LLMs for classification, it's possible that it could be adapted. But according to the instructions, if the quotes don't show it meets the exact requirement, then it's either adaptable or unknown. \n\nSince the quotes don't explicitly state that unusual billing patterns are detected, but the model is for classification and extraction, which could be adjusted, the answer might be adaptable. However, the user's previous examples show that if the part does the same kind of job but for another company's data, it's not reusable. But here, the requirement is about detecting unusual billing, and the quotes don't specify that. So, since the quotes don't show it meets the exact requirement, but the model's purpose is classification, which could be adapted, the answer would be adaptable. But wait, the user's instructions say that if the quotes show a close fit that only needs new data, settings, or connection, then it's adaptable. Since the model is for classification, and detecting unusual patterns might be a type of classification, maybe it's adaptable. However, the answer here would depend on whether the quotes show that the model is already doing that. Since they don't, but the model's purpose is classification, which could be used for this, the answer is adaptable. But I need to check the exact steps again.\n\nThe steps: 1. Is the part about the requirement? The requirement is detecting unusual billing patterns. The part is a model for LLM classification and extraction. So yes, it's about the same kind of job. 2. Do the quotes contradict a must-have? No. 3. Do the quotes show it meets the exact requirement? No. 4. Do the quotes show a close fit that needs new data, etc.? Since the model is for classification, which could be used for detecting unusual patterns, maybe. So adaptable. But the answer here would be adaptable. However, the user's previous example with a similar case (like the shipping ticket extraction) where the quotes didn't directly mention the requirement but the part was adaptable. So here, since the model is for classification, which could be used to detect unusual patterns, the answer is adaptable. But the evidence would be Q11.2, which mentions LLM classification. So the answer is adaptable with evidence Q11.2.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q11.2\"}",
+   "tokens_out": 842
+  },
+  "detect unusual billing patterns by providers|C11.2": {
+   "source_row": "B13-R2-P11-C11.2",
+   "p_yes": 0.34864513533394575,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C11.3": {
+   "source_row": "B13-R2-P11-C11.3",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "adaptable",
+   "evidence": "Q11.2",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the integration that feeds core policy workflows) can be reused for the requirement of detecting unusual billing patterns by providers. The client is a health insurer, and the requirement is a must-have.\n\nFirst, I need to check if the part in question is related to the requirement. The requirement is about detecting unusual billing patterns, which involves analyzing provider billing data. The part mentioned is an integration that feeds into core policy workflows. The quotes provided are [Q11.7], [Q11.1], and [Q11.2]. \n\nLooking at Q11.7: \"digitises and integrates policy applications into core workflows.\" This seems to be about processing policy applications, not specifically about detecting billing anomalies. Q11.1 mentions an AI-powered solution for streamlining document processing, which is part of their system. Q11.2 talks about using large language models, intelligent classification, and structured data extraction. \n\nThe key here is whether the integration part (feeding into core workflows) is directly related to detecting unusual billing patterns. The quotes don't explicitly mention detecting billing patterns or analyzing provider data. They talk about document processing and integrating into workflows, which might be part of the process, but not the specific detection requirement. \n\nNext, check if there's a conflict. The quotes don't mention anything that contradicts the requirement. The system is live, so it's operational. But the quotes don't confirm that the current integration handles billing pattern detection. \n\nDoes any quote show that the part meets the exact requirement? The quotes don't mention detecting unusual billing patterns. They mention processing documents and integrating into workflows, which might be part of the solution but not the specific detection aspect. \n\nIs it adaptable? If the integration is feeding into core workflows, maybe it can be adjusted to include billing pattern detection. The quotes mention using LLMs and structured data extraction, which could be repurposed for anomaly detection. However, the evidence isn't explicit. The quotes don't state that the current system does this, but they do mention capabilities that could be adapted. \n\nSince the quotes don't directly confirm that the part meets the requirement as is, but there's potential for adaptation, the answer would be adaptable. The evidence is Q11.2, which mentions structured data extraction and LLMs, which could be used for detecting patterns with some adjustment.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q11.2\"}",
+   "tokens_out": 529
+  },
+  "detect unusual billing patterns by providers|C11.4": {
+   "source_row": "B13-R2-P11-C11.4",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically, the architecture run by an in-group cloud provider) can be reused for the requirement to detect unusual billing patterns by providers. The requirement is a must-have, so we need to check if the existing system meets this.\n\nFirst, looking at the quotes provided. The quotes are from the system's own descriptions. Let's go through them one by one.\n\n[Q11.9] mentions that PureHealth is a cloud and technology services provider and a subsidiary. This tells us about the provider but doesn't directly address the detection of billing patterns.\n\n[Q11.1] states that PureHealth has launched an AI-powered solution for streamlining document processing. This is general and doesn't specify if it includes detecting unusual billing patterns.\n\n[Q11.2] mentions using large language models, intelligent classification, and structured data extraction. These are techniques that could be used for detecting anomalies, but the quote doesn't explicitly state that unusual billing patterns are detected. It's possible, but not confirmed.\n\nNow, applying the steps from the initial instructions. \n\n1. Is the part the kind of thing the requirement is about? The requirement is about detecting unusual billing patterns. The part's architecture is about processing documents. Document processing could involve detecting anomalies, but the quotes don't explicitly state that. So maybe it's related, but not certain.\n\n2. Do the quotes contradict the requirement? The requirement is to detect unusual billing patterns. The quotes don't mention anything that contradicts this. The system is using AI and LLMs, which are relevant for such tasks.\n\n3. Do the quotes show that the part already meets the requirement? The quotes mention document processing and using LLMs, but not specifically detecting billing patterns. So it's not clear if it's already doing that.\n\n4. Do the quotes show a close fit that only needs new data or settings? If the system uses intelligent classification and structured data extraction, maybe it can be adapted to detect billing patterns with the right data. But the quotes don't confirm this. It's possible, but not stated.\n\n5. Otherwise, it's unknown. Since the quotes don't explicitly mention detecting unusual billing patterns, even though the technology could be applicable, the answer would be unknown because the necessary information isn't provided.\n\nBut wait, the user's previous examples show that if the part does the same kind of job but for another company's data, it's not reusable. However, here the requirement is about detecting billing patterns, and the system's part is about document processing. The quotes don't specify that the system is used for billing pattern detection. So even though the technology might be applicable, the evidence isn't there. Therefore, the answer is unknown.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 590
+  },
+  "detect unusual billing patterns by providers|C1.1": {
+   "source_row": "B13-R2-P1-C1.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "adaptable",
+   "evidence": "Q1.4",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the data pipeline) can be reused for the requirement of detecting unusual billing patterns by providers. \n\nFirst, I need to check if the part is related to the requirement. The requirement is about detecting unusual billing patterns, which involves analyzing data for anomalies. The part in question is the data pipeline that handles email intake, OCR, and uses AWS services like Textract and Lambda. \n\nLooking at the quotes, Q1.3 mentions using Amazon SES for receiving ship tickets, Q1.4 uses Textract with Layout and Signature features, Q1.5 processes Textract results with AWS Lambda. Q1.6 mentions using Amazon Bedrock for extracting key values. The synthetic quote Q1.S1 says all documents are in English.\n\nThe requirement is about detecting unusual billing patterns. The current system's data pipeline is for processing shipping tickets, not insurance claims. The data pipeline here is for extracting data from documents, but the specific task of detecting billing anomalies isn't mentioned. The quotes don't talk about anomaly detection or billing patterns. \n\nSo, the part's data pipeline is used for processing documents (like shipping tickets) and extracting data, but there's no mention of analyzing that data for unusual billing patterns. The system is handling document extraction, not the detection of anomalies in billing. Therefore, while the data pipeline might be adaptable if the data structure is similar, the specific requirement here isn't met by the current part. \n\nSince the quotes don't show that the part is used for detecting unusual billing patterns, but the data pipeline could be adapted if the data is similar, the answer would be adaptable. However, the user's requirement is about detecting unusual billing patterns, which the current part doesn't address. So maybe it's not reusable but adaptable if they can adjust the analysis part. But according to the steps, if the quotes show the part does the same job but for another company's data, it's not reusable. Since the current system is for shipping tickets, not billing patterns, it's not directly reusable. But the data pipeline could be adapted. So the answer is adaptable.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q1.4\"}",
+   "tokens_out": 468
+  },
+  "detect unusual billing patterns by providers|C1.2": {
+   "source_row": "B13-R2-P1-C1.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the model for LLM extraction) can be reused for the requirement of detecting unusual billing patterns by providers. \n\nFirst, I need to check if the part is related to the requirement. The requirement is about detecting unusual billing patterns, which involves analyzing data for anomalies. The part in question is an LLM that extracts key values from markdown. The quotes mention that the LLM is used for extracting key values, but there's no mention of detecting anomalies or unusual patterns. \n\nNext, check if any quotes contradict the requirement. The quotes don't mention anything about anomaly detection, so no conflict there. \n\nThen, see if the quotes show that the part already meets the requirement. The quotes talk about extracting key values, not detecting unusual patterns. So it's not directly meeting the requirement. \n\nIs it adaptable? The LLM is used for extraction, but the requirement is about detection. If the model can be trained or adjusted to detect anomalies, maybe. But the quotes don't mention any such capability. They only mention extraction. So it's not clear if it's adaptable without changes. \n\nSince the quotes don't show that the part meets the requirement, and there's no info on adaptability, the answer would be unknown. But wait, the user's previous examples show that if the part does the same job but for another company's data, it's not reusable. Here, the part is for shipping tickets, but the requirement is for health insurer claims. So the data is different, but maybe the model can be adapted. However, the quotes don't mention anything about detecting unusual patterns, so there's no evidence. \n\nTherefore, the answer is unknown because the evidence isn't there.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 383
+  },
+  "detect unusual billing patterns by providers|C1.3": {
+   "source_row": "B13-R2-P1-C1.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C1.4": {
+   "source_row": "B13-R2-P1-C1.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C10.1": {
+   "source_row": "B13-R2-P10-C10.1",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C10.2": {
+   "source_row": "B13-R2-P10-C10.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (the LLM classification model) can be reused for the requirement of detecting unusual billing patterns by providers.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about detecting unusual billing patterns, which involves analyzing provider data for anomalies. The part in question is a model that classifies documents into 50 types. The quotes mention that the model uses Azure OpenAI and classifies documents, but there's no mention of analyzing billing patterns or detecting anomalies. \n\nNext, check for contradictions. The quotes don't say anything about billing patterns or anomaly detection. The model's purpose is classification, not anomaly detection. So no conflict here.\n\nThen, do the quotes show that the part meets the requirement? The model is for document classification, not for detecting unusual billing. So it doesn't directly meet the requirement. However, maybe it can be adapted. The quotes mention it's an LLM, which might be flexible. But the evidence given is about classification, not anomaly detection. \n\nThe next step is to see if it's adaptable. The part does the same kind of job (document analysis) but the requirement is about billing patterns. Since the model is for classification, it might need retraining or adjustment to detect anomalies. But the quotes don't mention anything about that. So maybe it's adaptable with changes, but the evidence isn't there. \n\nSince the quotes don't show that the model is used for detecting unusual billing, but the model is a document classifier, which is a related task, but not the same. So the answer might be \"unknown\" because the evidence isn't provided. However, the user's previous examples show that if the part does the same kind of job but for another company's data, it's not reusable. But here, the requirement is about the same system (health insurer), but the part's quotes don't mention billing patterns. \n\nSo the answer is \"unknown\" because the quotes don't confirm that the model detects unusual billing patterns. They only mention classification into document types. Therefore, there's not enough evidence to say it's reusable or adaptable. Hence, \"unknown\".\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 472
+  },
+  "detect unusual billing patterns by providers|C10.3": {
+   "source_row": "B13-R2-P10-C10.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C10.4": {
+   "source_row": "B13-R2-P10-C10.4",
+   "p_yes": 0.2689414213699951,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C2.1": {
+   "source_row": "B13-R2-P2-C2.1",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (the model) can be reused for the requirement of detecting unusual billing patterns by providers. The system in question is P2, \"Arabic dialect search\" by Company Dune, which uses a hosted LLM for dialect-aware query understanding, specifically using Amazon Bedrock with Claude 3.5 Sonnet.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about detecting unusual billing patterns, which is a different task from search functionality. The quotes mention that the model is for search, handling Arabic dialects, and detecting nuances in phrases. However, the requirement here is about detecting unusual billing patterns, which might involve anomaly detection or pattern recognition in billing data, not just search.\n\nNext, looking at the quotes. Q2.3 mentions using LLMs on Amazon Bedrock, but that's for search, not billing analysis. Q2.5 talks about interpreting phrases in Arabic with high accuracy, which is about understanding queries, not analyzing billing data. The part is a hosted LLM for search, not a model trained on billing data. So the existing model isn't designed for detecting billing anomalies. \n\nThe requirement is about detecting unusual patterns, which might require a different model, perhaps one trained on historical billing data to identify anomalies. Since the current part is for search and not for anomaly detection, it doesn't meet the requirement as is. However, maybe it can be adapted if the same LLM can be retrained or used with different data. But the quotes don't mention anything about billing data or anomaly detection. \n\nSo, the answer would be \"unknown\" because the quotes don't provide information on whether the model can detect billing patterns. The evidence is null since there's no mention of billing data analysis in the quotes. Therefore, the answer is \"unknown\" with no evidence.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 409
+  },
+  "detect unusual billing patterns by providers|C2.2": {
+   "source_row": "B13-R2-P2-C2.2",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C2.3": {
+   "source_row": "B13-R2-P2-C2.3",
+   "p_yes": 0.34864513533394575,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "detect unusual billing patterns by providers|C2.4": {
+   "source_row": "B13-R2-P2-C2.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C24.1": {
+   "source_row": "B13-R3-P24-C24.1",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "reusable",
+   "evidence": "Q24.3",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (claims anomaly detection) can be reused for the requirement of flagging suspicious claims before payment.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about flagging suspicious claims before payment, and the part in question is a model for claims anomaly detection. That seems directly related, so maybe it's a fit.\n\nNext, check if any quotes contradict the requirement. The quotes mention using predictive analytics and FraudScope for AI to identify fraud. There's no mention of conflicting technologies or methods. The system is live, so it's operational. No conflict here.\n\nNow, do the quotes show that the part already meets the requirement? The quotes say they use AI to identify fraud, and they send data to FraudScope. The requirement is to flag before payment, and the quotes mention that FraudScope identifies fraud. It seems like the current setup does flag suspicious claims, so maybe it's reusable. But wait, the quotes don't explicitly say that flags are sent before payment. They mention sending data every two weeks, but maybe the detection happens before payment. The evidence here is a bit thin. The quotes don't explicitly state that the system flags before payment, just that they use AI to find unusual scenarios. So maybe it's adaptable because it's doing similar work but might need adjustments to ensure flags are before payment. But the user's answer was \"reusable\" before when there was a direct quote. Here, the quotes don't explicitly confirm that the flags are before payment, so maybe it's adaptable because it's close but needs confirmation. However, the answer given earlier was \"reusable\" when the quote was about the same function. Here, the quotes show they use AI for detection, which is the requirement. So maybe it's reusable. But the user's previous answer for similar cases was \"reusable\" when the quote directly mentioned the function. Here, [Q24.3] says they use predictive analytics to find unusual scenarios, which aligns with flagging suspicious claims. So the answer should be reusable with evidence from Q24.3.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q24.3\"}",
+   "tokens_out": 468
+  },
+  "suspicious claims are flagged before they are paid|C24.2": {
+   "source_row": "B13-R3-P24-C24.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "adaptable",
+   "evidence": "Q24.3",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (the data pipeline) can be reused for the requirement of flagging suspicious claims before payment. The requirement is a must-have, so we need to check if the existing system meets this.\n\nFirst, looking at the quotes. The relevant ones are Q24.1, Q24.2, Q24.3, and Q24.4. The part in question is the \"fortnightly batch export of paid claims to a third party.\" The quotes mention that they send paid claims data to FraudScope every two weeks using predictive analytics. However, the requirement is to flag suspicious claims before payment. The current system exports data after claims are paid, which might not catch issues before payment. \n\nThe key point here is the timing. If the system is only exporting data after payment, then it's not flagging before payment. The quotes don't mention real-time processing or pre-payment checks. They use predictive analytics, but if the data is sent after payment, it's too late. \n\nSo, does this meet the requirement? The requirement is to flag before payment. The existing system's data pipeline is for paid claims, so it's not meeting the timing requirement. Therefore, it's not reusable as is. But maybe it can be adapted by changing the data flow to check before payment. However, the quotes don't mention any such capability. So the answer would be adaptable if the system can be modified to check before payment, but since the quotes don't state that, maybe it's unknown. Wait, but the question is about reusing the part. Since the current part is about exporting paid claims, which is after the fact, it doesn't meet the requirement. So the answer would be conflict or unknown. But the options are reusable, adaptable, conflict, unknown, no_bearing. \n\nSince the requirement is to flag before payment, and the system is exporting after payment, that's a conflict. But the quotes don't explicitly say that they can't flag before. However, the data pipeline is for paid claims, so it's not designed for pre-payment flags. Therefore, it's a conflict because the existing system's data pipeline is for after payment, which doesn't meet the requirement. But wait, the requirement is to flag before payment. If the system is only sending data after payment, then it's not fulfilling the requirement. So the answer would be conflict. But the evidence is Q24.1, which says they send paid claims data. So the answer is conflict because the system is not doing what's required. But the user's answer was \"adaptable\" before. Wait, no, in the previous example, the answer was adaptable because the part was doing the same job but in the wrong setting. Here, the part is processing paid claims, but the requirement is to flag before. So it's not meeting the exact requirement. So the answer would be adaptable if it can be adjusted to check before, but the quotes don't mention that. So maybe unknown? But the user's previous answer for similar cases was adaptable. Hmm. Alternatively, since the part is about exporting paid claims, which is not the same as flagging before, but maybe with some changes (like processing before payment), it's adaptable. But the quotes don't mention that. So according to the steps, if the quotes show that the part already meets the exact requirement, then reusable. If not, check if it's adaptable. Since the part is for paid claims, which is after, it's not meeting the requirement. So the answer would be adaptable if the system can be modified to check before, but since the quotes don't state that, maybe it's unknown. But the user's previous answer for a similar case (like the shipping ticket extraction) was adaptable because the evidence was Q1.7. So here, maybe the answer is adaptable because the data pipeline can be adjusted to process before payment. But the quotes don't mention that. So according to the steps, if the quotes show a close fit that only needs new data or settings, then adaptable. The current part is processing paid claims, but the requirement is to flag before. So it's a similar job but different timing. So adaptable. But the evidence is Q24.1, which says they send paid claims. So the answer would be adaptable because the data pipeline can be adjusted to process before payment. But the quotes don't mention that. However, the system is using predictive analytics (Q24.3), which might be used for flagging. But the quotes don't specify if it's before or after payment. So maybe it's adaptable because the data pipeline can be modified to check before. So the answer is adaptable with evidence Q24.3. But the user's previous answer for a similar case was adaptable with evidence from the integration part. So here, the answer is adaptable with evidence Q24.3. But I'm not sure. Alternatively, since the quotes don't explicitly state that the system flags before payment, it's unknown. But the user's previous answer for a similar case (like the shipping ticket extraction) was adaptable. So I think the answer here is adaptable with evidence Q24.3.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q24.3\"}",
+   "tokens_out": 1108
+  },
+  "suspicious claims are flagged before they are paid|C24.3": {
+   "source_row": "B13-R3-P24-C24.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C24.4": {
+   "source_row": "B13-R3-P24-C24.4",
+   "p_yes": 0.34864513533394575,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C11.1": {
+   "source_row": "B13-R3-P11-C11.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "adaptable",
+   "evidence": "Q11.2",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the model) can be reused for the requirement of flagging suspicious claims before payment. The system in question is P11, Health insurance document processing by Company Falaj Health. The part in question is the LLM classification and extraction model.\n\nFirst, I need to check if the part is the kind of thing the requirement is about. The requirement is about flagging suspicious claims, which involves detecting unusual billing and stopping payments. The part here is an LLM model for classification and extraction. Since the model is responsible for processing documents and extracting data, which would include identifying suspicious patterns, this seems relevant. So, not no_bearing.\n\nNext, check if any quotes or the maturity line contradict the requirement. The requirement is a must-have, so any contradiction would mean conflict. The quotes mention using LLMs for classification and structured data extraction. There's no mention of the model being in a cloud or not, but the system is live. However, the quotes don't state that the model is not capable of flagging suspicious claims. The maturity is live, but no issues mentioned. So no conflict here.\n\nThen, check if the quotes show the part already meets the exact requirement. The requirement is to flag suspicious claims before payment. The quotes mention \"intelligent classification and structured data extraction\" and \"convert more than 80% of documents into structured digital data.\" But does that mean they flag suspicious claims? The quotes don't explicitly say that. They process documents, but the specific task of flagging suspicious claims isn't mentioned. So not reusable yet.\n\nNext, check if the quotes show a close fit that only needs new data or settings. The model is an LLM for classification and extraction. If the system is already processing claims and extracting data, maybe with some adjustments, it could be adapted to flag suspicious patterns. The quotes mention \"intelligent classification,\" which might involve detecting anomalies. However, the evidence isn't explicit. But since the model is for classification, it's possible that with proper training data, it could be adapted to flag suspicious claims. So maybe adaptable.\n\nBut wait, the requirement is about flagging before payment, which requires the model to identify suspicious cases. The quotes don't mention this specific functionality. However, the model is used for classification and extraction, which could be part of the process. So it's a close fit but might need adjustments. Hence, adaptable.\n\nThe evidence would be Q11.2, which mentions using LLMs for classification and structured data extraction. That's the closest quote showing the model's capability. So the answer is adaptable with evidence from Q11.2.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q11.2\"}",
+   "tokens_out": 583
+  },
+  "suspicious claims are flagged before they are paid|C11.2": {
+   "source_row": "B13-R3-P11-C11.2",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C11.3": {
+   "source_row": "B13-R3-P11-C11.3",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "adaptable",
+   "evidence": "Q11.2",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically, the integration that feeds core policy workflows) can be reused for the requirement of flagging suspicious claims before payment. The client is a health insurer, and the requirement is a must-have.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about flagging suspicious claims, which involves detecting unusual billing and stopping payments. The part in question is an integration that feeds into core policy workflows. The quotes provided are [Q11.7], [Q11.1], and [Q11.2]. \n\nLooking at Q11.7: \"digitises and integrates policy applications into core workflows.\" This seems to be about processing policy applications, not specifically about flagging suspicious claims. Q11.1 mentions an AI-powered solution for streamlining document processing, which is related but not specific to detecting suspicious claims. Q11.2 talks about using LLMs, classification, and data extraction. \n\nThe key here is whether the integration's current functionality includes flagging suspicious claims. The quotes don't explicitly mention detecting suspicious claims or stopping payments. They mention integrating policy applications and document processing, which might be part of the workflow but not the specific requirement. \n\nNext, check for contradictions. The requirement is a must-have, so if the part doesn't meet it, there's a conflict. But since the quotes don't mention anything about flagging, there's no direct contradiction. \n\nThen, do the quotes show that the part already meets the requirement? The integration feeds into core workflows, but it's not clear if that includes flagging. The quotes don't specify that suspicious claims are flagged. So it's not reusable as is.\n\nIs it adaptable? The part does document processing and integrates with workflows. If the system can be adjusted to include detection algorithms, maybe. The quotes mention intelligent classification and structured data extraction, which could be adapted to detect anomalies. So it's possible with some changes, making it adaptable.\n\nNo evidence of conflict, but the quotes don't confirm it's already doing the specific task. So the answer is adaptable because the existing integration can be modified to handle the requirement with some adjustments.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q11.2\"}",
+   "tokens_out": 487
+  },
+  "suspicious claims are flagged before they are paid|C11.4": {
+   "source_row": "B13-R3-P11-C11.4",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically, the architecture that runs on an in-group cloud provider) can be reused for the requirement of flagging suspicious claims before payment.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about flagging suspicious claims, which involves processing claims and detecting anomalies. The part in question is the architecture that runs on an in-group cloud provider. The quotes mention that the system uses an in-group cloud provider, but the key here is whether the architecture's features directly address the requirement.\n\nLooking at the quotes: [Q11.9] mentions it's a cloud and technology services provider and a subsidiary. [Q11.1] talks about an AI-powered solution for document processing. [Q11.2] mentions using large language models and structured data extraction. \n\nThe requirement is about flagging suspicious claims before payment. The part's architecture is about running on an in-group cloud, but the quotes don't explicitly state that the system flags suspicious claims. However, the system does process documents and uses AI, which could involve detecting anomalies. But the quotes don't mention anything about flagging or suspicious claims specifically. \n\nSo, the first check: Is the part about the requirement? The part is about the architecture (cloud provider), but the requirement is about the functionality (flagging claims). So maybe it's not directly about the same thing. \n\nNext, do the quotes contradict the requirement? The requirement is about flagging before payment. The part's quotes don't mention anything that contradicts this. The system is in the group's cloud, which is a requirement here. But the quotes don't say if it's capable of flagging. \n\nDo the quotes show that the part meets the requirement? The quotes mention document processing and AI, but not specifically flagging. So maybe not. \n\nIs it adaptable? If the part does the same job but in a different setting, but here the setting is the same (in-group cloud). But the functionality isn't explicitly stated. \n\nSince the quotes don't mention flagging suspicious claims, but the system does process documents with AI, maybe it's adaptable. But the evidence is not clear. The answer might be \"unknown\" because the quotes don't confirm if the system actually flags claims. However, the user's previous answers for similar cases used the first relevant quote. Here, [Q11.1] mentions an AI-powered solution for document processing, which could be related. But the requirement is about flagging, which isn't directly stated. \n\nSo, the answer might be \"unknown\" because the evidence isn't there. But the user's previous example with a similar structure used \"adaptable\" when the part did the same job but in a different setting. However, in this case, the setting is the same (in-group cloud), but the functionality isn't confirmed. So maybe \"unknown\" is correct here.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 633
+  },
+  "suspicious claims are flagged before they are paid|C1.1": {
+   "source_row": "B13-R3-P1-C1.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the data pipeline) can be reused for the requirement of flagging suspicious claims before payment. The system in question is P1 · Shipping-ticket extraction (\"Company Quarry\") with a live maturity. The part in question uses AWS-native services, email intake, OCR with layout and signatures, and markdown conversion.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about flagging suspicious claims, which involves detecting unusual billing and stopping payments. The part here is about processing shipping tickets via email, using AWS services like SES, Textract, Lambda, and Bedrock. The quotes mention that they use Amazon Textract for OCR and AWS Lambda for processing. However, the system is for shipping-ticket extraction, not for detecting suspicious claims in a health insurer's context. \n\nThe requirement is about health insurance claims, but the system is for shipping documents. Even though both involve processing documents, the domain is different. The quotes don't mention anything about detecting suspicious claims or integrating with a system that does that. The part's purpose is to extract data from shipping tickets, not to flag anomalies in claims. \n\nSo, the first check: Is the part the kind of thing the requirement is about? The requirement is about detecting suspicious claims, while the part is about extracting data from shipping tickets. They are different use cases. Therefore, the answer would be \"no_bearing\" because the part's purpose doesn't align with the requirement. However, I need to make sure there's no overlap. The quotes don't mention anything about flagging or suspicious activity, just processing documents. So, the answer is \"no_bearing\" because the part isn't related to the requirement's specific goal of flagging suspicious claims.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 392
+  },
+  "suspicious claims are flagged before they are paid|C1.2": {
+   "source_row": "B13-R3-P1-C1.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the model for LLM extraction) can be reused for the requirement of flagging suspicious claims before payment.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about flagging suspicious claims, which involves detecting unusual billing and stopping payments. The part in question is an LLM that extracts key values from markdown. The quotes mention that the LLM is used for extracting key values, but there's no mention of detecting suspicious claims or flagging them. The quotes talk about processing documents and saving to a database, but not about detecting anomalies or flagging.\n\nNext, check for contradictions. The quotes don't mention anything about flagging or suspicious activity. The model's purpose here is extraction, not detection. So no conflict here.\n\nThen, do the quotes show that the part meets the requirement? The requirement is about flagging, but the quotes only talk about extraction. So it's not directly meeting the requirement.\n\nIs it adaptable? The LLM is used for extraction, but maybe it could be adapted to detect suspicious patterns. However, the quotes don't mention any detection mechanisms or training for that. The quotes only mention extraction. So maybe it's not directly adaptable without changes.\n\nSo, since the quotes don't show that the part meets the requirement, and there's no evidence of detection capabilities, the answer would be unknown. But wait, the user's previous examples show that if the part does the same job but for another company's data, it's not reusable. Here, the part is for shipping tickets, but the requirement is for health claims. So the job is different. The quotes don't show that the LLM is used for flagging, so it's not reusable. But maybe adaptable? If the LLM can be retrained or adjusted to detect suspicious claims. But the quotes don't mention that. So the answer would be unknown because the evidence isn't there.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 428
+  },
+  "suspicious claims are flagged before they are paid|C1.3": {
+   "source_row": "B13-R3-P1-C1.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C1.4": {
+   "source_row": "B13-R3-P1-C1.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C10.1": {
+   "source_row": "B13-R3-P10-C10.1",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C10.2": {
+   "source_row": "B13-R3-P10-C10.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (LLM classification into 50 document types) can be reused for the requirement of flagging suspicious claims before payment.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about detecting unusual billing and flagging suspicious claims. The part in question is a model that classifies documents into 50 types. The quotes mention that the Azure OpenAI Service is used for document intelligence, and they classify into 50 types. But does that directly relate to detecting suspicious claims? Not exactly. Classifying documents into types is more about categorization, not detecting anomalies or fraud.\n\nNext, check for contradictions. The quotes don't mention anything about flagging suspicious claims or integrating with a payment system. The quotes talk about KYC documents, which is about verifying identities, not detecting fraudulent claims. So there's no direct contradiction, but also no direct alignment.\n\nThen, do the quotes show that the part meets the requirement? The requirement is about flagging before payment. The quotes mention that the system frees up employees by automating KYC checks, but that's different from flagging suspicious claims. The model's purpose here is classification, not anomaly detection. So it doesn't meet the exact requirement as built.\n\nIs it adaptable? The model is an LLM for classification. If the requirement is about detecting suspicious claims, maybe the same model could be retrained or adjusted to detect anomalies. But the quotes don't mention any such capability. The current use is classification, not detection. So adapting it would require changes, but the quotes don't specify if that's possible. However, since the part is a classification model, and the requirement is about flagging, it's a different function. So maybe adaptable with changes, but the quotes don't confirm that. \n\nSince the quotes don't show that the current setup flags suspicious claims, but the model is a classification model, which is a different task, the answer would be unknown because the necessary information isn't provided. The evidence isn't there to confirm it's reusable or adaptable. The quotes don't mention anything about flagging or payment systems. So the answer is unknown.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 474
+  },
+  "suspicious claims are flagged before they are paid|C10.3": {
+   "source_row": "B13-R3-P10-C10.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C10.4": {
+   "source_row": "B13-R3-P10-C10.4",
+   "p_yes": 0.2689414213699951,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C2.1": {
+   "source_row": "B13-R3-P2-C2.1",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (the model) can be reused for the requirement of flagging suspicious claims before payment. The system in question is P2, \"Arabic dialect search\" by Company Dune, with a live maturity. The part in question is a hosted LLM for dialect-aware query understanding, using a third-party model.\n\nFirst, the requirement is about flagging suspicious claims before payment. The quotes provided mention that the model uses Amazon Bedrock with Claude 3.5 Sonnet, and it's designed for Arabic dialects. The key here is whether the model's current functionality aligns with the requirement. The quotes don't explicitly mention anything about detecting unusual billing or flagging claims. They talk about search functionality and handling Arabic dialects, which is about understanding queries, not analyzing claims for fraud.\n\nSo, the first check: Is the part related to the requirement? The requirement is about detecting suspicious claims, while the part is about search with dialect understanding. They are different functions. So, the answer might be \"no_bearing\" if they don't overlap.\n\nBut wait, the user's previous examples show that if the part's purpose is not directly related, it's \"no_bearing\". Since the part is for search and dialect understanding, not for analyzing claims or detecting fraud, there's no direct bearing. The quotes don't mention anything about claims processing or fraud detection. Therefore, the answer would be \"no_bearing\" because the part isn't designed for that specific task. The evidence would be null since none of the quotes address the requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 354
+  },
+  "suspicious claims are flagged before they are paid|C2.2": {
+   "source_row": "B13-R3-P2-C2.2",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C2.3": {
+   "source_row": "B13-R3-P2-C2.3",
+   "p_yes": 0.34864513533394575,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "suspicious claims are flagged before they are paid|C2.4": {
+   "source_row": "B13-R3-P2-C2.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "claims arrive in arabic and english, and both must be handled|C24.1": {
+   "source_row": "B13-R4-P24-C24.1",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (claims anomaly detection) can be reused for the requirement of handling claims in Arabic and English.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about handling claims in two languages, so the part's focus on anomaly detection might be relevant. But the quotes provided don't mention language handling. The quotes talk about using predictive analytics and FraudScope for AI-based fraud detection. There's no mention of Arabic or English in the quotes. \n\nNext, check for contradictions. The quotes don't say anything about language support, so no conflict here. \n\nThen, do the quotes show that the part already meets the requirement? The part is for anomaly detection, not language processing. The quotes don't mention handling Arabic or English, so it's not reusable as is. \n\nIs it adaptable? The part might need to be adjusted to process multilingual claims, but the quotes don't specify if the model is trained on both languages. The quotes mention \"unusual scenarios\" but not language support. So, maybe adaptable with changes, but the evidence isn't clear. \n\nSince the quotes don't address language handling, the answer would be unknown. But wait, the user's previous examples show that if the part does the same job but for another company's data, it's not reusable. Here, the part is for anomaly detection, which is the same job, but the quotes don't mention language. So maybe adaptable? But the requirement is about handling both languages, which the part might not support. Since there's no info on language support, it's unknown. \n\nBut the user's instructions say to use only the quotes. Since none of the quotes mention Arabic or English, there's no evidence. So the answer is unknown.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 393
+  },
+  "claims arrive in arabic and english, and both must be handled|C24.2": {
+   "source_row": "B13-R4-P24-C24.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the data pipeline) can be reused for the requirement of handling claims in Arabic and English.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about handling claims in two languages, while the part in question is a data pipeline that exports paid claims to a third party. The quotes mention that they send data to FraudScope, which uses AI to detect fraud. However, there's no mention of language processing or handling both Arabic and English. \n\nNext, check for contradictions. The quotes don't say anything about language support, so no conflict here. Then, do the quotes show that the part already meets the requirement? The part is about exporting data, not processing claims in specific languages. So it doesn't meet the requirement as is.\n\nIs it adaptable? The data pipeline might need to be adjusted to handle multilingual claims, but the quotes don't mention language handling. However, since the pipeline is for exporting data, maybe it's possible to integrate language processing without changing the core pipeline. But the quotes don't specify if the existing pipeline supports Arabic and English. \n\nSince there's no information about language support in the quotes, the answer would be unknown. But wait, the user's previous examples show that if the part does the same job but for another company's data, it's not reusable. Here, the part is about exporting data, not processing claims. So the answer might be unknown because the evidence isn't there. But the user's instructions say to use only the quotes. Since none of the quotes mention language handling, the answer is unknown. However, the user's previous answer for a similar case was \"unknown\" when there was no evidence. So here, the answer should be \"unknown\" with evidence null.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 397
+  },
+  "claims arrive in arabic and english, and both must be handled|C24.3": {
+   "source_row": "B13-R4-P24-C24.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "claims arrive in arabic and english, and both must be handled|C24.4": {
+   "source_row": "B13-R4-P24-C24.4",
+   "p_yes": 0.320821300824607,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "claims arrive in arabic and english, and both must be handled|C11.1": {
+   "source_row": "B13-R4-P11-C11.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (the LLM classification and extraction model) can be reused for the requirement of handling claims in Arabic and English.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about processing claims in both Arabic and English. The part in question is a model that uses LLMs for classification and extraction. The quotes mention that they use large language models for intelligent classification and structured data extraction. But do they specify the languages supported?\n\nLooking at the quotes: [Q11.2] mentions \"Harnessing large language models, intelligent classification and structured data extraction\" but doesn't mention Arabic or English. [Q11.3] says they convert 80% of documents into structured data, but again, no language specifics. [Q11.7] talks about integrating policy applications into workflows, and [Q11.9] mentions they're a subsidiary of a cloud provider. None of the quotes explicitly state that the model supports Arabic and English. \n\nSince the requirement is about handling both languages, and the quotes don't mention language support, it's possible that the model might not be explicitly trained on those languages. However, the user's question is about reusing the part. If the model is a general LLM, it might support multiple languages, but without explicit confirmation, we can't assume that. \n\nThe next step is to check if the quotes show that the part meets the requirement. Since there's no mention of Arabic or English in the quotes, it's unclear. The answer would be \"unknown\" because the evidence isn't provided. However, the user's previous examples show that if the quotes don't specify, it's \"unknown\". \n\nBut wait, the part is an LLM, which typically supports multiple languages. However, the instructions say to use only the given quotes. Since none of the quotes mention the languages, we can't confirm. Therefore, the answer is \"unknown\" with evidence null.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 437
+  },
+  "claims arrive in arabic and english, and both must be handled|C11.2": {
+   "source_row": "B13-R4-P11-C11.2",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "claims arrive in arabic and english, and both must be handled|C11.3": {
+   "source_row": "B13-R4-P11-C11.3",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the integration that feeds core policy workflows) can be reused for the requirement that claims in Arabic and English must be handled.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about handling claims in two languages, so the integration's role in feeding policy workflows might be relevant. But the quotes provided don't mention language handling. The quotes talk about digitizing policy applications and using LLMs, but not specifically about Arabic and English. \n\nNext, check for contradictions. The quotes don't mention any restrictions on languages, so no conflict there. \n\nThen, do the quotes show that the part already meets the requirement? The integration feeds core workflows, but there's no mention of handling both Arabic and English. The part might process documents, but the quotes don't specify language support. \n\nIs it adaptable? If the system uses LLMs, maybe it can be adjusted to handle both languages with retraining or settings changes. The quotes mention \"intelligent classification\" which might be adaptable. But the evidence isn't explicit. \n\nSince the quotes don't confirm language support but the part uses LLMs which can be adapted, the answer might be adaptable. However, the evidence provided (Q11.7) is about integrating into workflows, not language handling. So maybe it's unknown because the necessary info isn't there. But the user's previous examples show that if the part does the same job but in a different setting, it's adaptable. Here, the job is feeding workflows, which is needed, but the language part isn't addressed. So maybe adaptable because the integration part can be adjusted to handle the languages. But the evidence isn't directly about language. Hmm.\n\nWait, the requirement is about handling both languages. The quotes don't mention Arabic or English. So the answer might be unknown because there's no evidence. But the part uses LLMs which can handle multiple languages. However, the quotes don't state that. So without explicit info, it's unknown. But the user's previous answer for a similar case was \"unknown\" when there was no evidence. So here, since there's no mention of language support, the answer is unknown. But the evidence is Q11.7, which is about integrating into workflows. But that doesn't address language. So the answer is unknown.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 516
+  },
+  "claims arrive in arabic and english, and both must be handled|C11.4": {
+   "source_row": "B13-R4-P11-C11.4",
+   "p_yes": 0.46879062662624377,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically, the architecture that runs on an in-group cloud provider) can be reused for the requirement that claims in Arabic and English must be handled.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about handling claims in two languages, so the part's architecture should be relevant. The part here is the architecture that runs on an in-group cloud provider. The quotes provided are [Q11.9], [Q11.2], and [Q11.7]. \n\nLooking at Q11.9: it mentions the system is a cloud and technology services provider and a subsidiary. This might indicate that the cloud provider is internal, but does it say anything about handling Arabic and English? Not directly. \n\nQ11.2 talks about using large language models, intelligent classification, and structured data extraction. LLMs can handle multiple languages, but the quote doesn't specify Arabic and English. \n\nQ11.7 mentions digitizing and integrating policy applications into workflows. Again, no mention of language handling.\n\nNow, the requirement is about processing claims in both Arabic and English. The part's architecture is about the cloud provider, but the quotes don't explicitly state that the system supports both languages. The architecture's role here is about where it's hosted, not the language capabilities. \n\nSo, the first question: Is the part about the requirement? The part is about the architecture (cloud provider), while the requirement is about language handling. So maybe it's not directly about the same thing. Therefore, the answer might be \"no_bearing\" because the part's architecture (in-group cloud) isn't directly related to processing multiple languages. \n\nBut wait, the part's architecture might be part of the system that processes the claims. However, the quotes don't mention language support. The requirement is about handling both languages, but the part's quotes don't address that. So the answer would be \"no_bearing\" because the part's architecture isn't the thing that handles the language processing. The quotes don't confirm that the system can handle Arabic and English, so it's not reusable, adaptable, etc. Hence, \"no_bearing\".\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 488
+  },
+  "claims arrive in arabic and english, and both must be handled|C1.1": {
+   "source_row": "B13-R4-P1-C1.1",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the data pipeline) can be reused for the requirement of handling claims in Arabic and English. \n\nFirst, I need to check if the part is related to the requirement. The requirement is about processing claims in both Arabic and English. The part in question is the data pipeline that uses AWS-native services like SES, Textract, Lambda, and Bedrock. The quotes mention that the system uses Amazon Textract with Layout and Signature features, processes PDFs, and converts to markdown. However, the synthetic quote Q1.S1 states that all ship tickets are in English. \n\nThe key point here is whether the system can handle Arabic. The quotes don't mention Arabic at all. The system is currently set up for English only. The requirement is to handle both Arabic and English. So, the existing system isn't processing Arabic, which is a must-have. \n\nNext, check if the quotes show that the part meets the requirement. Since Q1.S1 says all are in English, there's no evidence of Arabic handling. The part's current setup doesn't support Arabic. \n\nBut maybe it's adaptable? The question is whether the part can be reused with some changes. The system uses Textract, which might support Arabic, but the quotes don't mention that. The user's quotes don't state that Arabic is supported. So, without evidence that Textract is configured for Arabic, we can't assume it. \n\nThe answer would be \"unknown\" because the quotes don't mention Arabic. However, the user's previous examples show that if the part does the same job but for another language, it's not reusable. But here, the requirement is to handle both, and the current system only does English. Since there's no info on Arabic, it's unknown if it can be adapted. \n\nBut wait, the user's instructions say to use only the quotes. Since there's no mention of Arabic, we can't confirm. So the answer is \"unknown\" with evidence null.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 442
+  },
+  "claims arrive in arabic and english, and both must be handled|C1.2": {
+   "source_row": "B13-R4-P1-C1.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the model for LLM extraction) can be reused for the requirement of handling claims in Arabic and English.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about processing claims in both Arabic and English. The part in question is an LLM that extracts key values from markdown. The quotes mention that the system uses Amazon Bedrock for extraction, but there's no mention of multilingual support. The synthetic quote says all ship tickets are in English, which might indicate that the current system only handles English. However, the user's requirement is for both Arabic and English. \n\nNext, check if the quotes show that the part already meets the requirement. The quotes don't mention Arabic at all. The synthetic quote says all documents are in English, which might mean the system isn't set up for Arabic. So, it's not reusable as is.\n\nThen, check if it's adaptable. If the LLM can be trained or configured for Arabic, but the quotes don't mention that. The quotes only talk about processing English documents. So, adapting would require changes, but the question is whether the existing part can be reused. Since there's no evidence of Arabic support, it's not reusable. But maybe adaptable if they can add Arabic support. However, the answer options are reusable, adaptable, conflict, unknown, no_bearing.\n\nSince the quotes don't mention Arabic, but the part is an LLM which can potentially handle multiple languages, but the evidence isn't there. The synthetic quote says all are in English, which might mean the current setup doesn't handle Arabic. So, the answer would be \"unknown\" because there's no info on Arabic support. But the user's requirement is to handle both languages. The quotes don't confirm that the LLM can do Arabic, so it's not reusable. But maybe adaptable if they can retrain. However, the answer options require choosing between the labels. Since the quotes don't show that the part can handle Arabic, but the part is an LLM which might be adaptable, but the evidence isn't there. So the answer is \"unknown\" because the evidence isn't provided.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 479
+  },
+  "claims arrive in arabic and english, and both must be handled|C1.3": {
+   "source_row": "B13-R4-P1-C1.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "claims arrive in arabic and english, and both must be handled|C1.4": {
+   "source_row": "B13-R4-P1-C1.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "claims arrive in arabic and english, and both must be handled|C10.1": {
+   "source_row": "B13-R4-P10-C10.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (data pipeline with OCR including handwriting) can be reused for the requirement of handling claims in Arabic and English.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about processing claims in two languages, and the part mentions OCR including handwriting. So, the part is about processing documents, which is relevant.\n\nNext, do any quotes contradict the requirement? The quotes mention Azure Form Recognizer and Azure OpenAI Service. The user's requirement is about handling Arabic and English. The quotes don't mention language support, but the system is live. However, there's no info on whether the OCR handles Arabic. But since the quotes don't say it doesn't, maybe it's possible. But the answer options are reusable, adaptable, etc.\n\nDo the quotes show it meets the requirement? The quotes don't explicitly mention Arabic or English. They talk about handling hand-filled forms, but not the languages. So it's not clear if it's already handling both languages. So maybe not reusable.\n\nThen, does it need adaptation? If the OCR can handle the languages with some changes, then adaptable. But the quotes don't say if it's already doing that. Since the requirement is must-have, but the evidence isn't there, maybe it's unknown. But the user's previous answers for similar cases where language wasn't mentioned but the system was processing documents, they said \"unknown\" when there's no evidence.\n\nBut in this case, the part's quotes don't mention language support. So the answer would be unknown because there's no evidence that the OCR handles Arabic and English. However, the user's previous example with a similar scenario (health insurer) had \"unknown\" when there was no evidence. So here, since the quotes don't mention language, it's unknown. But the user's previous answer for a similar case was \"unknown\" with evidence null. So the answer here should be \"unknown\" with evidence null.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 433
+  },
+  "claims arrive in arabic and english, and both must be handled|C10.2": {
+   "source_row": "B13-R4-P10-C10.2",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (LLM classification into 50 document types) can be reused for the requirement of handling claims in Arabic and English.\n\nFirst, check if the part is related to the requirement. The requirement is about processing claims in two languages. The part is a model that classifies documents into 50 types. The quotes mention Azure OpenAI and Form Recognizer, which are tools for document intelligence. But do they specify language support?\n\nLooking at the quotes: Q10.1 mentions Azure OpenAI for document intelligence, but no language specifics. Q10.4 says it classifies into 50 types, but not about Arabic/English. Q10.2 refers to Azure Form Recognizer on old forms, but again, no language info. The synthetic quote Q10.S1 says all documents are in English. Wait, but the client needs both Arabic and English. \n\nSo, the part's quotes don't mention Arabic. The system is live, but the evidence shows that the current setup only handles English (from Q10.S1). The requirement is to handle both. So, the part isn't meeting the language requirement. But the question is if it can be reused. Since the quotes don't mention Arabic, but maybe it's adaptable. However, the answer options are reusable, adaptable, etc. \n\nSince the quotes don't confirm that Arabic is supported, but the part is a classification model, maybe it can be adapted by retraining on Arabic data. But the user's instruction says to use only the given quotes. Since there's no mention of Arabic, but the part is about classification, which could be adjusted. However, the answer options: if the quotes show it meets the requirement, then reusable. If not, check if it's adaptable. \n\nBut the quotes don't mention Arabic. So, the answer would be \"unknown\" because the evidence isn't there. But the user's previous example with similar setup had \"unknown\" when there was no info. However, in this case, the part is a classification model. If the model can be trained on Arabic data, but the quotes don't say that. So, since the quotes don't confirm, it's unknown. But the user's previous answer for a similar case was \"unknown\". So the answer here should be \"unknown\" with evidence null.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 515
+  },
+  "claims arrive in arabic and english, and both must be handled|C10.3": {
+   "source_row": "B13-R4-P10-C10.3",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (indexed document store on Azure) can be reused for the requirement of handling claims in Arabic and English.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about processing claims in two languages. The part in question is an indexed document store on Azure. The quotes mention that they digitized and indexed documents, stored in Azure Blob Storage, and used Azure OpenAI for document intelligence. \n\nLooking at the quotes: Q10.3 talks about digitizing and indexing documents, Q10.5 mentions storing in Azure, and Q10.1 says they use Azure OpenAI for document intelligence. The key here is whether the system handles both Arabic and English. The quotes don't explicitly mention language handling. The system is about indexing and storing, but not about processing multiple languages. \n\nThe requirement is about handling both languages, but the quotes don't state that the system supports Arabic and English. The part's quotes focus on storage and indexing, not language processing. So, even though the system is in Azure, the specific capability to handle both languages isn't mentioned. Therefore, it's not directly meeting the requirement. However, since the system is an indexed document store, maybe it can be adapted by adding language processing modules. But the quotes don't mention that. So the answer would be adaptable if the existing system can be adjusted, but since the evidence isn't there, it might be unknown. Wait, but the user's previous examples show that if the part does the same job but for another company's data, it's not reusable. Here, the system is for KYC digitization, but the requirement is for health insurance claims. So the job is similar (document processing), but the context is different. The quotes don't mention language support, so it's not reusable, but maybe adaptable if they can add language support. However, the evidence isn't there. So the answer is unknown because the quotes don't confirm language handling.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 439
+  },
+  "claims arrive in arabic and english, and both must be handled|C10.4": {
+   "source_row": "B13-R4-P10-C10.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "claims arrive in arabic and english, and both must be handled|C2.1": {
+   "source_row": "B13-R4-P2-C2.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (the model) can be reused for the requirement of handling claims in Arabic and English. \n\nFirst, I need to check if the part is related to the requirement. The requirement is about processing claims in both Arabic and English. The part in question is a hosted LLM for dialect-aware query understanding, using a third-party model.\n\nLooking at the quotes: Q2.1 mentions that the search functionality didn't consider cultural mix and dialects. Q2.3 says they tested multiple LLMs on Amazon Bedrock and chose Claude 3.5 Sonnet. Q2.5 states that the app can interpret Arabic with 92% accuracy. Q2.2 mentions in-house model processing data in English. Q2.4 talks about Amazon Bedrock on a VPC.\n\nThe requirement is to handle both Arabic and English. The part uses a third-party LLM (Claude 3.5 Sonnet) which is hosted. The quotes mention that the model can interpret Arabic with high accuracy (Q2.5) and that the in-house model processes English (Q2.2). However, the model is third-party, and the quotes don't explicitly state that both languages are handled by the same model. The fact that they tested multiple LLMs and chose one that works for Arabic (92% accuracy) suggests it's capable of Arabic, but does it handle English as well? The in-house model processes English, but that might be a different system. \n\nThe key is whether the part (the model) can handle both languages. The quotes don't clearly state that the same model handles both. Q2.5 is about Arabic, Q2.2 is about English. But since the part is a hosted LLM for dialect-aware queries, it's possible that the model is capable of both. However, the evidence is not explicit. \n\nSince the requirement is to handle both, and the quotes show that the model (Claude 3.5) is used for Arabic, but there's no direct mention of English. However, since the system is for the health insurer, and the model is for query understanding, it's plausible that it handles both. But according to the instructions, we can only use the quotes provided. \n\nThe answer would be \"adaptable\" if the quotes show that it can be adjusted. But since the quotes mention that the model is already handling Arabic (Q2.5) and the in-house model does English (Q2.2), but they are separate, maybe the part is adaptable to handle both. However, the part is a third-party model. The quotes don't explicitly say that the same model handles both languages. So maybe it's adaptable because it's a LLM that can be configured for both. But the evidence is not clear. \n\nAlternatively, since the part is a hosted LLM for dialect-aware queries, and they have 92% accuracy for Arabic, but English is handled by another in-house model. So the part might not handle English. Therefore, it's not reusable but adaptable if they can adjust the model to handle English. But the quotes don't mention that. \n\nSo the answer is \"unknown\" because the quotes don't explicitly state that the same model handles both languages. However, the user's instruction says to use only the quotes. Since Q2.5 mentions Arabic and Q2.2 mentions English, but they are separate models, the part (the hosted LLM) might only handle Arabic. Therefore, it's not reusable but adaptable if they can adjust. But the evidence isn't clear. Hence, \"unknown\".\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 776
+  },
+  "claims arrive in arabic and english, and both must be handled|C2.2": {
+   "source_row": "B13-R4-P2-C2.2",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "claims arrive in arabic and english, and both must be handled|C2.3": {
+   "source_row": "B13-R4-P2-C2.3",
+   "p_yes": 0.34864513533394575,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "claims arrive in arabic and english, and both must be handled|C2.4": {
+   "source_row": "B13-R4-P2-C2.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "investigators make the final decision on every case|C24.1": {
+   "source_row": "B13-R5-P24-C24.1",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "reusable",
+   "evidence": "Q24.7",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (claims anomaly detection) can be reused for the requirement that investigators make the final decision on every case. The requirement is marked as a \"nice-to-have,\" which might affect the priority but not the feasibility.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about investigators making the final decision, which is a process step, not a technical component. The part in question is the claims anomaly detection model. The quotes mention that FraudScope uses AI to identify fraud, but also that the platform requires users to make decisions. \n\nLooking at the quotes: [Q24.7] says the platform still requires users to make decisions on which cases to pursue. This indicates that the current system does involve human decision-making. The requirement here is that investigators make the final decision, which aligns with what's stated in the quote. \n\nSo, the question is whether the existing part (anomaly detection model) meets the requirement. Since the quote states that users (investigators) are required to make decisions, it suggests that the system is designed to have human oversight. Therefore, the part already meets the requirement because it involves investigators in the final decision-making process. \n\nBut wait, the requirement is about \"every case.\" The quote says \"which cases to pursue,\" implying that not every case is pursued, but the ones that are, the decisions are made by users. However, the requirement says \"every case,\" so if the system doesn't cover all cases, there's a gap. But the quote doesn't specify if every case is handled. However, the answer options are reusable, adaptable, etc. Since the quote mentions that the platform requires users to make decisions, it's showing that the current setup does involve investigators, so it's reusable. \n\nTherefore, the answer should be \"reusable\" with evidence from Q24.7.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q24.7\"}",
+   "tokens_out": 424
+  },
+  "investigators make the final decision on every case|C24.2": {
+   "source_row": "B13-R5-P24-C24.2",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "reusable",
+   "evidence": "Q24.7",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the data pipeline) can be reused for the requirement that investigators make the final decision on every case. The requirement is marked as a \"nice-to-have,\" which might affect the priority but not the feasibility.\n\nFirst, I need to check if the part in question (data pipeline) is related to the requirement. The requirement is about investigators making the final decision, which is a process involving human oversight. The part here is about a fortnightly batch export of paid claims to a third party. The quotes mention that the platform still requires users to make decisions on which cases to pursue. \n\nLooking at the quotes: Q24.7 says the platform requires users (investigators) to make decisions. That directly relates to the requirement. So the part does involve human decision-making. The question is whether this part can be reused. Since the requirement is about investigators making the final decision, and the existing system already has that feature (as per Q24.7), it should be reusable. \n\nBut wait, the part is a data pipeline. The data pipeline's role is to export data, but the quote mentions that the platform requires users to make decisions. So the data pipeline's function is to send data to a third party (FraudScope), but the decision-making is part of the third-party platform. However, the requirement is that the investigators (the users) make the final decision. Since the existing system's data pipeline is integrated with a platform that requires user decisions, it fits the requirement. Therefore, the answer should be reusable, with evidence from Q24.7.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q24.7\"}",
+   "tokens_out": 367
+  },
+  "investigators make the final decision on every case|C24.3": {
+   "source_row": "B13-R5-P24-C24.3",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "reusable",
+   "evidence": "Q24.7",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (human-reviewed lead queue) can be reused for the requirement that investigators make the final decision on every case. The requirement is a \"nice-to-have,\" which is lower priority.\n\nFirst, check if the part is about the requirement. The requirement is about the final decision by investigators. The part in question is the human-reviewed lead queue. The quotes mention that the platform requires users to make decisions on which cases to pursue. That seems to align with the requirement because it involves human decision-making. \n\nNext, check for contradictions. The quotes don't mention anything conflicting. The system still requires human input, which matches the requirement. \n\nThen, see if the quotes show the part meets the requirement. The quote [Q24.7] says the platform requires users to make decisions, which directly relates to investigators making the final call. So this seems to meet the requirement as built.\n\nBut wait, the requirement says \"every case\" must be decided by investigators. The quote says \"users\" make decisions on which cases to pursue. Does that mean every case? The wording isn't explicit. It might mean that users decide which cases to investigate, not that every case is reviewed. However, since the requirement is a nice-to-have, maybe the system's current setup is sufficient. \n\nSince the quotes show that human review is part of the process, and there's no contradiction, the answer would be reusable. But the user's previous examples show that if the quotes directly address the requirement, it's reusable. Here, [Q24.7] directly mentions that users (investigators) make decisions, so it's reusable.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q24.7\"}",
+   "tokens_out": 373
+  },
+  "investigators make the final decision on every case|C24.4": {
+   "source_row": "B13-R5-P24-C24.4",
+   "p_yes": 0.320821300824607,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "investigators make the final decision on every case|C11.1": {
+   "source_row": "B13-R5-P11-C11.1",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "adaptable",
+   "evidence": "Q11.2",
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (the LLM classification and extraction model) can be reused for the requirement that investigators make the final decision on every case. The requirement is marked as a \"nice-to-have,\" which might affect the priority but not the feasibility.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about investigators making the final decision, which involves a human-in-the-loop process. The part in question is a model that uses LLM for classification and extraction. The quotes mention that they use LLMs for classification and structured data extraction, converting 80% of documents into structured data. They also mention identifying missing info at submission.\n\nNow, the key here is whether the model's current setup allows for investigator involvement. The quotes don't explicitly mention that investigators are involved in the final decision. The model's role is to process documents and extract data, but there's no info on whether the system includes a step where investigators review and decide. The requirement is about ensuring that every case is reviewed by investigators, but the existing system might just automate the initial processing without human oversight.\n\nLooking at the quotes again: [Q11.2] talks about LLMs for classification and extraction, [Q11.3] mentions converting documents to structured data, [Q11.6] identifies missing info. None of these mention human review or final decision-making by investigators. The system might be handling the initial detection of unusual billing, but the final decision isn't addressed.\n\nSince the quotes don't confirm that investigators are involved in the final decision, but the model's job is to process and extract data, it's possible that the system could be adapted to include a step where investigators review the extracted data before finalizing. However, the current setup doesn't mention this. So, the answer would depend on whether the existing part meets the requirement as is. Since it doesn't, but might be adaptable by adding the human review step, the label would be \"adaptable\" because the core model does the right job (classification and extraction) but needs a new connection or setting to involve investigators. However, the user's instruction says if the part does the same job but for another company's data, it's not reusable. But here, the job is the same, but the requirement is about human oversight. Since the quotes don't mention investigators, but the model's job is to process data, which is part of the requirement (detecting unusual billing), but the final decision isn't covered. So the answer is adaptable because the model can be adjusted to include the investigator step without changing the core model.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q11.2\"}",
+   "tokens_out": 576
+  },
+  "investigators make the final decision on every case|C11.2": {
+   "source_row": "B13-R5-P11-C11.2",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "investigators make the final decision on every case|C11.3": {
+   "source_row": "B13-R5-P11-C11.3",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the integration that feeds core policy workflows) can be reused for the requirement that investigators make the final decision on every case. The requirement is a \"nice-to-have,\" which is lower priority.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about investigators making final decisions, which is a workflow or process control aspect. The part in question is an integration that feeds into core policy workflows. The quotes mention that the solution integrates policy applications into core workflows and identifies missing info at submission. \n\nLooking at the quotes, [Q11.7] says it integrates policy applications into core workflows. That suggests that the integration is part of the workflow, but does it involve investigators making decisions? The quote doesn't explicitly mention investigators or final decisions. The other quotes talk about processing documents and identifying missing info, which is part of the automation but not the final decision-making step.\n\nSince the requirement is about investigators having the final say, but the integration part only mentions feeding into workflows, there's no direct mention of investigator involvement. The quotes don't state that investigators are part of the process or that they make the final decision. Therefore, the part doesn't explicitly meet the requirement. However, since the requirement is a nice-to-have, maybe it's adaptable. But according to the rules, if the quotes don't show that the part meets the exact requirement, then it's either unknown or no bearing. \n\nThe user's previous examples show that if the quotes don't directly address the requirement, the answer is \"unknown\" or \"no_bearing.\" Here, the integration part is about feeding into workflows, not about investigator decisions. So the answer would be \"no_bearing\" because the part's quotes don't address the investigator's final decision. But wait, the requirement is about the integration feeding into workflows, which might involve investigators. However, the quotes don't specify that. So the answer is \"no_bearing\" because the quotes don't confirm that investigators are involved in the final decision.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 452
+  },
+  "investigators make the final decision on every case|C11.4": {
+   "source_row": "B13-R5-P11-C11.4",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically, the architecture run by an in-group cloud provider) can be reused for the requirement that investigators make the final decision on every case. The priority here is nice-to-have, so it's not a strict must-have.\n\nFirst, I need to check if the part in question is related to the requirement. The requirement is about investigators making the final decision, which is a process involving human oversight. The part mentioned is the architecture running on an in-group cloud provider. The quotes provided are about the cloud provider being a subsidiary, processing a large number of documents, and identifying missing info.\n\nLooking at the quotes: Q11.9 mentions the cloud provider is a subsidiary, which might relate to the infrastructure but not directly to the investigator's role. Q11.6 talks about identifying missing info, which is part of processing claims but not about human decision-making. The requirement is about the final decision being made by investigators, which isn't addressed in the quotes. The quotes don't mention anything about the workflow involving investigators or human review. \n\nSince the quotes don't state that the system involves investigator decisions or human oversight, there's no direct evidence that the current architecture meets the requirement. However, since the requirement is a nice-to-have, maybe the system could be adapted. But according to the rules, if the quotes don't show that the part meets the requirement, then it's either unknown or no bearing. \n\nThe first check: Is the part about the requirement? The part is about the architecture and cloud provider, while the requirement is about the decision-making process. So maybe it's not directly related. Therefore, the answer might be \"no_bearing\" because the quotes don't address the investigator's role. But I need to check if any quote implies that investigators are involved. Since none do, the answer would be \"no_bearing\" or \"unknown\". But since the requirement is about the final decision, and the quotes don't mention that, it's not bearing. Hence, \"no_bearing\".\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 451
+  },
+  "investigators make the final decision on every case|C1.1": {
+   "source_row": "B13-R5-P1-C1.1",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "unknown",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (specifically the data pipeline) can be reused for the requirement where investigators make the final decision on every case. The requirement is marked as a \"nice-to-have,\" which might affect the priority but not the feasibility.\n\nFirst, I need to check if the part in question is related to the requirement. The part here is the data pipeline, which handles email intake, OCR, and processing with AWS services. The requirement is about investigators making the final decision. The quotes mention that the system uses AWS services like SES, Textract, Lambda, and Bedrock. However, there's no mention of human investigators being involved in the decision-making process. The system seems to automate the processing and extraction but doesn't discuss the final approval step by investigators. \n\nNext, I need to see if any of the quotes directly address the involvement of investigators. The quotes provided don't mention anything about investigators or final decisions. The system's workflow is end-to-end automation, but the requirement here is about human oversight. Since the quotes don't talk about that, it's unclear if the current system supports that step. \n\nThe user's answer options are reusable, adaptable, conflict, unknown, or no_bearing. Since the part's quotes don't mention investigators or final decisions, but the requirement is about that, it's possible that the system isn't designed for that. However, since the requirement is a nice-to-have, maybe the system could be adapted. But the quotes don't indicate any existing integration with investigator workflows. \n\nSo, the answer would be \"unknown\" because the evidence isn't present in the quotes. The system's data pipeline is about processing documents, but there's no info on how investigators are involved. Therefore, we can't confirm if it's reusable or adaptable without more info.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "tokens_out": 399
+  },
+  "investigators make the final decision on every case|C1.2": {
+   "source_row": "B13-R5-P1-C1.2",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether a part of an existing AI system can be reused for a new project's requirement. The client is a health insurer wanting to automate claim processing, detect unusual billing, and stop suspicious claims, with investigators making the final decision. The requirement here is that investigators must make the final decision on every case, which is a nice-to-have.\n\nThe system in question is P1 · Shipping-ticket extraction (\"Company Quarry\"), which is live. The part in question is the model that uses LLM to extract key values from markdown, but the model isn't named. The quotes provided are about using Amazon Bedrock for extraction, processing costs, synthetic data about ship tickets being in English, accuracy rates, and saving results to a PostgreSQL database.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about investigators making the final decision. The part here is about extracting key values from documents. The quotes mention that the system uses Amazon Bedrock for extraction, but there's no mention of investigators or final decisions. The quotes talk about processing documents and saving to a database, but not about the decision-making process involving investigators.\n\nSo, the first question: Is the part about the requirement? The requirement is about the final decision by investigators, but the part is about document extraction. So, the answer would be \"no_bearing\" because the part doesn't address the requirement. However, I need to check if any quotes relate to the requirement. The quotes don't mention investigators or final decisions. Therefore, the part doesn't address the requirement, so the label is \"no_bearing\". The evidence is null because none of the quotes relate to the investigators' final decision.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 373
+  },
+  "investigators make the final decision on every case|C1.3": {
+   "source_row": "B13-R5-P1-C1.3",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "investigators make the final decision on every case|C1.4": {
+   "source_row": "B13-R5-P1-C1.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "investigators make the final decision on every case|C10.1": {
+   "source_row": "B13-R5-P10-C10.1",
+   "p_yes": 0.3775406687981454,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "investigators make the final decision on every case|C10.2": {
+   "source_row": "B13-R5-P10-C10.2",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (LLM classification into 50 document types) can be reused for the requirement that investigators make the final decision on every case. The requirement is marked as a \"nice-to-have,\" which is lower priority.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about investigators making the final decision, which involves human oversight. The part in question is a model that classifies documents into 50 types. The quotes mention Azure OpenAI for document intelligence and classifying into 50 types, but there's no mention of human investigators being involved in the decision-making process. \n\nNext, check if any quotes contradict the requirement. The quotes don't say anything about investigators or final decisions. The system's quotes focus on automation and classification, not on involving humans. Since the requirement is a nice-to-have, maybe the system doesn't need to handle that, but the question is about reusing the part for this requirement.\n\nThe next step is to see if the quotes show that the part already meets the requirement. The part is about classifying documents, not about involving investigators. So it doesn't directly address the requirement. However, the requirement is a nice-to-have, so maybe the system doesn't need to handle it, but the question is about reusing the part for this specific requirement.\n\nSince the part's quotes don't mention investigators or final decisions, but the requirement is a nice-to-have, maybe it's adaptable. But the part's current setup doesn't include human oversight. However, the user's question is about reusing the part for the requirement. Since the part is about classification, and the requirement is about human decision-making, they are different functions. So the answer would be \"no_bearing\" because the part isn't about the requirement. But wait, the requirement is about investigators making the final decision, which is a different aspect than document classification. So the part's quotes don't address that. Therefore, the answer is \"no_bearing\" because the part isn't related to the requirement. But I need to check the steps again.\n\nThe first question: Is the part about the requirement? The requirement is about investigators making decisions, but the part is about classifying documents. So no. Hence, \"no_bearing\".\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 503
+  },
+  "investigators make the final decision on every case|C10.3": {
+   "source_row": "B13-R5-P10-C10.3",
+   "p_yes": 0.40733340004593027,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (indexed document store on Azure) can be reused for the requirement that investigators make the final decision on every case. The priority here is nice-to-have, so it's not a strict must-have.\n\nFirst, I need to check if the part is related to the requirement. The requirement is about investigators making the final decision, which involves a workflow where humans review cases. The part in question is an indexed document store on Azure, which is more about storing and retrieving documents. \n\nLooking at the quotes: Q10.3 mentions digitizing and indexing 2 million documents, Q10.5 talks about storing extracted info in Azure Blob Storage, Q10.1 mentions Azure OpenAI for document intelligence, and Q10.4 is about classifying into 50 types. None of these quotes mention anything about investigators or final decisions. The system here is about processing and storing documents, not about involving human reviewers in the decision-making process.\n\nSo, the part's functionality (document indexing and storage) doesn't directly address the requirement of having investigators make the final call. The quotes don't indicate that the system includes a step where investigators review cases. Therefore, the part doesn't meet the requirement as is. But since the requirement is a nice-to-have, maybe there's a way to adapt it. However, the quotes don't show that the current setup allows for investigator involvement. \n\nSince the part doesn't handle the final decision aspect, the answer would be either 'no_bearing' or 'unknown'. But since the requirement is about a process involving investigators, and the part's quotes don't mention that, it's not bearing on the requirement. Hence, the label should be 'no_bearing' because the part's purpose isn't related to the requirement. The evidence is null since none of the quotes address investigator decisions.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 413
+  },
+  "investigators make the final decision on every case|C10.4": {
+   "source_row": "B13-R5-P10-C10.4",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "investigators make the final decision on every case|C2.1": {
+   "source_row": "B13-R5-P2-C2.1",
+   "p_yes": 0.43782349911420193,
+   "step1": "yes",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "<think>\nOkay, let's tackle this step by step. The user is asking whether the part of the AI system (the hosted LLM for dialect-aware query understanding) can be reused for the requirement that investigators make the final decision on every case. The requirement is a \"nice-to-have,\" so it's not a must-have, but we still need to check.\n\nFirst, the requirement is about investigators making the final decision. The part in question is a model that handles Arabic dialect search. The quotes mention that they used a third-party hosted model (Claude 3.5 Sonnet) on Amazon Bedrock. The key here is whether the model's current setup allows for investigator involvement in the final decision.\n\nLooking at the quotes: Q2.3 says they tested multiple LLMs and chose Claude 3.5 Sonnet. Q2.5 mentions high accuracy in interpreting Arabic phrases. But there's no mention of human investigators being involved in the final decision. The model is for query understanding, not for making decisions. The requirement is about the process where investigators have the final say, but the current system's part is just the model that processes the queries. \n\nSince the part is about the model's ability to understand dialects, and the requirement is about the decision-making process involving investigators, they are different aspects. The quotes don't indicate that the model is integrated with a process where investigators review cases. Therefore, the part doesn't directly address the requirement. \n\nSo, the answer would be \"no_bearing\" because the part's functionality (dialect-aware search) isn't about the decision-making process. The evidence is null since none of the quotes talk about investigators making decisions.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "tokens_out": 361
+  },
+  "investigators make the final decision on every case|C2.2": {
+   "source_row": "B13-R5-P2-C2.2",
+   "p_yes": 0.29421497216298875,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "investigators make the final decision on every case|C2.3": {
+   "source_row": "B13-R5-P2-C2.3",
+   "p_yes": 0.34864513533394575,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  },
+  "investigators make the final decision on every case|C2.4": {
+   "source_row": "B13-R5-P2-C2.4",
+   "p_yes": 0.320821300824607,
+   "step1": "no",
+   "label": "no_bearing",
+   "evidence": null,
+   "reasoning": "",
+   "tokens_out": 0
+  }
+ }
+}

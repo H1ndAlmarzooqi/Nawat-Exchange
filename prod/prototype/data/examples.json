@@ -1,0 +1,616 @@
+[
+ {
+  "id": "B1",
+  "title": "Port documents and crane maintenance (\"Company Harbour\")",
+  "sector": "Logistics & ports · Gulf",
+  "description": "A Gulf logistics and ports group wants to automate shipping documents that arrive by email in Arabic and English, and to predict quay-crane failures from sensors it already has.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Extract key fields from scanned PDFs received by email, including whether the document is signed",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Handle documents in both Arabic and English",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "All document and sensor data must be processed and stored inside the UAE",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Send extracted fields to the group's SAP S/4HANA system",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Run only on the group's Microsoft Azure tenant",
+    "mandatory": true
+   },
+   {
+    "id": "R6",
+    "text": "Predict quay-crane failures from existing sensor data and raise alerts",
+    "mandatory": true
+   },
+   {
+    "id": "R7",
+    "text": "Alerts keep working when a site's network connection is down",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "B2",
+  "title": "Patient assistant for a hospital group (\"Company Liwa Care\")",
+  "sector": "Healthcare · UAE",
+  "description": "A hospital and clinic group wants patients to book and manage appointments and ask simple questions through a messaging assistant, in Arabic and English, without staff re-keying anything.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Patients book, change and cancel appointments through WhatsApp",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "The assistant must understand Arabic and English",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Bookings are written straight into the group's Cerner system",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Patient data is required to stay inside the UAE",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "A patient can be handed to a human agent without repeating themselves",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "B3",
+  "title": "Trade document intake for a free zone (\"Company Saadiyat Free Zone\")",
+  "sector": "Logistics & ports · UAE",
+  "description": "A free-zone authority receives invoices, certificates of origin, permits and handwritten declarations from thousands of companies, and wants them sorted, read and checked for completeness automatically.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Sort incoming documents into about 40 document types",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Needs to read handwritten and stamped forms",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Missing fields are flagged to the submitter at upload",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Must handle at least 2 million documents a year",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Only self-hosted or open-weight models may be used; no third-party model APIs",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "B4",
+  "title": "Fraud screening for a telco's mobile wallet (\"Company Hijaz Pay\")",
+  "sector": "Financial services / telecom · Saudi Arabia",
+  "description": "The payments arm of a telecom group runs a mobile wallet and wants to stop fraudulent payments, mule accounts and SIM-swap takeovers without blocking good customers.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Every wallet payment is scored before it completes",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Networks of mule accounts must be detected",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Meets the Saudi Central Bank's fraud requirements",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Detects SIM-swap and account-takeover attempts",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "All customer data is processed inside Saudi Arabia",
+    "mandatory": true
+   },
+   {
+    "id": "R6",
+    "text": "Fewer false positives than the current rule-based checks",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "B5",
+  "title": "Maintenance prediction for a regional airline (\"Company Hajar Air\")",
+  "sector": "Aviation & transport · Oman",
+  "description": "A regional airline flying Airbus narrowbodies and ATR turboprops wants to predict component faults before they ground aircraft, and to order spare parts ahead of predicted failures.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Predict component faults from aircraft sensor data",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Has to cover the ATR turboprop fleet as well as Airbus",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Evidence of fewer unscheduled maintenance events from a live deployment is required",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Alerts open work orders in the airline's AMOS maintenance system",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Spare-parts demand is forecast from predicted faults",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "B6",
+  "title": "Load and solar forecasting for a utility (\"Company Barakah Power\")",
+  "sector": "Energy & utilities · UAE",
+  "description": "A power and water utility wants day-ahead forecasts of peak load and solar output to plan reserves, with honest uncertainty ranges and a way to handle seasonal shocks such as Ramadan.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Day-ahead peak-load forecasts from smart-meter data",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Forecast output from the utility's solar PV plants",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "The forecasting system must already run in production somewhere",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Forecasts come with uncertainty ranges, not only point values",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Adjusts for demand shifts during Ramadan and public holidays",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "B7",
+  "title": "Safety cameras at a petrochemical plant (\"Company Jubail Chemicals\")",
+  "sector": "Industrials & manufacturing · Saudi Arabia",
+  "description": "A petrochemical plant wants its existing CCTV to spot flare and smoke anomalies and workers without protective equipment, running on site because parts of the plant have no reliable network.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Detect abnormal flare and smoke from the existing CCTV cameras",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Must run on site with no dependence on a cloud connection",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Detect workers not wearing helmets or vests",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Each frame is analysed in under 300 ms",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Only systems proven in a live deployment are acceptable",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "B8",
+  "title": "Personalised offers in a bank app (\"Company Gulf Crescent Bank\")",
+  "sector": "Financial services · Kuwait",
+  "description": "A retail bank wants its mobile app to show each customer the next best product offer, in Arabic or English, decided when they open the app, and to prove uplift against its current campaigns.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Pick the next best offer for each customer from their transactions and behaviour",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "The offer is decided at app login, in under half a second",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Offer content is shown in Arabic or English",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Uplift is measured with A/B tests against current campaigns",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Customer data must not be sent to a third-party managed service",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "B9",
+  "title": "Yard and gate automation at a container terminal (\"Company Khor Terminals\")",
+  "sector": "Logistics & ports · UAE",
+  "description": "A container terminal wants faster truck turnaround: cranes dispatched by demand, containers and trucks recognised at the gate, and everything flowing into its terminal operating system.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Yard cranes are dispatched according to demand",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Container numbers and truck plates are read automatically at the gate",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Data flows into the terminal's Navis N4 operating system",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Dispatch decisions must use a model that learns from the terminal's own history",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Rollout starts with one yard block before the whole terminal",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "B10",
+  "title": "Customer assistant for a telecom operator (\"Company Dana Telecom\")",
+  "sector": "Telecom & media · Bahrain",
+  "description": "A mobile operator wants one LLM assistant across its app, website and WhatsApp that understands Gulf, Levantine and Egyptian Arabic and answers from its own tariff and policy documents.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "One LLM assistant across the app, website and WhatsApp",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Understands Gulf, Levantine and Egyptian Arabic as well as English",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Answers come from the operator's tariff and policy documents",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "It has to run in the operator's own AWS account",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Voice calls are supported",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "B11",
+  "title": "Forecasting and recommendations for a hotel group (\"Company Corniche Hospitality\")",
+  "sector": "Real estate, retail & tourism · Qatar",
+  "description": "A hotel and resort group wants to forecast how far ahead guests book at each property and to suggest destinations and packages to app users, with Arabic search.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Forecast the booking lead-time pattern for each hotel",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Suggest destinations and packages to each app user",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Forecasts must reflect Gulf seasonality, including Ramadan and Eid",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Guests can search listings in Arabic",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Models are built in-house or on open-source tools",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "B12",
+  "title": "Demand and maintenance at an aluminium smelter (\"Company Taweelah Metals\")",
+  "sector": "Industrials & manufacturing · UAE",
+  "description": "An aluminium smelter wants weekly demand forecasts by product line to plan shifts, and vibration-based failure prediction for pumps and fans, with all plant data kept on its own servers.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Weekly demand forecasts by product line to plan shifts",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Predict pump and fan failures from vibration data",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Plant data must stay on premises; no public cloud",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Alerts create work orders in SAP Plant Maintenance",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Sensors can be retrofitted to older equipment",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "B13",
+  "title": "Claims intake and fraud checks for a health insurer (\"Company Al Ain Mutual\")",
+  "sector": "Healthcare · UAE",
+  "description": "A health insurer wants claim forms and attachments read automatically, unusual provider billing detected, and suspicious claims stopped before payment, with investigators keeping the final say.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Extract data from claim forms and their attachments",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Detect unusual billing patterns by providers",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Suspicious claims are flagged before they are paid",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Claims arrive in Arabic and English, and both must be handled",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Investigators make the final decision on every case",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "G1",
+  "title": "Refinery planning and plant network monitoring (\"Company Ruwais Energy\")",
+  "sector": "Energy & utilities · UAE",
+  "description": "An energy group wants multi-refinery planning with calibrated yield models and real-time anomaly detection on plant network telemetry, all in its own data centre.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Plan crude allocation across several refineries over several periods",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Yield models are calibrated on the group's own plant data",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Detect anomalies in plant network telemetry as they happen",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Everything must run in the group's own data centre, with no public cloud",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Models update themselves when units are modified",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "G2",
+  "title": "Chest X-ray triage for a hospital network (\"Company Sharjah Medical\")",
+  "sector": "Healthcare · UAE",
+  "description": "A hospital network wants chest X-rays triaged automatically, with abnormal scans routed to radiologists inside their existing worklist.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Sort chest X-rays into normal and abnormal and send abnormal ones to a radiologist",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Flag lung nodules as well as signs of TB",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Must be in full production, not a trial",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Sensitivity of at least 99%, with a reported false-negative rate",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Results appear in the radiologists' PACS worklist",
+    "mandatory": true
+   },
+   {
+    "id": "R6",
+    "text": "Runs on hardware inside each hospital",
+    "mandatory": false
+   }
+  ]
+ },
+ {
+  "id": "N1",
+  "title": "Permit and licence applications for a municipality (\"Company Al Dhafra Municipality\")",
+  "sector": "Government services · UAE",
+  "description": "A municipality receives building-permit and trade-licence applications as scanned forms, some filled in by hand, and wants them sorted, checked for missing information, and applicants answered on WhatsApp in Arabic.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Classify each incoming application into one of about 30 permit and licence types",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Read handwritten Arabic entries on scanned forms",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Tell the applicant about missing documents at the moment they submit",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Applicants can ask about the status of their application on WhatsApp, in Arabic",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "All applicant data is kept in a UAE government cloud",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "N2",
+  "title": "Ground operations at an international airport (\"Company Dalma Airports\")",
+  "sector": "Aviation & transport · UAE",
+  "description": "An airport operator wants arriving aircraft assigned to stands automatically, baggage-conveyor motors watched for early signs of failure, and spare parts for the baggage system ordered before they run out.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Assign each arriving flight to a stand using live flight and runway data",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Predict baggage-conveyor motor failures from vibration readings",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Forecast spare-parts use for the baggage system and raise purchase requests automatically",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Every system must be hosted in the airport's own data centre",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Only systems already running in live operation elsewhere are acceptable",
+    "mandatory": true
+   }
+  ]
+ },
+ {
+  "id": "N3",
+  "title": "Grocery delivery app (\"Company Tamr Fresh\")",
+  "sector": "Retail & e-commerce · Saudi Arabia",
+  "description": "An online grocery app wants a personalised home screen, search that understands Arabic dialects and misspellings, and card payments screened for fraud before they go through.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Home-screen product suggestions update with what the shopper clicks during the session",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Search understands Gulf and Egyptian Arabic and corrects misspellings",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Every card payment is scored for fraud before it is approved",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Customer data is processed inside Saudi Arabia only",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Gains are proven with A/B tests against the current home screen",
+    "mandatory": false
+   }
+  ]
+ }
+]

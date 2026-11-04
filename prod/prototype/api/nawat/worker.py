@@ -1,0 +1,184 @@
+"""Assessment worker (architecture Section F): claims a job with SKIP LOCKED, holds a lease
+it renews, saves each row the moment it is checked, and finalizes the draft only while it
+still holds the lease. Same control logic as Experiment 2, with real rows.
+
+    python -m nawat.worker --id worker-1
+"""
+import argparse
+import logging
+import socket
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+
+from . import backends as be
+from .config import settings
+from .db import apply_schema, audit, pool
+from .drafts import refresh_hash
+
+log = logging.getLogger("nawat.worker")
+
+
+class LeaseLost(Exception):
+    pass
+
+
+def claim(me):
+    with pool().connection() as c:
+        row = c.execute(
+            """UPDATE assessment SET status = 'running', lease_owner = %s, attempts = attempts + 1,
+                      lease_until = now() + make_interval(secs => %s), started_at = coalesce(started_at, now()),
+                      claimed_at = now()
+               WHERE assessment_id = (
+                 SELECT assessment_id FROM assessment
+                 WHERE status = 'queued' OR (status = 'running' AND lease_until < now())
+                 ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
+               RETURNING assessment_id, release_id, backend, attempts""", (me, settings.lease_seconds)).fetchone()
+        if row:
+            audit(c.cursor(), me, "claim", f"assessment/{row['assessment_id']}", {"attempt": row["attempts"]})
+        return row
+
+
+def holds_lease(c, aid, me, lock=False):
+    return c.execute(
+        f"""SELECT 1 FROM assessment WHERE assessment_id = %s AND lease_owner = %s
+            AND status = 'running' AND lease_until >= now() {'FOR UPDATE' if lock else ''}""", (aid, me)).fetchone()
+
+
+def renew_loop(aid, me, lost: threading.Event):
+    while not lost.wait(settings.renew_seconds):
+        with pool().connection() as c:
+            cur = c.execute(
+                """UPDATE assessment SET lease_until = now() + make_interval(secs => %s)
+                   WHERE assessment_id = %s AND lease_owner = %s AND status = 'running' AND lease_until >= now()""",
+                (settings.lease_seconds, aid, me))
+            if cur.rowcount == 0:
+                lost.set()      # lease expired, or the analyst cancelled the job
+
+
+def save_row(aid, key, me, result):
+    with pool().connection() as c:
+        cur = c.execute(
+            """INSERT INTO row_result (assessment_id, row_key, status, label, evidence_quote_id, failure, p_yes,
+                                       reasoning, endpoint, tokens_out, latency_ms, worker, step1_ms, step2_ms, step1_server)
+               SELECT %(aid)s, %(key)s, %(status)s, %(label)s, %(quote)s, %(failure)s, %(p_yes)s,
+                      %(reasoning)s, %(endpoint)s, %(tokens)s, %(ms)s, %(me)s, %(s1_ms)s, %(s2_ms)s, %(s1_server)s
+               WHERE EXISTS (SELECT 1 FROM assessment WHERE assessment_id = %(aid)s AND lease_owner = %(me)s
+                             AND status = 'running' AND lease_until >= now())
+               ON CONFLICT (assessment_id, row_key) DO NOTHING""", dict(result, aid=aid, key=key, me=me))
+        if cur.rowcount == 0 and not holds_lease(c, aid, me):
+            raise LeaseLost()
+
+
+def result(status, **kw):
+    base = {"status": status, "label": None, "quote": None, "failure": None, "p_yes": None, "reasoning": None,
+            "tokens": None, "endpoint": None, "ms": None, "s1_ms": None, "s2_ms": None, "s1_server": None}
+    base.update(kw)
+    return base
+
+
+def finalize(aid, me):
+    with pool().connection() as c, c.transaction():
+        if not holds_lease(c, aid, me, lock=True):
+            raise LeaseLost()
+        n = c.execute("""SELECT (SELECT count(*) FROM row_plan WHERE assessment_id = %s) -
+                                (SELECT count(*) FROM row_result WHERE assessment_id = %s) AS missing""",
+                      (aid, aid)).fetchone()["missing"]
+        if n:
+            raise RuntimeError(f"assessment {aid}: {n} rows not saved")
+        cur = c.cursor()
+        h = refresh_hash(cur, aid)
+        cur.execute("""UPDATE assessment SET status = 'draft', finished_at = now(), lease_owner = NULL,
+                       lease_until = NULL WHERE assessment_id = %s""", (aid,))
+        audit(cur, me, "draft_ready", f"assessment/{aid}", {"content_hash": h})
+
+
+def run_job(job, me):
+    """Step 1 for every row (batched on the GPU), then step 2 for the rows step 1 kept, as in
+    Experiment 3. Each row is saved the moment it is final."""
+    aid = job["assessment_id"]
+    with pool().connection() as c:
+        manifest = c.execute("SELECT manifest FROM release WHERE release_id = %s", (job["release_id"],)).fetchone()["manifest"]
+        todo = c.execute(
+            """SELECT p.row_key, p.payload FROM row_plan p LEFT JOIN row_result r USING (assessment_id, row_key)
+               WHERE p.assessment_id = %s AND r.row_key IS NULL ORDER BY p.row_key""", (aid,)).fetchall()
+    servers = be.route(job["backend"])
+    with pool().connection() as c:
+        c.execute("UPDATE assessment SET servers = %s WHERE assessment_id = %s", (",".join(s.name for s in servers), aid))
+    lost = threading.Event()
+    renewer = threading.Thread(target=renew_loop, args=(aid, me, lost), daemon=True)
+    renewer.start()
+    kept = []
+
+    def one_step1(r):
+        if lost.is_set():
+            raise LeaseLost()
+        try:
+            p, keep, server, ms = be.run_step1(r["payload"], manifest, servers)
+        except be.RowFailed as e:
+            return save_row(aid, r["row_key"], me, result("failed", failure=str(e)))
+        if keep:
+            kept.append((r, p, server, ms))
+        else:
+            save_row(aid, r["row_key"], me, result("ok", label="no_bearing", p_yes=p, reasoning="", tokens=0,
+                                                   endpoint=server, ms=ms, s1_ms=ms, s1_server=server))
+
+    def one_step2(item):
+        r, p, s1_server, s1_ms = item
+        if lost.is_set():
+            raise LeaseLost()
+        try:
+            label, quote, text, tokens, server, ms = be.run_step2(r["payload"], manifest, servers)
+            label, quote = be.check(r["payload"], label, quote, manifest)
+            out = result("ok", label=label, quote=quote, p_yes=p, reasoning=text, tokens=tokens, endpoint=server,
+                         ms=s1_ms + ms, s1_ms=s1_ms, s2_ms=ms, s1_server=s1_server)
+        except be.RowFailed as e:
+            out = result("failed", failure=str(e), p_yes=p, s1_ms=s1_ms, s1_server=s1_server)
+        if lost.is_set():
+            raise LeaseLost()
+        save_row(aid, r["row_key"], me, out)
+
+    def phase(fn, items, column):
+        # each server limits its own calls in flight (LiveBackend.slots), so the pool can be as wide
+        # as the widest server
+        with ThreadPoolExecutor(max(1, max(settings.concurrency.get(s.name, 8) for s in servers))) as ex:
+            for f in [ex.submit(fn, x) for x in items]:
+                f.result()
+        with pool().connection() as c:
+            c.execute(f"UPDATE assessment SET {column} = now() WHERE assessment_id = %s", (aid,))
+
+    try:
+        phase(one_step1, todo, "step1_done_at")
+        phase(one_step2, kept, "step2_done_at")
+        finalize(aid, me)
+        log.info("assessment %s: draft ready (%d rows this attempt, %d to step 2, servers %s)",
+                 aid, len(todo), len(kept), [s.name for s in servers])
+    except LeaseLost:
+        log.info("assessment %s: lease lost or cancelled, stopping", aid)
+    finally:
+        lost.set()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--id", default=f"worker-{socket.gethostname()}")
+    a = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
+    apply_schema()
+    log.info("%s ready, backend setting %s", a.id, settings.backend)
+    while True:
+        job = claim(a.id)
+        if job:
+            try:
+                run_job(job, a.id)
+            except Exception:
+                # never let one job kill the worker: the lease runs out and the job is retried
+                log.exception("assessment %s: unexpected error, leaving it for a retry", job["assessment_id"])
+                time.sleep(5)
+        else:
+            time.sleep(0.5)
+
+
+if __name__ == "__main__":
+    main()
