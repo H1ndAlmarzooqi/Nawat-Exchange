@@ -17,8 +17,8 @@ E=/work/ft; R=$E/results; A=$E/adapters
 [ "$MODE" = smoke ] && A=$E/adapters_smoke
 mkdir -p $R $A
 echo "== $MODE start $(date) on $(hostname)"; nvidia-smi --query-gpu=name,driver_version,memory.used,memory.total --format=csv
-$VPY -c "import torch; print('vLLM torch', torch.__version__, 'cuda ok', torch.cuda.is_available())" || exit 1
-$TPY -c "import torch; print('training torch', torch.__version__, 'cuda ok', torch.cuda.is_available())" || exit 1
+$VPY -c "import torch; import sys; print('vLLM torch', torch.__version__, 'cuda ok', torch.cuda.is_available()); sys.exit(0 if torch.cuda.is_available() else 1)" || exit 1
+$TPY -c "import torch; import sys; print('training torch', torch.__version__, 'cuda ok', torch.cuda.is_available()); sys.exit(0 if torch.cuda.is_available() else 1)" || exit 1
 
 serve() {  # $1 lora modules
   $VLLM serve Qwen/Qwen3-30B-A3B-GPTQ-Int4 --served-model-name step2 --enable-lora --max-lora-rank 16 --max-loras 3 \
