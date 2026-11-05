@@ -84,7 +84,9 @@ def main():
         sch.step()
         opt.zero_grad(set_to_none=True)
         step += 1
-        if step % 25 == 0 or step == steps:
+        if step in (1, 5, 10):
+            print(f"step {step}/{steps} ({time.time() - t0:.0f} s since start, no validation yet)", flush=True)
+        if step % 50 == 0 or step == steps:
             vl = round(val_loss(), 4)
             log["val_loss"].append(vl)
             print(f"step {step}/{steps} val loss {vl} ({time.time() - t0:.0f} s, peak {torch.cuda.max_memory_allocated() / 2**30:.1f} GiB)", flush=True)

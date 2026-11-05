@@ -1,7 +1,8 @@
 #!/bin/bash
 # Fine-tune v2 step 2 (QLoRA) and compare with today's v2 on the training folds, on gpu-02. From /data/nawat:
 #   SMOKE=1 nohup bash ft/run_ft.sh > ft_smoke.log 2>&1 &     # ~20-30 min: setup, 3 training steps, adapter loads in vLLM
-#   GPUS="5 6 7" nohup bash ft/run_ft.sh > ft.log 2>&1 &      # full: one fold per GPU in parallel (or GPUS="7": one after another)
+#   GPUS="5 6 7" nohup bash ft/run_ft.sh > ft.log 2>&1 &      # full: one fold per GPU in parallel (2 GPUs: F1+F2, then F3; 1 GPU: one after another)
+#   EPOCHS=1 halves the training time
 # Only GPUs with nothing running on them are used. Training and serving never share a GPU with anyone else.
 set -u
 cd /data/nawat
@@ -76,6 +77,9 @@ echo "== training $(date)"
 set -- $GPUS
 if [ $# -ge 3 ]; then
   train F1 $1 "" & train F2 $2 "" & train F3 $3 "" & wait
+elif [ $# -eq 2 ]; then
+  train F1 $1 "" & train F2 $2 "" & wait
+  train F3 $1 ""
 else
   for F in F1 F2 F3; do train $F $G0 ""; done
 fi
