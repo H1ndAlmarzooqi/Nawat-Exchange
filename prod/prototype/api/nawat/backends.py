@@ -71,8 +71,23 @@ def step2_ids(row, release):
     return tok.encode(text, add_special_tokens=False)
 
 
+def extract_ids(title, sector, description):
+    tok = tokenizer("qwen3-30b-a3b")
+    text = tok.apply_chat_template(prompts.extract_messages(title, sector, description), add_generation_prompt=True,
+                                   tokenize=False, enable_thinking=False)
+    return tok.encode(text, add_special_tokens=False)
+
+
 class ReplayBackend:
     name = "replay"
+
+    def extract(self, title, sector, description):
+        """Replay mode has no model: the example briefs return their own requirements."""
+        from .snapshot import snapshot
+        for ex in snapshot().examples:
+            if ex["description"].strip() == description.strip():
+                return [{"text": r["text"], "mandatory": r["mandatory"]} for r in ex["requirements"]]
+        raise RowFailed("replay mode can only read the example briefs; type the requirements instead")
 
     @lru_cache(maxsize=4)
     def _answers(self, release_id):
@@ -144,6 +159,14 @@ class LiveBackend:
         p = 1.0 if n is None else 0.0 if y is None else 1 / (1 + math.exp(n - y))  # sigmoid(logit_yes - logit_no)
         return p, p >= release["step1_cutoff"][self.cutoff_key]
 
+    def extract(self, title, sector, description):
+        """Propose the brief's requirements with the v2 model (no reasoning, so it takes seconds)."""
+        j = self._post("step2", {"prompt": extract_ids(title, sector, description), "max_tokens": 500, "temperature": 0})
+        reqs = prompts.parse_requirements(j["choices"][0]["text"])
+        if not reqs:
+            raise RowFailed("the model's list of requirements could not be read")
+        return reqs
+
     def step2(self, row, release):
         j = self._post(release["step2_model"], {"prompt": step2_ids(row, release), "max_tokens": 1500, "temperature": 0,
                                                 "skip_special_tokens": False})
@@ -166,6 +189,18 @@ def route(job_backend):
         return [backends()[job_backend]]
     gpu, mac = backends()["gpu"], backends()["mac"]
     return [gpu, mac] if gpu.health()["up"] else [mac]
+
+
+def propose_requirements(title, sector, description):
+    """(requirements, server name, ms) from the first server that answers."""
+    last = None
+    for server in route(settings.backend):
+        t0 = time.monotonic()
+        try:
+            return server.extract(title, sector, description), server.name, int((time.monotonic() - t0) * 1000)
+        except ServerDown as e:
+            last = e
+    raise RowFailed(f"no model server answered ({last})")
 
 
 def run_step1(row, release, servers):

@@ -145,3 +145,12 @@ def test_answers_per_requirement(app):
     assert reviewer.post(f"/v1/assessments/{aid}/decision", json={"decision": "approved", "content_hash": before}).status_code == 409
     assert reviewer.post(f"/v1/assessments/{aid}/decision",
                          json={"decision": "approved", "content_hash": seen["content_hash"]}).status_code == 200
+
+
+def test_propose_requirements_replay(app):
+    analyst = login(app, "analyst@nawat.test")
+    ex = b13(analyst)
+    r = analyst.post("/v1/requirements/propose", json={"title": "Claims", "sector": ex["sector"], "description": ex["description"]})
+    assert r.status_code == 200 and len(r.json()["requirements"]) == 5 and len(r.json()["systems"]) == 5
+    r = analyst.post("/v1/requirements/propose", json={"title": "Other", "sector": "", "description": "Something else entirely here"})
+    assert r.status_code == 503

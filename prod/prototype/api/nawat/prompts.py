@@ -113,3 +113,48 @@ def parse(text):
     if isinstance(ev, str) and ev.strip().lower() in ("", "null", "none"):
         ev = None
     return {"label": label, "evidence": ev}
+
+
+# ---------- reading the requirements from a brief (new step, not part of the labelling release) ----------
+
+EXTRACT_RULES = """You read a short brief for a new AI initiative and list its requirements: the separate things the system must do or must respect.
+Rules:
+- One requirement per distinct need. Split a sentence that asks for two things into two requirements.
+- Write each as a short plain sentence (under 15 words), in the brief's own terms. Do not invent needs the brief does not state.
+- Include constraints the brief states (languages, where data must stay, which existing system it must write to, who keeps the final say).
+- Mark a requirement "must": false only when the brief makes it optional or secondary (for example "ideally", "if possible", "should also").
+- Usually 3 to 7 requirements.
+Answer with JSON only: {"requirements": [{"text": "...", "must": true}, ...]}"""
+
+EXTRACT_EXAMPLE = (
+    "Initiative: Invoice matching for a retail chain\nSector: Retail · KSA\n"
+    "Brief: A supermarket chain wants supplier invoices in PDF matched automatically against purchase orders in SAP, "
+    "with mismatches sent to the finance team, and ideally a weekly summary of the suppliers with the most errors.",
+    '{"requirements": [{"text": "Read supplier invoices that arrive as PDF", "must": true}, '
+    '{"text": "Match each invoice against its purchase order in SAP", "must": true}, '
+    '{"text": "Send mismatches to the finance team", "must": true}, '
+    '{"text": "Give a weekly summary of the suppliers with the most errors", "must": false}]}',
+)
+
+
+def extract_messages(title, sector, description):
+    user = f"Initiative: {title}\nSector: {sector}\nBrief: {description}"
+    return [{"role": "system", "content": EXTRACT_RULES},
+            {"role": "user", "content": EXTRACT_EXAMPLE[0]}, {"role": "assistant", "content": EXTRACT_EXAMPLE[1]},
+            {"role": "user", "content": user}]
+
+
+def parse_requirements(text):
+    """The list from the model's answer, cleaned; None if it is not valid."""
+    text = text.split("</think>")[-1]
+    m = re.search(r"\{.*\}", text, re.S)
+    try:
+        items = json.loads(m.group(0))["requirements"] if m else None
+    except (json.JSONDecodeError, KeyError, TypeError):
+        return None
+    out = []
+    for it in items or []:
+        t = str(it.get("text", "")).strip() if isinstance(it, dict) else ""
+        if len(t) >= 3 and t.lower() not in {o["text"].lower() for o in out}:
+            out.append({"text": t[:300], "mandatory": bool(it.get("must", True))})
+    return out[:15] or None

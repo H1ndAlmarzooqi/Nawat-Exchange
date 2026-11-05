@@ -138,6 +138,27 @@ def list_initiatives(user=Depends(current_user)):
                ORDER BY coalesce(a.created_at, i.created_at) DESC""").fetchall()
 
 
+class Brief(BaseModel):
+    title: str = Field(min_length=3, max_length=200)
+    sector: str = Field(default="", max_length=200)
+    description: str = Field(min_length=10, max_length=4000)
+
+
+@app.post("/v1/requirements/propose")
+def propose(body: Brief, user=Depends(role("analyst"))):
+    """Step 0: the model reads the brief and proposes its requirements. The analyst confirms them."""
+    try:
+        reqs, server, ms = be.propose_requirements(body.title.strip(), body.sector.strip(), body.description.strip())
+    except be.RowFailed as e:
+        raise HTTPException(503, str(e))
+    with pool().connection() as c:
+        audit(c.cursor(), user["email"], "propose_requirements", "brief", {"server": server, "ms": ms, "count": len(reqs)})
+    s = snapshot()
+    ranked = s.rank(body.title, body.sector, body.description, [{"text": r["text"]} for r in reqs])[:5]
+    return {"requirements": reqs, "server": server, "ms": ms,
+            "systems": [{"id": pid, "title": s.short_title(pid)} for pid in ranked]}
+
+
 @app.post("/v1/initiatives", status_code=201)
 def create_initiative(body: NewInitiative, user=Depends(role("analyst"))):
     with pool().connection() as c:
