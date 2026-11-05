@@ -5,11 +5,20 @@ set -u
 MODE=${MODE:-full}; EPOCHS=${EPOCHS:-1}; UTIL=${UTIL:-0.85}
 export HF_HOME=/work/hf HF_HUB_OFFLINE=1 NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1
 export P2=18432 VLLM_KEY=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')
+# gpu-01's driver (535) is older than the CUDA 12.8 in the container and in vLLM's PyTorch: use NVIDIA's
+# forward-compatibility library (works on A100). Only when the driver is older than 570.
+DRV=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader -i 0 | cut -d. -f1)
+if [ "${DRV:-999}" -lt 570 ] && [ -d /usr/local/cuda/compat/lib ]; then
+  case ":${LD_LIBRARY_PATH:-}:" in *":/usr/local/cuda/compat/lib:"*) ;; *) export LD_LIBRARY_PATH=/usr/local/cuda/compat/lib:${LD_LIBRARY_PATH:-};; esac
+  echo "driver $DRV: using CUDA forward-compat library"
+fi
 TPY=/work/venv_train/bin/python; VPY=/work/venv_vllm/bin/python; VLLM=/work/venv_vllm/bin/vllm
 E=/work/ft; R=$E/results; A=$E/adapters
 [ "$MODE" = smoke ] && A=$E/adapters_smoke
 mkdir -p $R $A
 echo "== $MODE start $(date) on $(hostname)"; nvidia-smi --query-gpu=name,driver_version,memory.used,memory.total --format=csv
+$VPY -c "import torch; print('vLLM torch', torch.__version__, 'cuda ok', torch.cuda.is_available())" || exit 1
+$TPY -c "import torch; print('training torch', torch.__version__, 'cuda ok', torch.cuda.is_available())" || exit 1
 
 serve() {  # $1 lora modules
   $VLLM serve Qwen/Qwen3-30B-A3B-GPTQ-Int4 --served-model-name step2 --enable-lora --max-lora-rank 16 --max-loras 3 \
