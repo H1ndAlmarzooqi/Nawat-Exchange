@@ -13,6 +13,8 @@ import time
 
 import httpx
 
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'api'))
+
 from nawat import backends as be, prompts
 from nawat.snapshot import snapshot
 

@@ -285,7 +285,7 @@ def create_assessment(body: NewAssessment, response: Response, user=Depends(role
 
 
 def get_assessment_row(c, aid, lock=False):
-    a = c.execute(f"""SELECT a.*, v.initiative_id, v.version, v.description, v.requirements, i.title,
+    a = c.execute(f"""SELECT a.*, v.initiative_id, v.version, v.sector, v.description, v.requirements, i.title,
                              u.display_name AS owner
                       FROM assessment a JOIN initiative_version v USING (iv_id) JOIN initiative i USING (initiative_id)
                       JOIN app_user u ON u.user_id = a.created_by WHERE assessment_id = %s

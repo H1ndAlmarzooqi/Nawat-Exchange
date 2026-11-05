@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, LABELS, LABEL_TO_VERDICT, STATUS, VERDICT, VERDICT_HELP, VERDICT_ORDER, maturity, system, when } from "../api.js";
 import { go } from "../main.jsx";
-import Steps from "../Steps.jsx";
+import Map from "../Map.jsx";
 
 const SERVERS = { replay: "saved answers (replay)", mac: "the Mac", gpu: "the university GPU" };
 const TARGET_S = 90; // one assessment in 90 s (architecture, NFR1)
@@ -37,12 +37,12 @@ export default function Assessment({ id, user }) {
     }
   };
 
-  if (["queued", "running"].includes(a.status)) return <><Steps at={2} /><Progress a={a} owner={owner} act={act} /></>;
+  const brief = <BriefCard a={a} owner={owner} />;
+  if (["queued", "running"].includes(a.status)) return <>{brief}<Progress a={a} owner={owner} act={act} /></>;
   if (a.status === "cancelled") return (
     <>
-      <Steps at={2} />
-      <section className="panel">
-        <h1>{a.title}</h1>
+      {brief}
+      <section className="block">
         <p>This check was cancelled after {a.rows_done} of {a.rows_total} checks.</p>
         {owner && <div className="row"><button className="btn" onClick={() => go(`/initiatives/${a.initiative_id}`)}>Start again</button></div>}
       </section>
@@ -51,13 +51,44 @@ export default function Assessment({ id, user }) {
 
   return (
     <>
-      <Steps at={["submitted", "approved", "rejected", "superseded"].includes(a.status) ? 3 : 2} />
-      <Header a={a} user={user} owner={owner} act={act} />
-      {error && <p className="error">{error}</p>}
-      {a.answers.map((x) => <Answer key={x.id} x={x} a={a} profiles={profiles} editable={owner && a.status === "draft"} act={act} />)}
+      {brief}
+      <section className="block results">
+        <Header a={a} user={user} owner={owner} act={act} />
+        <Map answers={a.answers} candidates={a.candidates} />
+        {error && <p className="error">{error}</p>}
+        <div className="answers">
+          {a.answers.map((x) => <Answer key={x.id} x={x} a={a} profiles={profiles} editable={owner && a.status === "draft"} act={act}
+                                        highlight={!!x.change && a.status === "submitted"} />)}
+        </div>
+      </section>
       {a.status === "submitted" && user.role === "reviewer" && <Decide a={a} act={act} />}
       <HowMade a={a} profiles={profiles} owner={owner} />
     </>
+  );
+}
+
+// The brief as it was confirmed, read-only, with the needs Nawat checked.
+function BriefCard({ a, owner }) {
+  const [open, setOpen] = useState(false);
+  const long = (a.description || "").length > 260;
+  return (
+    <section className="block">
+      <div className="row spread">
+        <div className="stack">
+          <h1>{a.title}</h1>
+          <p className="muted small">{a.sector && `${a.sector} · `}version {a.version} · by {a.owner.replace(" (demo)", "")}</p>
+        </div>
+        {owner && ["draft", "rejected", "cancelled"].includes(a.status) &&
+          <button className="link small" onClick={() => go(`/initiatives/${a.initiative_id}`)}>Edit the brief or needs</button>}
+      </div>
+      <p className={`brief-read ${long && !open ? "clip" : ""}`}>{a.description}</p>
+      {long && <button className="link small" style={{ alignSelf: "flex-start" }} onClick={() => setOpen(!open)}>{open ? "Show less" : "Show the whole brief"}</button>}
+      <ol className="needs">
+        {a.requirements.map((r) => (
+          <li key={r.id}><span className="n">{r.id}</span><span>{r.text}</span>{!r.mandatory && <span className="tag">nice to have</span>}</li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -79,12 +110,9 @@ function Header({ a, user, owner, act }) {
   const last = a.reviews[0];
   const changed = a.answers.filter((x) => x.change).length;
   return (
-    <section className="panel">
+    <>
       <div className="row spread">
-        <div className="stack">
-          <p className="muted small">Version {a.version} · by {a.owner.replace(" (demo)", "")}{a.finished_at && ` · ${when(a.finished_at)}`}</p>
-          <h1>{a.title}</h1>
-        </div>
+        <h2>What Nawat found{a.finished_at && <span className="muted small"> · {when(a.finished_at)}</span>}</h2>
         <div className="row">
           <span className={`status big s-${a.status}`}>{STATUS[a.status]}</span>
           {owner && a.status === "draft" &&
@@ -100,7 +128,7 @@ function Header({ a, user, owner, act }) {
         ))}
       </div>
       {a.rows_failed > 0 && <p className="warn">{a.rows_failed} of {a.rows_total} checks could not be completed. Those requirements show how many.</p>}
-      {a.status === "draft" && owner && <p className="muted small">Check each answer below. Change any you disagree with, then send it for review.</p>}
+      {a.status === "draft" && owner && <p className="muted small">Open any answer to see the evidence. Change any you disagree with, then send it for review.</p>}
       {a.status === "draft" && !owner && <p className="muted small">The analyst hasn't sent this for review yet.</p>}
       {a.status === "submitted" && user.role === "reviewer" &&
         <p className="banner info">Sent for your review.{changed ? ` The analyst changed ${changed} answer${changed === 1 ? "" : "s"}; ${changed === 1 ? "it is" : "they are"} highlighted.` : " The analyst made no changes to the model's answers."} Your decision is at the bottom.</p>}
@@ -108,7 +136,7 @@ function Header({ a, user, owner, act }) {
       {last && a.status === "approved" && <p className="banner ok">Approved by {last.reviewer.replace(" (demo)", "")} on {when(last.decided_at)}. This exact version is the record for this initiative.</p>}
       {last && a.status === "rejected" && <p className="banner back">Sent back by {last.reviewer.replace(" (demo)", "")}: “{last.reason}”</p>}
       {a.status === "superseded" && <p className="muted small">A newer assessment of this initiative replaced this one.</p>}
-    </section>
+    </>
   );
 }
 
@@ -119,7 +147,8 @@ function SystemLine({ p, profiles }) {
   );
 }
 
-function Answer({ x, a, profiles, editable, act }) {
+function Answer({ x, a, profiles, editable, act, highlight }) {
+  const [expanded, setExpanded] = useState(highlight);
   const [open, setOpen] = useState(false);
   const [why, setWhy] = useState(null);
   const [editing, setEditing] = useState(false);
@@ -150,17 +179,19 @@ function Answer({ x, a, profiles, editable, act }) {
     gap: `None of the ${a.candidates.length} systems checked does this.`,
   }[x.model_verdict];
 
+  const where = b && ["reuse", "adapt", "conflict"].includes(x.model_verdict) ? system(b.profile_title).name
+    : x.model_verdict === "unclear" && b ? `${touched} system${touched === 1 ? " touches" : "s touch"} on this`
+    : x.model_verdict === "gap" ? "No system checked does this" : "";
+
   return (
-    <article className={`answer ${x.verdict}`}>
-      <div className="stripe" />
-      <div className="body">
-        <div className="row spread">
-          <h3>{x.text}</h3>
-          <div className="row">
-            <span className={`chip ${x.verdict}`} title={VERDICT_HELP[x.verdict]}>{VERDICT[x.verdict]}</span>
-            {!x.mandatory && <span className="tag">nice to have</span>}
-          </div>
-        </div>
+    <article className={`ans ${x.verdict} ${expanded ? "open" : ""}`}>
+      <button className="ans-head" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        <span className="n">{x.id}</span>
+        <span className="ans-text">{x.text}{!x.mandatory && <span className="tag">nice to have</span>}</span>
+        <span className="ans-where">{where}</span>
+        <span className={`chip ${x.verdict}`} title={VERDICT_HELP[x.verdict]}>{VERDICT[x.verdict]}{x.change ? " · changed" : ""}</span>
+      </button>
+      {expanded && <div className="body">
         {b && ["reuse", "adapt", "conflict"].includes(x.model_verdict) && (
           <div className="stack">
             <SystemLine p={b} profiles={profiles} />
@@ -214,7 +245,7 @@ function Answer({ x, a, profiles, editable, act }) {
             })}
           </div>
         )}
-      </div>
+      </div>}
     </article>
   );
 }
@@ -223,7 +254,7 @@ function Decide({ a, act }) {
   const [reason, setReason] = useState("");
   const decide = (decision) => act(() => api.post(`/assessments/${a.assessment_id}/decision`, { decision, content_hash: a.content_hash, reason }));
   return (
-    <section className="panel">
+    <section className="block">
       <h2>Your decision</h2>
       <p className="muted">You approve these {a.answers.length} answers exactly as shown. If anything changes after you open this page, approving is refused and you are asked to reload.</p>
       <div className="field"><label htmlFor="rv">Note to the analyst (needed if you send it back)</label>
@@ -247,11 +278,8 @@ function Progress({ a, owner, act }) {
     "Draft ready",
   ];
   return (
-    <section className="panel">
-      <div className="stack">
-        <p className="muted small">Version {a.version}</p>
-        <h1>{a.title}</h1>
-      </div>
+    <section className="block">
+      <h2>Checking the portfolio</h2>
       <p className="muted">Checking {a.requirements.length} requirements against {a.candidates.length} systems ({a.rows_total} checks).
         {a.servers === "mac" ? " The university GPU isn't reachable, so this runs on the backup machine and takes about 8 minutes." : " This usually takes under a minute."}</p>
       <div className="progress" aria-label={`${pct}% done`}><div style={{ width: `${Math.max(pct, stage ? 4 : 0)}%` }} /></div>
@@ -263,7 +291,7 @@ function Progress({ a, owner, act }) {
         {a.rows_failed > 0 && <span className="error"> · {a.rows_failed} could not be completed</span>}
       </p>
       <div className="row spread">
-        <span className="muted small">You can leave this page. The draft will be under Assessments.</span>
+        <span className="muted small">You can leave this page. The draft will be on your home page.</span>
         {owner && <button className="btn quiet" onClick={() => act(() => api.post(`/assessments/${a.assessment_id}/cancel`))}>Cancel</button>}
       </div>
     </section>
@@ -283,7 +311,7 @@ function HowMade({ a, profiles, owner }) {
     ["Save the draft", secsBetween(a.step2_done_at, a.finished_at)],
   ];
   return (
-    <section className="panel">
+    <section className="block quiet">
       <h2>How this was produced</h2>
       <div className="stack small">
         <p>Model release <b>{a.release_id}</b>{used.length ? `, answered by ${used.join(" and ")}` : servers.length ? `, sent to ${servers.join(" then ")}` : ""}.</p>

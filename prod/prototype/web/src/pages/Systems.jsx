@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, maturity, system } from "../api.js";
 import { go } from "../main.jsx";
-import Steps from "../Steps.jsx";
 
 // Change which systems an initiative is checked against, then run again.
 export default function Systems({ id, user }) {
@@ -38,7 +37,6 @@ export default function Systems({ id, user }) {
 
   return (
     <>
-      <Steps at={2} />
       <section className="panel">
         <div className="stack">
           <p className="muted small">{a.title}</p>
