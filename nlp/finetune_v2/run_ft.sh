@@ -3,6 +3,7 @@
 #   SMOKE=1 nohup bash ft/run_ft.sh > ft_smoke.log 2>&1 &     # ~20-30 min: setup, 3 training steps, adapter loads in vLLM
 #   GPUS="5 6 7" nohup bash ft/run_ft.sh > ft.log 2>&1 &      # full: one fold per GPU in parallel (2 GPUs: F1+F2, then F3; 1 GPU: one after another)
 #   EPOCHS=1 halves the training time
+#   UTIL=0.85 for the eval server on a 40 GB card (gpu-01); 0.60 is for 80 GB cards
 # Only GPUs with nothing running on them are used. Training and serving never share a GPU with anyone else.
 set -u
 cd /data/nawat
@@ -44,7 +45,7 @@ train() {  # $1 fold, $2 gpu, $3 extra args
 serve() {  # $1 = lora modules string, $2 = phase
   CUDA_VISIBLE_DEVICES=$G0 VLLM_BATCH_INVARIANT=1 $VLLM serve Qwen/Qwen3-30B-A3B-GPTQ-Int4 --served-model-name step2 \
     --enable-lora --max-lora-rank 16 --max-loras 3 --lora-modules $1 \
-    --max-model-len 8192 --gpu-memory-utilization 0.60 --port $P2 --api-key $VLLM_KEY --attention-backend FLASH_ATTN \
+    --max-model-len 8192 --gpu-memory-utilization ${UTIL:-0.60} --port $P2 --api-key $VLLM_KEY --attention-backend FLASH_ATTN \
     > $R/server_$2.log 2>&1 &
   echo $! > $E/s.pid
   for i in $(seq 1 180); do
