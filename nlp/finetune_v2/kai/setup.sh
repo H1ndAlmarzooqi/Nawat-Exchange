@@ -3,6 +3,7 @@
 #   kubectl exec files -- bash -c "nohup bash /work/ft2/kai/setup.sh > /work/setup.log 2>&1 &"
 #   kubectl exec files -- tail -5 /work/setup.log        (ends with SETUP_DONE)
 set -eu
+export PIP_CONFIG_FILE=/dev/null   # the image points pip at pypi.ngc.nvidia.com, which does not resolve from gpu-01
 cd /work
 echo "== package $(date)"
 rm -rf /work/ft
