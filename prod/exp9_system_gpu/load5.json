@@ -1,0 +1,244 @@
+{
+ "tag": "load5",
+ "n": 5,
+ "repeat": 1,
+ "base": "https://localhost:8443",
+ "runs": [
+  {
+   "run": 0,
+   "started": "2026-11-09T23:12:53.680358+04:00",
+   "summary": {
+    "n": 5,
+    "draft": 5,
+    "failed": 0,
+    "other": [],
+    "total_p50_s": 60.6,
+    "total_p95_s": 78.3,
+    "wait_p50_s": 0.3,
+    "step1_p50_s": 0.6,
+    "step2_p50_s": 47.6,
+    "rows_failed": 0,
+    "rows_missing": 0,
+    "endpoints": {
+     "gpu": 497,
+     "mac": 3
+    },
+    "wall_s": 80.9
+   },
+   "assessments": [
+    {
+     "assessment_id": 13,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 80.9269859790802,
+     "total_s": 79.616191,
+     "wait_s": 46.520744,
+     "step1_s": 0.591524,
+     "step2_s": 32.50164,
+     "save_s": 0.002283,
+     "build_ms": 2,
+     "endpoints": {
+      "gpu": 99,
+      "mac": 1
+     },
+     "labels": {
+      "reusable": 9,
+      "adaptable": 10,
+      "unknown": 21,
+      "no_bearing": 60
+     },
+     "times": {
+      "created_at": "2026-11-09T19:11:32.793943+00:00",
+      "claimed_at": "2026-11-09T19:12:19.314687+00:00",
+      "step1_done_at": "2026-11-09T19:12:19.906211+00:00",
+      "step2_done_at": "2026-11-09T19:12:52.407851+00:00",
+      "finished_at": "2026-11-09T19:12:52.410134+00:00"
+     }
+    },
+    {
+     "assessment_id": 12,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 75.03384971618652,
+     "total_s": 72.85871,
+     "wait_s": 0.328689,
+     "step1_s": 2.109711,
+     "step2_s": 70.406242,
+     "save_s": 0.014068,
+     "build_ms": 1,
+     "endpoints": {
+      "mac": 1,
+      "gpu": 99
+     },
+     "labels": {
+      "reusable": 9,
+      "adaptable": 8,
+      "unknown": 24,
+      "no_bearing": 58,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:11:32.793459+00:00",
+      "claimed_at": "2026-11-09T19:11:33.122148+00:00",
+      "step1_done_at": "2026-11-09T19:11:35.231859+00:00",
+      "step2_done_at": "2026-11-09T19:12:45.638101+00:00",
+      "finished_at": "2026-11-09T19:12:45.652169+00:00"
+     }
+    },
+    {
+     "assessment_id": 11,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 46.65383720397949,
+     "total_s": 46.513097,
+     "wait_s": 0.125741,
+     "step1_s": 1.987318,
+     "step2_s": 44.398404,
+     "save_s": 0.001634,
+     "build_ms": 2,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 8,
+      "adaptable": 8,
+      "unknown": 25,
+      "no_bearing": 56,
+      "conflict": 3
+     },
+     "times": {
+      "created_at": "2026-11-09T19:11:32.791205+00:00",
+      "claimed_at": "2026-11-09T19:11:32.916946+00:00",
+      "step1_done_at": "2026-11-09T19:11:34.904264+00:00",
+      "step2_done_at": "2026-11-09T19:12:19.302668+00:00",
+      "finished_at": "2026-11-09T19:12:19.304302+00:00"
+     }
+    },
+    {
+     "assessment_id": 14,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P2",
+      "P10"
+     ],
+     "client_s": 60.768348932266235,
+     "total_s": 60.580844,
+     "wait_s": 0.487212,
+     "step1_s": 0.564938,
+     "step2_s": 59.527819,
+     "save_s": 0.000875,
+     "build_ms": 2,
+     "endpoints": {
+      "gpu": 99,
+      "mac": 1
+     },
+     "labels": {
+      "reusable": 8,
+      "adaptable": 9,
+      "unknown": 26,
+      "no_bearing": 56,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:11:32.793495+00:00",
+      "claimed_at": "2026-11-09T19:11:33.280707+00:00",
+      "step1_done_at": "2026-11-09T19:11:33.845645+00:00",
+      "step2_done_at": "2026-11-09T19:12:33.373464+00:00",
+      "finished_at": "2026-11-09T19:12:33.374339+00:00"
+     }
+    },
+    {
+     "assessment_id": 10,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 48.671987771987915,
+     "total_s": 48.139501,
+     "wait_s": 0.17974,
+     "step1_s": 0.367709,
+     "step2_s": 47.590656,
+     "save_s": 0.001396,
+     "build_ms": 2,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 7,
+      "adaptable": 10,
+      "unknown": 22,
+      "no_bearing": 60,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:11:32.791634+00:00",
+      "claimed_at": "2026-11-09T19:11:32.971374+00:00",
+      "step1_done_at": "2026-11-09T19:11:33.339083+00:00",
+      "step2_done_at": "2026-11-09T19:12:20.929739+00:00",
+      "finished_at": "2026-11-09T19:12:20.931135+00:00"
+     }
+    }
+   ]
+  }
+ ]
+}
