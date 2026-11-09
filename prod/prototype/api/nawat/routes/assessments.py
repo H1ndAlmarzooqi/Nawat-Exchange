@@ -30,15 +30,17 @@ def create_assessment(body: NewAssessment, response: Response, user=Depends(role
             raise HTTPException(403, "Only the analyst who owns this initiative can run it")
         release = c.execute("SELECT release_id FROM release WHERE status = 'active'").fetchone()["release_id"]
         t0 = time.monotonic()
-        proposed = s.rank(v["title"], v["sector"], v["description"], v["requirements"])[:5]
+        scored = s.rank_scored(v["title"], v["sector"], v["description"], v["requirements"])
+        proposed = [pid for pid, _ in scored[:5]]
+        top_score = scored[0][1] if scored else None
         rows = s.build_rows(v["requirements"], pids, v["description"])
         build_ms = int((time.monotonic() - t0) * 1000)
         a = c.execute(
             """INSERT INTO assessment (iv_id, candidate_set_hash, snapshot_id, release_id, backend, rows_total, created_by,
-                                       build_ms)
-               VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                                       build_ms, bm25_top_score)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                ON CONFLICT (iv_id, candidate_set_hash, snapshot_id, release_id) DO NOTHING RETURNING assessment_id""",
-            (v["iv_id"], cand_hash, s.snapshot_id, release, settings.backend, len(rows), user["user_id"], build_ms),
+            (v["iv_id"], cand_hash, s.snapshot_id, release, settings.backend, len(rows), user["user_id"], build_ms, top_score),
         ).fetchone()
         if a is None:  # FR3: clicking Run again returns the same job
             a = c.execute(

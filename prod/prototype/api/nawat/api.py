@@ -14,9 +14,9 @@ import uuid
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
-from . import logs
+from . import logs, metrics
 from .db import apply_schema, close_pool, pool
 from .routes import assessments, auth, catalog, initiatives, releases, review
 from .seed import seed
@@ -32,6 +32,7 @@ async def lifespan(_app):
     with pool().connection() as c:
         seed(c)
     snapshot()  # load and index the profiles once
+    metrics.register()
     log.info("API ready")
     yield
     close_pool()
@@ -52,6 +53,8 @@ async def request_context(request: Request, call_next):
     try:
         response = await call_next(request)
         response.headers["X-Request-ID"] = rid
+        route = getattr(request.scope.get("route"), "path", "unmatched")
+        metrics.record_request(request.method, route, response.status_code, time.monotonic() - t0)
         log.info(
             "request",
             extra={
@@ -76,3 +79,10 @@ async def unexpected_error(request: Request, exc: Exception):
         headers={"X-Request-ID": rid},
         content={"detail": f"Something went wrong on our side (request {rid}). It has been logged."},
     )
+
+
+@app.get("/metrics", include_in_schema=False)
+def prometheus_metrics():
+    """Prometheus scrape endpoint. Not under /v1, so the web proxy never exposes it."""
+    body, content_type = metrics.render()
+    return Response(body, media_type=content_type)

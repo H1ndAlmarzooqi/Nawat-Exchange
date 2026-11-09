@@ -58,12 +58,21 @@ jobs:
             prod/prototype/api/coverage.xml
             prod/prototype/api/junit.xml
 
-  images:
+  stack:
+    # builds every image, starts the whole compose stack (replay mode) and runs the smoke test
+    # through the portal: sign in, run brief B13 end to end, health, Prometheus scraping
     runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: prod/prototype
     steps:
       - uses: actions/checkout@v4
-      - run: cp .env.example .env && sed -i 's/^NAWAT_DB_PASSWORD=$/NAWAT_DB_PASSWORD=ci/; s/^NAWAT_DEMO_PASSWORD=$/NAWAT_DEMO_PASSWORD=ci/' .env
+      - name: Throwaway .env (every empty password gets a CI-only value)
+        run: cp .env.example .env && sed -i -E 's/^(NAWAT_[A-Z_]*PASSWORD)=$/\1=ci-only-throwaway/' .env
       - run: docker compose build
+      - run: docker compose up -d --wait --wait-timeout 180
+      - name: Smoke test
+        run: NAWAT_DEMO_PASSWORD=ci-only-throwaway python3 tools/smoke.py http://localhost:8080 --prometheus http://localhost:9090
+      - name: Logs if anything failed
+        if: failure()
+        run: docker compose ps -a && docker compose logs --tail 80
