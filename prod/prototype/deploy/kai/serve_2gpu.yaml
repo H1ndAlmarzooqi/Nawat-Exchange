@@ -1,0 +1,32 @@
+# Fallback: pod holds 2 GPUs, uses only clean ones (serve_kai.sh WHICH=pick); both vLLM servers on ONE borrowed A100 40 GB (step 2 util 0.55, step 1 util 0.35).
+# Used on 9 Nov 2026 because the second GPU KAI gave nawat-serve-1 already had ~34 GB in use by something else.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nawat-serve2g
+  labels: {kai.scheduler/queue: hind-almarzooqi, app: nawat-serve}
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels: {kai.scheduler/queue: hind-almarzooqi, app: nawat-serve, server: pick}
+    spec:
+      schedulerName: kai-scheduler
+      runtimeClassName: nvidia
+      priorityClassName: train
+      restartPolicy: OnFailure
+      containers:
+      - name: vllm
+        image: nvcr.io/nvidia/pytorch:25.01-py3
+        command: ["/opt/nvidia/nvidia_entrypoint.sh", "bash", "/work/serve/serve_kai.sh"]
+        env:
+        - {name: WHICH, value: "pick"}
+        - {name: UTIL2, value: "0.55"}
+        - {name: UTIL1, value: "0.35"}
+        - {name: VLLM_KEY, valueFrom: {secretKeyRef: {name: nawat-serve-key, key: key}}}
+        ports: [{containerPort: 18431}, {containerPort: 18432}]
+        resources: {requests: {cpu: "8", memory: 32Gi}, limits: {nvidia.com/gpu: 2, cpu: "16", memory: 64Gi}}
+        volumeMounts: [{name: work, mountPath: /work}, {name: shm, mountPath: /dev/shm}]
+      volumes:
+      - {name: work, persistentVolumeClaim: {claimName: work}}
+      - {name: shm, emptyDir: {medium: Memory, sizeLimit: 8Gi}}
