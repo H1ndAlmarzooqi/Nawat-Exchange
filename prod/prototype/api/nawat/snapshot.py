@@ -1,5 +1,6 @@
 """The frozen data snapshot: 31 capability profiles, the example briefs, BM25 retrieval
 and row building (architecture Sections D.1 and D.4). Loaded once per process."""
+
 import hashlib
 import json
 import re
@@ -27,9 +28,9 @@ def norm(text):
 def profile_text(p):
     # same text the NLP retrieval stage indexes (nlp/retrieval/retrieval.py)
     title = re.sub(r"^P\d+ · ", "", clean(p["title"]))
-    comps = " ".join(f'{c["kind"]}: {c["description"]}.' for c in p["components"])
+    comps = " ".join(f"{c['kind']}: {c['description']}." for c in p["components"])
     quotes = " ".join(q["text"] for q in p["passages"].values())
-    return clean(f'{title}. {p["summary"]} {p.get("known", "")} {comps} {quotes}')
+    return clean(f"{title}. {p['summary']} {p.get('known', '')} {comps} {quotes}")
 
 
 def fts_match(text):
@@ -45,8 +46,7 @@ class Snapshot:
         self.examples = json.loads((data_dir / "examples.json").read_text())
         self.db = sqlite3.connect(":memory:", check_same_thread=False)
         self.db.execute("create virtual table prof using fts5(pid unindexed, body, tokenize='porter unicode61')")
-        self.db.executemany("insert into prof values (?, ?)",
-                            [(pid, profile_text(p)) for pid, p in self.profiles.items()])
+        self.db.executemany("insert into prof values (?, ?)", [(pid, profile_text(p)) for pid, p in self.profiles.items()])
 
     def short_title(self, pid):
         return re.sub(r"^P\d+ · ", "", self.profiles[pid]["title"])
@@ -67,28 +67,30 @@ class Snapshot:
         for req in requirements:
             for pid in profile_ids:
                 p = self.profiles[pid]
-                passages = {q: v["text"] for q, v in p["passages"].items()}   # profile order, as in the experiments
+                passages = {q: v["text"] for q, v in p["passages"].items()}  # profile order, as in the experiments
                 for comp in p["components"]:
-                    rows.append({
-                        "row_key": f'{req["id"]}|{comp["id"]}',
-                        "requirement_id": req["id"],
-                        "requirement": req["text"],
-                        "requirement_norm": norm(req["text"]),
-                        "mandatory": req.get("mandatory", True),
-                        "profile_id": pid,
-                        "profile_title": self.short_title(pid),
-                        "component_id": comp["id"],
-                        "component": comp["description"],
-                        "component_kind": comp["kind"],
-                        "quotes": passages,
-                        "brief_description": description,
-                        "system": p["title"],
-                        "maturity": p.get("maturity", "unknown"),
-                        "part_kind": comp["kind"],
-                        "part_description": comp["description"],
-                        "part_passage_ids": [q for q in comp["passage_ids"] if q in passages],
-                        "passages": passages,
-                    })
+                    rows.append(
+                        {
+                            "row_key": f"{req['id']}|{comp['id']}",
+                            "requirement_id": req["id"],
+                            "requirement": req["text"],
+                            "requirement_norm": norm(req["text"]),
+                            "mandatory": req.get("mandatory", True),
+                            "profile_id": pid,
+                            "profile_title": self.short_title(pid),
+                            "component_id": comp["id"],
+                            "component": comp["description"],
+                            "component_kind": comp["kind"],
+                            "quotes": passages,
+                            "brief_description": description,
+                            "system": p["title"],
+                            "maturity": p.get("maturity", "unknown"),
+                            "part_kind": comp["kind"],
+                            "part_description": comp["description"],
+                            "part_passage_ids": [q for q in comp["passage_ids"] if q in passages],
+                            "passages": passages,
+                        }
+                    )
         return rows
 
     def quote_text(self, pid, qid):

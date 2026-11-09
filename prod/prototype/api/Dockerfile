@@ -5,4 +5,4 @@ RUN pip install --no-cache-dir --require-hashes -r requirements.txt
 COPY --chmod=a+rX nawat ./nawat
 USER nobody
 # the worker uses the same image: command "python -m nawat.worker"
-CMD ["uvicorn", "nawat.api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "nawat.api:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

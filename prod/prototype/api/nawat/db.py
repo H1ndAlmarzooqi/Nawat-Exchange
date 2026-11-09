@@ -1,4 +1,5 @@
 """PostgreSQL access: one pool per process, schema applied at start."""
+
 from pathlib import Path
 
 import psycopg
@@ -27,5 +28,7 @@ def apply_schema():
 
 
 def audit(cur, actor, action, obj, detail=None):
-    cur.execute("INSERT INTO audit_log (actor, action, object, detail) VALUES (%s, %s, %s, %s)",
-                (actor, action, obj, Jsonb(detail) if detail is not None else None))
+    cur.execute(
+        "INSERT INTO audit_log (actor, action, object, detail) VALUES (%s, %s, %s, %s)",
+        (actor, action, obj, Jsonb(detail) if detail is not None else None),
+    )
