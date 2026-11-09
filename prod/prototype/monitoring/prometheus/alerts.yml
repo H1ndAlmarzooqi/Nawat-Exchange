@@ -53,6 +53,14 @@ groups:
         annotations:
           summary: "{{ $value }} assessments waiting to start"
 
+      # NFR7: backups every hour; alert if the newest good one is over 2 hours old (or there is none)
+      - alert: NawatBackupTooOld
+        expr: time() - nawat_backup_last_success_timestamp_seconds > 7200
+        for: 10m
+        labels: {severity: critical}
+        annotations:
+          summary: "No good database backup in the last 2 hours; check 'docker compose logs backup'"
+
       # O4: a job used all its tries (NAWAT_MAX_ATTEMPTS) and stopped; someone should look at why
       - alert: NawatAssessmentGaveUp
         expr: delta(nawat_assessments{status="failed"}[1h]) > 0

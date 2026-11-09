@@ -37,7 +37,9 @@ panel("Assessments waiting / running", "stat", [('nawat_assessments{status="queu
       thresholds=[{"color": GREEN, "value": None}, {"color": ORANGE, "value": 5}, {"color": RED, "value": 10}])
 panel("Workers alive", "stat", [("nawat_workers_alive", "workers")], w=6, h=5,
       thresholds=[{"color": RED, "value": None}, {"color": GREEN, "value": 1}])
-panel("Live release", "stat", [("nawat_release_active", "{{release}}")], w=6, h=5, legend=False)
+panel("Live release", "stat", [("nawat_release_active", "{{release}}")], w=3, h=5, legend=False)
+panel("Newest backup, age", "stat", [("time() - nawat_backup_last_success_timestamp_seconds", "age")], w=3, h=5, unit="s",
+      thresholds=[{"color": GREEN, "value": None}, {"color": RED, "value": 7200}])
 panel("Availability per part, last 24 h (NFR6: 99%)", "stat", [("nawat:probe_availability:ratio_1d", "{{instance}}")], w=6, h=5,
       unit="percentunit", thresholds=[{"color": RED, "value": None}, {"color": GREEN, "value": 0.99}])
 

@@ -144,6 +144,11 @@ class DatabaseCollector(Collector):
             drift.add_metric([], [(str(b), r[f"b{n}"]) for n, b in enumerate(score_buckets)] + [("+Inf", r["n"])], float(r["total"]))
             yield drift
 
+            backup = c.execute("SELECT extract(epoch FROM max(taken_at)) AS t, count(*) AS n FROM backup_log").fetchone()
+            last = GaugeMetricFamily("nawat_backup_last_success_timestamp_seconds", "When the newest good backup finished (0 = none yet)")
+            last.add_metric([], float(backup["t"] or 0))
+            yield last
+
             release = GaugeMetricFamily("nawat_release_active", "1 for the live release", labels=["release"])
             for r in c.execute("SELECT release_id FROM release WHERE status = 'active'"):
                 release.add_metric([r["release_id"]], 1)

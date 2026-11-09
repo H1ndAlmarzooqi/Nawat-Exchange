@@ -174,3 +174,12 @@ BEGIN
       ('queued', 'running', 'draft', 'submitted', 'approved', 'rejected', 'superseded', 'cancelled', 'failed'));
   END IF;
 END $$;
+
+-- backups (backup/backup.sh records each one; monitoring alerts when the newest is too old)
+CREATE TABLE IF NOT EXISTS backup_log (
+  backup_id serial PRIMARY KEY,
+  file      text NOT NULL,
+  bytes     bigint NOT NULL,
+  seconds   int NOT NULL,
+  taken_at  timestamptz NOT NULL DEFAULT now()
+);

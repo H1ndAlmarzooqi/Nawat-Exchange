@@ -60,6 +60,21 @@ services:
       - "8080:80"
     depends_on: [api]
 
+  # ---------- backups: pg_dump every hour into ./backups (restore: backup/restore.sh) ----------
+  backup:
+    image: postgres:16.10@sha256:21f6013073bc6b92830a2129570e2f5ec42a6c734b5a985a41e83aa58f54c3c1
+    restart: unless-stopped
+    entrypoint: ["/backup/backup.sh"]
+    environment:
+      NAWAT_DB_PASSWORD: ${NAWAT_DB_PASSWORD:?set NAWAT_DB_PASSWORD in .env}
+      NAWAT_BACKUP_EVERY: ${NAWAT_BACKUP_EVERY:-3600}
+      NAWAT_BACKUP_KEEP: ${NAWAT_BACKUP_KEEP:-48}
+    volumes:
+      - ./backup:/backup:ro
+      - ./backups:/backups
+    depends_on:
+      api: {condition: service_started}
+
   # ---------- monitoring: http://localhost:3000 (Grafana), http://localhost:9090 (Prometheus) ----------
   prometheus:
     image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996

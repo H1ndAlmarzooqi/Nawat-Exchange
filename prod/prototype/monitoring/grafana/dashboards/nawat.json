@@ -179,7 +179,7 @@
       "gridPos": {
         "x": 12,
         "y": 5,
-        "w": 6,
+        "w": 3,
         "h": 5
       },
       "targets": [
@@ -207,6 +207,59 @@
     },
     {
       "id": 5,
+      "title": "Newest backup, age",
+      "type": "stat",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 15,
+        "y": 5,
+        "w": 3,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - nawat_backup_last_success_timestamp_seconds",
+          "legendFormat": "age",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 7200
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 6,
       "title": "Availability per part, last 24 h (NFR6: 99%)",
       "type": "stat",
       "description": "",
@@ -259,7 +312,7 @@
       }
     },
     {
-      "id": 6,
+      "id": 7,
       "title": "Time to a draft, P50 and P95 (target P95 90 s)",
       "type": "timeseries",
       "description": "",
@@ -326,7 +379,7 @@
       }
     },
     {
-      "id": 7,
+      "id": 8,
       "title": "Time per stage, P95",
       "type": "timeseries",
       "description": "wait = queue before a worker claims it; step1 = filter; step2 = reading the evidence",
@@ -366,7 +419,7 @@
       }
     },
     {
-      "id": 8,
+      "id": 9,
       "title": "Assessments finished per minute (throughput, NFR3)",
       "type": "timeseries",
       "description": "",
@@ -404,7 +457,7 @@
       }
     },
     {
-      "id": 9,
+      "id": 10,
       "title": "Checks per minute by server and result",
       "type": "timeseries",
       "description": "mac rising while gpu falls = the GPU is down and the fallback is answering",
@@ -442,7 +495,7 @@
       }
     },
     {
-      "id": 10,
+      "id": 11,
       "title": "Model time per check on the GPU (cost guard, O3)",
       "type": "timeseries",
       "description": "",
@@ -482,7 +535,7 @@
       }
     },
     {
-      "id": 11,
+      "id": 12,
       "title": "Failed checks, share of all (limit 2%)",
       "type": "timeseries",
       "description": "",
@@ -540,7 +593,7 @@
       }
     },
     {
-      "id": 12,
+      "id": 13,
       "title": "Answers changed by analysts, per release (quality signal)",
       "type": "timeseries",
       "description": "recent = last 7 days; baseline = first 14 days after the release went live. Alert at +10 points.",
@@ -580,7 +633,7 @@
       }
     },
     {
-      "id": 13,
+      "id": 14,
       "title": "Best BM25 match per new brief, median (drift signal)",
       "type": "timeseries",
       "description": "",
@@ -627,7 +680,7 @@
       }
     },
     {
-      "id": 14,
+      "id": 15,
       "title": "API requests per second by status",
       "type": "timeseries",
       "description": "",
@@ -665,7 +718,7 @@
       }
     },
     {
-      "id": 15,
+      "id": 16,
       "title": "API P95 response time by route",
       "type": "timeseries",
       "description": "",
