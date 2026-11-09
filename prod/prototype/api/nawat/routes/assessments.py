@@ -48,7 +48,7 @@ def create_assessment(body: NewAssessment, response: Response, user=Depends(role
                              AND snapshot_id = %s AND release_id = %s""",
                 (v["iv_id"], cand_hash, s.snapshot_id, release),
             ).fetchone()
-            if a["status"] != "cancelled":
+            if a["status"] not in ("cancelled", "failed"):
                 response.status_code = 200
                 return {"assessment_id": a["assessment_id"], "existing": True}
             c.execute("DELETE FROM label_change WHERE assessment_id = %s", (a["assessment_id"],))
@@ -59,11 +59,12 @@ def create_assessment(body: NewAssessment, response: Response, user=Depends(role
             c.execute(
                 """UPDATE assessment SET status = 'queued', backend = %s, rows_total = %s, attempts = 0, build_ms = %s,
                          created_at = now(), started_at = NULL, claimed_at = NULL, step1_done_at = NULL,
-                         step2_done_at = NULL, finished_at = NULL, content_hash = NULL
+                         step2_done_at = NULL, finished_at = NULL, content_hash = NULL, failure = NULL
                          WHERE assessment_id = %s""",
                 (settings.backend, len(rows), build_ms, a["assessment_id"]),
             )
         aid = a["assessment_id"]
+        admit(c, aid)  # raising here rolls back the insert above
         with c.cursor() as cur:
             cur.executemany(
                 "INSERT INTO assessment_candidate VALUES (%s, %s, %s, %s)",
@@ -79,6 +80,20 @@ def create_assessment(body: NewAssessment, response: Response, user=Depends(role
             )
     response.status_code = 201
     return {"assessment_id": aid, "existing": False}
+
+
+def admit(c, aid):
+    """Admission limit (NFR2): refuse a new check while the queue is full, so waits stay bounded.
+    A repeated Run of a check already in the queue is not refused (it returns the existing job)."""
+    active = c.execute(
+        "SELECT count(*) AS n FROM assessment WHERE status IN ('queued', 'running') AND assessment_id <> %s", (aid,)
+    ).fetchone()["n"]
+    if active >= settings.max_active:
+        raise HTTPException(
+            429,
+            f"The service is busy: {active} checks are already waiting or running. Please try again in a few minutes.",
+            headers={"Retry-After": "60"},
+        )
 
 
 @router.get("/assessments")
@@ -119,7 +134,14 @@ def get_assessment(aid: int, user=Depends(current_user)):
                                     WHERE assessment_id = %s ORDER BY decided_at DESC""",
             (aid,),
         ).fetchall()
-        if a["status"] in ("queued", "running", "cancelled"):
+        if a["status"] == "queued":
+            # place in line: 1 = next to be picked up by a free worker
+            a["queue_position"] = c.execute(
+                """SELECT count(*) + 1 AS n FROM assessment WHERE status = 'queued'
+                   AND (created_at, assessment_id) < (%s, %s)""",
+                (a["created_at"], aid),
+            ).fetchone()["n"]
+        if a["status"] in ("queued", "running", "cancelled", "failed"):
             a["rows"] = None
             return a
         rows = load_rows(c.cursor(), aid)

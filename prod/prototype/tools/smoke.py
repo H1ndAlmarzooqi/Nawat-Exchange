@@ -4,26 +4,39 @@ Signs in as the analyst, creates an initiative from example brief B13, runs the 
 the draft and checks that every planned row has a result; then checks /v1/health and that
 Prometheus scrapes the API. Used by CI on every push and after a deploy:
 
-    NAWAT_DEMO_PASSWORD=... python tools/smoke.py [http://localhost:8080] [--prometheus http://localhost:9090]
+    NAWAT_DEMO_PASSWORD=... python tools/smoke.py [https://localhost:8443] [--prometheus http://localhost:9090]
+
+The portal's certificate comes from Caddy's local CA by default, so certificate checks are off
+unless --verify is given (use it with a real certificate).
 """
 
 import argparse
 import http.cookiejar
 import json
 import os
+import ssl
 import sys
 import time
 import urllib.error
 import urllib.request
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("base", nargs="?", default="http://localhost:8080")
+    ap.add_argument("base", nargs="?", default="https://localhost:8443")
+    ap.add_argument("--verify", action="store_true", help="check the HTTPS certificate")
     ap.add_argument("--prometheus", default="http://localhost:9090")
     ap.add_argument("--timeout", type=float, default=600)
     a = ap.parse_args()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    tls = ssl.create_default_context() if a.verify else ssl._create_unverified_context()  # noqa: S323 (local CA)
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=tls), urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+    )
 
     def call(method, path, body=None):
         req = urllib.request.Request(
@@ -44,6 +57,14 @@ def main():
             time.sleep(2)
     else:
         sys.exit("FAIL: /v1/health did not answer within 60 s")
+    # plain HTTP must only redirect to HTTPS
+    if a.base.startswith("https://localhost:"):
+        try:
+            urllib.request.build_opener(NoRedirect).open("http://localhost:8080/", timeout=10)
+            sys.exit("FAIL: http://localhost:8080 served the portal without HTTPS")
+        except urllib.error.HTTPError as e:
+            assert e.code in (301, 308) and e.headers["Location"].startswith("https://"), (e.code, e.headers["Location"])
+        print("http redirects to https")
     call("POST", "/login", {"email": "analyst@nawat.test", "password": os.environ["NAWAT_DEMO_PASSWORD"]})
     ex = next(e for e in call("GET", "/examples") if e["id"] == "B13")
     iid = call("POST", "/initiatives", {"title": f"{ex['title']} (smoke test {int(t0)})"})["initiative_id"]

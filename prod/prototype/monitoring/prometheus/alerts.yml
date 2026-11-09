@@ -9,11 +9,18 @@ groups:
         expr: avg_over_time(probe_success[1d])
 
       - alert: NawatPartDown
-        expr: probe_success{job="probe-http"} == 0
+        expr: probe_success{job=~"probe-https?"} == 0
         for: 2m
         labels: {severity: page}
         annotations:
           summary: "{{ $labels.instance }} has not answered for 2 minutes"
+
+      - alert: NawatCertificateExpiring
+        expr: probe_ssl_earliest_cert_expiry{job="probe-https"} - time() < 7 * 86400
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "The portal's HTTPS certificate expires in under 7 days (Caddy renews on its own; check 'docker compose logs web')"
 
       - alert: NawatModelServerDown
         expr: probe_success{job="probe-models"} == 0
@@ -52,6 +59,21 @@ groups:
         labels: {severity: warning}
         annotations:
           summary: "{{ $value }} assessments waiting to start"
+
+      # NFR7: backups every hour; alert if the newest good one is over 2 hours old (or there is none)
+      - alert: NawatBackupTooOld
+        expr: time() - nawat_backup_last_success_timestamp_seconds > 7200
+        for: 10m
+        labels: {severity: critical}
+        annotations:
+          summary: "No good database backup in the last 2 hours; check 'docker compose logs backup'"
+
+      # O4: a job used all its tries (NAWAT_MAX_ATTEMPTS) and stopped; someone should look at why
+      - alert: NawatAssessmentGaveUp
+        expr: delta(nawat_assessments{status="failed"}[1h]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "An assessment stopped after its last try; the reason is on its page and in the audit log"
 
       # FR5 / NFR5: failed checks are shown as failed; too many means a server or prompt problem
       - alert: NawatFailedChecksHigh

@@ -39,11 +39,14 @@ export default function Assessment({ id, user }) {
 
   const brief = <BriefCard a={a} owner={owner} />;
   if (["queued", "running"].includes(a.status)) return <>{brief}<Progress a={a} owner={owner} act={act} /></>;
-  if (a.status === "cancelled") return (
+  if (["cancelled", "failed"].includes(a.status)) return (
     <>
       {brief}
       <section className="block">
-        <p>This check was cancelled after {a.rows_done} of {a.rows_total} checks.</p>
+        {a.status === "cancelled"
+          ? <p>This check was cancelled after {a.rows_done} of {a.rows_total} checks.</p>
+          : <><p>This check could not finish after {a.attempts} tries ({a.rows_done} of {a.rows_total} checks were saved).</p>
+              <p className="muted small">Reason: {a.failure || "unknown"}. Starting again keeps nothing from this try.</p></>}
         {owner && <div className="row"><button className="btn" onClick={() => go(`/initiatives/${a.initiative_id}`)}>Start again</button></div>}
       </section>
     </>
@@ -287,7 +290,7 @@ function Progress({ a, owner, act }) {
         {items.map((t, i) => <li key={t} className={i === 0 || i < stage ? "ok" : i === stage ? "now" : ""}>{t}</li>)}
       </ul>
       <p className="muted small">
-        {a.status === "queued" ? "Waiting for a free worker…" : `${a.rows_done} of ${a.rows_total} checks done`} · {secs} s
+        {a.status === "queued" ? (a.queue_position > 1 ? `Waiting in line: ${a.queue_position - 1} ahead of you…` : "Waiting for a free worker…") : `${a.rows_done} of ${a.rows_total} checks done`} · {secs} s
         {a.rows_failed > 0 && <span className="error"> · {a.rows_failed} could not be completed</span>}
       </p>
       <div className="row spread">

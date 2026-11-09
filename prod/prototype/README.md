@@ -27,7 +27,7 @@ docker compose up --build
 ```
 
 Compose refuses to start while either password is empty; no password is stored in Git.
-Open http://localhost:8080. Demo accounts (password = `NAWAT_DEMO_PASSWORD` from `.env`):
+Open https://localhost:8443 (the browser warns once about the certificate: it comes from Caddy's own local CA, see web/Caddyfile; http://localhost:8080 redirects there). Demo accounts (password = `NAWAT_DEMO_PASSWORD` from `.env`):
 
 | Account | Role |
 | --- | --- |

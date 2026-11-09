@@ -25,18 +25,32 @@ class LeaseLost(Exception):
     pass
 
 
+def give_up_stale(c, me):
+    """Jobs whose lease ran out (their worker died) and that have used every try: stop retrying."""
+    for r in c.execute(
+        """UPDATE assessment SET status = 'failed', lease_owner = NULL, lease_until = NULL,
+                  failure = coalesce(failure, 'worker stopped responding') || ' (gave up after ' || attempts || ' tries)'
+           WHERE status = 'running' AND lease_until < now() AND attempts >= %s
+           RETURNING assessment_id, attempts""",
+        (settings.max_attempts,),
+    ).fetchall():
+        audit(c.cursor(), me, "gave_up", f"assessment/{r['assessment_id']}", {"attempts": r["attempts"]})
+        log.warning("assessment %s: gave up after %s tries", r["assessment_id"], r["attempts"])
+
+
 def claim(me):
     with pool().connection() as c:
+        give_up_stale(c, me)
         row = c.execute(
             """UPDATE assessment SET status = 'running', lease_owner = %s, attempts = attempts + 1,
                       lease_until = now() + make_interval(secs => %s), started_at = coalesce(started_at, now()),
                       claimed_at = now()
                WHERE assessment_id = (
                  SELECT assessment_id FROM assessment
-                 WHERE status = 'queued' OR (status = 'running' AND lease_until < now())
+                 WHERE status = 'queued' OR (status = 'running' AND lease_until < now() AND attempts < %s)
                  ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
                RETURNING assessment_id, release_id, backend, attempts""",
-            (me, settings.lease_seconds),
+            (me, settings.lease_seconds, settings.max_attempts),
         ).fetchone()
         if row:
             audit(c.cursor(), me, "claim", f"assessment/{row['assessment_id']}", {"attempt": row["attempts"]})
@@ -207,6 +221,22 @@ def run_job(job, me):
         lost.set()
 
 
+def release_after_error(aid, me, error):
+    """An unexpected error in a job: put it back in the queue at once (no waiting for the lease to
+    run out), or mark it failed if this was its last try. Rows already saved are kept."""
+    with pool().connection() as c:
+        r = c.execute(
+            """UPDATE assessment SET status = CASE WHEN attempts >= %s THEN 'failed' ELSE 'queued' END,
+                      failure = %s, lease_owner = NULL, lease_until = NULL
+               WHERE assessment_id = %s AND lease_owner = %s AND status = 'running'
+               RETURNING status, attempts""",
+            (settings.max_attempts, f"{type(error).__name__}: {error}"[:500], aid, me),
+        ).fetchone()
+        if r:
+            audit(c.cursor(), me, "gave_up" if r["status"] == "failed" else "retry", f"assessment/{aid}", {"attempts": r["attempts"]})
+        return r["status"] if r else None
+
+
 def heartbeat(me):
     """Tell monitoring this worker is alive (nawat_workers_alive counts the last 30 s)."""
     with pool().connection() as c:
@@ -233,10 +263,11 @@ def main():
         if job:
             try:
                 run_job(job, a.id)
-            except Exception:
-                # never let one job kill the worker: the lease runs out and the job is retried
-                log.exception("assessment %s: unexpected error, leaving it for a retry", job["assessment_id"])
-                time.sleep(5)
+            except Exception as e:
+                # never let one job kill the worker: retry it, up to NAWAT_MAX_ATTEMPTS tries in all
+                status = release_after_error(job["assessment_id"], a.id, e)
+                log.exception("assessment %s: unexpected error (attempt %s), now %s", job["assessment_id"], job["attempts"], status)
+                time.sleep(2)
         else:
             time.sleep(0.5)
 

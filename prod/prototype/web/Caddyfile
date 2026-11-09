@@ -1,9 +1,16 @@
-# The only public port: serves the portal and passes /v1 to the API.
+# The only public entry point: serves the portal over HTTPS and passes /v1 to the API.
+#
+# Certificates: by default Caddy's own local certificate authority ("tls internal"), so the
+# prototype runs anywhere without a domain; the browser warns once until Caddy's root
+# certificate is trusted (README, "HTTPS"). With a real domain, set NAWAT_SITE to it and
+# NAWAT_TLS to an email address: Caddy then gets a Let's Encrypt certificate itself.
+# Plain HTTP only redirects to HTTPS. /metrics on the API is never reachable from here.
 {
-	auto_https off
+	admin off
+	auto_https disable_redirects
 }
 
-:80 {
+(portal) {
 	encode gzip
 	handle /v1/* {
 		reverse_proxy api:8000
@@ -14,8 +21,21 @@
 		file_server
 	}
 	header {
+		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options nosniff
 		X-Frame-Options DENY
 		Referrer-Policy same-origin
+		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'"
+		-Server
 	}
+}
+
+# "web" is the name the monitoring probe uses inside the Docker network
+https://{$NAWAT_SITE:localhost}, https://web {
+	tls {$NAWAT_TLS:internal}
+	import portal
+}
+
+http:// {
+	redir https://{host}:{$NAWAT_HTTPS_PORT:8443}{uri} permanent
 }
