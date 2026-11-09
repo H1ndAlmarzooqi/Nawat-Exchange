@@ -59,6 +59,7 @@ value is empty, and no password has a default anywhere in the code.
 | `NAWAT_SITE`, `NAWAT_TLS` | no | A real domain and an email address, to get a Let's Encrypt certificate instead of Caddy's local one |
 | `NAWAT_MAX_ACTIVE` / `NAWAT_MAX_PER_USER` | no (20 / 5) | Admission limits: new checks get `429` above these |
 | `NAWAT_MAX_ATTEMPTS` | no (3) | Tries per check before it is marked failed |
+| `NAWAT_ROW_TRIES` / `NAWAT_ROW_BACKOFF` | no (2 / 2) | Tries per model server when it is briefly down, and the first wait in seconds (doubles each time) |
 | `NAWAT_BACKUP_EVERY` / `NAWAT_BACKUP_KEEP` | no (3600 / 48) | Seconds between backups, and how many are kept |
 | `NAWAT_REPLAY_DELAY` | no (0.15) | Replay mode: seconds each row pretends to take |
 
@@ -132,8 +133,8 @@ database, MLflow and Grafana.
 | What | Command | Result (9 Nov 2026) |
 | --- | --- | --- |
 | Lint and format | `cd api && ruff check --config pyproject.toml . ../macserver ../tools ../mlflow ../monitoring && ruff format --config pyproject.toml --check . ../macserver ../tools ../mlflow ../monitoring` | clean |
-| Unit, integration, negative, security | `cd api && pytest -q --cov=nawat` (needs a throwaway PostgreSQL, below) | 120 passed, 93% line coverage |
-| Fault injection (500 runs) | `cd api && pytest -q -m fault` | passed: 0 invariant violations |
+| Unit, integration, negative, security | `cd api && pytest -q --cov=nawat` (needs a throwaway PostgreSQL, below) | 123 passed, 93% line coverage |
+| Fault injection (500 runs) and ablation (each safety control switched off) | `cd api && pytest -q -m fault` | passed: 0 invariant violations; each control switched off breaks its rule |
 | Smoke test of a running stack | `NAWAT_DEMO_PASSWORD=… python3 tools/smoke.py` | passed |
 | Browser end-to-end journey | `cd e2e && npm ci && npx playwright install chromium && NAWAT_DEMO_PASSWORD=… SHOTS=shots node journey.mjs` | passed, 9 steps |
 | Worker-kill drill | `NAWAT_REPLAY_DELAY=2 docker compose up -d worker && NAWAT_DEMO_PASSWORD=… python3 tools/worker_kill_drill.py` | passed |

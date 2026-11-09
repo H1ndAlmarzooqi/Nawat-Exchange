@@ -3,6 +3,7 @@
 import pytest
 
 from nawat import backends as be
+from nawat.config import settings
 
 MANIFEST = {"evidence_rule": True}
 ROW = {"quotes": {"Q1.a": "text"}}
@@ -25,6 +26,32 @@ class Fake:
         if isinstance(self._s2, Exception):
             raise self._s2
         return self._s2
+
+
+@pytest.fixture(autouse=True)
+def no_wait(monkeypatch):
+    monkeypatch.setattr(settings, "row_backoff", 0.0)
+    monkeypatch.setattr(settings, "row_tries", 2)
+
+
+class Flaky(Fake):
+    """Down for the first `down` calls, then answers."""
+
+    def __init__(self, name, down, step1=None, step2=None):
+        super().__init__(name, step1, step2)
+        self.down = down
+
+    def step1(self, row, release):
+        if self.calls < self.down:
+            self.calls += 1
+            raise be.ServerDown(f"{self.name}: injected")
+        return super().step1(row, release)
+
+    def step2(self, row, release):
+        if self.calls < self.down:
+            self.calls += 1
+            raise be.ServerDown(f"{self.name}: injected")
+        return super().step2(row, release)
 
 
 GOOD = ('{"label": "adaptable", "evidence": "Q1.a"}', 12)
@@ -85,3 +112,22 @@ def test_route_auto_skips_gpu_when_its_health_check_fails(monkeypatch):
     gpu.up = True
     assert be.route("auto") == [gpu, mac]
     assert be.route("mac") == [mac]
+
+
+def test_a_server_down_once_is_tried_again_on_the_same_server():
+    gpu, mac = Flaky("gpu", down=1, step1=(0.7, True)), Fake("mac", step1=(0.1, False))
+    p, keep, server, _ms = be.run_step1({}, {}, [gpu, mac])
+    assert (p, keep, server, gpu.calls, mac.calls) == (0.7, True, "gpu", 2, 0)
+
+
+def test_a_server_still_down_after_its_tries_moves_on_to_the_next():
+    gpu, mac = Flaky("gpu", down=5, step2=GOOD), Fake("mac", step2=GOOD)
+    *_, server, _ms = be.run_step2(ROW, {}, [gpu, mac])
+    assert (server, gpu.calls, mac.calls) == ("mac", 2, 1)
+
+
+def test_a_refusal_is_not_retried():
+    gpu = Fake("gpu", step2=be.RowFailed("gpu refused the request: HTTP 400"))
+    with pytest.raises(be.RowFailed, match="refused"):
+        be.run_step2(ROW, {}, [gpu])
+    assert gpu.calls == 1

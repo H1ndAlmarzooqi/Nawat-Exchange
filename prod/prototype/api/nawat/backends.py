@@ -7,11 +7,16 @@
   auto    the GPU when its health check passes, otherwise the Mac; a row whose GPU call fails
           is retried once on the Mac
 
+A passing failure (server down, connection cut, HTTP 5xx) is retried on the same server first,
+NAWAT_ROW_TRIES times in all with a growing wait. A refusal (HTTP 4xx) or an answer that cannot
+be read is not retried: the same request would get the same answer.
+
 Both live servers take prompts as token IDs on /v1/completions, so the worker builds the
 prompts itself with the tokenizers the experiments used (data/tokenizers/).
 """
 
 import json
+import logging
 import math
 import threading
 import time
@@ -22,6 +27,8 @@ import httpx
 
 from . import prompts
 from .config import settings
+
+log = logging.getLogger("nawat.backends")
 
 LABELS = ("reusable", "adaptable", "conflict", "unknown", "no_bearing")
 
@@ -210,13 +217,32 @@ def propose_requirements(title, sector, description):
     raise RowFailed(f"no model server answered ({last})")
 
 
+def with_retries(call, row, release):
+    """Try a call up to settings.row_tries times while the server is down (ServerDown); anything
+    else, including a successful answer, returns or raises at once."""
+    for attempt in range(1, settings.row_tries + 1):
+        try:
+            return call(row, release)
+        except ServerDown:
+            if attempt == settings.row_tries:
+                raise
+            log.warning(
+                "%s: %s down, trying again (%d of %d)",
+                call.__name__,
+                getattr(getattr(call, "__self__", None), "name", "?"),
+                attempt + 1,
+                settings.row_tries,
+            )
+            time.sleep(settings.row_backoff * 2 ** (attempt - 1))
+
+
 def run_step1(row, release, servers):
     """Step 1 on the first server that answers: (P(yes), keep?, server name, ms)."""
     last = None
     for server in servers:
         t0 = time.monotonic()
         try:
-            p, keep = server.step1(row, release)
+            p, keep = with_retries(server.step1, row, release)
         except ServerDown as e:
             last = e
             continue
@@ -230,7 +256,7 @@ def run_step2(row, release, servers):
     for server in servers:
         t0 = time.monotonic()
         try:
-            text, tokens = server.step2(row, release)
+            text, tokens = with_retries(server.step2, row, release)
         except ServerDown as e:
             last = e
             continue

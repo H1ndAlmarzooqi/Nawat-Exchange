@@ -48,6 +48,10 @@ class Settings:
     max_active: int = field(default_factory=lambda: int(os.environ.get("NAWAT_MAX_ACTIVE", "20")))
     # ... and while one person already has this many waiting or running
     max_per_user: int = field(default_factory=lambda: int(os.environ.get("NAWAT_MAX_PER_USER", "5")))
+    # a model call that fails for a passing reason (server down, connection cut, HTTP 5xx) is tried
+    # this many times on each server, waiting row_backoff, then 2x, ... seconds between tries
+    row_tries: int = field(default_factory=lambda: int(os.environ.get("NAWAT_ROW_TRIES", "2")))
+    row_backoff: float = field(default_factory=lambda: float(os.environ.get("NAWAT_ROW_BACKOFF", "2")))
     lease_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_LEASE", "60")))
     renew_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_RENEW", "20")))
     # MLflow tracking server; empty = do not record release changes there
