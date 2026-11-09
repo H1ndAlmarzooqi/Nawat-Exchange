@@ -19,6 +19,14 @@ def pool() -> ConnectionPool:
     return _pool
 
 
+def close_pool() -> None:
+    """Stop the pool's threads at shutdown."""
+    global _pool
+    if _pool is not None:
+        _pool.close()
+        _pool = None
+
+
 def apply_schema():
     sql = (Path(__file__).parent / "schema.sql").read_text()
     with psycopg.connect(settings.dsn, autocommit=True) as c:

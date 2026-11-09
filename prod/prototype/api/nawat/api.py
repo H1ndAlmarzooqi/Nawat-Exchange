@@ -17,7 +17,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from . import logs
-from .db import apply_schema, pool
+from .db import apply_schema, close_pool, pool
 from .routes import assessments, auth, catalog, initiatives, releases, review
 from .seed import seed
 from .snapshot import snapshot
@@ -34,6 +34,7 @@ async def lifespan(_app):
     snapshot()  # load and index the profiles once
     log.info("API ready")
     yield
+    close_pool()
 
 
 app = FastAPI(title="Nawat API", version="1.0", docs_url="/v1/docs", openapi_url="/v1/openapi.json", lifespan=lifespan)

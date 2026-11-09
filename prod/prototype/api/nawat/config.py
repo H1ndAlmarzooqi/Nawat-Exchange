@@ -21,18 +21,18 @@ def required(name: str) -> str:
 @dataclass
 class Settings:
     dsn: str = field(default_factory=lambda: required("NAWAT_DSN"))
-    data_dir: str = os.environ.get("NAWAT_DATA", "/data")
+    data_dir: str = field(default_factory=lambda: os.environ.get("NAWAT_DATA", "/data"))
     # where rows go when Run is clicked: replay (saved answers), mac, gpu, or auto (GPU, else Mac)
-    backend: str = os.environ.get("NAWAT_BACKEND", "replay")
+    backend: str = field(default_factory=lambda: os.environ.get("NAWAT_BACKEND", "replay"))
     # GPU: the two vLLM servers of Experiment 3, reached through an SSH tunnel on the Mac
-    gpu_step1_url: str = os.environ.get("NAWAT_GPU_STEP1_URL", "")
-    gpu_step2_url: str = os.environ.get("NAWAT_GPU_STEP2_URL", "")
-    gpu_key: str = os.environ.get("NAWAT_GPU_KEY", "")
+    gpu_step1_url: str = field(default_factory=lambda: os.environ.get("NAWAT_GPU_STEP1_URL", ""))
+    gpu_step2_url: str = field(default_factory=lambda: os.environ.get("NAWAT_GPU_STEP2_URL", ""))
+    gpu_key: str = field(default_factory=lambda: os.environ.get("NAWAT_GPU_KEY", ""))
     # Mac: macserver/serve.py, one port for both steps
-    mac_url: str = os.environ.get("NAWAT_MAC_URL", "")
-    model_timeout: float = float(os.environ.get("NAWAT_MODEL_TIMEOUT", "900"))
+    mac_url: str = field(default_factory=lambda: os.environ.get("NAWAT_MAC_URL", ""))
+    model_timeout: float = field(default_factory=lambda: float(os.environ.get("NAWAT_MODEL_TIMEOUT", "900")))
     # replay pretends each row takes this long, so progress is visible (seconds)
-    replay_delay: float = float(os.environ.get("NAWAT_REPLAY_DELAY", "0.15"))
+    replay_delay: float = field(default_factory=lambda: float(os.environ.get("NAWAT_REPLAY_DELAY", "0.15")))
     # rows in flight per worker: the GPU batches them (Experiment 3), the Mac runs one at a time
     concurrency: dict = field(
         default_factory=lambda: {
@@ -41,10 +41,10 @@ class Settings:
             "replay": int(os.environ.get("NAWAT_CONCURRENCY_REPLAY", "8")),
         }
     )
-    lease_seconds: float = float(os.environ.get("NAWAT_LEASE", "60"))
-    renew_seconds: float = float(os.environ.get("NAWAT_RENEW", "20"))
+    lease_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_LEASE", "60")))
+    renew_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_RENEW", "20")))
     demo_password: str = field(default_factory=lambda: required("NAWAT_DEMO_PASSWORD"))
-    cookie_secure: bool = os.environ.get("NAWAT_COOKIE_SECURE", "0") == "1"
+    cookie_secure: bool = field(default_factory=lambda: os.environ.get("NAWAT_COOKIE_SECURE", "0") == "1")
 
     def __post_init__(self):
         if self.backend not in BACKENDS:
