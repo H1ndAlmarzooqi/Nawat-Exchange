@@ -183,3 +183,12 @@ CREATE TABLE IF NOT EXISTS backup_log (
   seconds   int NOT NULL,
   taken_at  timestamptz NOT NULL DEFAULT now()
 );
+
+-- sign-in rate limit (routes/auth.py): failed attempts in the last 15 minutes, per email and per address
+CREATE TABLE IF NOT EXISTS login_failure (
+  email text NOT NULL,
+  ip    text NOT NULL,
+  at    timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS login_failure_email ON login_failure (email, at);
+CREATE INDEX IF NOT EXISTS login_failure_ip ON login_failure (ip, at);
