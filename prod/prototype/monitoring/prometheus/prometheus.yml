@@ -17,11 +17,19 @@ scrape_configs:
     metrics_path: /probe
     params: {module: [http_2xx]}
     static_configs:
-      - targets: ["http://web:80/", "http://api:8000/v1/health"]
+      - targets: ["http://api:8000/v1/health"]
     relabel_configs: &probe
       - {source_labels: [__address__], target_label: __param_target}
       - {source_labels: [__param_target], target_label: instance}
       - {target_label: __address__, replacement: "blackbox:9115"}
+
+  # the portal as users reach it, over HTTPS (also gives the certificate expiry date)
+  - job_name: probe-https
+    metrics_path: /probe
+    params: {module: [https_2xx]}
+    static_configs:
+      - targets: ["https://web/"]
+    relabel_configs: *probe
 
   # model servers: GPU step 1 / step 2 through the tunnel, and the Mac server (TCP: they need an API key for HTTP)
   - job_name: probe-models

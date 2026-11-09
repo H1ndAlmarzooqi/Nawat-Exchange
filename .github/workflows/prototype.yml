@@ -72,7 +72,7 @@ jobs:
       - run: docker compose build
       - run: docker compose up -d --wait --wait-timeout 180
       - name: Smoke test
-        run: NAWAT_DEMO_PASSWORD=ci-only-throwaway python3 tools/smoke.py http://localhost:8080 --prometheus http://localhost:9090
+        run: NAWAT_DEMO_PASSWORD=ci-only-throwaway python3 tools/smoke.py https://localhost:8443 --prometheus http://localhost:9090
       - name: Logs if anything failed
         if: failure()
         run: docker compose ps -a && docker compose logs --tail 80

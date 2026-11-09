@@ -9,11 +9,18 @@ groups:
         expr: avg_over_time(probe_success[1d])
 
       - alert: NawatPartDown
-        expr: probe_success{job="probe-http"} == 0
+        expr: probe_success{job=~"probe-https?"} == 0
         for: 2m
         labels: {severity: page}
         annotations:
           summary: "{{ $labels.instance }} has not answered for 2 minutes"
+
+      - alert: NawatCertificateExpiring
+        expr: probe_ssl_earliest_cert_expiry{job="probe-https"} - time() < 7 * 86400
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "The portal's HTTPS certificate expires in under 7 days (Caddy renews on its own; check 'docker compose logs web')"
 
       - alert: NawatModelServerDown
         expr: probe_success{job="probe-models"} == 0

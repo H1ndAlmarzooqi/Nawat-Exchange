@@ -3,7 +3,7 @@
 # (GPU when its health check passes, else the Mac model server in macserver/serve.py).
 #
 #   cp .env.example .env    (once; set the two passwords)
-#   docker compose up --build                          replay mode, open http://localhost:8080
+#   docker compose up --build                          replay mode, open https://localhost:8443
 #   NAWAT_BACKEND=auto docker compose up --build       live (GPU key in .env; see README)
 # Secrets come only from .env (not in Git). Compose refuses to start if one is missing.
 services:
@@ -32,6 +32,7 @@ services:
       NAWAT_GPU_STEP2_URL: ${NAWAT_GPU_STEP2_URL:-http://host.docker.internal:18432}
       NAWAT_GPU_KEY: ${NAWAT_GPU_KEY:-}
       NAWAT_DEMO_PASSWORD: ${NAWAT_DEMO_PASSWORD:?set NAWAT_DEMO_PASSWORD in .env (see .env.example)}
+      NAWAT_COOKIE_SECURE: "1"   # the portal is HTTPS only, so the sign-in cookie never travels in clear
     volumes:
       - ./data:/data:ro
     extra_hosts: ["host.docker.internal:host-gateway"]
@@ -56,8 +57,16 @@ services:
 
   web:
     build: ./web
+    restart: unless-stopped
+    environment:
+      NAWAT_SITE: ${NAWAT_SITE:-localhost}
+      NAWAT_TLS: ${NAWAT_TLS:-internal}
+      NAWAT_HTTPS_PORT: ${NAWAT_HTTPS_PORT:-8443}
     ports:
-      - "8080:80"
+      - "${NAWAT_HTTPS_PORT:-8443}:443"   # the portal: https://localhost:8443
+      - "8080:80"                         # only redirects to HTTPS
+    volumes:
+      - caddydata:/data                   # Caddy's certificates (and its local CA) survive restarts
     depends_on: [api]
 
   # ---------- backups: pg_dump every hour into ./backups (restore: backup/restore.sh) ----------
@@ -111,6 +120,7 @@ services:
     depends_on: [prometheus]
 
 volumes:
+  caddydata:
   pgdata:
   promdata:
   grafanadata:
