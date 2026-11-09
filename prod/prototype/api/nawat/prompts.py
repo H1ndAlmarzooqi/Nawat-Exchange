@@ -3,6 +3,7 @@
 label_messages and examples). Do not edit the wording here: the release checks are only valid
 for these exact prompts. tests/test_prompts.py compares the token IDs with Experiment 3's.
 """
+
 import json
 import math
 import re
@@ -12,7 +13,7 @@ from pathlib import Path
 
 from .config import settings
 
-TOP_OTHER = 2   # fair.py: the part's own quotes plus the 2 best other quotes, for step 2
+TOP_OTHER = 2  # fair.py: the part's own quotes plus the 2 best other quotes, for step 2
 
 
 def is_synthetic(pid, text):
@@ -35,7 +36,9 @@ def build_row(row):
     ]
     for pid in order:
         text = row["passages"][pid]
-        tags = (" [this part]" if pid in own else "") + (" [synthetic]" if is_synthetic(pid, text) and "[synthetic]" not in text.lower() else "")
+        tags = (" [this part]" if pid in own else "") + (
+            " [synthetic]" if is_synthetic(pid, text) and "[synthetic]" not in text.lower() else ""
+        )
         lines.append(f"[{pid}]{tags} {text}")
     return "\n".join(lines)
 
@@ -65,7 +68,7 @@ def retrieve(row):
     own = row["part_passage_ids"]
     others = [p for p in row["passages"] if p not in own]
     sc = bm25(_tok(row["requirement"] + " " + row["part_description"]), [_tok(row["passages"][p]) for p in others])
-    keep = set(own) | {p for _, p in sorted(zip(sc, others), key=lambda x: -x[0])[:TOP_OTHER]}
+    keep = set(own) | {p for _, p in sorted(zip(sc, others, strict=False), key=lambda x: -x[0])[:TOP_OTHER]}
     r = dict(row)
     r["passages"] = {p: t for p, t in row["passages"].items() if p in keep}
     return r
@@ -74,9 +77,7 @@ def retrieve(row):
 @lru_cache(maxsize=1)
 def _texts():
     d = Path(settings.data_dir) / "prompt"
-    return ((d / "step1_rules.txt").read_text(),
-            (d / "rules_v3.txt").read_text().strip(),
-            json.loads((d / "examples12.json").read_text()))
+    return ((d / "step1_rules.txt").read_text(), (d / "rules_v3.txt").read_text().strip(), json.loads((d / "examples12.json").read_text()))
 
 
 def step1_messages(row):
@@ -90,8 +91,10 @@ def step2_messages(row):
     _, rules, exs = _texts()
     msgs = [{"role": "system", "content": rules}]
     for ex in exs:
-        msgs += [{"role": "user", "content": build_row(retrieve(ex))},
-                 {"role": "assistant", "content": json.dumps({"label": ex["gold_label"], "evidence": ex["gold_evidence"]})}]
+        msgs += [
+            {"role": "user", "content": build_row(retrieve(ex))},
+            {"role": "assistant", "content": json.dumps({"label": ex["gold_label"], "evidence": ex["gold_evidence"]})},
+        ]
     msgs.append({"role": "user", "content": build_row(retrieve(row))})
     return msgs
 
@@ -139,9 +142,12 @@ EXTRACT_EXAMPLE = (
 
 def extract_messages(title, sector, description):
     user = f"Initiative: {title}\nSector: {sector}\nBrief: {description}"
-    return [{"role": "system", "content": EXTRACT_RULES},
-            {"role": "user", "content": EXTRACT_EXAMPLE[0]}, {"role": "assistant", "content": EXTRACT_EXAMPLE[1]},
-            {"role": "user", "content": user}]
+    return [
+        {"role": "system", "content": EXTRACT_RULES},
+        {"role": "user", "content": EXTRACT_EXAMPLE[0]},
+        {"role": "assistant", "content": EXTRACT_EXAMPLE[1]},
+        {"role": "user", "content": user},
+    ]
 
 
 def parse_requirements(text):

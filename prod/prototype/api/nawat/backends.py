@@ -10,6 +10,7 @@
 Both live servers take prompts as token IDs on /v1/completions, so the worker builds the
 prompts itself with the tokenizers the experiments used (data/tokenizers/).
 """
+
 import json
 import math
 import threading
@@ -51,6 +52,7 @@ def tokenizer(name):
 @lru_cache(maxsize=4)
 def _load_tokenizer(name):
     from transformers import AutoTokenizer
+
     path = Path(settings.data_dir) / "tokenizers" / name
     if not path.exists():
         raise RowFailed(f"tokenizer files missing: {path}")
@@ -59,22 +61,21 @@ def _load_tokenizer(name):
 
 def step1_ids(row):
     tok = tokenizer("qwen3-4b")
-    text = tok.apply_chat_template(prompts.step1_messages(row), add_generation_prompt=True, tokenize=False,
-                                   enable_thinking=False)
+    text = tok.apply_chat_template(prompts.step1_messages(row), add_generation_prompt=True, tokenize=False, enable_thinking=False)
     return tok.encode(text, add_special_tokens=False)
 
 
 def step2_ids(row, release):
     tok = tokenizer(release["step2_tokenizer"])
-    text = tok.apply_chat_template(prompts.step2_messages(row), add_generation_prompt=True, tokenize=False,
-                                   enable_thinking=True)
+    text = tok.apply_chat_template(prompts.step2_messages(row), add_generation_prompt=True, tokenize=False, enable_thinking=True)
     return tok.encode(text, add_special_tokens=False)
 
 
 def extract_ids(title, sector, description):
     tok = tokenizer("qwen3-30b-a3b")
-    text = tok.apply_chat_template(prompts.extract_messages(title, sector, description), add_generation_prompt=True,
-                                   tokenize=False, enable_thinking=False)
+    text = tok.apply_chat_template(
+        prompts.extract_messages(title, sector, description), add_generation_prompt=True, tokenize=False, enable_thinking=False
+    )
     return tok.encode(text, add_special_tokens=False)
 
 
@@ -84,12 +85,13 @@ class ReplayBackend:
     def extract(self, title, sector, description):
         """Replay mode has no model: the example briefs return their own requirements."""
         from .snapshot import snapshot
+
         for ex in snapshot().examples:
             if ex["description"].strip() == description.strip():
                 return [{"text": r["text"], "mandatory": r["mandatory"]} for r in ex["requirements"]]
         raise RowFailed("replay mode can only read the example briefs; type the requirements instead")
 
-    @lru_cache(maxsize=4)
+    @lru_cache(maxsize=4)  # noqa: B019  one ReplayBackend lives for the whole process; the cache is the point
     def _answers(self, release_id):
         path = Path(settings.data_dir) / "replay" / f"{release_id}.json"
         return json.loads(path.read_text())["answers"] if path.exists() else {}
@@ -108,7 +110,7 @@ class ReplayBackend:
         return saved["reasoning"], saved["tokens_out"]
 
     def _saved(self, row, release):
-        saved = self._answers(release["name"]).get(f'{row["requirement_norm"]}|{row["component_id"]}')
+        saved = self._answers(release["name"]).get(f"{row['requirement_norm']}|{row['component_id']}")
         if saved is None:
             raise RowFailed("no saved answer for this row (replay mode only covers example brief B13)")
         return saved
@@ -123,8 +125,10 @@ class LiveBackend:
         self.headers = {"Authorization": f"Bearer {key}"} if key else {}
         # at most this many calls in flight per worker process (the Mac answers one at a time)
         self.slots = threading.BoundedSemaphore(settings.concurrency.get(name, 8))
-        self.client = httpx.Client(timeout=httpx.Timeout(settings.model_timeout, connect=5),
-                                   limits=httpx.Limits(max_connections=512, max_keepalive_connections=512))
+        self.client = httpx.Client(
+            timeout=httpx.Timeout(settings.model_timeout, connect=5),
+            limits=httpx.Limits(max_connections=512, max_keepalive_connections=512),
+        )
 
     def health(self):
         if not self.urls["step1"]:
@@ -168,8 +172,9 @@ class LiveBackend:
         return reqs
 
     def step2(self, row, release):
-        j = self._post(release["step2_model"], {"prompt": step2_ids(row, release), "max_tokens": 1500, "temperature": 0,
-                                                "skip_special_tokens": False})
+        j = self._post(
+            release["step2_model"], {"prompt": step2_ids(row, release), "max_tokens": 1500, "temperature": 0, "skip_special_tokens": False}
+        )
         ch = j["choices"][0]
         if ch.get("finish_reason") == "length":
             raise TooLong("step 2: the answer hit the 1,500-token limit before giving a label")
@@ -178,9 +183,11 @@ class LiveBackend:
 
 @lru_cache(maxsize=1)
 def backends():
-    return {"replay": ReplayBackend(),
-            "gpu": LiveBackend("gpu", settings.gpu_step1_url, settings.gpu_step2_url, settings.gpu_key, "gpu"),
-            "mac": LiveBackend("mac", settings.mac_url, settings.mac_url, "", "mac")}
+    return {
+        "replay": ReplayBackend(),
+        "gpu": LiveBackend("gpu", settings.gpu_step1_url, settings.gpu_step2_url, settings.gpu_key, "gpu"),
+        "mac": LiveBackend("mac", settings.mac_url, settings.mac_url, "", "mac"),
+    }
 
 
 def route(job_backend):
@@ -230,7 +237,7 @@ def run_step2(row, release, servers):
         except TooLong as e:
             if i + 1 < len(servers):
                 last = e
-                continue    # try the next server once
+                continue  # try the next server once
             raise
         parsed = prompts.parse(text)
         if parsed is None:
@@ -246,7 +253,7 @@ def check(row, label, quote, manifest):
     if label not in LABELS:
         raise RowFailed(f"model returned an unknown label: {label!r}")
     if quote is not None and quote not in row["quotes"]:
-        quote = None    # a quote that does not exist in this profile
+        quote = None  # a quote that does not exist in this profile
     if manifest.get("evidence_rule") and label in ("reusable", "adaptable") and quote is None:
         label = "unknown"
     return label, quote

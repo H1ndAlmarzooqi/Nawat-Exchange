@@ -3,6 +3,7 @@
 Secrets have no defaults: NAWAT_DSN and NAWAT_DEMO_PASSWORD must be set, or the process stops at
 start with a message saying which variable is missing (see .env.example).
 """
+
 import os
 from dataclasses import dataclass, field
 
@@ -33,10 +34,13 @@ class Settings:
     # replay pretends each row takes this long, so progress is visible (seconds)
     replay_delay: float = float(os.environ.get("NAWAT_REPLAY_DELAY", "0.15"))
     # rows in flight per worker: the GPU batches them (Experiment 3), the Mac runs one at a time
-    concurrency: dict = field(default_factory=lambda: {
-        "gpu": int(os.environ.get("NAWAT_CONCURRENCY_GPU", "128")),
-        "mac": int(os.environ.get("NAWAT_CONCURRENCY_MAC", "1")),
-        "replay": int(os.environ.get("NAWAT_CONCURRENCY_REPLAY", "8"))})
+    concurrency: dict = field(
+        default_factory=lambda: {
+            "gpu": int(os.environ.get("NAWAT_CONCURRENCY_GPU", "128")),
+            "mac": int(os.environ.get("NAWAT_CONCURRENCY_MAC", "1")),
+            "replay": int(os.environ.get("NAWAT_CONCURRENCY_REPLAY", "8")),
+        }
+    )
     lease_seconds: float = float(os.environ.get("NAWAT_LEASE", "60"))
     renew_seconds: float = float(os.environ.get("NAWAT_RENEW", "20"))
     demo_password: str = field(default_factory=lambda: required("NAWAT_DEMO_PASSWORD"))

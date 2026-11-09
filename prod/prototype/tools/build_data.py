@@ -3,7 +3,10 @@ the example briefs (gold fields stripped), and the replay answers from Experimen
 
     python tools/build_data.py --project /path/to/nawat --out data
 """
-import argparse, json, re
+
+import argparse
+import json
+import re
 from pathlib import Path
 
 ANSWER = re.compile(r'\{[^{}]*"label"[^{}]*\}')
@@ -50,7 +53,7 @@ def main():
             row = rows[r["row_id"]]
             comp = r["row_id"].split("-")[-1]
             ans = final_answer(r["raw"]) if r["step1"] == "yes" else None
-            answers[f'{norm(row["requirement"])}|{comp}'] = {
+            answers[f"{norm(row['requirement'])}|{comp}"] = {
                 "source_row": r["row_id"],
                 "p_yes": r["p_yes"],
                 "step1": r["step1"],

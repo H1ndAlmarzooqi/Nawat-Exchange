@@ -2,6 +2,7 @@
 step 2, the per-server cutoff, GPU-to-Mac fallback, and the stage timers. Real tokenizers are
 replaced by a stand-in (they are tested in test_prompts.py where the files exist).
 """
+
 import hashlib
 import threading
 import time
@@ -10,10 +11,10 @@ import pytest
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from helpers import drain_queue, login, make_assessment
 
 from nawat import backends as be
 from nawat.config import settings
-from test_flow import app, drain_queue, login, make_assessment  # noqa: F401  (fixture)
 
 
 def standin(name, fail_after=None, too_long=False):
@@ -33,12 +34,14 @@ def standin(name, fail_after=None, too_long=False):
             return JSONResponse({"error": "gone"}, status_code=503)
         if body["max_tokens"] == 1:
             h = int(hashlib.sha256(str(body["prompt"]).encode()).hexdigest(), 16) % 100
-            y = -1.0 if h < 45 else 1.0      # about half the rows go on to step 2
+            y = -1.0 if h < 45 else 1.0  # about half the rows go on to step 2
             return {"choices": [{"logprobs": {"top_logprobs": [{"yes": y, "no": 0.0}]}}]}
         if too_long:
             return {"choices": [{"text": "<think>and so on", "finish_reason": "length"}], "usage": {"completion_tokens": 1500}}
-        return {"choices": [{"text": f'<think>stand-in {name}</think>\n{{"label": "adaptable", "evidence": null}}',
-                             "finish_reason": "stop"}], "usage": {"completion_tokens": 7}}
+        return {
+            "choices": [{"text": f'<think>stand-in {name}</think>\n{{"label": "adaptable", "evidence": null}}', "finish_reason": "stop"}],
+            "usage": {"completion_tokens": 7},
+        }
 
     return api, calls
 
@@ -65,8 +68,12 @@ def live(monkeypatch):
         if gpu_up:
             started.append(serve(gpu_api, 18931))
         started.append(serve(mac_api, 18932))
-        for k, v in {"gpu_step1_url": "http://127.0.0.1:18931", "gpu_step2_url": "http://127.0.0.1:18931",
-                     "mac_url": "http://127.0.0.1:18932", "backend": "auto"}.items():
+        for k, v in {
+            "gpu_step1_url": "http://127.0.0.1:18931",
+            "gpu_step2_url": "http://127.0.0.1:18931",
+            "mac_url": "http://127.0.0.1:18932",
+            "backend": "auto",
+        }.items():
             monkeypatch.setattr(settings, k, v)
         be.backends.cache_clear()
         return gpu_calls, mac_calls

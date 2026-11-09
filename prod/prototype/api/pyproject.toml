@@ -1,0 +1,19 @@
+# Lint and format settings for the API and workers (ruff), and test settings (pytest).
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import order, bugbear, pyupgrade, simplify
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008"]   # FastAPI's Depends() in default arguments is the intended pattern
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "fault: the fault-injection suite (hundreds of runs; slower)",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The prompt templates must stay byte-identical to the experiments (Experiment 3 token IDs), so no reflowing
+"nawat/prompts.py" = ["E501"]

@@ -9,6 +9,7 @@ Models: "step1" = Qwen3-4B + the step-1 adapter, "step2" = Qwen3-30B-A3B (v2), "
 without the adapter (v1's step 2, loaded only when first asked for). Requests run one at a time:
 the Mac's 29 GB GPU limit does not allow more with v2 loaded (Experiment 1).
 """
+
 import argparse
 import json
 import shutil
@@ -19,22 +20,24 @@ from pathlib import Path
 
 PROJECT = Path.cwd()
 ADAPTER = PROJECT / "prompt_test/finetune/fair/adapters_bearing_bal"
-MODELS = {"step1": ("mlx-community/Qwen3-4B-4bit", ADAPTER),
-          "base4b": ("mlx-community/Qwen3-4B-4bit", None),
-          "step2": ("mlx-community/Qwen3-30B-A3B-4bit", None)}
+MODELS = {
+    "step1": ("mlx-community/Qwen3-4B-4bit", ADAPTER),
+    "base4b": ("mlx-community/Qwen3-4B-4bit", None),
+    "step2": ("mlx-community/Qwen3-30B-A3B-4bit", None),
+}
 TOKENIZERS = {"qwen3-4b": "mlx-community/Qwen3-4B-4bit", "qwen3-30b-a3b": "mlx-community/Qwen3-30B-A3B-4bit"}
 
 # MLX streams belong to the thread that made them, so every model call runs on this one thread
 # (which also means one request at a time). HTTP stays threaded: /v1/models answers during step 2.
 MLX = ThreadPoolExecutor(max_workers=1)
 LOADED = {}
-TOKENIZER_FILES = ["tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt",
-                   "added_tokens.json", "special_tokens_map.json"]
+TOKENIZER_FILES = ["tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt", "added_tokens.json", "special_tokens_map.json"]
 
 
 def model(name):
     if name not in LOADED:
         from mlx_lm import load
+
         repo, adapter = MODELS[name]
         t = time.perf_counter()
         LOADED[name] = load(repo, adapter_path=str(adapter) if adapter else None)
@@ -46,6 +49,7 @@ def step1(name, ids):
     """One forward pass; log-probabilities of the top 20 tokens plus "yes" and "no" (sigmoid of their
     difference is exactly Experiment 1's P(yes))."""
     import mlx.core as mx
+
     m, tok = model(name)
     logits = m(mx.array(ids)[None])[0, -1].astype(mx.float32)
     lse = mx.logsumexp(logits).item()
@@ -54,20 +58,25 @@ def step1(name, ids):
     yes, no = tok.encode("yes", add_special_tokens=False)[0], tok.encode("no", add_special_tokens=False)[0]
     out = {tok.decode([t]): logits[t].item() - lse for t in top}
     out.update({"yes": logits[yes].item() - lse, "no": logits[no].item() - lse})
-    return {"choices": [{"text": "", "logprobs": {"top_logprobs": [out]}, "finish_reason": "length"}],
-            "usage": {"prompt_tokens": len(ids), "completion_tokens": 1}}
+    return {
+        "choices": [{"text": "", "logprobs": {"top_logprobs": [out]}, "finish_reason": "length"}],
+        "usage": {"prompt_tokens": len(ids), "completion_tokens": 1},
+    }
 
 
 def generate(name, ids, max_tokens):
     from mlx_lm import stream_generate
     from mlx_lm.sample_utils import make_sampler
+
     m, tok = model(name)
     text, last = "", None
     for r in stream_generate(m, tok, ids, max_tokens=max_tokens, sampler=make_sampler(temp=0.0)):
         text += r.text
         last = r
-    return {"choices": [{"text": text, "finish_reason": last.finish_reason or "stop"}],
-            "usage": {"prompt_tokens": len(ids), "completion_tokens": last.generation_tokens}}
+    return {
+        "choices": [{"text": text, "finish_reason": last.finish_reason or "stop"}],
+        "usage": {"prompt_tokens": len(ids), "completion_tokens": last.generation_tokens},
+    }
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -97,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 out = MLX.submit(generate, name, ids, int(body.get("max_tokens", 1500))).result()
             return self.reply(200, out)
-        except Exception as e:     # report, keep serving
+        except Exception as e:  # report, keep serving
             return self.reply(500, {"error": f"{type(e).__name__}: {e}"})
 
     def log_message(self, fmt, *args):
@@ -113,6 +122,7 @@ def main():
         # copy the original files: save_pretrained under transformers 5.x writes a format the API's
         # transformers 4.57 cannot read
         from huggingface_hub import snapshot_download
+
         for name, repo in TOKENIZERS.items():
             src, dst = Path(snapshot_download(repo, allow_patterns=TOKENIZER_FILES)), Path(a.export_tokenizers) / name
             dst.mkdir(parents=True, exist_ok=True)
