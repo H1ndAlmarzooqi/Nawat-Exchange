@@ -53,9 +53,14 @@ Repository: <code>github.com/H1ndAlmarzooqi/Nawat-Exchange</code>, folder <code>
     </ul></li>
   <li><b>Speed and capacity</b> (GPU, measured):
     <ul>
-      <li>one 100-row assessment takes 23–25 s, against 313 s sent one row at a time;</li>
-      <li>5 assessments at once take ~41 s each (target: P95 ≤ 90 s);</li>
-      <li>20 at once: p95 133 s (target ≤ 180 s). One GPU tops out at ~9 assessments a minute, with step 2 as the bottleneck.</li>
+      <li><b>On the submitted system</b> (Experiment 9, one shared A100 40 GB, 36 assessments through the portal):
+        <ul>
+          <li>one 100-row assessment takes 20–32 s;</li>
+          <li>5 at once: p95 78 s (target ≤ 90 s, met);</li>
+          <li>20 at once: p95 228 s (target ≤ 180 s, not met on this card);</li>
+          <li>0 failed rows.</li>
+        </ul></li>
+      <li><b>On an 80 GB card</b> in Experiments 3–7: 23–25 s alone, against 313 s sent one row at a time; 20 at once p95 133 s. One GPU tops out at ~9 assessments a minute, with step 2 as the bottleneck.</li>
     </ul></li>
   <li><b>Reliability</b>:
     <ul>
@@ -89,7 +94,7 @@ Section 8 explains each one and its effect.</div>
 <table>
 <tr><th style="width:17%">Objective</th><th style="width:12%">Status</th><th>What was delivered</th></tr>
 <tr><td>O1 Deploy and run a beta</td><td class="part">Partial</td><td>Containerised deployment with roles, HTTPS, monitoring, backups and CI. The full analyst → reviewer → admin flow runs in a browser test on every push. Every assessment is traceable to its release, data snapshot and initiative version. <b>The beta with real coworkers was not run.</b></td></tr>
-<tr><td>O2 Faster inference, measured capacity</td><td class="ok">Done</td><td>Exp 1 (Mac), Exp 3–7 (GPU). Batching plus prefix caching cuts one assessment from 313 s to 23–25 s (≥ 2× target met). 20 at once p95 133 s; the saturation point and its bottleneck are reported.</td></tr>
+<tr><td>O2 Faster inference, measured capacity</td><td class="ok">Done</td><td>Exp 1 (Mac), Exp 3–7 (GPU). Batching plus prefix caching cuts one assessment from 313 s to 23–25 s (≥ 2× target met). 20 at once p95 133 s on an 80 GB card. Exp 9 measured the submitted system on a shared 40 GB card: 5 at once p95 78 s, 20 at once p95 228 s. The saturation point and its bottleneck are reported.</td></tr>
 <tr><td>O3 Lower cost</td><td class="ok">Done</td><td>~6.6 GPU-seconds per assessment at load against ~313 one row at a time (target ≥ 30% fewer). About AED 0.013 per assessment at an assumed USD 2/GPU-hour (target ≤ AED 0.50).</td></tr>
 <tr><td>O4 Reliable under failure</td><td class="ok">Done</td><td>500-run fault suite with 0 violations; ablation of 3 controls; Exp 2 lease ablation (528 duplicates without it); worker-kill drill on the built system.</td></tr>
 <tr><td>O5 Safe model updates</td><td class="ok">Done</td><td>Replay of any stored assessment (FR7). Gated promote, one-step rollback, MLflow registry alias. A faulty release is refused (tested).</td></tr>
@@ -220,6 +225,7 @@ Section 8 explains each one and its effect.</div>
   <li><b>Rows hit only by passing outages:</b> 298 of 320 (93%) recovered within the retry limit. The other 22 met the outage on every try and were saved as failed with their reason.</li>
 </ul>
 <p>The proposal's 95% target for recoverable failures is met at a realistic crash rate (99%) and narrowly missed for rows at a 50% outage rate. At that rate, a third retry would add a further wait to every row. Experiment 2 ablated the lease itself: without it, 10 crash runs wrote 528 duplicate rows; with it, 55 crash and stall runs wrote none.</p>
+<p><b>A real outage.</b> During Experiment 9 the VPN to the cluster dropped while an assessment was running. The router moved the rest of that assessment to the Mac: 51 rows came from the GPU and 49 from the Mac, with 0 failed, in 553 s. The next assessment ran fully on the Mac (625 s, 0 failed).</p>
 <h3>Performance (GPU, vLLM 0.13.0, one A100, release v2, 100-row brief)</h3>
 <table>
 <tr><th>Measure</th><th>Result</th><th>Target</th></tr>
@@ -230,6 +236,11 @@ Section 8 explains each one and its effect.</div>
 <tr><td>40 at once (Exp 7)</td><td>p50 191 s, p95 263 s</td><td>Saturation point, reported</td></tr>
 <tr><td>Ceiling and bottleneck</td><td>~9 assessments/min per GPU; step 2 runs at its 256-request cap</td><td>Reported; admission limit set to 20</td></tr>
 <tr><td>Mac fallback, one assessment</td><td>469–492 s</td><td>Fallback only; the screen says so</td></tr>
+<tr><td><b>Submitted system</b> (Exp 9, 40 GB card, through the portal): 1 alone</td><td>20–32 s (step 2: 19–31 s)</td><td>—</td></tr>
+<tr><td>Exp 9: 5 at once, p50 / p95</td><td>61 s / 78 s</td><td>NFR1 P95 ≤ 90 s — met</td></tr>
+<tr><td>Exp 9: 10 at once, p50 / p95</td><td>110 s / 150 s (72 s of it waiting for a worker)</td><td>—</td></tr>
+<tr><td>Exp 9: 20 at once, p50 / p95</td><td>145 s / 228 s; 4.8 assessments/min</td><td>NFR2 ≤ 180 s — not met on this card</td></tr>
+<tr><td>Exp 9: all 36 assessments</td><td>36 drafts, 0 failed rows; 24 of 3,600 rows retried on the Mac</td><td>FR4/FR5</td></tr>
 <tr><td>Repeatability on GPU</td><td>77–87 of 100 labels identical between runs</td><td>Limitation (Section 8)</td></tr>
 </table>
 <h3>Model quality (BR1, BR4)</h3>
@@ -333,7 +344,8 @@ I reviewed each pull request and its CI before it was merged.</p>
 <tr><th style="width:24%">Limitation</th><th>Effect</th><th style="width:28%">Next step</th></tr>
 <tr><td>No beta with coworkers (O1/E4)</td><td>No measured reviewer acceptance (BR2), availability over a beta window (NFR6) or usefulness rating. The signals are built and on the dashboard, with no real users behind them.</td><td>Run a 2-week beta with 3–5 analysts before the final course submission</td></tr>
 <tr><td>GPU nondeterminism</td><td>77–87 of 100 labels repeat between identical GPU runs, even in batch-invariant mode. Step 1 is 98–100 of 100.</td><td>The reviewer approves a specific run, and replays measure the drift. Consider majority-of-3 for conflicts only.</td></tr>
-<tr><td>Shared, preemptible GPUs</td><td>On 9 Nov one gpu-01 card was 34 GB full from a process outside the scheduler, so no new GPU measurements were possible. The numbers are from Exp 3–7 on gpu-02.</td><td>The Mac fallback keeps the service up. Rerun Exp 7 on gpu-01 when clean cards are free.</td></tr>
+<tr><td>20 at once on a shared 40 GB card</td><td>p95 228 s against the 180 s target (Exp 9). The card held both models with a quarter of the 80 GB card's KV memory. From 10 at once, most of the time was waiting for one of the 4 workers.</td><td>Raise <code>NAWAT_WORKERS</code> and put step 2 on its own card (the 80 GB setup met it at 133 s). Remeasure.</td></tr>
+<tr><td>Shared, preemptible GPUs</td><td>On 9 Nov one gpu-01 card had 34 GB in use outside the scheduler. <code>serve_2gpu.yaml</code> now skips such cards. The VPN dropped once mid-run.</td><td>The Mac fallback kept the service up (below)</td></tr>
 <tr><td>No GPU exporter or alert e-mail</td><td>GPU utilisation is seen only in vLLM logs and its own <code>/metrics</code>. Alerts show in Prometheus and Grafana but notify no one.</td><td>Add DCGM or nvidia-smi exporter and Alertmanager with an e-mail receiver</td></tr>
 <tr><td>Backups on the same host</td><td>A lost host loses the backups too</td><td>Mount <code>./backups</code> on off-host storage</td></tr>
 <tr><td>Small portfolio, public data</td><td>31 profiles; company and access-label filtering from the proposal is not needed with public data and was not built</td><td>Per-company access labels before any real data</td></tr>

@@ -27,8 +27,8 @@ Paths are relative to `prod/prototype/` unless they start with `../`.
 
 | ID | Target | Status | Evidence |
 | --- | --- | --- | --- |
-| NFR1 | P95 ≤ 90 s from Run to saved draft, 5 at once (GPU path) | Done (measured) | Exp 4: 5 at once ~41 s. The app records every stage time (`assessment.claimed_at`, `step1_done_at`, `step2_done_at`, `finished_at`). Admin page and Grafana show p50/p95. |
-| NFR2 | 20 at once with P95 ≤ 180 s; report where it saturates and why | Done (measured) | Exp 7 with several client processes: 20 at once p95 133 s. Saturation is about 9 assessments/min per GPU, with step 2 as the bottleneck. 40 at once: p95 263 s. The app uses 4 worker processes for this reason, and the admission limit (`NAWAT_MAX_ACTIVE=20`) stops overload. |
+| NFR1 | P95 ≤ 90 s from Run to saved draft, 5 at once (GPU path) | Done (measured) | Exp 4: 5 at once ~41 s. Exp 9 (submitted system, shared 40 GB card, through the portal): 5 at once p95 78 s. The app records every stage time (`assessment.claimed_at`, `step1_done_at`, `step2_done_at`, `finished_at`). Admin page and Grafana show p50/p95. |
+| NFR2 | 20 at once with P95 ≤ 180 s; report where it saturates and why | Partly (met on 80 GB, not on shared 40 GB) | Exp 7 with several client processes: 20 at once p95 133 s. Exp 9 on the submitted system with one shared 40 GB card: p95 228 s, mostly waiting for a worker; fix is more workers and step 2 on its own card. Saturation is about 9 assessments/min per GPU, with step 2 as the bottleneck. 40 at once: p95 263 s. The app uses 4 worker processes for this reason, and the admission limit (`NAWAT_MAX_ACTIVE=20`) stops overload. |
 | NFR3 | ≥ 2× throughput vs one row at a time, same GPU | Done | One assessment: 313 s one at a time vs 23–25 s batched (Exp 3) |
 | NFR4 | ≥ 30% fewer GPU-seconds per assessment | Done | ~313 vs ~6.6 GPU-s at load (Exp 3, Exp 7) |
 | NFR5 | 0 invalid, unpermitted, duplicated or outage-as-unknown records over ≥ 500 fault runs | Done | `docs/evidence/fault_report.json`: 500 runs, 4,060 faults, 0 violations. Ablation proves each control matters. Exp 2: a naive worker wrote 528 duplicates. |

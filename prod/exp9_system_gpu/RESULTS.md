@@ -51,9 +51,10 @@ Those three were rerun after the VPN came back (the table above). The fallback f
 
 - `docker-compose.yml` does not pass `NAWAT_MAX_PER_USER` / `NAWAT_MAX_ACTIVE` from `.env` to the API, so the
   documented limits stay at their defaults (5 / 20); the first 20-at-once attempt got HTTP 429 after 5 per user.
-  For this run a local, uncommitted `docker-compose.override.yml` passed them to the api service.
-- `deploy/kai/start.sh` ran `kubectl wait` before the pod existed ("no matching resources"); fixed on the Mac
-  copy (it now waits for the pod to appear first).
+  For this run a local, uncommitted `docker-compose.override.yml` passed them to the api service. **Fixed after
+  the run:** `docker-compose.yml` now passes all limit and retry settings, and the worker count is `NAWAT_WORKERS`.
+- `deploy/kai/start.sh` ran `kubectl wait` before the pod existed ("no matching resources"); fixed (it now waits for
+  the pod to appear first), in the repository too.
 
 ## Commands (from prod/prototype, NAWAT_DEMO_PASSWORD from .env)
 

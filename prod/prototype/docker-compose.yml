@@ -35,6 +35,12 @@ services:
       NAWAT_COOKIE_SECURE: "1"   # the portal is HTTPS only, so the sign-in cookie never travels in clear
       NAWAT_MLFLOW_URL: http://mlflow:5000   # promote/rollback move the "production" alias there
       NAWAT_REPLAY_DELAY: ${NAWAT_REPLAY_DELAY:-0.15}   # replay mode: pretend each row takes this long (s)
+      # limits and retries (api/nawat/config.py; defaults there): admission, job tries, row retries
+      NAWAT_MAX_ACTIVE: ${NAWAT_MAX_ACTIVE:-20}
+      NAWAT_MAX_PER_USER: ${NAWAT_MAX_PER_USER:-5}
+      NAWAT_MAX_ATTEMPTS: ${NAWAT_MAX_ATTEMPTS:-3}
+      NAWAT_ROW_TRIES: ${NAWAT_ROW_TRIES:-2}
+      NAWAT_ROW_BACKOFF: ${NAWAT_ROW_BACKOFF:-2}
     volumes:
       - ./data:/data:ro
     extra_hosts: ["host.docker.internal:host-gateway"]
@@ -59,7 +65,7 @@ services:
     # (admission limit), and model calls come from 4 processes. One client process was CPU-bound
     # in the capacity test (step 1: 87 s from one process, 8-9 s from several).
     deploy:
-      replicas: 4
+      replicas: ${NAWAT_WORKERS:-4}   # Experiment 9: from 10 at once, waiting for a free worker is most of the time
 
   web:
     build: ./web

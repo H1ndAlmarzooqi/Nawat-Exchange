@@ -146,7 +146,7 @@ The CI `stack` job runs it on every push and uploads the screenshots.
   - the next new assessment got ID 10002, not 2, so lost IDs are never reused.
 - **Year-sized restore** (Experiment 7, `../exp7_restore/`): 1.3 GB and 600,300 rows, restored and verified in 54.3 s against the 30-minute target (NFR7).
 
-## 8. Performance (GPU, Experiments 1 and 3 to 7)
+## 8. Performance (GPU, Experiments 1, 3 to 7 and 9)
 
 All on vLLM 0.13.0, one A100 80 GB, release v2, brief B13 (100 rows). Details are in `../exp3_gpu/`
 and `../exp4_capacity/`.
@@ -165,3 +165,26 @@ and `../exp4_capacity/`.
 
 Note: NFR2 is met only when model requests come from several worker processes, which the
 deployment does (4 worker replicas). With one client process, Exp 4 measured about 190 s at 20 at once.
+
+### Experiment 9: the submitted system, end to end
+
+Experiments 3–7 called the model servers directly. Experiment 9 ran the submitted system itself on
+9 Nov: Docker Compose on the Mac, `NAWAT_BACKEND=auto`, and both vLLM servers on **one shared A100
+40 GB** on gpu-01 (KAI job `deploy/kai/serve_2gpu.yaml`; the second card was busy with someone else's
+process). Assessments were sent through the API by `tools/load_test.py` and timed from Run to saved
+draft. Raw results are in `../exp9_system_gpu/`.
+
+| Measure | Result | Target |
+| --- | --- | --- |
+| 1 alone (3 runs) | 31.5 / 29.5 / 19.6 s | — |
+| 5 at once, p50 / p95 | 60.6 s / 78.3 s | NFR1: P95 ≤ 90 s, **met** |
+| 10 at once, p50 / p95 | 110.4 s / 150.2 s (71.9 s mean wait for a worker) | — |
+| 20 at once, p50 / p95 | 144.6 s / 228.4 s (103.4 s wait, 43.6 s step 2); 4.8 assessments/min | NFR2: P95 ≤ 180 s, **not met** on this card |
+| All 36 assessments | 36 drafts, 0 failed rows; 24 of 3,600 rows retried on the Mac | FR4, FR5 |
+| VPN dropped mid-check | 51 rows GPU + 49 rows Mac, 0 failed, 553 s; next check all Mac, 625 s | NFR6 |
+
+Why NFR2 is missed here: both models share 40 GB instead of 80 GB, so there is far less room for
+batching, and from 10 at once most of the time is spent waiting for one of the 4 workers. The fix is
+more workers (`NAWAT_WORKERS`) and step 2 on its own card, as in Exp 7, which met it at 133 s.
+The run also found two bugs, both fixed: the compose file did not pass the admission limits to the
+app, and `deploy/kai/start.sh` waited for the pod before it existed.

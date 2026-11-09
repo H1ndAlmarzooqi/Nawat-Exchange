@@ -18,7 +18,6 @@ import http.cookiejar
 import json
 import os
 import ssl
-import statistics
 import sys
 import time
 import urllib.error
