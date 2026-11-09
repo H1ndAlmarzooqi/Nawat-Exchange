@@ -67,6 +67,7 @@ def holds_lease(c, aid, me, lock=False):
 
 def renew_loop(aid, me, lost: threading.Event):
     while not lost.wait(settings.renew_seconds):
+        heartbeat(me)  # a busy worker is alive too: without this, a long Mac job drops it from nawat_workers_alive
         with pool().connection() as c:
             cur = c.execute(
                 """UPDATE assessment SET lease_until = now() + make_interval(secs => %s)

@@ -193,7 +193,7 @@ Section 8 explains each one and its effect.</div>
 <table>
 <tr><th style="width:20%">Level</th><th>What it proves</th><th class="num" style="width:13%">Result</th></tr>
 <tr><td>Unit (57)</td><td>Answer rule and content hash; router, retries and output checks; answer parsing; settings and secrets; BM25; MLflow recording against a fake REST API; prompt token IDs byte-identical to the experiment</td><td class="num">passed</td></tr>
-<tr><td>Integration (22)</td><td>API + worker + PostgreSQL:
+<tr><td>Integration (23)</td><td>API + worker + PostgreSQL:
   <ul>
     <li>the full flow, Run twice gives one job, a stale hash is refused;</li>
     <li>the live path against stand-in vLLM servers, with GPU down, failing mid-run and too-long answers;</li>
@@ -209,7 +209,7 @@ Section 8 explains each one and its effect.</div>
     <li>JSON 500 with a request ID and no stack trace;</li>
     <li>7 prompt-injection tests.</li>
   </ul></td><td class="num">passed</td></tr>
-<tr><td>Coverage</td><td>Line coverage of <code>nawat/</code> across the 123 tests above</td><td class="num">93%</td></tr>
+<tr><td>Coverage</td><td>Line coverage of <code>nawat/</code> across the 124 tests above</td><td class="num">93%</td></tr>
 <tr><td>Fault injection</td><td>500 assessments through the real worker and database, with server down, refused, broken JSON, unknown label, token limit, made-up quote, slow answers and worker crashes. Five rules are checked after every run.</td><td class="num">0 violations</td></tr>
 <tr><td>Ablation</td><td>Each control switched off for 60 runs: unreadable answer saved as unknown, outage saved as unknown, no quote check.</td><td class="num">40 / 63 / 31 violations</td></tr>
 <tr><td>Browser E2E</td><td>Playwright drives Chromium through 8 steps as a user would: wrong password, read the brief, run, change an answer, review, replay, roll back, promote.</td><td class="num">passed</td></tr>

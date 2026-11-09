@@ -33,3 +33,29 @@ def test_health_checks_the_database(app):
     from fastapi.testclient import TestClient
 
     assert TestClient(app).get("/v1/health").json() == {"ok": True}
+
+
+def test_busy_worker_still_counts_as_alive(app, monkeypatch):
+    """A worker inside a long job only runs renew_loop, so renew_loop must also check in."""
+    import threading
+
+    from nawat import worker
+    from nawat.db import pool
+
+    with pool().connection() as c:
+        c.execute("DELETE FROM worker_heartbeat WHERE worker_id = 'busy-worker'")
+    monkeypatch.setattr(worker.settings, "renew_seconds", 0.05)
+    lost = threading.Event()
+    t = threading.Thread(target=worker.renew_loop, args=(-1, "busy-worker", lost))
+    t.start()
+    try:
+        for _ in range(100):
+            with pool().connection() as c:
+                if c.execute("SELECT 1 FROM worker_heartbeat WHERE worker_id = 'busy-worker'").fetchone():
+                    break
+            lost.wait(0.05)
+        else:
+            raise AssertionError("renew_loop never wrote a heartbeat")
+    finally:
+        lost.set()
+        t.join(2)
