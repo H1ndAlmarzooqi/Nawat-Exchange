@@ -227,7 +227,7 @@ def run_step1(row, release, servers):
 def run_step2(row, release, servers):
     """Step 2 on the first server that answers: (label, evidence, reasoning, tokens, server name, ms)."""
     last = None
-    for i, server in enumerate(servers):
+    for server in servers:
         t0 = time.monotonic()
         try:
             text, tokens = server.step2(row, release)
@@ -235,10 +235,8 @@ def run_step2(row, release, servers):
             last = e
             continue
         except TooLong as e:
-            if i + 1 < len(servers):
-                last = e
-                continue  # try the next server once
-            raise
+            last = e
+            continue  # try the next server, if there is one
         parsed = prompts.parse(text)
         if parsed is None:
             raise RowFailed("step 2: no valid JSON answer after the reasoning")
