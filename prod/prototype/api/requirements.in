@@ -1,0 +1,11 @@
+# Direct dependencies of the API and workers. requirements.txt is generated from this file:
+#   uv pip compile --generate-hashes --python-version 3.12 --python-platform x86_64-manylinux_2_28 requirements.in -o requirements.txt
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+psycopg[binary]==3.2.9
+psycopg-pool==3.2.6
+pydantic==2.11.4
+httpx==0.28.1
+transformers==4.57.1
+jinja2==3.1.6
+prometheus-client==0.21.1
