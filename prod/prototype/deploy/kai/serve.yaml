@@ -1,0 +1,63 @@
+# Nawat v2 serving on gpu-01 through the KAI scheduler, Hind's own account. Two Jobs, one borrowed whole A100 40 GB each.
+# nawat-serve-1 = step 1 (Qwen3-4B + step-1 LoRA, also v1), nawat-serve-2 = v2 step 2 (Qwen3-30B-A3B-GPTQ-Int4).
+# Needs: PVC work (venv_vllm, hf models, serve/step1-adapter, serve/serve_kai.sh) and the secret nawat-serve-key
+# (created by start.sh, holds the vLLM API key). Delete the Jobs when done so the borrowed GPUs go back.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nawat-serve-1
+  labels: {kai.scheduler/queue: hind-almarzooqi, app: nawat-serve}
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels: {kai.scheduler/queue: hind-almarzooqi, app: nawat-serve, server: step1}
+    spec:
+      schedulerName: kai-scheduler
+      runtimeClassName: nvidia
+      priorityClassName: train
+      restartPolicy: OnFailure
+      containers:
+      - name: vllm
+        image: nvcr.io/nvidia/pytorch:25.01-py3
+        command: ["/opt/nvidia/nvidia_entrypoint.sh", "bash", "/work/serve/serve_kai.sh"]
+        env:
+        - {name: WHICH, value: "1"}
+        - {name: UTIL, value: "0.85"}
+        - {name: VLLM_KEY, valueFrom: {secretKeyRef: {name: nawat-serve-key, key: key}}}
+        ports: [{containerPort: 18431}]
+        resources: {requests: {cpu: "8", memory: 32Gi}, limits: {nvidia.com/gpu: 1, cpu: "16", memory: 64Gi}}
+        volumeMounts: [{name: work, mountPath: /work}, {name: shm, mountPath: /dev/shm}]
+      volumes:
+      - {name: work, persistentVolumeClaim: {claimName: work}}
+      - {name: shm, emptyDir: {medium: Memory, sizeLimit: 8Gi}}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nawat-serve-2
+  labels: {kai.scheduler/queue: hind-almarzooqi, app: nawat-serve}
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels: {kai.scheduler/queue: hind-almarzooqi, app: nawat-serve, server: step2}
+    spec:
+      schedulerName: kai-scheduler
+      runtimeClassName: nvidia
+      priorityClassName: train
+      restartPolicy: OnFailure
+      containers:
+      - name: vllm
+        image: nvcr.io/nvidia/pytorch:25.01-py3
+        command: ["/opt/nvidia/nvidia_entrypoint.sh", "bash", "/work/serve/serve_kai.sh"]
+        env:
+        - {name: WHICH, value: "2"}
+        - {name: UTIL, value: "0.85"}
+        - {name: VLLM_KEY, valueFrom: {secretKeyRef: {name: nawat-serve-key, key: key}}}
+        ports: [{containerPort: 18432}]
+        resources: {requests: {cpu: "8", memory: 32Gi}, limits: {nvidia.com/gpu: 1, cpu: "16", memory: 64Gi}}
+        volumeMounts: [{name: work, mountPath: /work}, {name: shm, mountPath: /dev/shm}]
+      volumes:
+      - {name: work, persistentVolumeClaim: {claimName: work}}
+      - {name: shm, emptyDir: {medium: Memory, sizeLimit: 8Gi}}
