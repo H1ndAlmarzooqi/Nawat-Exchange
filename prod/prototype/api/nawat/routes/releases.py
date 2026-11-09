@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from .. import backends as be
+from .. import mlflow_events
 from ..config import settings
 from ..db import audit, pool
 from ..deps import current_user, role
@@ -32,7 +33,8 @@ def promote(rid: str, user=Depends(role("admin"))):
             raise HTTPException(409, f"{rid} is already live")
         if r["manifest"]["gate"].get(gate_key()) != "passed":
             raise HTTPException(409, f"{rid} has not passed the release check on the {gate_key()}")
-        swap(c, rid, user, "promote")
+        previous = swap(c, rid, user, "promote")
+    mlflow_events.record_in_background(rid, "promote", user["email"], previous)
     return {"ok": True}
 
 
@@ -44,7 +46,8 @@ def rollback(user=Depends(role("admin"))):
                             ORDER BY activated_at DESC NULLS LAST, release_id DESC LIMIT 1 FOR UPDATE""").fetchone()
         if not prev:
             raise HTTPException(409, "There is no earlier release to roll back to")
-        swap(c, prev["release_id"], user, "rollback")
+        previous = swap(c, prev["release_id"], user, "rollback")
+    mlflow_events.record_in_background(prev["release_id"], "rollback", user["email"], previous)
     return {"ok": True, "live": prev["release_id"]}
 
 
@@ -53,6 +56,7 @@ def swap(c, rid, user, action):
     c.execute("UPDATE release SET status = 'retired' WHERE status = 'active'")
     c.execute("UPDATE release SET status = 'active', activated_at = now() WHERE release_id = %s", (rid,))
     audit(c.cursor(), user["email"], action, f"release/{rid}", {"from": old["release_id"] if old else None})
+    return old["release_id"] if old else None
 
 
 @router.get("/health")

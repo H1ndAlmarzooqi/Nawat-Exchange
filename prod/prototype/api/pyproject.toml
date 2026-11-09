@@ -10,6 +10,8 @@ ignore = ["B008"]   # FastAPI's Depends() in default arguments is the intended p
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# the fault suite is long; it runs on its own (pytest -m fault) and in its own CI job
+addopts = "-m 'not fault'"
 # so "import nawat" and the shared test helpers work however pytest is started (CI runs plain `pytest`)
 pythonpath = [".", "tests"]
 markers = [

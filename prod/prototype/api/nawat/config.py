@@ -48,6 +48,8 @@ class Settings:
     max_active: int = field(default_factory=lambda: int(os.environ.get("NAWAT_MAX_ACTIVE", "20")))
     lease_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_LEASE", "60")))
     renew_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_RENEW", "20")))
+    # MLflow tracking server; empty = do not record release changes there
+    mlflow_url: str = field(default_factory=lambda: os.environ.get("NAWAT_MLFLOW_URL", ""))
     demo_password: str = field(default_factory=lambda: required("NAWAT_DEMO_PASSWORD"))
     cookie_secure: bool = field(default_factory=lambda: os.environ.get("NAWAT_COOKIE_SECURE", "0") == "1")
 

@@ -24,14 +24,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install --require-hashes -r requirements.txt -r requirements-dev.txt
-      - run: ruff check . ../macserver ../tools
-      - run: ruff format --check . ../macserver ../tools
+      - run: ruff check --config pyproject.toml . ../macserver ../tools ../mlflow ../monitoring
+      - run: ruff format --config pyproject.toml --check . ../macserver ../tools ../mlflow ../monitoring
 
   test:
     runs-on: ubuntu-24.04
     services:
       postgres:
-        image: postgres:16.10
+        image: postgres:16.10@sha256:21f6013073bc6b92830a2129570e2f5ec42a6c734b5a985a41e83aa58f54c3c1
         env:
           POSTGRES_USER: nawat
           POSTGRES_PASSWORD: ci-only-throwaway
@@ -58,6 +58,38 @@ jobs:
             prod/prototype/api/coverage.xml
             prod/prototype/api/junit.xml
 
+  faults:
+    # 500 assessments with injected model-server faults and worker crashes (tests/test_faults.py)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16.10@sha256:21f6013073bc6b92830a2129570e2f5ec42a6c734b5a985a41e83aa58f54c3c1
+        env:
+          POSTGRES_USER: nawat
+          POSTGRES_PASSWORD: ci-only-throwaway
+          POSTGRES_DB: nawat
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U nawat" --health-interval 2s --health-retries 30
+    env:
+      NAWAT_DSN: host=localhost port=5432 user=nawat password=ci-only-throwaway dbname=nawat
+      NAWAT_DEMO_PASSWORD: ci-only-throwaway
+      NAWAT_DATA: ../data
+      NAWAT_REPLAY_DELAY: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+      - name: Fault-injection suite
+        run: NAWAT_FAULT_REPORT=fault_report.json pytest -q -m fault --junitxml=junit-faults.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fault-reports
+          path: |
+            prod/prototype/api/fault_report.json
+            prod/prototype/api/junit-faults.xml
+
   stack:
     # builds every image, starts the whole compose stack (replay mode) and runs the smoke test
     # through the portal: sign in, run brief B13 end to end, health, Prometheus scraping
@@ -71,8 +103,23 @@ jobs:
         run: cp .env.example .env && sed -i -E 's/^(NAWAT_[A-Z_]*PASSWORD)=$/\1=ci-only-throwaway/' .env
       - run: docker compose build
       - run: docker compose up -d --wait --wait-timeout 180
+      - name: Record the release history in MLflow (releases, release checks, registry)
+        run: docker compose run --rm -T mlflow python log_history.py
       - name: Smoke test
         run: NAWAT_DEMO_PASSWORD=ci-only-throwaway python3 tools/smoke.py https://localhost:8443 --prometheus http://localhost:9090
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install the end-to-end test browser (Playwright, pinned in e2e/package-lock.json)
+        working-directory: prod/prototype/e2e
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: End-to-end journey in a real browser (analyst, reviewer, administrator)
+        working-directory: prod/prototype/e2e
+        run: NAWAT_DEMO_PASSWORD=ci-only-throwaway SHOTS=shots node journey.mjs https://localhost:8443
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: prod/prototype/e2e/shots
       - name: Logs if anything failed
         if: failure()
         run: docker compose ps -a && docker compose logs --tail 80

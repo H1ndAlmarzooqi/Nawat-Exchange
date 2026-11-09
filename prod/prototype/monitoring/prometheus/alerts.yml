@@ -68,6 +68,13 @@ groups:
         annotations:
           summary: "No good database backup in the last 2 hours; check 'docker compose logs backup'"
 
+      # releases: a promote/rollback could not be recorded in MLflow (the change itself still happened)
+      - alert: NawatMlflowRecordFailed
+        expr: increase(nawat_mlflow_errors_total[1h]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "A release change is missing from MLflow; it is in the audit log. Check 'docker compose logs mlflow api'"
+
       # O4: a job used all its tries (NAWAT_MAX_ATTEMPTS) and stopped; someone should look at why
       - alert: NawatAssessmentGaveUp
         expr: delta(nawat_assessments{status="failed"}[1h]) > 0
