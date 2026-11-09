@@ -46,6 +46,8 @@ class Settings:
     # admission limit: new checks are refused (429) while this many are waiting or running.
     # One GPU finishes about 9 a minute (Experiment 7), so 20 means at most ~2-3 minutes of wait.
     max_active: int = field(default_factory=lambda: int(os.environ.get("NAWAT_MAX_ACTIVE", "20")))
+    # ... and while one person already has this many waiting or running
+    max_per_user: int = field(default_factory=lambda: int(os.environ.get("NAWAT_MAX_PER_USER", "5")))
     lease_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_LEASE", "60")))
     renew_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_RENEW", "20")))
     # MLflow tracking server; empty = do not record release changes there
