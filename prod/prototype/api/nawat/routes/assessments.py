@@ -1,0 +1,160 @@
+"""Running an assessment (one job per version, candidate set, snapshot and release), reading it, cancelling it."""
+
+import hashlib
+import time
+
+from fastapi import APIRouter, Depends, HTTPException, Response
+from psycopg.types.json import Jsonb
+
+from ..config import settings
+from ..db import audit, pool
+from ..deps import current_user, get_assessment_row, get_version, role
+from ..drafts import LABEL_ORDER, load_rows, load_verdicts, summarize
+from ..schemas import NewAssessment
+from ..snapshot import snapshot
+
+router = APIRouter()
+
+
+@router.post("/assessments")
+def create_assessment(body: NewAssessment, response: Response, user=Depends(role("analyst"))):
+    s = snapshot()
+    unknown = [p for p in body.profile_ids if p not in s.profiles]
+    if unknown:
+        raise HTTPException(400, f"Unknown profiles: {', '.join(unknown)}")
+    pids = list(dict.fromkeys(body.profile_ids))
+    cand_hash = hashlib.sha256(",".join(sorted(pids)).encode()).hexdigest()[:16]
+    with pool().connection() as c:
+        v = get_version(c, body.initiative_version_id)
+        if v["owner_id"] != user["user_id"]:
+            raise HTTPException(403, "Only the analyst who owns this initiative can run it")
+        release = c.execute("SELECT release_id FROM release WHERE status = 'active'").fetchone()["release_id"]
+        t0 = time.monotonic()
+        proposed = s.rank(v["title"], v["sector"], v["description"], v["requirements"])[:5]
+        rows = s.build_rows(v["requirements"], pids, v["description"])
+        build_ms = int((time.monotonic() - t0) * 1000)
+        a = c.execute(
+            """INSERT INTO assessment (iv_id, candidate_set_hash, snapshot_id, release_id, backend, rows_total, created_by,
+                                       build_ms)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+               ON CONFLICT (iv_id, candidate_set_hash, snapshot_id, release_id) DO NOTHING RETURNING assessment_id""",
+            (v["iv_id"], cand_hash, s.snapshot_id, release, settings.backend, len(rows), user["user_id"], build_ms),
+        ).fetchone()
+        if a is None:  # FR3: clicking Run again returns the same job
+            a = c.execute(
+                """SELECT assessment_id, status FROM assessment WHERE iv_id = %s AND candidate_set_hash = %s
+                             AND snapshot_id = %s AND release_id = %s""",
+                (v["iv_id"], cand_hash, s.snapshot_id, release),
+            ).fetchone()
+            if a["status"] != "cancelled":
+                response.status_code = 200
+                return {"assessment_id": a["assessment_id"], "existing": True}
+            c.execute("DELETE FROM label_change WHERE assessment_id = %s", (a["assessment_id"],))
+            c.execute("DELETE FROM verdict_change WHERE assessment_id = %s", (a["assessment_id"],))
+            c.execute("DELETE FROM row_result WHERE assessment_id = %s", (a["assessment_id"],))
+            c.execute("DELETE FROM row_plan WHERE assessment_id = %s", (a["assessment_id"],))
+            c.execute("DELETE FROM assessment_candidate WHERE assessment_id = %s", (a["assessment_id"],))
+            c.execute(
+                """UPDATE assessment SET status = 'queued', backend = %s, rows_total = %s, attempts = 0, build_ms = %s,
+                         created_at = now(), started_at = NULL, claimed_at = NULL, step1_done_at = NULL,
+                         step2_done_at = NULL, finished_at = NULL, content_hash = NULL
+                         WHERE assessment_id = %s""",
+                (settings.backend, len(rows), build_ms, a["assessment_id"]),
+            )
+        aid = a["assessment_id"]
+        with c.cursor() as cur:
+            cur.executemany(
+                "INSERT INTO assessment_candidate VALUES (%s, %s, %s, %s)",
+                [(aid, pid, n, pid not in proposed) for n, pid in enumerate(pids, 1)],
+            )
+            cur.executemany("INSERT INTO row_plan VALUES (%s, %s, %s)", [(aid, r["row_key"], Jsonb(r)) for r in rows])
+            audit(
+                cur,
+                user["email"],
+                "run",
+                f"assessment/{aid}",
+                {"release": release, "backend": settings.backend, "rows": len(rows), "profiles": pids},
+            )
+    response.status_code = 201
+    return {"assessment_id": aid, "existing": False}
+
+
+@router.get("/assessments")
+def list_assessments(status: str | None = None, user=Depends(current_user)):
+    with pool().connection() as c:
+        return c.execute(
+            """SELECT a.assessment_id, a.status, a.release_id, a.finished_at, i.title, v.version, u.display_name AS owner
+               FROM assessment a JOIN initiative_version v USING (iv_id) JOIN initiative i USING (initiative_id)
+               JOIN app_user u ON u.user_id = a.created_by
+               WHERE %s::text IS NULL OR a.status = %s ORDER BY a.created_at DESC""",
+            (status, status),
+        ).fetchall()
+
+
+@router.get("/assessments/{aid}")
+def get_assessment(aid: int, user=Depends(current_user)):
+    with pool().connection() as c:
+        a = get_assessment_row(c, aid)
+        for k in ("lease_owner", "lease_until"):
+            a.pop(k)
+        a["candidates"] = c.execute(
+            """SELECT profile_id, rank, added_by_analyst FROM assessment_candidate
+                                       WHERE assessment_id = %s ORDER BY rank""",
+            (aid,),
+        ).fetchall()
+        s = snapshot()
+        for cand in a["candidates"]:
+            cand["title"] = s.short_title(cand["profile_id"])
+        prog = c.execute(
+            """SELECT count(*) AS done, count(*) FILTER (WHERE status = 'failed') AS failed
+                            FROM row_result WHERE assessment_id = %s""",
+            (aid,),
+        ).fetchone()
+        a.update(rows_done=prog["done"], rows_failed=prog["failed"])
+        a["reviews"] = c.execute(
+            """SELECT r.decision, r.reason, r.decided_at, u.display_name AS reviewer
+                                    FROM review r JOIN app_user u ON u.user_id = r.reviewer_id
+                                    WHERE assessment_id = %s ORDER BY decided_at DESC""",
+            (aid,),
+        ).fetchall()
+        if a["status"] in ("queued", "running", "cancelled"):
+            a["rows"] = None
+            return a
+        rows = load_rows(c.cursor(), aid)
+        rows.sort(
+            key=lambda r: (r["requirement_id"], r["status"] != "failed", LABEL_ORDER.get(r["label"], 9), r["profile_id"], r["component_id"])
+        )
+        a["rows"] = rows
+        counts = {}
+        for r in rows:
+            k = r["label"] if r["status"] == "ok" else "failed"
+            counts[k] = counts.get(k, 0) + 1
+        a["label_counts"] = counts
+        verdicts = load_verdicts(c.cursor(), aid)
+        a["answers"] = summarize(a["requirements"], rows, verdicts, [x["profile_id"] for x in a["candidates"]])
+        a["changes"] = sum(1 for r in rows if r["changed_label"]) + len(verdicts)
+        return a
+
+
+@router.get("/assessments/{aid}/rows/{row_key}/reasoning")
+def reasoning(aid: int, row_key: str, user=Depends(current_user)):
+    with pool().connection() as c:
+        r = c.execute(
+            "SELECT reasoning, p_yes, tokens_out, endpoint FROM row_result WHERE assessment_id = %s AND row_key = %s", (aid, row_key)
+        ).fetchone()
+        if not r:
+            raise HTTPException(404, "No result for this row")
+        return r
+
+
+@router.post("/assessments/{aid}/cancel")
+def cancel(aid: int, user=Depends(role("analyst"))):
+    with pool().connection() as c:
+        a = get_assessment_row(c, aid, lock=True)
+        if a["created_by"] != user["user_id"]:
+            raise HTTPException(403, "Only the owner can cancel")
+        if a["status"] not in ("queued", "running"):
+            raise HTTPException(409, f"Cannot cancel an assessment that is {a['status']}")
+        c.execute("UPDATE assessment SET status = 'cancelled', lease_owner = NULL, lease_until = NULL WHERE assessment_id = %s", (aid,))
+        audit(c.cursor(), user["email"], "cancel", f"assessment/{aid}")
+    return {"ok": True}
