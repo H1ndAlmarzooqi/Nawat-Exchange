@@ -13,6 +13,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 
 
@@ -35,7 +36,14 @@ def main():
             return json.loads(r.read() or b"null")
 
     t0 = time.time()
-    assert call("GET", "/health")["ok"], "health check failed"
+    for _ in range(30):  # the stack may still be starting
+        try:
+            assert call("GET", "/health")["ok"]
+            break
+        except (urllib.error.URLError, ConnectionError):
+            time.sleep(2)
+    else:
+        sys.exit("FAIL: /v1/health did not answer within 60 s")
     call("POST", "/login", {"email": "analyst@nawat.test", "password": os.environ["NAWAT_DEMO_PASSWORD"]})
     ex = next(e for e in call("GET", "/examples") if e["id"] == "B13")
     iid = call("POST", "/initiatives", {"title": f"{ex['title']} (smoke test {int(t0)})"})["initiative_id"]
