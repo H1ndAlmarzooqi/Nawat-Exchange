@@ -105,6 +105,19 @@ jobs:
       - run: docker compose up -d --wait --wait-timeout 180
       - name: Smoke test
         run: NAWAT_DEMO_PASSWORD=ci-only-throwaway python3 tools/smoke.py https://localhost:8443 --prometheus http://localhost:9090
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install the end-to-end test browser (Playwright, pinned in e2e/package-lock.json)
+        working-directory: prod/prototype/e2e
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: End-to-end journey in a real browser (analyst, reviewer, administrator)
+        working-directory: prod/prototype/e2e
+        run: NAWAT_DEMO_PASSWORD=ci-only-throwaway SHOTS=shots node journey.mjs https://localhost:8443
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: prod/prototype/e2e/shots
       - name: Logs if anything failed
         if: failure()
         run: docker compose ps -a && docker compose logs --tail 80
