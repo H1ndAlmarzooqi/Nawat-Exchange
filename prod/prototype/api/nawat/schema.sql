@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS assessment (
   release_id         text NOT NULL REFERENCES release,
   backend            text NOT NULL,      -- replay | mac | gpu, as configured when the job was created
   status             text NOT NULL DEFAULT 'queued' CHECK (status IN
-                       ('queued', 'running', 'draft', 'submitted', 'approved', 'rejected', 'superseded', 'cancelled')),
+                       ('queued', 'running', 'draft', 'submitted', 'approved', 'rejected', 'superseded', 'cancelled', 'failed')),
   lease_owner        text,
   lease_until        timestamptz,
   attempts           int  NOT NULL DEFAULT 0,
@@ -162,3 +162,15 @@ CREATE TABLE IF NOT EXISTS worker_heartbeat (
   worker_id text PRIMARY KEY,
   seen_at   timestamptz NOT NULL DEFAULT now()
 );
+
+-- reliability: a job that keeps failing stops after NAWAT_MAX_ATTEMPTS tries (status 'failed', reason kept)
+ALTER TABLE assessment ADD COLUMN IF NOT EXISTS failure text;
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'assessment_status_check'
+                 AND pg_get_constraintdef(oid) LIKE '%failed%') THEN
+    ALTER TABLE assessment DROP CONSTRAINT IF EXISTS assessment_status_check;
+    ALTER TABLE assessment ADD CONSTRAINT assessment_status_check CHECK (status IN
+      ('queued', 'running', 'draft', 'submitted', 'approved', 'rejected', 'superseded', 'cancelled', 'failed'));
+  END IF;
+END $$;

@@ -43,6 +43,7 @@ export const STATUS = {
   rejected: "Sent back",
   superseded: "Replaced by a newer one",
   cancelled: "Cancelled",
+  failed: "Could not finish",
 };
 
 // The answer for one requirement, in the words the analyst uses.

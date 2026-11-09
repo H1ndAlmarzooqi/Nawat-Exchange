@@ -23,7 +23,8 @@ def b13(client):
     return next(e for e in client.get("/v1/examples").json() if e["id"] == "B13")
 
 
-def make_assessment(analyst, profiles=None):
+def start_assessment(analyst, profiles=None):
+    """Create a B13 initiative and press Run; returns (initiative id, version id, profiles, response)."""
     ex = b13(analyst)
     iid = analyst.post("/v1/initiatives", json={"title": ex["title"]}).json()["initiative_id"]
     v = analyst.post(
@@ -38,5 +39,10 @@ def make_assessment(analyst, profiles=None):
     cands = analyst.get(f"/v1/initiative-versions/{v['iv_id']}/candidates").json()["proposed"]
     pids = profiles or [c["id"] for c in cands]
     r = analyst.post("/v1/assessments", json={"initiative_version_id": v["iv_id"], "profile_ids": pids})
+    return iid, v["iv_id"], pids, r
+
+
+def make_assessment(analyst, profiles=None):
+    iid, vid, pids, r = start_assessment(analyst, profiles)
     assert r.status_code == 201, r.text
-    return iid, v["iv_id"], pids, r.json()["assessment_id"]
+    return iid, vid, pids, r.json()["assessment_id"]

@@ -41,6 +41,11 @@ class Settings:
             "replay": int(os.environ.get("NAWAT_CONCURRENCY_REPLAY", "8")),
         }
     )
+    # a job is tried at most this many times (a worker crash or an unexpected error uses one try)
+    max_attempts: int = field(default_factory=lambda: int(os.environ.get("NAWAT_MAX_ATTEMPTS", "3")))
+    # admission limit: new checks are refused (429) while this many are waiting or running.
+    # One GPU finishes about 9 a minute (Experiment 7), so 20 means at most ~2-3 minutes of wait.
+    max_active: int = field(default_factory=lambda: int(os.environ.get("NAWAT_MAX_ACTIVE", "20")))
     lease_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_LEASE", "60")))
     renew_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_RENEW", "20")))
     demo_password: str = field(default_factory=lambda: required("NAWAT_DEMO_PASSWORD"))

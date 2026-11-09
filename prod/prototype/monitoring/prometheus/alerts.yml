@@ -53,6 +53,13 @@ groups:
         annotations:
           summary: "{{ $value }} assessments waiting to start"
 
+      # O4: a job used all its tries (NAWAT_MAX_ATTEMPTS) and stopped; someone should look at why
+      - alert: NawatAssessmentGaveUp
+        expr: delta(nawat_assessments{status="failed"}[1h]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "An assessment stopped after its last try; the reason is on its page and in the audit log"
+
       # FR5 / NFR5: failed checks are shown as failed; too many means a server or prompt problem
       - alert: NawatFailedChecksHigh
         expr: sum(increase(nawat_checks_total{status="failed"}[1d])) / clamp_min(sum(increase(nawat_checks_total[1d])), 1) > 0.02
