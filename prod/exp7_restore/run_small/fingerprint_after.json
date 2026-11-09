@@ -1,0 +1,67 @@
+{
+ "assessments": {
+  "1": {
+   "status": "approved",
+   "content_hash": "7c2da3f038e9063fb57560f38ac33e019592318ad597dda43e7ad3bc8e03c519",
+   "label_counts": {
+    "reusable": 8,
+    "adaptable": 10,
+    "no_bearing": 63,
+    "unknown": 19
+   },
+   "rows_total": 100,
+   "rows_failed": 0,
+   "changes": 1,
+   "release_id": "v2",
+   "rows_digest": "9abde81a8e5e4a7d"
+  },
+  "2": {
+   "status": "draft",
+   "content_hash": "51c56766a40cfbd117a7ecfc6d4fa969ec53797bb08aa3f47b6fd0fa6295c4c9",
+   "label_counts": {
+    "reusable": 9,
+    "adaptable": 10,
+    "no_bearing": 62,
+    "unknown": 19
+   },
+   "rows_total": 100,
+   "rows_failed": 0,
+   "changes": 0,
+   "release_id": "v2",
+   "rows_digest": "b5ec696719078c59"
+  },
+  "3": {
+   "status": "draft",
+   "content_hash": "8584b69ec7f1b9278ecfae7299317477259b5fa97e8be6a2a36a3fdc19378d07",
+   "label_counts": {
+    "reusable": 17,
+    "adaptable": 11,
+    "unknown": 13,
+    "no_bearing": 59
+   },
+   "rows_total": 100,
+   "rows_failed": 0,
+   "changes": 0,
+   "release_id": "v1",
+   "rows_digest": "1ce9afd186a0dc24"
+  }
+ },
+ "tables": {
+  "app_user": 4,
+  "session": 3,
+  "initiative": 3,
+  "initiative_version": 3,
+  "release": 2,
+  "assessment": 3,
+  "assessment_candidate": 15,
+  "row_plan": 300,
+  "row_result": 300,
+  "label_change": 1,
+  "review": 1,
+  "audit_log": 23
+ },
+ "review_hashes": [
+  "1:approved:7c2da3f038e9063fb57560f38ac33e019592318ad597dda43e7ad3bc8e03c519"
+ ],
+ "row_result_digest": "acc263c8bad75257c53fbace9e937745"
+}

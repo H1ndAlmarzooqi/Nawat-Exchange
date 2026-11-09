@@ -1,0 +1,8 @@
+[14:52:33] clean start
+[14:52:44] made assessments [1, 2, 3]: approved (v2), draft (v2), draft (v1)
+[14:53:07] added 6000 synthetic past assessments (600000 rows) in 23 s; database 1317 MB
+[14:53:50] backup 218980615 bytes in 37.56 s
+[14:53:52] assessment 6004 made AFTER the backup
+[14:54:04] DISASTER: all containers stopped, database volume deleted. Clock started
+[14:54:58] service back and data verified after 54.3 s
+[14:55:01] checks: {"fingerprint_identical": true, "post_backup_assessment_lost": true, "approval_still_bound_to_same_hash": true, "replay": {"1": {"release": "v2", "rows": 100, "same": 100}, "2": {"release": "v2", "rows": 100, "same": 100}, "3": {"release": "v1", "rows": 100, "same": 100}}, "replay_all_rows_match": true, "new_assessment_after_restore": {"id": 6004, "status": "draft", "rows_total": 100, "rows_failed": 0, "id_reused_lost_one": true}}

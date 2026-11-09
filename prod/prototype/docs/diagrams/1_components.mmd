@@ -1,0 +1,38 @@
+flowchart TB
+  BR["Browser: analyst, reviewer, admin"]
+  subgraph HOST["App host · Docker Compose"]
+    direction TB
+    CADDY["web · Caddy 2.10<br/>HTTPS :8443 · HTTP :8080 redirects<br/>body ≤ 256 KB · React 19 portal"]
+    API["api · FastAPI, Python 3.12<br/>/v1 REST · roles · sign-in limit<br/>admission limits · BM25 (SQLite FTS5)"]
+    W["worker × 4<br/>SKIP LOCKED claim · lease 60 s<br/>≤ 3 tries · router GPU → Mac<br/>row checks before save"]
+    PG[("db · PostgreSQL 16.10<br/>records · job queue<br/>audit log · heartbeats")]
+    subgraph OPS["Operations"]
+      direction LR
+      BK["backup<br/>pg_dump hourly<br/>restore.sh"]
+      MLF["mlflow 3.1.4<br/>releases · checks<br/>registry"]
+      PROM["prometheus 3.5<br/>16 alerts"]
+      BB["blackbox<br/>HTTPS/TCP probes"]
+      GRAF["grafana 12.1<br/>dashboard"]
+    end
+  end
+  subgraph MODELS["Model servers"]
+    direction LR
+    subgraph GPU["gpu-01 · KAI job"]
+      V1["vLLM step 1<br/>Qwen3-4B + LoRA<br/>:18431"]
+      V2["vLLM step 2<br/>Qwen3-30B-A3B GPTQ<br/>:18432"]
+    end
+    MAC["Mac · MLX<br/>serve.py :18500<br/>fallback"]
+    REP["replay<br/>saved answers<br/>(in worker)"]
+  end
+  BR -- "HTTPS" --> CADDY
+  CADDY -- "/v1" --> API
+  API -- "SQL" --> PG
+  W -- "SQL: claim, save, finalize" --> PG
+  W -- "HTTP + key over SSH tunnel" --> GPU
+  W -- "fallback" --> MAC
+  W -.-> REP
+  API -- "move alias on promote/rollback" --> MLF
+  BK --> PG
+  PROM -. "/metrics every 15 s" .-> API
+  PROM --> BB
+  GRAF --> PROM
