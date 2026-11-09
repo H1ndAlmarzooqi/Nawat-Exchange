@@ -35,10 +35,10 @@ export default function Login({ onLogin }) {
         <button className="btn">Sign in</button>
       </form>
       <div className="panel">
-        <p className="label">Demo accounts (password nawat-demo)</p>
+        <p className="label">Demo accounts (password: NAWAT_DEMO_PASSWORD from your .env)</p>
         <div className="demo">
           {DEMO.map(([e, n, what]) => (
-            <button key={e} type="button" className="btn quiet" onClick={() => signIn(e, "nawat-demo")}>
+            <button key={e} type="button" className="btn quiet" onClick={() => setEmail(e)}>
               {n}<br /><span className="muted small">{what}</span>
             </button>
           ))}
