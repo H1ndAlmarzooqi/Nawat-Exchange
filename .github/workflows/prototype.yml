@@ -1,0 +1,69 @@
+# Checks for the Nawat prototype on every pull request and every push to main:
+# lint, unit + integration tests against a real PostgreSQL with coverage, and the image builds.
+name: prototype
+
+on:
+  pull_request:
+    paths: ["prod/prototype/**", ".github/workflows/prototype.yml"]
+  push:
+    branches: [main]
+    paths: ["prod/prototype/**", ".github/workflows/prototype.yml"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: prod/prototype/api
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+      - run: ruff check . ../macserver ../tools
+      - run: ruff format --check . ../macserver ../tools
+
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16.10
+        env:
+          POSTGRES_USER: nawat
+          POSTGRES_PASSWORD: ci-only-throwaway
+          POSTGRES_DB: nawat
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U nawat" --health-interval 2s --health-retries 30
+    env:
+      NAWAT_DSN: host=localhost port=5432 user=nawat password=ci-only-throwaway dbname=nawat
+      NAWAT_DEMO_PASSWORD: ci-only-throwaway
+      NAWAT_DATA: ../data
+      NAWAT_REPLAY_DELAY: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+      - name: Unit, integration and negative tests with coverage
+        run: pytest -q --cov=nawat --cov-report=term --cov-report=xml:coverage.xml --junitxml=junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: |
+            prod/prototype/api/coverage.xml
+            prod/prototype/api/junit.xml
+
+  images:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: prod/prototype
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env && sed -i 's/^NAWAT_DB_PASSWORD=$/NAWAT_DB_PASSWORD=ci/; s/^NAWAT_DEMO_PASSWORD=$/NAWAT_DEMO_PASSWORD=ci/' .env
+      - run: docker compose build
