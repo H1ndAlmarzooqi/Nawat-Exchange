@@ -1,0 +1,9 @@
+# Drill-only additions: use the pre-built image (built with the sandbox's CA so pip works)
+# and expose the API on the host so the drill script can call it.
+services:
+  api:
+    image: nawatdrill-api:latest
+    ports:
+      - "18000:8000"
+  worker:
+    image: nawatdrill-api:latest

@@ -64,7 +64,7 @@ def create_assessment(body: NewAssessment, response: Response, user=Depends(role
                 (settings.backend, len(rows), build_ms, a["assessment_id"]),
             )
         aid = a["assessment_id"]
-        admit(c, aid)  # raising here rolls back the insert above
+        admit(c, aid, user)  # raising here rolls back the insert above
         with c.cursor() as cur:
             cur.executemany(
                 "INSERT INTO assessment_candidate VALUES (%s, %s, %s, %s)",
@@ -82,9 +82,22 @@ def create_assessment(body: NewAssessment, response: Response, user=Depends(role
     return {"assessment_id": aid, "existing": False}
 
 
-def admit(c, aid):
-    """Admission limit (NFR2): refuse a new check while the queue is full, so waits stay bounded.
-    A repeated Run of a check already in the queue is not refused (it returns the existing job)."""
+def admit(c, aid, user):
+    """Admission limits (NFR2, proposal Section 10): refuse a new check while one person already has
+    NAWAT_MAX_PER_USER waiting or running (so one person cannot fill the queue), or while the whole
+    queue is full, so waits stay bounded. A repeated Run of a check already in the queue is not
+    refused (it returns the existing job)."""
+    mine = c.execute(
+        """SELECT count(*) AS n FROM assessment WHERE status IN ('queued', 'running') AND created_by = %s
+           AND assessment_id <> %s""",
+        (user["user_id"], aid),
+    ).fetchone()["n"]
+    if mine >= settings.max_per_user:
+        raise HTTPException(
+            429,
+            f"You already have {mine} checks waiting or running. Please wait for one to finish.",
+            headers={"Retry-After": "30"},
+        )
     active = c.execute(
         "SELECT count(*) AS n FROM assessment WHERE status IN ('queued', 'running') AND assessment_id <> %s", (aid,)
     ).fetchone()["n"]

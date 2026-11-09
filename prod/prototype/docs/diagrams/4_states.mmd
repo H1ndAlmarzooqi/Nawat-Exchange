@@ -1,0 +1,16 @@
+stateDiagram-v2
+  [*] --> queued: Run (admission limits pass)
+  queued --> running: worker claims (lease)
+  running --> running: lease lost → another worker resumes\n(saved rows kept)
+  running --> queued: unexpected error (try < 3)
+  running --> failed: last try used (reason kept)
+  running --> draft: every row saved, finalized
+  queued --> cancelled: owner cancels
+  running --> cancelled: owner cancels
+  cancelled --> queued: Run again
+  failed --> queued: Run again
+  draft --> submitted: send for review
+  submitted --> approved: reviewer approves this exact hash
+  submitted --> rejected: reviewer sends back (reason)
+  rejected --> draft: make changes
+  approved --> superseded: newer version approved

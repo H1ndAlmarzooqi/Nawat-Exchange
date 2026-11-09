@@ -1,0 +1,60 @@
+{
+ "backup_seconds": 0.22,
+ "backup_bytes": 143951,
+ "backup_sha256": "54e571879bae3af2a0e99cc1adc3de234fdbd70c5ae82b74d3c7c1cb68725ab0",
+ "assessments": [
+  1,
+  2,
+  3
+ ],
+ "lost_assessment": 4,
+ "seconds_to_database_ready": 2.0,
+ "seconds_to_data_restored": 2.3,
+ "seconds_to_service_healthy": 4.0,
+ "seconds_to_verified": 6.3,
+ "target_seconds": 1800,
+ "checks": {
+  "fingerprint_identical": true,
+  "post_backup_assessment_lost": true,
+  "approval_still_bound_to_same_hash": true,
+  "replay": {
+   "1": {
+    "release": "v2",
+    "rows": 100,
+    "same": 100
+   },
+   "2": {
+    "release": "v2",
+    "rows": 100,
+    "same": 100
+   },
+   "3": {
+    "release": "v1",
+    "rows": 100,
+    "same": 100
+   }
+  },
+  "replay_all_rows_match": true,
+  "new_assessment_after_restore": {
+   "id": 4,
+   "status": "draft",
+   "rows_total": 100,
+   "rows_failed": 0,
+   "id_reused_lost_one": true
+  }
+ },
+ "tables_after": {
+  "app_user": 4,
+  "session": 3,
+  "initiative": 3,
+  "initiative_version": 3,
+  "release": 2,
+  "assessment": 3,
+  "assessment_candidate": 15,
+  "row_plan": 300,
+  "row_result": 300,
+  "label_change": 1,
+  "review": 1,
+  "audit_log": 23
+ }
+}

@@ -38,7 +38,7 @@ def replay(aid: int, response: Response, user=Depends(current_user)):
                VALUES (%s, %s, %s, %s, %s, %s, %s, 0, NULL, %s) RETURNING assessment_id""",
             (a["iv_id"], tag, a["snapshot_id"], a["release_id"], settings.backend, a["rows_total"], user["user_id"], aid),
         ).fetchone()["assessment_id"]
-        admit(c, new)
+        admit(c, new, user)
         c.execute(
             """INSERT INTO assessment_candidate SELECT %s, profile_id, rank, added_by_analyst
                FROM assessment_candidate WHERE assessment_id = %s""",

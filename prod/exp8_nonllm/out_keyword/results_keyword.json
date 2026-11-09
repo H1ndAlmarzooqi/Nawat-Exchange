@@ -1,0 +1,125 @@
+{
+ "conflict_rules_on_train": {
+  "caught": "40/55",
+  "fired": 61
+ },
+ "keyword": {
+  "cutoffs_unknown_adapt_reuse": [
+   0.091,
+   0.167,
+   0.4
+  ],
+  "train_macro_f1": 0.426,
+  "test": {
+   "rows": 163,
+   "accuracy_count": "77/163",
+   "macro_f1": 0.391,
+   "balanced_accuracy": 0.352,
+   "f1_per_label": {
+    "no_bearing": 0.641,
+    "reusable": 0.333,
+    "adaptable": 0.057,
+    "conflict": 0.667,
+    "unknown": 0.258
+   },
+   "recall_per_label": {
+    "no_bearing": "59/78",
+    "reusable": "6/29",
+    "adaptable": "1/16",
+    "conflict": "3/6",
+    "unknown": "8/34"
+   },
+   "evidence_right_with_right_label": "3/51",
+   "confusion": {
+    "no_bearing": {
+     "no_bearing": 59,
+     "unknown": 16,
+     "adaptable": 3
+    },
+    "reusable": {
+     "adaptable": 8,
+     "unknown": 3,
+     "no_bearing": 12,
+     "reusable": 6
+    },
+    "adaptable": {
+     "unknown": 1,
+     "no_bearing": 13,
+     "adaptable": 1,
+     "reusable": 1
+    },
+    "conflict": {
+     "no_bearing": 1,
+     "adaptable": 2,
+     "conflict": 3
+    },
+    "unknown": {
+     "adaptable": 5,
+     "no_bearing": 21,
+     "unknown": 8
+    }
+   }
+  },
+  "seconds_per_row": 3e-05,
+  "tune_seconds": 8.4
+ },
+ "keyword_no_rules": {
+  "cutoffs_unknown_adapt_reuse": [
+   0.091,
+   0.167,
+   0.4
+  ],
+  "train_macro_f1": 0.283,
+  "test": {
+   "rows": 163,
+   "accuracy_count": "74/163",
+   "macro_f1": 0.256,
+   "balanced_accuracy": 0.252,
+   "f1_per_label": {
+    "no_bearing": 0.631,
+    "reusable": 0.333,
+    "adaptable": 0.057,
+    "conflict": 0.0,
+    "unknown": 0.258
+   },
+   "recall_per_label": {
+    "no_bearing": "59/78",
+    "reusable": "6/29",
+    "adaptable": "1/16",
+    "conflict": "0/6",
+    "unknown": "8/34"
+   },
+   "evidence_right_with_right_label": "3/51",
+   "confusion": {
+    "no_bearing": {
+     "no_bearing": 59,
+     "unknown": 16,
+     "adaptable": 3
+    },
+    "reusable": {
+     "adaptable": 8,
+     "unknown": 3,
+     "no_bearing": 12,
+     "reusable": 6
+    },
+    "adaptable": {
+     "unknown": 1,
+     "no_bearing": 13,
+     "adaptable": 1,
+     "reusable": 1
+    },
+    "conflict": {
+     "no_bearing": 4,
+     "adaptable": 2
+    },
+    "unknown": {
+     "adaptable": 5,
+     "no_bearing": 21,
+     "unknown": 8
+    }
+   }
+  },
+  "seconds_per_row": 3e-05,
+  "tune_seconds": 7.2
+ }
+}

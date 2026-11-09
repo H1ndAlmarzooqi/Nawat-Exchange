@@ -1,0 +1,30 @@
+sequenceDiagram
+  autonumber
+  actor A as Analyst
+  participant P as Portal (Caddy)
+  participant API as API
+  participant DB as PostgreSQL
+  participant W as Worker
+  participant M as Model server (GPU, else Mac)
+  actor R as Reviewer
+  A->>P: Paste brief, "Check the portfolio"
+  P->>API: POST /requirements/propose
+  API->>M: read the needs (v2, no reasoning)
+  M-->>API: requirements JSON
+  API-->>A: needs + BM25 top 5 systems
+  A->>API: "Looks right, check" (POST /assessments)
+  API->>DB: one job per (version, systems, snapshot, release), admission limits, row plan, audit
+  API-->>A: 201 (or 200 with the same job if pressed twice)
+  W->>DB: claim (FOR UPDATE SKIP LOCKED), lease 60 s, renewed every 20 s
+  loop every row (about 100)
+    W->>M: step 1 filter (P(yes))
+    alt kept
+      W->>M: step 2 read the evidence (≤ 1,500 tokens)
+      W->>W: schema + quote checks (failed, never "unknown")
+    end
+    W->>DB: save the row once (only while holding the lease)
+  end
+  W->>DB: finalize: content hash, status draft, audit
+  A->>API: change an answer with a reason, send for review
+  R->>API: approve this exact content hash
+  API->>DB: decision + audit (analyst cannot approve own work)

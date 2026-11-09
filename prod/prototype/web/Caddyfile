@@ -13,6 +13,9 @@
 (portal) {
 	encode gzip
 	handle /v1/* {
+		request_body {
+			max_size 256KB
+		}
 		reverse_proxy api:8000
 	}
 	handle {

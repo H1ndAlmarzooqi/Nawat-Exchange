@@ -112,3 +112,14 @@ def test_place_in_line(analyst):
     a = analyst.get(f"/v1/assessments/{ids[1]}").json()
     assert a["queue_position"] == 1
     assert "queue_position" not in analyst.get(f"/v1/assessments/{ids[0]}").json()
+
+
+def test_one_person_cannot_fill_the_queue(analyst, app, monkeypatch):
+    monkeypatch.setattr(settings, "max_per_user", 2)
+    make_assessment(analyst, profiles=["P20"])
+    make_assessment(analyst, profiles=["P21"])
+    _, _, _, r = start_assessment(analyst, profiles=["P22"])
+    assert r.status_code == 429 and "You already have 2" in r.json()["detail"]
+    # someone else still gets in
+    other = login(app, "analyst2@nawat.test")
+    assert start_assessment(other, profiles=["P22"])[3].status_code == 201
