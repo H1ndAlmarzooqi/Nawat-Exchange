@@ -34,6 +34,7 @@ services:
       NAWAT_DEMO_PASSWORD: ${NAWAT_DEMO_PASSWORD:?set NAWAT_DEMO_PASSWORD in .env (see .env.example)}
       NAWAT_COOKIE_SECURE: "1"   # the portal is HTTPS only, so the sign-in cookie never travels in clear
       NAWAT_MLFLOW_URL: http://mlflow:5000   # promote/rollback move the "production" alias there
+      NAWAT_REPLAY_DELAY: ${NAWAT_REPLAY_DELAY:-0.15}   # replay mode: pretend each row takes this long (s)
     volumes:
       - ./data:/data:ro
     extra_hosts: ["host.docker.internal:host-gateway"]

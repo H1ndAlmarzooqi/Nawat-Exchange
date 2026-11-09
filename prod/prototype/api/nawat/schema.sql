@@ -192,3 +192,6 @@ CREATE TABLE IF NOT EXISTS login_failure (
 );
 CREATE INDEX IF NOT EXISTS login_failure_email ON login_failure (email, at);
 CREATE INDEX IF NOT EXISTS login_failure_ip ON login_failure (ip, at);
+
+-- FR7: a replay re-runs a finished assessment's stored rows with its recorded release (routes/replay.py)
+ALTER TABLE assessment ADD COLUMN IF NOT EXISTS replay_of int REFERENCES assessment (assessment_id);

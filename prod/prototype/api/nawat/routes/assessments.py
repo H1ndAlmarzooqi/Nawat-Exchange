@@ -103,7 +103,7 @@ def list_assessments(status: str | None = None, user=Depends(current_user)):
             """SELECT a.assessment_id, a.status, a.release_id, a.finished_at, i.title, v.version, u.display_name AS owner
                FROM assessment a JOIN initiative_version v USING (iv_id) JOIN initiative i USING (initiative_id)
                JOIN app_user u ON u.user_id = a.created_by
-               WHERE %s::text IS NULL OR a.status = %s ORDER BY a.created_at DESC""",
+               WHERE (%s::text IS NULL OR a.status = %s) AND a.replay_of IS NULL ORDER BY a.created_at DESC""",
             (status, status),
         ).fetchall()
 

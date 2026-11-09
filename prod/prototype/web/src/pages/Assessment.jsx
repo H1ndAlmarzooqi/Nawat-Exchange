@@ -65,7 +65,7 @@ export default function Assessment({ id, user }) {
         </div>
       </section>
       {a.status === "submitted" && user.role === "reviewer" && <Decide a={a} act={act} />}
-      <HowMade a={a} profiles={profiles} owner={owner} />
+      <HowMade a={a} profiles={profiles} owner={owner} user={user} />
     </>
   );
 }
@@ -302,7 +302,7 @@ function Progress({ a, owner, act }) {
 }
 
 // For the reviewer and the course: what was checked, by which release, on which machine, how long it took.
-function HowMade({ a, profiles, owner }) {
+function HowMade({ a, profiles, owner, user }) {
   const total = secsBetween(a.created_at, a.finished_at);
   const servers = (a.servers || a.backend || "").split(",").filter(Boolean).map((s) => SERVERS[s] || s);
   const used = [...new Set(a.rows.map((r) => r.endpoint).filter(Boolean))].map((s) => SERVERS[s] || s);
@@ -346,6 +346,7 @@ function HowMade({ a, profiles, owner }) {
           </tbody></table></div>
         </details>
       )}
+      {!a.replay_of && <Replays a={a} canRun={owner || user.role !== "analyst"} />}
       <details>
         <summary>All {a.rows_total} checks</summary>
         <p className="muted small" style={{ marginBottom: 8 }}>Each requirement is checked against each part of each system. The answers above are built from these.</p>
@@ -364,5 +365,45 @@ function HowMade({ a, profiles, owner }) {
         </table></div>
       </details>
     </section>
+  );
+}
+
+// FR7: run this assessment again with its recorded release and compare the labels.
+function Replays({ a, canRun }) {
+  const [list, setList] = useState([]);
+  const [error, setError] = useState("");
+  const load = () => api.get(`/assessments/${a.assessment_id}/replays`).then(setList).catch((e) => setError(e.message));
+  useEffect(() => { load(); }, [a.assessment_id]);
+  const running = list.some((r) => ["queued", "running"].includes(r.status));
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(load, 2000);
+    return () => clearInterval(t);
+  }, [running]);
+  const start = () => api.post(`/assessments/${a.assessment_id}/replay`).then(load).catch((e) => setError(e.message));
+  return (
+    <details open={list.length > 0}>
+      <summary>Replays ({list.length})</summary>
+      <p className="muted small" style={{ marginBottom: 8 }}>
+        A replay runs the same {a.rows_total} checks again with release {a.release_id}, the one this assessment used, and compares the labels.
+      </p>
+      {list.length > 0 && (
+        <div className="tablewrap"><table className="list small">
+          <thead><tr><th>Replay</th><th>Started</th><th>Same label</th><th>Different</th></tr></thead>
+          <tbody>
+            {list.map((r) => (
+              <tr key={r.assessment_id}>
+                <td className="mono">#{r.assessment_id}</td>
+                <td>{when(r.created_at)}</td>
+                <td>{["queued", "running"].includes(r.status) ? "running…" : `${r.same} of ${r.compared}`}</td>
+                <td>{r.differences.length ? r.differences.slice(0, 3).map((d) => `${d.row_key}: ${LABELS[d.original]} → ${LABELS[d.replay]}`).join("; ") + (r.differences.length > 3 ? " …" : "") : "none"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      )}
+      {error && <p className="error small">{error}</p>}
+      {canRun && <button className="btn quiet" disabled={running} onClick={start} style={{ marginTop: 8 }}>Replay this assessment</button>}
+    </details>
   );
 }

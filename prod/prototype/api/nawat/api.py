@@ -18,7 +18,7 @@ from fastapi.responses import JSONResponse, Response
 
 from . import logs, metrics
 from .db import apply_schema, close_pool, pool
-from .routes import assessments, auth, catalog, initiatives, releases, review
+from .routes import assessments, auth, catalog, initiatives, releases, replay, review
 from .seed import seed
 from .snapshot import snapshot
 
@@ -39,7 +39,7 @@ async def lifespan(_app):
 
 
 app = FastAPI(title="Nawat API", version="1.0", docs_url="/v1/docs", openapi_url="/v1/openapi.json", lifespan=lifespan)
-for module in (auth, catalog, initiatives, assessments, review, releases):
+for module in (auth, catalog, initiatives, assessments, replay, review, releases):
     app.include_router(module.router, prefix="/v1")
 
 

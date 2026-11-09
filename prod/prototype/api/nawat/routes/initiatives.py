@@ -26,7 +26,7 @@ def list_initiatives(user=Depends(current_user)):
                LEFT JOIN LATERAL (SELECT * FROM initiative_version v WHERE v.initiative_id = i.initiative_id
                                   ORDER BY version DESC LIMIT 1) v ON true
                LEFT JOIN LATERAL (SELECT a.* FROM assessment a JOIN initiative_version av USING (iv_id)
-                                  WHERE av.initiative_id = i.initiative_id AND a.status <> 'cancelled'
+                                  WHERE av.initiative_id = i.initiative_id AND a.status <> 'cancelled' AND a.replay_of IS NULL
                                   ORDER BY a.created_at DESC LIMIT 1) a ON true
                ORDER BY coalesce(a.created_at, i.created_at) DESC"""
         ).fetchall()
@@ -74,7 +74,7 @@ def get_initiative(iid: int, user=Depends(current_user)):
         i["assessments"] = c.execute(
             """SELECT a.assessment_id, a.status, a.release_id, a.backend, a.created_at, a.finished_at, v.version
                FROM assessment a JOIN initiative_version v USING (iv_id)
-               WHERE v.initiative_id = %s ORDER BY a.created_at DESC""",
+               WHERE v.initiative_id = %s AND a.replay_of IS NULL ORDER BY a.created_at DESC""",
             (iid,),
         ).fetchall()
         return i
