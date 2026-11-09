@@ -1,0 +1,876 @@
+{
+ "tag": "load20",
+ "n": 20,
+ "repeat": 1,
+ "base": "https://localhost:8443",
+ "runs": [
+  {
+   "run": 0,
+   "started": "2026-11-09T23:22:26.782136+04:00",
+   "summary": {
+    "n": 20,
+    "draft": 20,
+    "failed": 0,
+    "other": [],
+    "total_p50_s": 144.6,
+    "total_p95_s": 228.4,
+    "wait_p50_s": 103.4,
+    "step1_p50_s": 0.6,
+    "step2_p50_s": 43.6,
+    "rows_failed": 0,
+    "rows_missing": 0,
+    "endpoints": {
+     "gpu": 1984,
+     "mac": 11
+    },
+    "wall_s": 251.7
+   },
+   "assessments": [
+    {
+     "assessment_id": 46,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 67.78998804092407,
+     "total_s": 66.028191,
+     "wait_s": 0.477574,
+     "step1_s": 0.953978,
+     "step2_s": 64.595152,
+     "save_s": 0.001487,
+     "build_ms": 40,
+     "endpoints": {
+      "gpu": 99,
+      "mac": 1
+     },
+     "labels": {
+      "reusable": 8,
+      "adaptable": 12,
+      "unknown": 21,
+      "no_bearing": 58,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.263507+00:00",
+      "claimed_at": "2026-11-09T19:18:15.741081+00:00",
+      "step1_done_at": "2026-11-09T19:18:16.695059+00:00",
+      "step2_done_at": "2026-11-09T19:19:21.290211+00:00",
+      "finished_at": "2026-11-09T19:19:21.291698+00:00"
+     }
+    },
+    {
+     "assessment_id": 48,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 49.59007692337036,
+     "total_s": 49.336047,
+     "wait_s": 0.463134,
+     "step1_s": 0.916464,
+     "step2_s": 47.955736,
+     "save_s": 0.000713,
+     "build_ms": 29,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 8,
+      "adaptable": 11,
+      "unknown": 24,
+      "no_bearing": 56,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.280099+00:00",
+      "claimed_at": "2026-11-09T19:18:15.743233+00:00",
+      "step1_done_at": "2026-11-09T19:18:16.659697+00:00",
+      "step2_done_at": "2026-11-09T19:19:04.615433+00:00",
+      "finished_at": "2026-11-09T19:19:04.616146+00:00"
+     }
+    },
+    {
+     "assessment_id": 56,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 158.55340909957886,
+     "total_s": 157.740604,
+     "wait_s": 118.06218,
+     "step1_s": 0.504651,
+     "step2_s": 39.172827,
+     "save_s": 0.000946,
+     "build_ms": 16,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 10,
+      "adaptable": 8,
+      "unknown": 22,
+      "no_bearing": 59,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.497058+00:00",
+      "claimed_at": "2026-11-09T19:20:13.559238+00:00",
+      "step1_done_at": "2026-11-09T19:20:14.063889+00:00",
+      "step2_done_at": "2026-11-09T19:20:53.236716+00:00",
+      "finished_at": "2026-11-09T19:20:53.237662+00:00"
+     }
+    },
+    {
+     "assessment_id": 60,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P2",
+      "P10"
+     ],
+     "client_s": 189.16047835350037,
+     "total_s": 188.577354,
+     "wait_s": 160.179535,
+     "step1_s": 0.707457,
+     "step2_s": 27.689619,
+     "save_s": 0.000743,
+     "build_ms": 14,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 6,
+      "adaptable": 12,
+      "unknown": 25,
+      "no_bearing": 56,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.533486+00:00",
+      "claimed_at": "2026-11-09T19:20:55.713021+00:00",
+      "step1_done_at": "2026-11-09T19:20:56.420478+00:00",
+      "step2_done_at": "2026-11-09T19:21:24.110097+00:00",
+      "finished_at": "2026-11-09T19:21:24.110840+00:00"
+     }
+    },
+    {
+     "assessment_id": 52,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 120.44584822654724,
+     "total_s": 118.243407,
+     "wait_s": 65.996827,
+     "step1_s": 0.633063,
+     "step2_s": 51.611609,
+     "save_s": 0.001908,
+     "build_ms": 21,
+     "endpoints": {
+      "gpu": 99,
+      "mac": 1
+     },
+     "labels": {
+      "reusable": 7,
+      "adaptable": 11,
+      "unknown": 22,
+      "no_bearing": 58,
+      "conflict": 2
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.308100+00:00",
+      "claimed_at": "2026-11-09T19:19:21.304927+00:00",
+      "step1_done_at": "2026-11-09T19:19:21.937990+00:00",
+      "step2_done_at": "2026-11-09T19:20:13.549599+00:00",
+      "finished_at": "2026-11-09T19:20:13.551507+00:00"
+     }
+    },
+    {
+     "assessment_id": 55,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P2",
+      "P10"
+     ],
+     "client_s": 160.89832997322083,
+     "total_s": 160.216257,
+     "wait_s": 108.692647,
+     "step1_s": 0.676729,
+     "step2_s": 50.845942,
+     "save_s": 0.000939,
+     "build_ms": 19,
+     "endpoints": {
+      "gpu": 99,
+      "mac": 1
+     },
+     "labels": {
+      "reusable": 8,
+      "adaptable": 11,
+      "unknown": 23,
+      "no_bearing": 57,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.488287+00:00",
+      "claimed_at": "2026-11-09T19:20:04.180934+00:00",
+      "step1_done_at": "2026-11-09T19:20:04.857663+00:00",
+      "step2_done_at": "2026-11-09T19:20:55.703605+00:00",
+      "finished_at": "2026-11-09T19:20:55.704544+00:00"
+     }
+    },
+    {
+     "assessment_id": 61,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 95,
+     "rows_saved": 95,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P16"
+     ],
+     "client_s": 209.31792402267456,
+     "total_s": 206.936912,
+     "wait_s": 151.961743,
+     "step1_s": 0.946452,
+     "step2_s": 54.027142,
+     "save_s": 0.001575,
+     "build_ms": 28,
+     "endpoints": {
+      "gpu": 94,
+      "mac": 1
+     },
+     "labels": {
+      "reusable": 9,
+      "adaptable": 9,
+      "unknown": 24,
+      "no_bearing": 52,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.523212+00:00",
+      "claimed_at": "2026-11-09T19:20:47.484955+00:00",
+      "step1_done_at": "2026-11-09T19:20:48.431407+00:00",
+      "step2_done_at": "2026-11-09T19:21:42.458549+00:00",
+      "finished_at": "2026-11-09T19:21:42.460124+00:00"
+     }
+    },
+    {
+     "assessment_id": 58,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 192.84634590148926,
+     "total_s": 192.114547,
+     "wait_s": 157.716453,
+     "step1_s": 0.520799,
+     "step2_s": 33.875932,
+     "save_s": 0.001363,
+     "build_ms": 12,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 9,
+      "adaptable": 6,
+      "unknown": 24,
+      "no_bearing": 61
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.527465+00:00",
+      "claimed_at": "2026-11-09T19:20:53.243918+00:00",
+      "step1_done_at": "2026-11-09T19:20:53.764717+00:00",
+      "step2_done_at": "2026-11-09T19:21:27.640649+00:00",
+      "finished_at": "2026-11-09T19:21:27.642012+00:00"
+     }
+    },
+    {
+     "assessment_id": 57,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 152.78856992721558,
+     "total_s": 151.964994,
+     "wait_s": 118.694287,
+     "step1_s": 0.375381,
+     "step2_s": 32.894708,
+     "save_s": 0.000618,
+     "build_ms": 24,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 8,
+      "adaptable": 12,
+      "unknown": 22,
+      "no_bearing": 58
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.513816+00:00",
+      "claimed_at": "2026-11-09T19:20:14.208103+00:00",
+      "step1_done_at": "2026-11-09T19:20:14.583484+00:00",
+      "step2_done_at": "2026-11-09T19:20:47.478192+00:00",
+      "finished_at": "2026-11-09T19:20:47.478810+00:00"
+     }
+    },
+    {
+     "assessment_id": 63,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 225.4124538898468,
+     "total_s": 223.471287,
+     "wait_s": 188.57819,
+     "step1_s": 0.42359,
+     "step2_s": 34.468598,
+     "save_s": 0.000909,
+     "build_ms": 18,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 9,
+      "adaptable": 6,
+      "unknown": 24,
+      "no_bearing": 60,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.539324+00:00",
+      "claimed_at": "2026-11-09T19:21:24.117514+00:00",
+      "step1_done_at": "2026-11-09T19:21:24.541104+00:00",
+      "step2_done_at": "2026-11-09T19:21:59.009702+00:00",
+      "finished_at": "2026-11-09T19:21:59.010611+00:00"
+     }
+    },
+    {
+     "assessment_id": 64,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P26",
+      "P10"
+     ],
+     "client_s": 229.15817499160767,
+     "total_s": 227.282379,
+     "wait_s": 200.073823,
+     "step1_s": 7.425177,
+     "step2_s": 19.782402,
+     "save_s": 0.000977,
+     "build_ms": 27,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 8,
+      "adaptable": 14,
+      "unknown": 25,
+      "no_bearing": 52,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.571320+00:00",
+      "claimed_at": "2026-11-09T19:21:35.645143+00:00",
+      "step1_done_at": "2026-11-09T19:21:43.070320+00:00",
+      "step2_done_at": "2026-11-09T19:22:02.852722+00:00",
+      "finished_at": "2026-11-09T19:22:02.853699+00:00"
+     }
+    },
+    {
+     "assessment_id": 50,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 87.97156500816345,
+     "total_s": 86.154599,
+     "wait_s": 49.329285,
+     "step1_s": 0.595842,
+     "step2_s": 36.228669,
+     "save_s": 0.000803,
+     "build_ms": 24,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 6,
+      "adaptable": 12,
+      "unknown": 21,
+      "no_bearing": 61
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.295348+00:00",
+      "claimed_at": "2026-11-09T19:19:04.624633+00:00",
+      "step1_done_at": "2026-11-09T19:19:05.220475+00:00",
+      "step2_done_at": "2026-11-09T19:19:41.449144+00:00",
+      "finished_at": "2026-11-09T19:19:41.449947+00:00"
+     }
+    },
+    {
+     "assessment_id": 49,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 109.81375002861023,
+     "total_s": 108.870982,
+     "wait_s": 53.89012,
+     "step1_s": 0.623276,
+     "step2_s": 54.356456,
+     "save_s": 0.00113,
+     "build_ms": 21,
+     "endpoints": {
+      "gpu": 99,
+      "mac": 1
+     },
+     "labels": {
+      "reusable": 9,
+      "adaptable": 9,
+      "unknown": 21,
+      "no_bearing": 60,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.300847+00:00",
+      "claimed_at": "2026-11-09T19:19:09.190967+00:00",
+      "step1_done_at": "2026-11-09T19:19:09.814243+00:00",
+      "step2_done_at": "2026-11-09T19:20:04.170699+00:00",
+      "finished_at": "2026-11-09T19:20:04.171829+00:00"
+     }
+    },
+    {
+     "assessment_id": 59,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 201.2455222606659,
+     "total_s": 200.103364,
+     "wait_s": 137.119178,
+     "step1_s": 0.482462,
+     "step2_s": 62.49658,
+     "save_s": 0.005144,
+     "build_ms": 26,
+     "endpoints": {
+      "gpu": 98,
+      "mac": 2
+     },
+     "labels": {
+      "reusable": 6,
+      "adaptable": 15,
+      "unknown": 17,
+      "no_bearing": 61,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.516902+00:00",
+      "claimed_at": "2026-11-09T19:20:32.636080+00:00",
+      "step1_done_at": "2026-11-09T19:20:33.118542+00:00",
+      "step2_done_at": "2026-11-09T19:21:35.615122+00:00",
+      "finished_at": "2026-11-09T19:21:35.620266+00:00"
+     }
+    },
+    {
+     "assessment_id": 53,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P26",
+      "P10"
+     ],
+     "client_s": 138.64322304725647,
+     "total_s": 137.317774,
+     "wait_s": 98.147235,
+     "step1_s": 0.922287,
+     "step2_s": 38.247312,
+     "save_s": 0.00094,
+     "build_ms": 19,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 9,
+      "adaptable": 11,
+      "unknown": 26,
+      "no_bearing": 52,
+      "conflict": 2
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.311371+00:00",
+      "claimed_at": "2026-11-09T19:19:53.458606+00:00",
+      "step1_done_at": "2026-11-09T19:19:54.380893+00:00",
+      "step2_done_at": "2026-11-09T19:20:32.628205+00:00",
+      "finished_at": "2026-11-09T19:20:32.629145+00:00"
+     }
+    },
+    {
+     "assessment_id": 54,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 120.43803286552429,
+     "total_s": 118.892597,
+     "wait_s": 86.146485,
+     "step1_s": 0.518564,
+     "step2_s": 32.226494,
+     "save_s": 0.001054,
+     "build_ms": 22,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 10,
+      "adaptable": 9,
+      "unknown": 21,
+      "no_bearing": 59,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.308424+00:00",
+      "claimed_at": "2026-11-09T19:19:41.454909+00:00",
+      "step1_done_at": "2026-11-09T19:19:41.973473+00:00",
+      "step2_done_at": "2026-11-09T19:20:14.199967+00:00",
+      "finished_at": "2026-11-09T19:20:14.201021+00:00"
+     }
+    },
+    {
+     "assessment_id": 47,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 55.637044191360474,
+     "total_s": 53.894408,
+     "wait_s": 0.504561,
+     "step1_s": 1.093135,
+     "step2_s": 52.294182,
+     "save_s": 0.00253,
+     "build_ms": 23,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "reusable": 8,
+      "adaptable": 8,
+      "unknown": 22,
+      "no_bearing": 61,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.283426+00:00",
+      "claimed_at": "2026-11-09T19:18:15.787987+00:00",
+      "step1_done_at": "2026-11-09T19:18:16.881122+00:00",
+      "step2_done_at": "2026-11-09T19:19:09.175304+00:00",
+      "finished_at": "2026-11-09T19:19:09.177834+00:00"
+     }
+    },
+    {
+     "assessment_id": 62,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 251.6670229434967,
+     "total_s": 250.064885,
+     "wait_s": 192.095835,
+     "step1_s": 0.539724,
+     "step2_s": 57.427633,
+     "save_s": 0.001693,
+     "build_ms": 4,
+     "endpoints": {
+      "gpu": 97,
+      "mac": 3
+     },
+     "labels": {
+      "reusable": 7,
+      "adaptable": 11,
+      "unknown": 23,
+      "no_bearing": 59
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.556043+00:00",
+      "claimed_at": "2026-11-09T19:21:27.651878+00:00",
+      "step1_done_at": "2026-11-09T19:21:28.191602+00:00",
+      "step2_done_at": "2026-11-09T19:22:25.619235+00:00",
+      "finished_at": "2026-11-09T19:22:25.620928+00:00"
+     }
+    },
+    {
+     "assessment_id": 45,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 59.675894021987915,
+     "total_s": 58.819853,
+     "wait_s": 0.287127,
+     "step1_s": 0.669988,
+     "step2_s": 57.860199,
+     "save_s": 0.002539,
+     "build_ms": 32,
+     "endpoints": {
+      "gpu": 99,
+      "mac": 1
+     },
+     "labels": {
+      "reusable": 8,
+      "adaptable": 11,
+      "unknown": 24,
+      "no_bearing": 56,
+      "conflict": 1
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.262458+00:00",
+      "claimed_at": "2026-11-09T19:18:15.549585+00:00",
+      "step1_done_at": "2026-11-09T19:18:16.219573+00:00",
+      "step2_done_at": "2026-11-09T19:19:14.079772+00:00",
+      "finished_at": "2026-11-09T19:19:14.082311+00:00"
+     }
+    },
+    {
+     "assessment_id": 51,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "auto",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 0,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P1",
+      "P11",
+      "P10",
+      "P2"
+     ],
+     "client_s": 100.11984205245972,
+     "total_s": 98.14532,
+     "wait_s": 58.797648,
+     "step1_s": 0.587881,
+     "step2_s": 38.758943,
+     "save_s": 0.000848,
+     "build_ms": 20,
+     "endpoints": {
+      "gpu": 100
+     },
+     "labels": {
+      "conflict": 2,
+      "reusable": 10,
+      "adaptable": 8,
+      "unknown": 21,
+      "no_bearing": 59
+     },
+     "times": {
+      "created_at": "2026-11-09T19:18:15.302802+00:00",
+      "claimed_at": "2026-11-09T19:19:14.100450+00:00",
+      "step1_done_at": "2026-11-09T19:19:14.688331+00:00",
+      "step2_done_at": "2026-11-09T19:19:53.447274+00:00",
+      "finished_at": "2026-11-09T19:19:53.448122+00:00"
+     }
+    }
+   ]
+  }
+ ]
+}

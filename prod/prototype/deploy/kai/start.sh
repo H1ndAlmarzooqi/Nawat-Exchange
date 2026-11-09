@@ -12,7 +12,7 @@ ssh $K $L 'mkdir -p ~/serve'
 scp -O $K "$M" serve_kai.sh $L:~/serve/
 ssh $K $L 'kubectl cp ~/serve/serve_kai.sh files:/work/serve/serve_kai.sh'
 tr -d '\n' < ~/.nawat/gpu_key | ssh $K $L 'kubectl delete secret nawat-serve-key --ignore-not-found; kubectl create secret generic nawat-serve-key --from-file=key=/dev/stdin'
-ssh $K $L "kubectl apply -f ~/serve/$M && kubectl wait --for=condition=Ready pod -l app=nawat-serve --timeout=5m && kubectl get pods -l app=nawat-serve -o wide"
+ssh $K $L "kubectl apply -f ~/serve/$M && for i in \$(seq 60); do kubectl get pods -l app=nawat-serve -o name | grep -q . && break; sleep 2; done && kubectl wait --for=condition=Ready pod -l app=nawat-serve --timeout=5m && kubectl get pods -l app=nawat-serve -o wide"
 for J in $(ssh $K $L 'kubectl get jobs -l app=nawat-serve -o name'); do
   P=$(ssh $K $L "kubectl get $J -o jsonpath='{.spec.template.spec.containers[0].ports[*].containerPort}'")
   ssh $K $L "nohup kubectl port-forward $J $(for p in $P; do printf '%s:%s ' $p $p; done) > ~/serve/pf_${J#job.batch/}.log 2>&1 & sleep 1"
