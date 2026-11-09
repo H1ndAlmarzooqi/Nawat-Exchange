@@ -9,6 +9,7 @@
 // 3  the check runs to a draft with an answer per need
 // 4  analyst changes one answer with a reason; the change is shown
 // 5  analyst sends it for review; reviewer approves it
+// 5b the reviewer replays it (FR7) and sees how many labels match
 // 6  administrator rolls back to v1 and promotes v2 again; the live release changes each time
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
@@ -94,6 +95,14 @@ await page.getByRole("button", { name: "Approve" }).click();
 await page.locator(".status.big", { hasText: "Approved" }).waitFor();
 await shot("approved");
 ok("sent for review and approved");
+
+// 5b FR7: the reviewer replays the approved assessment with its recorded release
+await page.getByText(/^Replays \(/).click();
+await page.getByRole("button", { name: "Replay this assessment" }).click();
+const same = page.getByRole("cell", { name: /^\d+ of \d+$/ });
+await same.waitFor({ timeout: 180_000 });
+await shot("replayed");
+ok(`replayed: ${await same.textContent()} rows gave the same label`);
 
 // 6
 await signOut();

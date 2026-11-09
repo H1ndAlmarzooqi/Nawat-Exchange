@@ -10,10 +10,17 @@ from ..schemas import Decision, LabelChange, VerdictChange
 router = APIRouter()
 
 
+def not_a_replay(a):
+    """A replay (FR7) is a record for comparison: its answers cannot be changed or reviewed."""
+    if a["replay_of"] is not None:
+        raise HTTPException(409, f"Assessment {a['assessment_id']} is a replay of {a['replay_of']}; it cannot be changed or reviewed")
+    return a
+
+
 @router.post("/assessments/{aid}/rows/{row_key}/label")
 def change_label(aid: int, row_key: str, body: LabelChange, user=Depends(role("analyst"))):
     with pool().connection() as c:
-        a = get_assessment_row(c, aid, lock=True)
+        a = not_a_replay(get_assessment_row(c, aid, lock=True))
         if a["created_by"] != user["user_id"]:
             raise HTTPException(403, "Only the owner can change labels")
         if a["status"] != "draft":
@@ -35,7 +42,7 @@ def change_label(aid: int, row_key: str, body: LabelChange, user=Depends(role("a
 def change_verdict(aid: int, rid: str, body: VerdictChange, user=Depends(role("analyst"))):
     """The analyst corrects the answer for a whole requirement (the screen's "Change the answer")."""
     with pool().connection() as c:
-        a = get_assessment_row(c, aid, lock=True)
+        a = not_a_replay(get_assessment_row(c, aid, lock=True))
         if a["created_by"] != user["user_id"]:
             raise HTTPException(403, "Only the owner can change answers")
         if a["status"] != "draft":
@@ -56,7 +63,7 @@ def change_verdict(aid: int, rid: str, body: VerdictChange, user=Depends(role("a
 @router.post("/assessments/{aid}/submit")
 def submit(aid: int, user=Depends(role("analyst"))):
     with pool().connection() as c:
-        a = get_assessment_row(c, aid, lock=True)
+        a = not_a_replay(get_assessment_row(c, aid, lock=True))
         if a["created_by"] != user["user_id"]:
             raise HTTPException(403, "Only the owner can send this for review")
         if a["status"] not in ("draft", "rejected"):
@@ -70,7 +77,7 @@ def submit(aid: int, user=Depends(role("analyst"))):
 def reopen(aid: int, user=Depends(role("analyst"))):
     """After a rejection the analyst can correct labels and send it again."""
     with pool().connection() as c:
-        a = get_assessment_row(c, aid, lock=True)
+        a = not_a_replay(get_assessment_row(c, aid, lock=True))
         if a["created_by"] != user["user_id"] or a["status"] != "rejected":
             raise HTTPException(409, "Only a rejected assessment can be reopened, by its owner")
         c.execute("UPDATE assessment SET status = 'draft' WHERE assessment_id = %s", (aid,))
@@ -83,7 +90,7 @@ def decide(aid: int, body: Decision, user=Depends(role("reviewer"))):
     if body.decision == "rejected" and not (body.reason or "").strip():
         raise HTTPException(400, "A reason is required to reject")
     with pool().connection() as c:
-        a = get_assessment_row(c, aid, lock=True)
+        a = not_a_replay(get_assessment_row(c, aid, lock=True))
         if a["created_by"] == user["user_id"]:
             raise HTTPException(403, "You cannot approve your own work")
         if a["status"] != "submitted":
