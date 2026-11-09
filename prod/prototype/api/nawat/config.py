@@ -1,11 +1,25 @@
-"""Settings from environment variables (docker-compose.yml sets them)."""
+"""Settings from environment variables (docker-compose.yml sets them from .env).
+
+Secrets have no defaults: NAWAT_DSN and NAWAT_DEMO_PASSWORD must be set, or the process stops at
+start with a message saying which variable is missing (see .env.example).
+"""
 import os
 from dataclasses import dataclass, field
+
+BACKENDS = ("replay", "gpu", "mac", "auto")
+
+
+def required(name: str) -> str:
+    """Read a variable that has no safe default; empty counts as missing."""
+    value = os.environ.get(name, "")
+    if not value:
+        raise RuntimeError(f"{name} is not set. Copy .env.example to .env and fill it in.")
+    return value
 
 
 @dataclass
 class Settings:
-    dsn: str = os.environ.get("NAWAT_DSN", "host=localhost port=5432 user=nawat password=nawat dbname=nawat")
+    dsn: str = field(default_factory=lambda: required("NAWAT_DSN"))
     data_dir: str = os.environ.get("NAWAT_DATA", "/data")
     # where rows go when Run is clicked: replay (saved answers), mac, gpu, or auto (GPU, else Mac)
     backend: str = os.environ.get("NAWAT_BACKEND", "replay")
@@ -25,8 +39,12 @@ class Settings:
         "replay": int(os.environ.get("NAWAT_CONCURRENCY_REPLAY", "8"))})
     lease_seconds: float = float(os.environ.get("NAWAT_LEASE", "60"))
     renew_seconds: float = float(os.environ.get("NAWAT_RENEW", "20"))
-    demo_password: str = os.environ.get("NAWAT_DEMO_PASSWORD", "nawat-demo")
+    demo_password: str = field(default_factory=lambda: required("NAWAT_DEMO_PASSWORD"))
     cookie_secure: bool = os.environ.get("NAWAT_COOKIE_SECURE", "0") == "1"
+
+    def __post_init__(self):
+        if self.backend not in BACKENDS:
+            raise RuntimeError(f"NAWAT_BACKEND must be one of {', '.join(BACKENDS)}, not {self.backend!r}")
 
 
 settings = Settings()

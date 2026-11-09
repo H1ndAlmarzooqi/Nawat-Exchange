@@ -1,5 +1,6 @@
 """Demo accounts and the two releases. Runs at API start; changes nothing that exists."""
 import hashlib
+import hmac
 import os
 
 from psycopg.types.json import Jsonb
@@ -37,8 +38,9 @@ def hash_password(pw, salt=None):
 
 
 def check_password(pw, stored):
+    """Constant-time comparison, so the time taken does not reveal how much of the hash matched."""
     salt, _ = stored.split(":")
-    return hash_password(pw, bytes.fromhex(salt)) == stored
+    return hmac.compare_digest(hash_password(pw, bytes.fromhex(salt)), stored)
 
 
 def seed(conn):

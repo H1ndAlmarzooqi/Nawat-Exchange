@@ -2,14 +2,16 @@
 # Answers come from NAWAT_BACKEND: replay (saved answers, brief B13), gpu, mac, or auto
 # (GPU when its health check passes, else the Mac model server in macserver/serve.py).
 #
+#   cp .env.example .env    (once; set the two passwords)
 #   docker compose up --build                          replay mode, open http://localhost:8080
-#   NAWAT_BACKEND=auto NAWAT_GPU_KEY=... docker compose up --build   live (see README)
+#   NAWAT_BACKEND=auto docker compose up --build       live (GPU key in .env; see README)
+# Secrets come only from .env (not in Git). Compose refuses to start if one is missing.
 services:
   db:
-    image: postgres:16
+    image: postgres:16.10@sha256:21f6013073bc6b92830a2129570e2f5ec42a6c734b5a985a41e83aa58f54c3c1
     environment:
       POSTGRES_USER: nawat
-      POSTGRES_PASSWORD: nawat
+      POSTGRES_PASSWORD: ${NAWAT_DB_PASSWORD:?set NAWAT_DB_PASSWORD in .env (see .env.example)}
       POSTGRES_DB: nawat
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -22,14 +24,14 @@ services:
     build: ./api
     restart: unless-stopped
     environment: &env
-      NAWAT_DSN: host=db port=5432 user=nawat password=nawat dbname=nawat
+      NAWAT_DSN: host=db port=5432 user=nawat password=${NAWAT_DB_PASSWORD:?set NAWAT_DB_PASSWORD in .env} dbname=nawat
       NAWAT_DATA: /data
       NAWAT_BACKEND: ${NAWAT_BACKEND:-replay}
       NAWAT_MAC_URL: ${NAWAT_MAC_URL:-http://host.docker.internal:18500}
       NAWAT_GPU_STEP1_URL: ${NAWAT_GPU_STEP1_URL:-http://host.docker.internal:18431}
       NAWAT_GPU_STEP2_URL: ${NAWAT_GPU_STEP2_URL:-http://host.docker.internal:18432}
       NAWAT_GPU_KEY: ${NAWAT_GPU_KEY:-}
-      NAWAT_DEMO_PASSWORD: ${NAWAT_DEMO_PASSWORD:-nawat-demo}
+      NAWAT_DEMO_PASSWORD: ${NAWAT_DEMO_PASSWORD:?set NAWAT_DEMO_PASSWORD in .env (see .env.example)}
     volumes:
       - ./data:/data:ro
     extra_hosts: ["host.docker.internal:host-gateway"]

@@ -22,10 +22,12 @@ save). The assessment page shows them under the results, the admin page shows th
 ## Run it (Mac, Docker Desktop)
 
 ```
+cp .env.example .env      # then set NAWAT_DB_PASSWORD and NAWAT_DEMO_PASSWORD
 docker compose up --build
 ```
 
-Open http://localhost:8080. Demo accounts (password `nawat-demo`):
+Compose refuses to start while either password is empty; no password is stored in Git.
+Open http://localhost:8080. Demo accounts (password = `NAWAT_DEMO_PASSWORD` from `.env`):
 
 | Account | Role |
 | --- | --- |
@@ -71,7 +73,7 @@ ssh -N -L 18431:localhost:18431 -L 18432:localhost:18432 nawat-gpu02
 Then:
 
 ```
-NAWAT_BACKEND=auto NAWAT_GPU_KEY=<vLLM API key> docker compose up --build
+NAWAT_BACKEND=auto docker compose up --build      # NAWAT_GPU_KEY set in .env
 ```
 
 The containers reach the Mac server and the tunnel through `host.docker.internal`.
@@ -99,7 +101,9 @@ Settings are environment variables (`api/nawat/config.py`); the important one is
 
 ```
 cd api
-NAWAT_DSN="host=localhost port=5432 user=nawat password=nawat dbname=nawat" NAWAT_DATA=../data NAWAT_REPLAY_DELAY=0 pytest -q
+pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+NAWAT_DSN="host=localhost port=5432 user=nawat password=<your test password> dbname=nawat" \
+NAWAT_DEMO_PASSWORD=<any> NAWAT_DATA=../data NAWAT_REPLAY_DELAY=0 pytest -q
 ```
 
 The test wipes the database it points at. It covers the whole flow (run, repeat Run returns the
