@@ -54,11 +54,17 @@ class Snapshot:
     def rank(self, title, sector, description, requirements, allowed=None):
         """BM25 ranking of profiles for an initiative, best first. Same query text as the
         NLP retrieval stage (title, sector, description, requirements)."""
+        return [pid for pid, _score in self.rank_scored(title, sector, description, requirements, allowed)]
+
+    def rank_scored(self, title, sector, description, requirements, allowed=None):
+        """Like rank, with each profile's BM25 score (higher = better match; 0 = no shared words).
+        The best score is kept per assessment as the drift signal (monitoring)."""
         query = clean(f"{title}. {sector}. {description} " + " ".join(r["text"] + "." for r in requirements))
-        rows = self.db.execute("select pid from prof where prof match ? order by bm25(prof)", (fts_match(query),)).fetchall()
-        ranked = [r[0] for r in rows]
-        ranked += [pid for pid in self.profiles if pid not in ranked]
-        return [pid for pid in ranked if allowed is None or pid in allowed]
+        rows = self.db.execute("select pid, -bm25(prof) from prof where prof match ? order by bm25(prof)", (fts_match(query),)).fetchall()
+        ranked = [(pid, round(score, 3)) for pid, score in rows]
+        seen = {pid for pid, _ in ranked}
+        ranked += [(pid, 0.0) for pid in self.profiles if pid not in seen]
+        return [(pid, sc) for pid, sc in ranked if allowed is None or pid in allowed]
 
     def build_rows(self, requirements, profile_ids, description):
         """Each confirmed requirement x each component of each candidate profile. The fields after

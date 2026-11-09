@@ -155,3 +155,10 @@ CREATE TABLE IF NOT EXISTS verdict_change (
   changed_by     int  NOT NULL REFERENCES app_user,
   changed_at     timestamptz NOT NULL DEFAULT now()
 );
+
+-- monitoring (metrics.py): retrieval drift signal, and worker liveness
+ALTER TABLE assessment ADD COLUMN IF NOT EXISTS bm25_top_score real;        -- BM25 score of the best-matching system
+CREATE TABLE IF NOT EXISTS worker_heartbeat (
+  worker_id text PRIMARY KEY,
+  seen_at   timestamptz NOT NULL DEFAULT now()
+);

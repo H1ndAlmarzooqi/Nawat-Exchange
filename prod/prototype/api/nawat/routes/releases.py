@@ -57,6 +57,12 @@ def swap(c, rid, user, action):
 
 @router.get("/health")
 def health():
+    """Liveness and readiness for the uptime probe: 200 when PostgreSQL answers, 503 when not."""
+    try:
+        with pool().connection(timeout=3) as c:
+            c.execute("SELECT 1")
+    except Exception:
+        raise HTTPException(503, "database unreachable") from None
     return {"ok": True}
 
 

@@ -207,6 +207,16 @@ def run_job(job, me):
         lost.set()
 
 
+def heartbeat(me):
+    """Tell monitoring this worker is alive (nawat_workers_alive counts the last 30 s)."""
+    with pool().connection() as c:
+        c.execute(
+            """INSERT INTO worker_heartbeat (worker_id, seen_at) VALUES (%s, now())
+               ON CONFLICT (worker_id) DO UPDATE SET seen_at = now()""",
+            (me,),
+        )
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", default=f"worker-{socket.gethostname()}")
@@ -214,7 +224,11 @@ def main():
     logs.setup()
     apply_schema()
     log.info("%s ready, backend setting %s", a.id, settings.backend)
+    last_beat = 0.0
     while True:
+        if time.monotonic() - last_beat > 10:
+            heartbeat(a.id)
+            last_beat = time.monotonic()
         job = claim(a.id)
         if job:
             try:
