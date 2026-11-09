@@ -1,0 +1,14 @@
+assessment 10010: killed worker worker-84d86b4b0766 after 3.8 s with 14 of 100 rows saved
+{
+  "assessment": 10010,
+  "status": "draft",
+  "rows_saved": 100,
+  "rows_planned": 100,
+  "rows_kept_from_killed_worker": 14,
+  "rows_before_kill": 14,
+  "attempts": 2,
+  "killed": "worker-84d86b4b0766",
+  "finished_by": "worker-5fb36582371e",
+  "seconds_kill_to_draft": 72.7
+}
+WORKER-KILL DRILL PASSED

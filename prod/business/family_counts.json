@@ -1,0 +1,103 @@
+{
+ "families": [
+  {
+   "family": "Chatbot or virtual assistant",
+   "use_cases": 171,
+   "precision_of_10": 8,
+   "adjusted_use_cases": 137,
+   "agencies": 28,
+   "agency_bureau_units": 94,
+   "agencies_with_2plus": 19,
+   "repeats_if_one_per_agency": 114,
+   "repeats_if_one_shared": 136,
+   "contract_built_share": 0.42
+  },
+  {
+   "family": "Document data extraction / OCR",
+   "use_cases": 82,
+   "precision_of_10": 8,
+   "adjusted_use_cases": 66,
+   "agencies": 20,
+   "agency_bureau_units": 51,
+   "agencies_with_2plus": 13,
+   "repeats_if_one_per_agency": 50,
+   "repeats_if_one_shared": 65,
+   "contract_built_share": 0.35
+  },
+  {
+   "family": "Speech to text / transcription",
+   "use_cases": 65,
+   "precision_of_10": 9,
+   "adjusted_use_cases": 58,
+   "agencies": 20,
+   "agency_bureau_units": 46,
+   "agencies_with_2plus": 11,
+   "repeats_if_one_per_agency": 40,
+   "repeats_if_one_shared": 58,
+   "contract_built_share": 0.31
+  },
+  {
+   "family": "Machine translation",
+   "use_cases": 60,
+   "precision_of_10": 9,
+   "adjusted_use_cases": 54,
+   "agencies": 18,
+   "agency_bureau_units": 38,
+   "agencies_with_2plus": 8,
+   "repeats_if_one_per_agency": 38,
+   "repeats_if_one_shared": 53,
+   "contract_built_share": 0.37
+  },
+  {
+   "family": "Summarization of documents",
+   "use_cases": 113,
+   "precision_of_10": 7,
+   "adjusted_use_cases": 79,
+   "agencies": 26,
+   "agency_bureau_units": 65,
+   "agencies_with_2plus": 18,
+   "repeats_if_one_per_agency": 61,
+   "repeats_if_one_shared": 78,
+   "contract_built_share": 0.33
+  },
+  {
+   "family": "Code assistant",
+   "use_cases": 11,
+   "precision_of_10": 10,
+   "adjusted_use_cases": 11,
+   "agencies": 10,
+   "agency_bureau_units": 11,
+   "agencies_with_2plus": 1,
+   "repeats_if_one_per_agency": 1,
+   "repeats_if_one_shared": 10,
+   "contract_built_share": 0.27
+  },
+  {
+   "family": "Enterprise search / knowledge retrieval",
+   "use_cases": 96,
+   "precision_of_10": 9,
+   "adjusted_use_cases": 86,
+   "agencies": 20,
+   "agency_bureau_units": 46,
+   "agencies_with_2plus": 14,
+   "repeats_if_one_per_agency": 68,
+   "repeats_if_one_shared": 85,
+   "contract_built_share": 0.35
+  },
+  {
+   "family": "Cybersecurity threat detection",
+   "use_cases": 42,
+   "precision_of_10": 10,
+   "adjusted_use_cases": 42,
+   "agencies": 15,
+   "agency_bureau_units": 22,
+   "agencies_with_2plus": 7,
+   "repeats_if_one_per_agency": 27,
+   "repeats_if_one_shared": 41,
+   "contract_built_share": 0.24
+  }
+ ],
+ "any_family": 525,
+ "reuse_answered": 1064,
+ "reuse_none": 477
+}

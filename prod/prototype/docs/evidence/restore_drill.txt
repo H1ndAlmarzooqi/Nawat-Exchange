@@ -1,0 +1,6 @@
+Restore drill 2026-11-09 15:44-15:47 UTC (sandbox, compose stack, replay mode)
+- backup service wrote nawat_20261109T154443Z.dump (77,981 bytes, 0 s), recorded in backup_log
+- after the backup: assessments 2 and 3 created (lost when we restore)
+- backup/restore.sh: first try failed (setval cast) -> script stopped with API down; fixed (regclass cast) + added trap message
+- second run: "Restored and healthy in 4 s"; audit_log restore {"file": ..., "id_gap": 10000}
+- next new assessment got id 10002 (not 2): lost IDs not reused. DB rows: 1 draft, 10002 draft

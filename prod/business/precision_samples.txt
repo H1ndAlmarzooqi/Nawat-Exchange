@@ -1,0 +1,143 @@
+### Chatbot or virtual assistant (171)
+ - HHS | Chatbot | This use case introduces a conversational interface that enables users to ask questions about AHRQ content using natural language. This will serve as a modern, 
+ - VA | Caller intent classification using Google Dialogflow (VoiceBot) | This project is part of the Unified Communications goal of modernizing call centers. AI (as NLU/NLP) can expedite triage, improve caller-to-agent matching, and 
+ - HHS | Evaluating Generative AI for polio containment. | The AI will impact the data retrieval and automation process for HIV researchers, specifically in providing information from datasets and potentially generating
+ - HHS | Chatbot | For the Patient Safety Organization Privacy Protection Center website, this use case provides an interface that allows users to conversationally ask questions a
+ - USAID | Chatbot to provide accurate COVID-19 information | Fighting COVID-19 misinformation with language technology, Translators without Borders US Inc.: The chatbot engages people in their native language, providing a
+ - STATE | ServiceNow AI-Powered Virtual Agent (Chatbot) | DT (formerly IRM) BMP Systems planned to incorporate ServiceNow's Virtual Agent into existing applications to connect users with support and data requests. The 
+ - DHS | Digital Records Manager (DRM) User Assistance Chatbot | This is an AI records search tool to help investigators more efficiently search and gather information.   The Digital Records Manager (DRM) User Assistance Chat
+ - VA | Chatbot within ESMS | Increased efficiency
+ - TREAS | Employee Resource Center (ERC) Chatbot | This project implemented the ERC chatbot, which provides self-service FAQs to IRS employees regarding administrative support, benefit topics, credit card servic
+ - HHS | Document drafting and editing | SAMHSA employees routinely write internal reports, public-facing written products, and other documents. Some parts of the writing process, such as structuring t
+
+### Document data extraction / OCR (82)
+ - HHS | Central Data Abstraction Tool-Modernized (Modernized-CDAT)- Intake Process Autom | Intake PA uses advanced capabilities (NLP, OCR, AI, ML) to automate, modernize, and reduce manual efforts related to medical record review functions within MA R
+ - DHS | Intelligent Document Processing (IDP) for I-539 Form Digitization | IDP for the I-539 makes use of an AI-enhanced tool to identify, categorize, and create separate images for each document type submitted as part of the 539 benef
+ - VA | Ambient AI scribe | Human scribes have been effective toward decreasing clinical documentation burden, increasing physician satisfaction, and decreasing physician time spent in the
+ - TREAS | Integrate Google Doc AI for Digitalization | This Digital Enablement Platform (DEP) implementation has the goal to increase access to high quality data extraction, reduce reliance on paper and manually int
+ - DOI | Automating blood smear cell counts using machine learning | We exposed largemouth bass to an immunogen (poly I:C) to stimulate an antiviral response and collected blood smears from 38 of these fish. The blood smear slide
+ - TREAS | Robotic Process Automation for Form 941-X Extraction | What is the purpose/objective of this AI project?  Intelligent Data extraction from scanned 941X forms At a high level, how does it accomplish its purpose?  Dig
+ - STATE | NLP to pull key information from unstructured text | Natural language processing (NLP) to pull key information from unstructured text.  Use NLP to extract information such as country names and agreement dates from
+ - DOL | Form Recognition model for Benefits Forms | Custom machine learning model to extract data from complex forms to tag data entries to field headers. The input is a document or scanned image of the form and 
+ - DOJ | Nlets Nationwide License Plate Reader Pointer Index | Purpose: Law enforcement usage of Optical Character Recognition (OCR) to assist with license plate reading under DOJ Policy.  LPR data is managed and maintained
+ - USDA | Incident Invoice Document Understanding | The purpose of this tool is to analyze incident invoices and return the values that need to be entered into a database. This new approach leads to faster invoic
+
+### Speech to text / transcription (65)
+ - DOJ | Dragon | Purpose: Use natural language processing to convert spoken audio to text for employees with vision or mobility limitations.  Expected benefits: Increased access
+ - EEOC | Reasonable Accommodation | Improve quality, efficiency and/or access to services
+ - DOJ | Veritone | Purpose: CRM uses Veritone to convert speech in audio or video files into text transcripts.  Expected benefits: Transcribe audio and video, saving manual review
+ - ED | Otter.ai - for Public-Facing Meetings, Webinars, and Hearings | Otter.AI is designed to enhance communication and productivity by providing real-time transcription and collaboration tools for meetings, interviews, lectures, 
+ - NTSB | Voice to text transcription | Create draft voice to text transcription of investigation recordings, improving speed and efficiency of initial processing for audio recordings prior to manual 
+ - FRB | Body Worn Cameras Data Management System | Audio recordings may be transcribed to text and/or redacted. Transcripts are then labeled unverified until an OIG designated member reviews, edits and approve
+ - FDIC | Transcribing Structured Interviews | Risk Management Supervision (RMS) Atlanta wants to pilot the use of transcription  to record structured interviews. This would allow RMS interview panels to eng
+ - VA | Transcription Services | Increased efficiency
+ - USAID | NEMO: Real-time categorization of hotline calls | NEMO: Aims to streamline and improve the quality of collected feedback and complaints by using AI to provide real-time categorization recommendations of hotline
+ - DOT | Pilot-Controller Voice to Text Transcription | To transcribe recorded radio communications between pilots and air traffic controllers operating within the national airspace.
+
+### Machine translation (60)
+ - STATE | Digital Media Analytics Platform | Using open-source neural machine translation models to translate global media articles and Department and public foreign social media posts into English. 
+ - USAID | Machine translation for communication with country teams | Machine translation eases communication between the in-country team (which operates entirely in Spanish) and English-speaking colleagues.
+ - NCUA | Language Translator | Neural machine translation service that delivers fast, high-quality, and customizable language translation.
+ - TREAS | Robotic Process Automation for Form 941-X Extraction | What is the purpose/objective of this AI project?  Intelligent Data extraction from scanned 941X forms At a high level, how does it accomplish its purpose?  Dig
+ - DHS | MiX MedINT (Medical Intelligence Dashboard and Canvas) | Health security visuals will be created using a broad variety of data pulled from online sources. AI/ML will make it possible to translate this information into
+ - DHS | Voice Analytics for Investigative Data | While conducting investigations, Homeland Security Investigations (HSI) encounters a significant volume of live and recorded content, requiring human language t
+ - TREAS | Expanded Systran Translation Software | Internal Revenue Service-Criminal Investigation (IRS-CI) is looking to acquire a high-volume enterprise license for Systran.  This is the same product that Rese
+ - DOT | Court Reporting and Testimony Management Platform  | This technology will provide solutions for remote, hybrid, and in-person proceedings that will include both transcription and translation services.  
+ - EEOC | Language Translation | Improve quality, efficiency and/or access to services
+ - STATE | Translation of Consular Content using AI | To leverage AI translation models to increase CA's capacity to provide consular content in our websites to customers in their preferred language while ensuring 
+
+### Summarization of documents (113)
+ - DOJ | Narrative Analysis for OCDETF Fusion Desktop  | Purpose: Will create summaries or precis from large volumes of text narratives submitted on OCDETF forms, for both information triage and trend analysis / emerg
+ - DHS | I-539 approval prediction | Builds models that identify lists of topics and documents that are related to each topic. Topic modeling provides methods for automatically organizing, understa
+ - DOL | Note taking bot |   The bot will take the transcript and summarize the meeting notes
+ - DHS | Title III Semantic Search and Summarization for Translated Content | The Title III Semantic Search and Summarization functionality will augment translation and transcription services by extracting relevant data using machine lear
+ - ED | Generative AI Usage | Public AI tools are used to summarize publicly available documents form various federal sources, and identify sections of text relevant to specified topics.
+ - STATE | BudgetChat AI Tool | BudgetChat (aka BudgetSearch) is expected to consolidate budget documents to make searching and summarizing them easier, thereby streamlining access and analysi
+ - TREAS | Copilot for M365 (Criminal Investigation Unit) | 1 **Word**: Copilot can help draft, edit, and summarize documents, providing suggestions for grammar, style, and tone improvements. 2. **Excel**: It can analyze
+ - FHFA | Public Comments Summarization and Topic Classifications Pilot Project | To summarize and classify comments received by FHFA during public comment processes.
+ - EPA | Use of Microsoft CoPilot within the M365 Purview Security Suite | Purview is one of the Agencys tools to protect our Microsoft cloud data and endpoint devices.  Several potential use cases are possible with the addition of Co
+ - DHS | Geospatial Damage Assessments | We will integrate these automated tools for imagery-based damage assessments into RGO processes and systems to inform FEMA geospatial analysts.  FEMA geospatial
+
+### Fraud / anomaly detection (94)
+ - DHS | AI Enabled Autonomous Underwater Vehicle | Customs and Border Patrol (CBP) Office of Field Operations (OFO) has identified significant potential for parasitic loads on vessels entering and exiting ports 
+ - DHS | Automated Realtime Global Organization Specialist (ARGOS) for Company Registrati | ARGOS sentiment analysis produces a risk score and keyword extraction identifies the keword category of interest to the VAC MPAs (management and program analyst
+ - FERC | Enhance Market Surveillance and Fraud Detection Use Case  | The AI solution aims to assist staff in analyzing large and complex market datasets for market integrity and compliance purposes. It will process and interpret 
+ - DHS | Title III Semantic Search and Summarization for Translated Content | The Title III Semantic Search and Summarization functionality will augment translation and transcription services by extracting relevant data using machine lear
+ - DHS | Advanced Network Anomaly Alerting | Threat hunting and Security Operations Center (SOC) analysts are provided terabytes per day of data from the National Cybersecurity Protection System's (NCPSs)
+ - FRB | Anomaly Detection | Improve the iterative data quality process
+ - FTC | Chatbot | Delivers unattended chat 24/7 for Identity Tehft.gov and ReportFraud.gov after business hours. Assisted chat is only available during business hours. 
+ - DOJ | Dun & Bradstreet Business Establishments Data | Purpose: The purpose of the AI use case in Dun & Bradstreet Business Establishments Data is to analyze business information, detect irregularities, and assess p
+ - DOI | Data-driven approaches to filling missing time-series data within the San Franci | In measurements of natural systems, incomplete time-series data are the rule, not the exception. Environmental time-series data may suffer from gaps at a variet
+ - DOJ | Coinbase | Purpose: Coinbase applies machine learning and analytical models to digital asset transactional data, identifying unusual or high-risk activities more swiftly. 
+
+### Code assistant (11)
+ - DOL | AI Assisted coding -Microsoft GitHub Copilot | Automatically generate software code using Microsoft Copilot, this will reduce the time for generating code
+ - VA | Github Copilot | The intended purpose of GitHub Copilot is to assist developers by providing intelligent code suggestions and completions, thereby enhancing their productivity a
+ - DOC | GitHub Copilot for Code Modernization | Accelerate and improve the quality of code modernization projects at BEA
+ - DOJ | Vendor AI Assistant | Purpose: USTP is planning to  have the vendor for our System Modernization project use Generative AI Code Assistant (e.g., GitHub Copilot, Codium, etc.) to assi
+ - STATE | CodeGen - AI-assisted IT Application Development | CodeGen is an application designed for seamless integration with Large Language Models (LLMs) that aims to enhance the process that developers follow to build, 
+ - DHS | Commercial Generative AI for Code Generation | DHS employees are permitted to use commercially available generative AI for code generation in day-to-day work. These tools are able to dynamically create usabl
+ - TREAS | Technical Demo of Large Language Models for Code Development | Problem: IRS developers spend significant time developing code and unit tests. IRS developers do not currently benefit from AI-assisted code development, which 
+ - FDIC | AI Coding Assistant | Enhance coding speed and accuracy by offering code suggestions in real time, writing unit tests, debugging code, explaining code, adding comments, and translati
+ - DOE | GitHub Copilot with the OpenAI Codex | This increases their productivity, allows them to focus more on innovation and research, and accelerates the development of high-quality software solutions for 
+ - DHS | Source Code Development Tool | This capability will enable end users to develop software faster and more efficiently through the use of a generative artificial intelligence coding assistant. 
+
+### Enterprise search / knowledge retrieval (96)
+ - EPA | Emission monitoring program knowledge management system search and summary | Provide a chatbot to respond to EPA monitoring system analyst questions about the emission monitoring programs, including historical regulatory changes and the 
+ - VA | HTM-LLM | RAG chatbot using technical service manuals to aid Healthcare Technology Management staff in medical device maintenance and troubleshooting
+ - DHS | Digital Records Manager (DRM) User Assistance Chatbot | This is an AI records search tool to help investigators more efficiently search and gather information.   The Digital Records Manager (DRM) User Assistance Chat
+ - HHS | OIT Help Desk Chatbot | A general productivity enhancement tool that uses Retrieval Augmented Generation (RAG) setup to answer questions about that data. This is a proof of concept pro
+ - USAID | Generating reports for program monitoring and evaluation and literature reviews  | Reducing staff time costs when generating required reports for USAID and improving the comprehensiveness and efficiency of evaluation and literature reviews by 
+ - VA | PINGOO.AI | Edcuational infomrational app that uses a RAG model to provide up to date and trustrowthy infomration to Veterans who are diabetic. 
+ - DOE | LANL AI Portal | Democratized access to open-source/open-weights Large Language Models (LLMs) for general purpose office productivity, research of AI models, software developmen
+ - NTSB | Semantic Similarity Text Search | Semantic search of agency library of safety recommendation and report texts, improving speed and efficiency of researching previously identified transportation 
+ - HHS | OCIO GenAI Advisor | The OCIO GenAI Advisor is a general productivity enhancement tool that uses Retrieval Augmented Generation (RAG) setup and user-provided data to answer question
+ - TREAS | Volunteer Income Tax Assistance (VITA) Generative AI Chatbot Proof of Concept | The objective of this AI project is to investigate the feasibility and applicability of using Large Learning Model, Retrieval-Augmented Generation AI technology
+
+### Email / correspondence / ticket triage (22)
+ - DOJ | Narrative Analysis for OCDETF Fusion Desktop  | Purpose: Will create summaries or precis from large volumes of text narratives submitted on OCDETF forms, for both information triage and trend analysis / emerg
+ - TREAS | Systran Translation Software | Systran (SYSTRAN Pure neural Server) language translation software provides language translation capability. It is a Commercial Off-the-Shelf (COTS) product, an
+ - VA | Caller intent classification using Google Dialogflow (VoiceBot) | This project is part of the Unified Communications goal of modernizing call centers. AI (as NLU/NLP) can expedite triage, improve caller-to-agent matching, and 
+ - VA | ESD-Predictive Intelligence | The intended purpose is to leverage Machine Learning on existing ticketing data supporting internal customers (non-veterans) to reduce mean time to resolution f
+ - DHS | OCFO Response Augmentation Suite | 1) FEMA OCFO GPT - B is an internal facing GenAI tool to augment the FEMA workforce in generating initial responses to questions for the record and providing a 
+ - DOJ | Narrative Analysis for OCDETF MIS | Purpose: Will create summaries or precis from large volumes of text narratives submitted on OCDETF forms, for both information triage and trend analysis / emerg
+ - USDA | Intelligent Ticket Routing | Help desk tickets are often sent to the wrong group and must be manually re-routed to the correct group, which can take time, resources, and may delay issue res
+ - DOJ | TIPS | Purpose: The Threat Intake Processing System (TIPS) database uses AI algorithms to accurately identify, prioritize, and process actionable tips in a timely mann
+ - HHS | FAR-based Facility Signal Detection Tool  | Identifies problem clusters for the flagged signals in an objective manner for triage/review.   Assist with objectively identifying problem clusters for the fla
+ - HHS | Medicare Fee for Service Requirements Modernization (MFRM) | EIG is developing a business process to parse, curate, and simplify Medicare coverage and coding requirements by medical condition using AI LLMs.   After rigoro
+
+### Image / object detection (45)
+ - VA | Parable 3D Wound Care Management System | Traditional wound care methods call for hand measurements to be taken of the patients wound, increasing imprecision that comes with manual measurements, along w
+ - DOJ | Airship | Purpose: Airship is an enterprise video management platform used to manage, secure, store, and analyze video surveillance obtained through criminal investigatio
+ - USAID | Tracking COVID-19 misinformation on social media | Countering COVID-19 misinformation in areas affected by conflict, Murmurate: Murmurate tracks how misinformation spreads in communities via social media. Using 
+ - DHS | Autonomous Surveillance Tower (AST) | AST machine learning assisted system is augmenting the U.S. Border Patrol by enhancing the capabiltiies of individual users when carrying out the domain awarene
+ - DOI | Computer Vision Model to Rapidly Identify Habitat Change | The U.S. Fish and Wildlife Service is planning to partner with the Chesapeake Conservancy, an NGO, to develop a computer vision model to monitor for early detec
+ - USAID | Wildlife identification using computer vision (Mbaza), DRC | Mbaza was a machine learning program for identifying species in camera traps, which speeds up inventory of biodiversity surveys in a protected area of interest.
+ - USDA | Wildlife deterrent system | The purpose of the AI device is to keep coyotes out of a fenced area by blocking their entry through a gap in the fence, while still allowing other wildlife to 
+ - DOI | Non-Generative AI use for Trust Information Analysis and Reporting Tool | The use of Non-Generative AI for identifying  blank pages, document classification, title extraction, date extraction. This endeavor is using Azure Computer Vis
+ - DOJ | SAS (Forecasting, predictive analytics, data/statistical analysis) | Purpose: SAS products incorporate fundamental modeling, AI and machine learning techniques for predictive modeling, natural language processing, computer vision
+ - VA | Multi-Modal Digital Image Exchange - AI (MDIE-AI) | It creates an AI driven orchestration layer and generative AI summary for  automating computer vision models with saved dicom diagnostic images.
+
+### Forecasting / predictive models (68)
+ - FRB | Variable Optimization | Iterate through alternative lag structures to identify the optimal one for forecasting call report metrics
+ - STATE | Violence Against Civilians Model | A machine learning model that uses open-source political, social, and economic datasets to forecast mass civilian killings for the upcoming quarter and year for
+ - USAID | Covid Decision Support | USAID-supported TRACE TB led by Wadhwani Institute for Artificial Intelligence supported the Municipal Corporation of Greater Mumbai (MCGM) with eight forecasts
+ - GSA | Key KPI Forecasts for GWCM | Takes monthly historical data for underlying components used to calculate KPIs and creates near-term forecasts for the upcoming fiscal year. Pilot effort focuse
+ - USAID | Climate-based malaria forecast | The climate-based model takes malaria confirmed cases and eco-climatic data to forecast the number of malaria cases/incidences up to 2 months ahead.
+ - USDA | Operational Water Supply Forecasting for Western US Rivers | The National Water and Climate Center has a multi-model machine-learning metasystem (M4) for generating water supply forecasts. This model uses AI and other dat
+ - USAID | Machine Learning for Peace | DRG is partnering with a seven-member consortium, including researchers at Duke Universitys DevLab, to build an Artificial Intelligence (AI) tool that can fore
+ - DOJ | Bloomberg Government - AKA BGOV | Purpose: The purpose of the AI use case in Bloomberg Government (BGOV) is to enhance policy and regulatory analysis by automating data aggregation, pattern dete
+ - TVA | Standard EE/BE Measure Impact Models | Set of ~200 linear models for other EE & BE measures  to predict hourly unitized impactunder historical and forecasted weather conditions. Based on a standardiz
+ - DOJ | R (Forecasting, predictive analytics, data/statistical analysis) | Purpose: R is a product that incorporates fundamental modeling, AI and machine learning techniques for predictive modeling, natural language processing, compute
+
+### Cybersecurity threat detection (42)
+ - USTDA | Lookout for mobile security | Lookout uses AI and machine learning to detect and respond to cyberattacks in real time. Lookout's threat intelligence services include data forensics, incident
+ - TVA | Intrusion Detection Analysis | Threat hunting and Security Operations Center (SOC) analysts leverage automated tooling to refine alerts that enable discovery and detection of anomalous behavi
+ - FHFA | Phishing Email Identification | Knowbe4 PhishER is a tool to report and manage suspicious emails. This tool use ML and AI to analyze suspicious emails to identify if the email is spam, phishin
+ - DHS | Security Information and Event Management (SIEM) Alerting Models | CISA Threat hunting and Security Operations Center (SOC) analysts are provided with terabytes of log data per day. Manually developed detection alerts and autom
+ - DHS | Operational Activities Explorer | The integration of an AI tool into a dashboard to analyze cyber and physical incidents affecting critical infrastructure from all-source reporting could assist 
+ - EEOC | Cybersecurity | Strengthen Cybersecurity practices
+ - FRB | Cybersecurity Monitoring Tool |  Monitors emerging cyber risks to the financial sector 
+ - DHS | Security Operation Center (SOC) Network Anomaly Detection | This use case delivers improved internal government tools for hunting and detection of malicious threat actors on federal civilian networks. It automates manual
+ - TVA | Malware Reverse Engineering | Reverse engineering of malware, and software analysis more broadly, will continue to be a critical activity in support of TVA's cyber protections efforts. Analy
+ - USTDA | Qualys Cloud Detection and Response | Qualys uses AI to detect threats in real time, such as malware, ransomware, and unauthorized access.

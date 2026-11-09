@@ -1,0 +1,99 @@
+# Proposal-to-implementation traceability
+
+Each row of the proposal (objectives O1–O5, experiments E1–E4) and of the architecture document
+(FR1–FR8, NFR1–NFR9, BR1–BR4, ADR 1–9, components) is listed with its status and the evidence.
+Paths are relative to `prod/prototype/` unless they start with `../`.
+
+**Status key:**
+- **Done**: built and tested as specified.
+- **Changed**: built differently from the plan; the reason is given.
+- **Partial**: part of it is built or measured.
+- **Not done**: not built; the reason is given.
+
+## 1. Functional requirements
+
+| ID | Requirement | Status | Where in the code | Evidence |
+| --- | --- | --- | --- | --- |
+| FR1 | An analyst creates an initiative and confirms its requirements; each confirmation is a new version | Done. The model now also proposes the requirements from the brief, and the analyst edits them | `routes/initiatives.py`, `backends.propose_requirements` | `test_flow.py::test_full_flow`, `test_propose_requirements_replay`; E2E step 2 |
+| FR2 | 5 closest profiles proposed (BM25); the analyst can remove or add | Done | `snapshot.py` (SQLite FTS5 BM25), `routes/initiatives.py` candidates | `test_unit_config_snapshot.py`; `test_negative.py::test_unknown_and_empty_profile_lists`; E2E step 2 |
+| FR3 | One job per (version, candidates, snapshot, release), however often Run is clicked | Done | `routes/assessments.py` (unique job key, `ON CONFLICT`) | `test_flow.py::test_full_flow` (Run twice → same id) |
+| FR4 | Every requirement × component row gets a label with a quote, or is marked failed | Done | `worker.run_job`, `backends.check` | Fault suite rules 2–5, 500 runs, 0 violations |
+| FR5 | A system failure is shown as a failure, never as "unknown" | Done | `backends.run_step2`, `worker.result("failed")`; UI "Could not finish" | Fault suite rule 3; ablation: switching it off saves 40–63 rows as "unknown" |
+| FR6 | A reviewer approves one exact draft version; analysts cannot approve their own work | Done | `routes/review.py::decide` (content-hash check, owner ≠ reviewer) | `test_flow.py` (stale hash 409, analyst 403); `test_negative.py` |
+| FR7 | Every assessment records release, snapshot and version, and can be replayed | Done | `routes/replay.py`; columns `release_id`, `snapshot_id`, `iv_id`, `replay_of` | `test_replay.py` (100/100 after a rollback); E2E step 6 |
+| FR8 | Promote only after the release check passes; roll back in one step | Done | `routes/releases.py` (promote gated on `manifest.gate`; rollback never blocked); MLflow alias follows | `test_negative.py::test_a_release_that_failed_its_check_cannot_go_live`; `test_unit_mlflow.py`; E2E steps 7–8 |
+
+## 2. Service requirements (NFR)
+
+| ID | Target | Status | Evidence |
+| --- | --- | --- | --- |
+| NFR1 | P95 ≤ 90 s from Run to saved draft, 5 at once (GPU path) | Done (measured) | Exp 4: 5 at once ~41 s. The app records every stage time (`assessment.claimed_at`, `step1_done_at`, `step2_done_at`, `finished_at`). Admin page and Grafana show p50/p95. |
+| NFR2 | 20 at once with P95 ≤ 180 s; report where it saturates and why | Done (measured) | Exp 7 with several client processes: 20 at once p95 133 s. Saturation is about 9 assessments/min per GPU, with step 2 as the bottleneck. 40 at once: p95 263 s. The app uses 4 worker processes for this reason, and the admission limit (`NAWAT_MAX_ACTIVE=20`) stops overload. |
+| NFR3 | ≥ 2× throughput vs one row at a time, same GPU | Done | One assessment: 313 s one at a time vs 23–25 s batched (Exp 3) |
+| NFR4 | ≥ 30% fewer GPU-seconds per assessment | Done | ~313 vs ~6.6 GPU-s at load (Exp 3, Exp 7) |
+| NFR5 | 0 invalid, unpermitted, duplicated or outage-as-unknown records over ≥ 500 fault runs | Done | `docs/evidence/fault_report.json`: 500 runs, 4,060 faults, 0 violations. Ablation proves each control matters. Exp 2: a naive worker wrote 528 duplicates. |
+| NFR6 | API/portal ≥ 99%; model service ≥ 95% counting the Mac | Partial | Blackbox probes for the portal, API and both model servers. Recording rule `nawat:probe_availability:ratio_1d` and alert `NawatPartDown`. No 2-week beta window was run (E4), so there is no measured percentage. |
+| NFR7 | Rollback < 5 min; restore < 30 min, ≤ 24 h lost | Done | Rollback is one transaction (E2E step 7, seconds). Restore: 4 s for the live stack, 54.3 s year-sized (Exp 7). Backups are hourly, so at most 1 h is lost. |
+| NFR8 | University A100s, a small CPU server, the Mac as backup | Changed | gpu-02 (A100 80 GB) for Exp 3–7. gpu-01 (8× A100 40 GB) via the KAI scheduler under Hind's own account for serving (`deploy/kai/`). The app server is a laptop or one VM running Docker Compose. |
+| NFR9 | About AED 115–205 for the project | Done | No paid cloud was used. University GPUs and own machines only. |
+
+## 3. Business requirements
+
+| ID | Requirement | Status | Evidence |
+| --- | --- | --- | --- |
+| BR1 | Labels agree with the answer key (release gate) | Done | v2 macro-F1 0.571 vs v1 0.472 (held-out 163 rows). Release check 2 and check 3 (GPU vs Mac, 338 unseen rows, F1 0.576 vs 0.579) are recorded in MLflow (`mlflow/log_history.py`). |
+| BR2 | Reviewers keep the advice (share unchanged) | Partial | Built and measured live: every analyst change is stored with its reason, and `nawat_analyst_changes` per release is on Grafana with alert `NawatAnalystChangesRising`. No beta users, so no real rate yet. |
+| BR3 | The problem is worth solving | Done (estimate) | `../business/` estimate: US federal AI inventory, 2,133 use cases, about 25% in 8 repeated capability families. Money is given only as labelled scenarios. |
+| BR4 | Beats a simple non-AI method | Done | Exp 8 (`../exp8_nonllm/`): v2 0.571 > embedding + rules 0.419 > keyword + rules 0.391 > cross-encoder 0.170 > majority 0.129. The v2 lead is significant; the v1 lead is not. |
+
+## 4. Objectives and experiments (proposal)
+
+| ID | Objective / experiment | Status | Evidence and gap |
+| --- | --- | --- | --- |
+| O1 / E4 | Deploy and run a beta with 3–5 coworkers | Partial | Fully containerised deployment with HTTPS, roles, monitoring and backups. The demo accounts reproduce the analyst → reviewer → admin flow (E2E). **The beta with coworkers was not run.** No users were available in the time, and the data is public or synthetic only. Every assessment is traceable to its release, snapshot and version (FR7). |
+| O2 / E1 | Faster inference, measured capacity | Done | Exp 1 (Mac: batching saves only 6–9%). Exp 3 (GPU: 313 s → 23–25 s). Exp 4–7 (concurrency curves, saturation and bottleneck). Prefix caching and batch-invariant mode were tested. The staged naive → batching → prefix caching → structured output comparison was run as Exp 1, 3 and 5, not as one sweep. |
+| O3 | Lower cost | Done | ~6.6 GPU-s per assessment at load. Cost per assessment at an assumed USD 2/GPU-hour is about AED 0.013, with idle time dominating (report Section 6). |
+| O4 / E2 | Reliable results under failure | Done | 500-run fault suite, 0 violations. Ablation of 3 controls; Exp 2 for the lease. Recoverable: 99% of runs at a 1% crash rate finish; 93% of rows hit only by outages recover within 2 tries per server. |
+| O5 / E3 | Safe model updates | Done | Replay of every stored assessment (FR7). A release without a passed check is refused (FR8 test). v2 promoted through check 2 and check 3. Rollback in one step, with MLflow's alias following. |
+
+## 5. Architecture decisions (ADR 1–9)
+
+| ADR | Decision | Status |
+| --- | --- | --- |
+| 1 | vLLM on university A100s | Done: vLLM 0.13.0, Exp 3–7 |
+| 2 | The model is a release slot (v1/v2) chosen by a fixed rule | Done: `release_manifests.py`, `../release_rules/` |
+| 3 | Rows of one assessment run together, shared prompt computed once | Done: the worker sends all rows of a phase concurrently; prefix cache on |
+| 4 | Mac as slow backup | Done: `NAWAT_BACKEND=auto`, `macserver/serve.py`. Passed release check 3 separately. |
+| 5 | BM25 proposes 5; the analyst confirms | Done |
+| 6 | Small custom worker, PostgreSQL queue, row checkpoints | Done: `worker.py`. Changed: threads instead of asyncio (same behaviour, simpler with the sync DB driver). |
+| 7 | One model per GPU, no splitting | Done |
+| 8 | Docker Compose on the app server, Slurm on the GPU | Changed: the cluster moved from Slurm (broken) to Kubernetes with the KAI scheduler, so the GPU side is a KAI Job (`deploy/kai/`) |
+| 9 | Nightly off-server backup + timed restore drill | Changed: hourly (better), but kept on the same host (`./backups`). Copying off-server is a deployment setting (mount the folder on other storage), not shown here. |
+
+## 6. Components (architecture Section B.1)
+
+| Component | Status | Notes |
+| --- | --- | --- |
+| Reverse proxy (Caddy) | Done | HTTPS (local CA or Let's Encrypt), HSTS, CSP, 256 KB body limit, only public port |
+| Portal (React) | Done | One-page journey; failed, queued and replay states |
+| API (FastAPI) | Changed | psycopg 3 directly instead of SQLAlchemy: every write is one explicit transaction |
+| Retrieval (SQLite FTS5 BM25) | Done | The snapshot ID is recorded on every assessment |
+| PostgreSQL 16 | Done | Pinned by digest |
+| Worker | Done | 4 replicas instead of 2, because one client process was the bottleneck in Exp 7 |
+| Model router | Changed | When no server answers, the row is saved as **failed** with its reason, and the check can be started again. The plan said the job would wait. Failing visibly keeps the analyst informed and never blocks a worker. |
+| Model server (GPU, vLLM) | Done | Exp 3–7. KAI deployment in `deploy/kai/` |
+| Model server (Mac, MLX) | Done | `macserver/serve.py`, packages pinned in `macserver/requirements.lock.txt` |
+| Monitoring | Partial | Prometheus, blackbox, Grafana, 15 alert rules and JSON logs are built. **No GPU metrics exporter** (vLLM's own `/metrics` was used in the experiments). Alerts are shown in Prometheus and Grafana; no email delivery. |
+| Experiment and release tracking (MLflow) | Done | Registry `nawat-labeller`, alias `production`, release events |
+| Backup job | Changed | Hourly `pg_dump` service with a verified dump and a recorded log. Kept on the same host (see ADR 9). |
+
+## 7. Professor feedback on the proposal
+
+| Point | Response in the implementation |
+| --- | --- |
+| 3. No baseline of duplication, cost or effort | BR3 estimate (`../business/`) |
+| 4. Separate business and service problems; add a non-LLM comparison | Two scorecards (NFR vs BR above); Exp 8 keyword and embedding matchers |
+| 5. 90 s end to end, including queue and retries | Stage timestamps on every job; p50/p95 per stage on the admin page and Grafana |
+| 6. Throughput and GPU-seconds measured separately | NFR3 and NFR4 rows above |
+| 7. Show harness, optimisation, scalability, orchestration, hybrid | Worker and queue (harness), Exp 1–7 (optimisation and scaling), admission control, GPU → Mac fallback (hybrid) |
+| 8. Backup and recovery: real rollback and restore | Restore drill (4 s live, 54 s year-sized), worker-kill drill, rollback in the E2E test |
