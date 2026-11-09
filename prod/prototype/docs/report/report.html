@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nawat Implementation Report</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root { --ink:#1d2329; --muted:#5b6670; --line:#d5dbe0; --accent:#0f5c63; --soft:#eef4f4; --warn:#8a4b00; }
+  html { font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; font-size: 10.4pt; line-height: 1.42; color: var(--ink); }
+  body { margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 2mm; color: var(--accent); letter-spacing: -0.2px; }
+  h2 { font-size: 14pt; margin: 7mm 0 2mm; color: var(--accent); border-bottom: 1.2px solid var(--accent); padding-bottom: 1mm; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 4mm 0 1.2mm; break-after: avoid; }
+  p { margin: 0 0 2.2mm; }
+  ul, ol { margin: 0 0 2.4mm; padding-left: 5.5mm; }
+  li { margin: 0 0 0.8mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 9.1pt; break-inside: auto; }
+  th, td { border: 0.6px solid var(--line); padding: 1.1mm 1.6mm; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 8.6pt; background: #f3f5f6; padding: 0 0.6mm; border-radius: 1px; }
+  .meta { color: var(--muted); margin-bottom: 4mm; }
+  .box { background: var(--soft); border-left: 3px solid var(--accent); padding: 2mm 3mm; margin: 2mm 0 3mm; }
+  .warn { border-left-color: var(--warn); background: #fbf4ea; }
+  figure { margin: 2mm 0 3mm; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; }
+  figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 1mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .two img { width: 100%; border: 0.6px solid var(--line); }
+  .ok { color: #1f6b2a; font-weight: 600; }
+  .part { color: var(--warn); font-weight: 600; }
+  .no { color: #a1261b; font-weight: 600; }
+  .small { font-size: 9pt; color: var(--muted); }
+  .pb { break-before: page; }
+  .num { text-align: right; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<h1>Nawat Exchange: implementation report</h1>
+<div class="meta">AI in Production · Implementation deliverable · Hind Almarzooqi (solo) · 10 November 2026<br>
+Repository: <code>github.com/H1ndAlmarzooqi/Nawat-Exchange</code>, folder <code>prod/prototype/</code>, tag <code>v1.0</code> (private: access given to the instructors)</div>
+
+<h2>1. Executive summary</h2>
+<p>Nawat checks a new AI initiative against the AI systems an organisation already runs, before money is spent building the same thing again. An analyst pastes the initiative's brief. Nawat proposes its requirements and finds the five closest systems in the portfolio (BM25). A two-step language model then labels every requirement × system-part pair, quoting the evidence. The analyst gets one answer per requirement (Reuse, Adapt, Conflict, Unclear or Gap). They can change an answer if they give a reason, and a reviewer approves one exact version.</p>
+<p>The proposal treated this as a production problem: serve a two-step model on shared university GPUs, keep stored results trustworthy when things fail, and release new model versions safely. All of that is now built, tested and deployable with one command:</p>
+<ul>
+  <li><b>Full workflow running</b>:
+    <ul>
+      <li>a React portal behind HTTPS, a FastAPI service, a PostgreSQL job queue and 4 workers;</li>
+      <li>model routing to vLLM on a university A100, falling back to a Mac (MLX), or saved answers for marking;</li>
+      <li>monitoring (Prometheus, Grafana, 15 alert rules), MLflow release tracking, hourly verified backups and CI.</li>
+    </ul></li>
+  <li><b>Speed and capacity</b> (GPU, measured):
+    <ul>
+      <li>one 100-row assessment takes 23–25 s, against 313 s sent one row at a time;</li>
+      <li>5 assessments at once take ~41 s each (target: P95 ≤ 90 s);</li>
+      <li>20 at once: p95 133 s (target ≤ 180 s). One GPU tops out at ~9 assessments a minute, with step 2 as the bottleneck.</li>
+    </ul></li>
+  <li><b>Reliability</b>:
+    <ul>
+      <li>500 fault-injected assessments (4,060 injected faults, 1,181 worker crashes) gave <b>0</b> invalid, lost, duplicated or "outage-as-unknown" records;</li>
+      <li>switching off each safety control in turn makes its rule break (40, 63 and 31 violations);</li>
+      <li>a killed worker's job finished on another worker with no row lost;</li>
+      <li>a year-sized database restores in 54 s (target 30 min).</li>
+    </ul></li>
+  <li><b>Safe releases</b>:
+    <ul>
+      <li>v2 was promoted through a pre-registered release check: GPU vs Mac F1 0.576 vs 0.579 on 338 unseen rows;</li>
+      <li>a release without a passed check is refused, and rollback is one step;</li>
+      <li>every assessment can be replayed with the release that produced it.</li>
+    </ul></li>
+  <li><b>Quality</b>:
+    <ul>
+      <li>v2 scores macro-F1 0.571 on 163 held-out rows, against v1 0.472;</li>
+      <li>an embedding matcher with rules scores 0.419, a keyword matcher with rules 0.391, and the majority label 0.129.</li>
+    </ul></li>
+</ul>
+<div class="box warn"><b>Not done, and why.</b>
+<ul>
+  <li>The two-week beta with coworkers (O1/E4) was not run: no users were available in the time.</li>
+  <li>A GPU metrics exporter and alert e-mails were not built.</li>
+  <li>Backups stay on the same host.</li>
+</ul>
+Section 8 explains each one and its effect.</div>
+
+<h2>2. Proposal alignment</h2>
+<p>The full matrix is in <code>docs/TRACEABILITY.md</code>. It maps every objective, experiment, requirement (FR1–FR8, NFR1–NFR9, BR1–BR4), architecture decision and component to its status, the code and the evidence. The summary:</p>
+<table>
+<tr><th style="width:17%">Objective</th><th style="width:12%">Status</th><th>What was delivered</th></tr>
+<tr><td>O1 Deploy and run a beta</td><td class="part">Partial</td><td>Containerised deployment with roles, HTTPS, monitoring, backups and CI. The full analyst → reviewer → admin flow runs in a browser test on every push. Every assessment is traceable to its release, data snapshot and initiative version. <b>The beta with real coworkers was not run.</b></td></tr>
+<tr><td>O2 Faster inference, measured capacity</td><td class="ok">Done</td><td>Exp 1 (Mac), Exp 3–7 (GPU). Batching plus prefix caching cuts one assessment from 313 s to 23–25 s (≥ 2× target met). 20 at once p95 133 s; the saturation point and its bottleneck are reported.</td></tr>
+<tr><td>O3 Lower cost</td><td class="ok">Done</td><td>~6.6 GPU-seconds per assessment at load against ~313 one row at a time (target ≥ 30% fewer). About AED 0.013 per assessment at an assumed USD 2/GPU-hour (target ≤ AED 0.50).</td></tr>
+<tr><td>O4 Reliable under failure</td><td class="ok">Done</td><td>500-run fault suite with 0 violations; ablation of 3 controls; Exp 2 lease ablation (528 duplicates without it); worker-kill drill on the built system.</td></tr>
+<tr><td>O5 Safe model updates</td><td class="ok">Done</td><td>Replay of any stored assessment (FR7). Gated promote, one-step rollback, MLflow registry alias. A faulty release is refused (tested).</td></tr>
+</table>
+<h3>What changed from the proposal and architecture, and why</h3>
+<table>
+<tr><th style="width:22%">Planned</th><th style="width:30%">As built</th><th>Reason</th></tr>
+<tr><td>One label per requirement × part</td><td>One answer per requirement, with the row labels one click away</td><td>A walkthrough found per-part labels too detailed to act on</td></tr>
+<tr><td>Analyst types the requirements</td><td>The model proposes them; the analyst confirms</td><td>Splitting a brief by hand was the main friction</td></tr>
+<tr><td>Slurm job, two 40 GB GPUs</td><td>KAI-scheduled Kubernetes Job under a personal account; measurements on one A100 80 GB</td><td>The cluster's Slurm was broken; the lab moved to KAI with personal accounts</td></tr>
+<tr><td>Job waits when no model answers</td><td>Retry on the same server, then the next, then the row fails visibly; the check can be restarted</td><td>A waiting job holds a worker and tells the analyst nothing (ADR 11)</td></tr>
+<tr><td>Nightly backup</td><td>Hourly, verified, with an ID gap on restore</td><td>The restore drill found that lost IDs were reused (ADR 14)</td></tr>
+<tr><td>GPU vs Mac within 0.02 on 115 rows</td><td>Pre-registered 4-part rule on 338 unseen rows</td><td>115 rows were too few to resolve a 0.02 difference</td></tr>
+<tr><td>SQLAlchemy, 2 workers</td><td>psycopg 3 with explicit transactions; 4 workers</td><td>The queue's safety is in SQL (ADR 10); one client process was the bottleneck in Exp 7</td></tr>
+</table>
+
+<h2 class="pb">3. Architecture as built</h2>
+<figure><img src="../diagrams/1_components.png" alt="Component diagram"><figcaption>Figure 1. Components as built (source: <code>docs/diagrams/1_components.mmd</code>). Only Caddy is public. Monitoring, MLflow and the database bind to 127.0.0.1 or the internal network.</figcaption></figure>
+<p>The database is the single source of truth. The API never calls the model for an assessment: it writes a job, and a worker takes it. A slow or absent model therefore never blocks the web page, and every state a user sees is a committed row. The parts:</p>
+<ul>
+  <li><b>Caddy 2.10</b>:
+    <ul>
+      <li>HTTPS with its own local CA, or Let's Encrypt when a domain is set;</li>
+      <li>HTTP only redirects;</li>
+      <li>HSTS, CSP, a 256 KB body limit, and admin off.</li>
+    </ul></li>
+  <li><b>Portal</b>: React 19, built with Vite.</li>
+  <li><b>API</b>: FastAPI with 7 routers under <code>/v1</code>. Request IDs appear on every log line and every error.</li>
+  <li><b>PostgreSQL 16.10</b>: holds all records and the queue.</li>
+  <li><b>Workers</b>: 4 replicas. They claim jobs with <code>FOR UPDATE SKIP LOCKED</code> under a 60 s lease that is renewed every 20 s.</li>
+  <li><b>Retrieval</b>: an in-process SQLite FTS5 BM25 index over a frozen snapshot of 31 profiles.</li>
+  <li><b>Model backends</b>:
+    <ul>
+      <li>vLLM 0.13.0 on an A100: step 1 on port 18431, step 2 on port 18432;</li>
+      <li>the Mac server <code>macserver/serve.py</code> (MLX) with the same API;</li>
+      <li>a replay backend with saved answers.</li>
+    </ul></li>
+  <li><b>Operations</b>:
+    <ul>
+      <li>Prometheus v3.5.0, blackbox exporter and Grafana 12.1.1;</li>
+      <li>MLflow 3.1.4 with its own pinned image;</li>
+      <li>a backup service.</li>
+    </ul></li>
+</ul>
+<figure><img src="../diagrams/3_deployment.png" alt="Deployment diagram"><figcaption>Figure 2. Deployment. One Docker Compose host; GPU servers as a KAI Job on the university cluster, reached over an SSH tunnel; the Mac as fallback.</figcaption></figure>
+<div class="two">
+<figure><img src="../diagrams/2_sequence.png" alt="Sequence"><figcaption>Figure 3. One assessment from Run to reviewed draft, with the GPU → Mac fallback.</figcaption></figure>
+<figure><img src="../diagrams/4_states.png" alt="States"><figcaption>Figure 4. Assessment states. "Failed" is reached only after all tries, with a reason.</figcaption></figure>
+</div>
+<p><b>The model (release v2).</b> The model works in two steps:</p>
+<ul>
+  <li><b>Step 1</b> is Qwen3-4B with a LoRA adapter. It gives each row a probability that the system part bears on the requirement. Below the cutoff, the row is "no bearing": 0.50 on the GPU and 0.4073 on the Mac, calibrated separately.</li>
+  <li><b>Step 2</b> is Qwen3-30B-A3B (a mixture of experts, GPTQ 4-bit on the GPU). It reads the kept rows (about half) with their quotes and answers with a label and a quote ID.</li>
+</ul>
+<p>Prompts are sent as token IDs built with the same tokenizers as the experiments. A test checks that they are byte-identical to the ones evaluated. The architecture decisions taken while building are recorded as ADR 10–17 in <code>docs/adr/</code>.</p>
+
+<h2>4. Implementation</h2>
+<p>About 2,400 lines of Python in the service (<code>api/nawat/</code>), 1,600 lines of tests, 1,400 lines of portal code and a 200-line idempotent schema. The API is split into one module per area (<code>routes/</code>), and every write is one transaction. The mechanisms that carry the production requirements:</p>
+<table>
+<tr><th style="width:21%">Mechanism</th><th>How it works</th><th style="width:18%">Code</th></tr>
+<tr><td>One job per input (FR3)</td><td>The unique key is (version, candidate-set hash, snapshot, release). Clicking Run again returns the same job.</td><td><code>routes/assessments.py</code></td></tr>
+<tr><td>Lease and fencing</td><td>A row is saved only while this worker holds an unexpired lease (<code>INSERT … WHERE EXISTS(lease) ON CONFLICT DO NOTHING</code>). Finalising re-checks the lease under a lock. A stalled worker that wakes up writes nothing.</td><td><code>worker.save_row</code>, <code>finalize</code></td></tr>
+<tr><td>Retries, two levels</td><td><b>Row level</b>: a server that is down (connection error or 5xx) is tried again, 2 tries with a doubling wait, then the next server is used; a 4xx refusal or an unreadable answer is not retried. <b>Job level</b>: an unexpected error or a dead worker uses one of 3 tries; then the job is "failed" with its reason.</td><td><code>backends.with_retries</code>, <code>worker.release_after_error</code>, <code>give_up_stale</code></td></tr>
+<tr><td>Output checks (FR4, FR5)</td><td>Every row is checked before it is saved:
+  <ul>
+    <li>the JSON must parse after the reasoning, with a label from the closed set;</li>
+    <li>a quote ID must exist in that profile, or it is dropped;</li>
+    <li>an unreadable answer or an outage is a <i>failed</i> row, never "unknown".</li>
+  </ul></td><td><code>prompts.parse</code>, <code>backends.check</code></td></tr>
+<tr><td>Routing (hybrid)</td><td><code>auto</code> uses the GPU while its health check passes, otherwise the Mac. Rows the GPU cannot answer move to the Mac. Each server caps its calls in flight: 128 on the GPU, 1 on the Mac.</td><td><code>backends.route</code>, <code>run_step1/2</code></td></tr>
+<tr><td>Admission control</td><td>New checks get 429 with Retry-After while 20 are active or that person has 5. Queued checks show their place in line.</td><td><code>assessments.admit</code></td></tr>
+<tr><td>Review integrity (FR6)</td><td>The reviewer approves a content hash of the exact answers shown. Any change after that gives 409. The owner cannot approve their own work.</td><td><code>routes/review.py</code>, <code>drafts.py</code></td></tr>
+<tr><td>Releases (FR8, O5)</td><td>Promote is refused unless the manifest's release check passed on the server it will run on. Rollback is never blocked. After commit, MLflow's <code>production</code> alias is moved in the background, so an MLflow outage cannot block a rollback.</td><td><code>routes/releases.py</code>, <code>mlflow_events.py</code></td></tr>
+<tr><td>Replay (FR7)</td><td>Copies the exact row plan and runs it with the <i>recorded</i> release as a read-only assessment, then compares the rows.</td><td><code>routes/replay.py</code></td></tr>
+<tr><td>Security</td><td>
+  <ul>
+    <li>Role-based access: analyst, reviewer, admin.</li>
+    <li>Session cookies: a random 32-byte token, HttpOnly, Secure and SameSite=Strict, expiring after 12 hours.</li>
+    <li>Passwords: salted scrypt. Sign-in limit: 5 failures per e-mail and 20 per address in 15 minutes.</li>
+    <li>Secrets only from <code>.env</code>, with no defaults.</li>
+    <li>Prompt injection: brief text stays in the data part of the prompt, and the output is schema-checked.</li>
+    <li>Every action is in an audit log.</li>
+  </ul></td><td><code>routes/auth.py</code>, <code>deps.py</code>, <code>config.py</code></td></tr>
+<tr><td>Observability</td><td>JSON logs carry a request ID. <code>/metrics</code> is internal: Caddy never exposes it. Service metrics are read from PostgreSQL at each scrape, so they cover all workers (ADR 16). They include queue length, stage times, failures, workers alive, server used, analyst changes per release (the quality signal) and the BM25 top score (the drift signal).</td><td><code>metrics.py</code>, <code>logs.py</code></td></tr>
+</table>
+<p><b>Code quality controls.</b>
+<ul>
+  <li>ruff lint and format are enforced in CI.</li>
+  <li>Dependencies are pinned with hashes (<code>--require-hashes</code>), container images by digest, and npm by lockfile.</li>
+  <li>There is no credential in the repository; Compose refuses to start with an empty password.</li>
+  <li>Work went through 8 reviewed pull requests (#3–#10), merged with merge commits only after CI was green.</li>
+</ul></p>
+
+<h2>5. Testing and evaluation</h2>
+<p>All results are from 9 November 2026. CI repeats them on every push in four jobs: lint, test, faults and stack. Details are in <code>docs/TESTING.md</code> and raw outputs in <code>docs/evidence/</code>.</p>
+<table>
+<tr><th style="width:20%">Level</th><th>What it proves</th><th class="num" style="width:13%">Result</th></tr>
+<tr><td>Unit (57)</td><td>Answer rule and content hash; router, retries and output checks; answer parsing; settings and secrets; BM25; MLflow recording against a fake REST API; prompt token IDs byte-identical to the experiment</td><td class="num">passed</td></tr>
+<tr><td>Integration (22)</td><td>API + worker + PostgreSQL:
+  <ul>
+    <li>the full flow, Run twice gives one job, a stale hash is refused;</li>
+    <li>the live path against stand-in vLLM servers, with GPU down, failing mid-run and too-long answers;</li>
+    <li>retries then give up; a dead worker is taken over; queue limits;</li>
+    <li>replay after a rollback (100/100); metrics; sign-in limit.</li>
+  </ul></td><td class="num">passed</td></tr>
+<tr><td>Negative and security (44)</td><td>
+  <ul>
+    <li>wrong roles on every endpoint, and forged sessions;</li>
+    <li>invalid input (422);</li>
+    <li>review steps in the wrong order;</li>
+    <li>a release that failed its check cannot go live;</li>
+    <li>JSON 500 with a request ID and no stack trace;</li>
+    <li>7 prompt-injection tests.</li>
+  </ul></td><td class="num">passed</td></tr>
+<tr><td>Coverage</td><td>Line coverage of <code>nawat/</code> across the 123 tests above</td><td class="num">93%</td></tr>
+<tr><td>Fault injection</td><td>500 assessments through the real worker and database, with server down, refused, broken JSON, unknown label, token limit, made-up quote, slow answers and worker crashes. Five rules are checked after every run.</td><td class="num">0 violations</td></tr>
+<tr><td>Ablation</td><td>Each control switched off for 60 runs: unreadable answer saved as unknown, outage saved as unknown, no quote check.</td><td class="num">40 / 63 / 31 violations</td></tr>
+<tr><td>Browser E2E</td><td>Playwright drives Chromium through 8 steps as a user would: wrong password, read the brief, run, change an answer, review, replay, roll back, promote.</td><td class="num">passed</td></tr>
+<tr><td>Smoke</td><td>Deployed stack: health, one assessment, Prometheus target up, HTTP → HTTPS</td><td class="num">passed</td></tr>
+<tr><td>Drills</td><td>Worker killed at 14/100 rows; the job finished 72.7 s later with 100/100 rows and the 14 kept. Restore from the hourly dump: healthy in 4 s, and the next ID is 10002, not a reused one.</td><td class="num">passed</td></tr>
+</table>
+<h3>Failure handling in numbers (proposal E2)</h3>
+<p>The 500 runs cover a range of conditions:</p>
+<ul>
+  <li><b>No crashes:</b> 246 of 246 finished as drafts.</li>
+  <li><b>1% of calls crashing:</b> 119 of 120 finished.</li>
+  <li><b>20% of calls crashing</b> (a stress setting): 22 of 134 finished. The rest were marked failed after 3 tries, and none was lost or duplicated.</li>
+  <li><b>Rows hit only by passing outages:</b> 298 of 320 (93%) recovered within the retry limit. The other 22 met the outage on every try and were saved as failed with their reason.</li>
+</ul>
+<p>The proposal's 95% target for recoverable failures is met at a realistic crash rate (99%) and narrowly missed for rows at a 50% outage rate. At that rate, a third retry would add a further wait to every row. Experiment 2 ablated the lease itself: without it, 10 crash runs wrote 528 duplicate rows; with it, 55 crash and stall runs wrote none.</p>
+<h3>Performance (GPU, vLLM 0.13.0, one A100, release v2, 100-row brief)</h3>
+<table>
+<tr><th>Measure</th><th>Result</th><th>Target</th></tr>
+<tr><td>One assessment, batched + prefix cache (Exp 3)</td><td>23–25 s; 313 s one row at a time</td><td>NFR3 ≥ 2× — met (~13×)</td></tr>
+<tr><td>GPU-seconds per assessment at load (Exp 7)</td><td>~6.6 (vs ~313)</td><td>NFR4 ≥ 30% fewer — met</td></tr>
+<tr><td>5 at once, p50 (Exp 4)</td><td>~41 s</td><td>NFR1 P95 ≤ 90 s — met</td></tr>
+<tr><td>20 at once, 4 client processes, p50 / p95 (Exp 7)</td><td>117 s / 133 s</td><td>NFR2 P95 ≤ 180 s — met</td></tr>
+<tr><td>40 at once (Exp 7)</td><td>p50 191 s, p95 263 s</td><td>Saturation point, reported</td></tr>
+<tr><td>Ceiling and bottleneck</td><td>~9 assessments/min per GPU; step 2 runs at its 256-request cap</td><td>Reported; admission limit set to 20</td></tr>
+<tr><td>Mac fallback, one assessment</td><td>469–492 s</td><td>Fallback only; the screen says so</td></tr>
+<tr><td>Repeatability on GPU</td><td>77–87 of 100 labels identical between runs</td><td>Limitation (Section 8)</td></tr>
+</table>
+<h3>Model quality (BR1, BR4)</h3>
+<table>
+<tr><th>Method (163 held-out rows)</th><th class="num">Macro-F1</th><th class="num">Conflicts caught (of 6)</th><th class="num">Time per row</th></tr>
+<tr><td>v2: Qwen3-4B step 1 + Qwen3-30B-A3B step 2</td><td class="num"><b>0.571</b></td><td class="num">5</td><td class="num">8.3 s (Mac)</td></tr>
+<tr><td>v1: Qwen3-4B, both steps</td><td class="num">0.472</td><td class="num">6</td><td class="num">6.9 s (Mac)</td></tr>
+<tr><td>Embedding matcher + conflict rules</td><td class="num">0.419</td><td class="num">3</td><td class="num">0.013 s</td></tr>
+<tr><td>Keyword matcher + conflict rules</td><td class="num">0.391</td><td class="num">3</td><td class="num">&lt; 0.001 s</td></tr>
+<tr><td>Fine-tuned cross-encoder (NLP project)</td><td class="num">0.170</td><td class="num">1</td><td class="num">0.026 s</td></tr>
+<tr><td>Majority label (always "no bearing")</td><td class="num">0.129</td><td class="num">0</td><td class="num">—</td></tr>
+</table>
+<p>A paired bootstrap shows the gap between v2 and each matcher is significant (95% intervals below zero). v1 is not clearly better than a keyword matcher with rules. On profiles never seen in training (124 rows), v2 scores 0.551. Serving on the GPU instead of the Mac passed the pre-registered rule: F1 0.576 vs 0.579, with a difference interval of −0.050 to +0.044, 9 vs 9 conflicts found, and 206 vs 207 rows correct.</p>
+
+<h2>6. Deployment and operations</h2>
+<ul>
+  <li><b>Install and run:</b>
+    <ul>
+      <li>Copy <code>.env.example</code> to <code>.env</code> and fill in three passwords.</li>
+      <li>Run <code>docker compose up --build -d --wait</code>.</li>
+      <li>The portal is at https://localhost:8443; Grafana, Prometheus and MLflow are on 127.0.0.1.</li>
+      <li>The README covers install, configuration (every variable), running in replay and live mode, all tests, operations and a 14-row troubleshooting table.</li>
+    </ul></li>
+  <li><b>Modes:</b>
+    <ul>
+      <li><code>replay</code> (default) needs nothing. It is labelled a mock, with a banner in the UI.</li>
+      <li><code>gpu</code>, <code>mac</code> and <code>auto</code> use the live models.</li>
+    </ul></li>
+  <li><b>GPU:</b>
+    <ul>
+      <li>vLLM runs as a KAI-scheduled Kubernetes Job under the student's own account (<code>deploy/kai/</code>), on cards with no outside processes;</li>
+      <li>ports are forwarded through the login node and an SSH tunnel to the app host;</li>
+      <li>no hostNetwork, hostPath or privileged pods.</li>
+    </ul></li>
+  <li><b>CI/CD:</b> GitHub Actions runs four jobs on every push:
+    <ul>
+      <li>lint;</li>
+      <li>unit and integration tests with coverage against PostgreSQL;</li>
+      <li>the 500-run fault suite and ablation;</li>
+      <li>the full stack (build, <code>compose up --wait</code>, MLflow history, smoke test, browser E2E with screenshots as artefacts).</li>
+    </ul></li>
+  <li><b>Monitoring and alerts:</b>
+    <ul>
+      <li>The Grafana dashboard (16 panels) shows queue, stage p50/p95, failures, server used, workers alive, analyst changes, drift, probes, backups and MLflow.</li>
+      <li>The 15 alert rules are checked with promtool. They include a part down, P95 over 90 s, queue backlog, falling back to the Mac, GPU time per check doubled, analyst changes rising, retrieval drift, backup too old, certificate expiring and MLflow record failed.</li>
+    </ul></li>
+  <li><b>Backups and recovery:</b>
+    <ul>
+      <li>An hourly <code>pg_dump</code>, verified and logged.</li>
+      <li><code>restore.sh</code> restores and moves the ID counters forward by 10,000.</li>
+      <li>Rollback is one click (one transaction).</li>
+    </ul></li>
+  <li><b>Cost:</b>
+    <ul>
+      <li>~6.6 GPU-s per assessment is about AED 0.013 at an assumed USD 2 per A100-hour.</li>
+      <li>A GPU kept on for an 8-hour day costs ~AED 59 used or not, so idle time dominates. The plan is to switch the GPU off outside working hours, not to cut tokens.</li>
+      <li>The university GPUs cost the project nothing.</li>
+    </ul></li>
+</ul>
+
+<h2>7. AI-assisted development</h2>
+<p>I built this project with AI coding assistants. I directed them, decided, and checked their work through tests. The table is my declaration of what was used and how.</p>
+<table>
+<tr><th style="width:20%">Tool</th><th>Used for</th></tr>
+<tr><td>Claude Code (Anthropic), cloud sessions and Remote Control on my Mac</td><td>
+  <ul>
+    <li>Writing most of the service, worker, portal, tests, CI, monitoring, backup scripts and documentation, from my specification and decisions.</li>
+    <li>Running the experiments' scripts and the GPU jobs I started on the cluster.</li>
+    <li>First drafts of this report and the docs.</li>
+  </ul></td></tr>
+</table>
+<p><b>What I decided and checked myself:</b>
+<ul>
+  <li>the problem, scope and success targets;</li>
+  <li>the model choice (shipping v2) and the release rules, which I fixed before results were known;</li>
+  <li>accepting the AI labels after reviewing every disagreement;</li>
+  <li>the one-page design;</li>
+  <li>every GPU run, which I started from my own account;</li>
+  <li>the merge policy;</li>
+  <li>every change of plan in Section 2.</li>
+</ul>
+I reviewed each pull request and its CI before it was merged.</p>
+<p><b>How AI output was verified.</b>
+<ul>
+  <li>Nothing counted as done without a test or a measurement.</li>
+  <li>CI runs every check on every push.</li>
+  <li>The prompt test compares token IDs with the evaluated experiment.</li>
+  <li>The ablation proves the safety code is not dead code.</li>
+</ul></p>
+<p><b>Where the AI was wrong and the process caught it:</b>
+<ul>
+  <li>The restore script's first version failed on a type cast and left the stack down. The drill caught it, the script was fixed and now prints a message if it fails.</li>
+  <li>An early commit swept a database dump and <code>node_modules</code> links into Git. This was caught in review and removed; staging is now by explicit path only.</li>
+  <li>A commit message claimed a result that had not been checked. It was rewritten.</li>
+  <li>A cluster clean-up command matched its own command line and killed itself.</li>
+</ul>
+<b>Data:</b> no confidential data was given to any AI tool. The portfolio is public or made up.</p>
+
+<h2 class="pb">8. Limitations and future work</h2>
+<table>
+<tr><th style="width:24%">Limitation</th><th>Effect</th><th style="width:28%">Next step</th></tr>
+<tr><td>No beta with coworkers (O1/E4)</td><td>No measured reviewer acceptance (BR2), availability over a beta window (NFR6) or usefulness rating. The signals are built and on the dashboard, with no real users behind them.</td><td>Run a 2-week beta with 3–5 analysts before the final course submission</td></tr>
+<tr><td>GPU nondeterminism</td><td>77–87 of 100 labels repeat between identical GPU runs, even in batch-invariant mode. Step 1 is 98–100 of 100.</td><td>The reviewer approves a specific run, and replays measure the drift. Consider majority-of-3 for conflicts only.</td></tr>
+<tr><td>Shared, preemptible GPUs</td><td>On 9 Nov one gpu-01 card was 34 GB full from a process outside the scheduler, so no new GPU measurements were possible. The numbers are from Exp 3–7 on gpu-02.</td><td>The Mac fallback keeps the service up. Rerun Exp 7 on gpu-01 when clean cards are free.</td></tr>
+<tr><td>No GPU exporter or alert e-mail</td><td>GPU utilisation is seen only in vLLM logs and its own <code>/metrics</code>. Alerts show in Prometheus and Grafana but notify no one.</td><td>Add DCGM or nvidia-smi exporter and Alertmanager with an e-mail receiver</td></tr>
+<tr><td>Backups on the same host</td><td>A lost host loses the backups too</td><td>Mount <code>./backups</code> on off-host storage</td></tr>
+<tr><td>Small portfolio, public data</td><td>31 profiles; company and access-label filtering from the proposal is not needed with public data and was not built</td><td>Per-company access labels before any real data</td></tr>
+<tr><td>Proposed requirements</td><td>Quality was measured with hand-written requirements. Model-proposed lists covered ~59% of them in meaning.</td><td>Measure quality end to end with proposed requirements</td></tr>
+</table>
+
+<h2>9. Individual contributions</h2>
+<p>This is an individual project: I, Hind Almarzooqi, did all of the work. That covers the problem definition, data collection and labelling decisions, the proposal and architecture, the model experiments (shared with my NLP course project, which provided the models and the labelled data), the implementation through AI-assisted development as declared in Section 7, all GPU runs on the university cluster under my own account, testing, and this report. No other student contributed code or text.</p>
+<p class="small">Supporting documents in the repository: <code>README.md</code> · <code>docs/TRACEABILITY.md</code> · <code>docs/TESTING.md</code> · <code>docs/adr/</code> · <code>docs/diagrams/</code> · <code>docs/openapi.json</code> · <code>docs/evidence/</code> · experiments in <code>prod/exp1_batching</code> … <code>prod/exp8_nonllm</code>.</p>
+
+</body>
+</html>
