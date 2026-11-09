@@ -49,7 +49,14 @@ def main():
             return json.loads(r.read() or b"null")
 
     t0 = time.time()
-    assert call("GET", "/health")["ok"], "health check failed"
+    for _ in range(30):  # the stack may still be starting
+        try:
+            assert call("GET", "/health")["ok"]
+            break
+        except (urllib.error.URLError, ConnectionError):
+            time.sleep(2)
+    else:
+        sys.exit("FAIL: /v1/health did not answer within 60 s")
     # plain HTTP must only redirect to HTTPS
     if a.base.startswith("https://localhost:"):
         try:

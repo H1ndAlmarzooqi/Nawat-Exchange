@@ -38,6 +38,10 @@ services:
     extra_hosts: ["host.docker.internal:host-gateway"]
     depends_on:
       db: {condition: service_healthy}
+    healthcheck:   # ready once the schema is applied and PostgreSQL answers (/v1/health)
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/v1/health', timeout=3)"]
+      interval: 3s
+      retries: 40
 
   worker:
     build: ./api
@@ -67,7 +71,8 @@ services:
       - "8080:80"                         # only redirects to HTTPS
     volumes:
       - caddydata:/data                   # Caddy's certificates (and its local CA) survive restarts
-    depends_on: [api]
+    depends_on:
+      api: {condition: service_healthy}
 
   # ---------- backups: pg_dump every hour into ./backups (restore: backup/restore.sh) ----------
   backup:
