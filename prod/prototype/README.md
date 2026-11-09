@@ -190,6 +190,7 @@ every test with what it proves and its result.
 | A check shows "Could not finish after 3 tries" | Its reason is on the page and in the audit log. Fix the cause and press Start again. |
 | "tokenizer files missing" | `data/tokenizers/` is incomplete. Re-export with `serve.py --export-tokenizers data/tokenizers`. |
 | Grafana shows "No data" | Prometheus needs about 1 minute after start. Check http://localhost:9090/targets: every target should be UP (model probes are DOWN in replay mode, which is expected). |
+| Grafana says "Dashboard not found" after a `git checkout` | On Docker Desktop for Mac a bind mount can go empty when Git replaces the folder. `docker compose restart grafana`. |
 | MLflow page empty / `NawatMlflowRecordFailed` | Run `docker compose run --rm mlflow python log_history.py`. Release changes still happen without MLflow and are always in the audit log. |
 | `NawatBackupTooOld` | `docker compose logs backup`. Usually the disk is full or the database is down. |
 | Port already in use | Change the left side of the port in `docker-compose.yml`, or `NAWAT_HTTPS_PORT`. |

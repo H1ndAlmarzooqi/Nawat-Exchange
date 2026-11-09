@@ -29,6 +29,7 @@ HTTP_SECONDS = Histogram(
 
 # seconds; the 90 s target sits on a bucket edge so the P95 alert is exact there
 STAGE_BUCKETS = (1, 2, 5, 10, 20, 30, 45, 60, 90, 120, 180, 240, 300, 450, 600, 900)
+STATUSES = ("queued", "running", "draft", "submitted", "approved", "rejected", "superseded", "cancelled", "failed")
 STAGES = {
     "wait": "claimed_at - created_at",
     "step1": "step1_done_at - claimed_at",
@@ -68,8 +69,12 @@ class DatabaseCollector(Collector):
     def _families(self):
         with pool().connection() as c:
             queue = GaugeMetricFamily("nawat_assessments", "Assessments by status", labels=["status"])
+            # every status is reported, 0 included: a missing series makes Grafana keep showing the last value
+            counts = {s: 0 for s in STATUSES}
             for r in c.execute("SELECT status, count(*) AS n FROM assessment GROUP BY status"):
-                queue.add_metric([r["status"]], r["n"])
+                counts[r["status"]] = r["n"]
+            for status, n in counts.items():
+                queue.add_metric([status], n)
             yield queue
 
             rows = CounterMetricFamily("nawat_checks", "Saved checks by server that answered and status", labels=["server", "status"])

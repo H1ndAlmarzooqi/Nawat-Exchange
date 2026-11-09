@@ -17,6 +17,7 @@ def test_metrics_after_one_assessment(app):
     for name in (
         "nawat_metrics_db_up 1.0",
         'nawat_assessments{status="draft"}',
+        'nawat_assessments{status="queued"} 0.0',
         'nawat_checks_total{server="replay",status="ok"} 100.0',
         'nawat_assessment_stage_seconds_bucket{le="90",stage="total"}',
         "nawat_assessments_finished_total 1.0",
