@@ -24,8 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install --require-hashes -r requirements.txt -r requirements-dev.txt
-      - run: ruff check . ../macserver ../tools
-      - run: ruff format --check . ../macserver ../tools
+      - run: ruff check --config pyproject.toml . ../macserver ../tools ../mlflow ../monitoring
+      - run: ruff format --config pyproject.toml --check . ../macserver ../tools ../mlflow ../monitoring
 
   test:
     runs-on: ubuntu-24.04
@@ -103,6 +103,8 @@ jobs:
         run: cp .env.example .env && sed -i -E 's/^(NAWAT_[A-Z_]*PASSWORD)=$/\1=ci-only-throwaway/' .env
       - run: docker compose build
       - run: docker compose up -d --wait --wait-timeout 180
+      - name: Record the release history in MLflow (releases, release checks, registry)
+        run: docker compose run --rm -T mlflow python log_history.py
       - name: Smoke test
         run: NAWAT_DEMO_PASSWORD=ci-only-throwaway python3 tools/smoke.py https://localhost:8443 --prometheus http://localhost:9090
       - uses: actions/setup-node@v4

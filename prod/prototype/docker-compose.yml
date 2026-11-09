@@ -33,6 +33,7 @@ services:
       NAWAT_GPU_KEY: ${NAWAT_GPU_KEY:-}
       NAWAT_DEMO_PASSWORD: ${NAWAT_DEMO_PASSWORD:?set NAWAT_DEMO_PASSWORD in .env (see .env.example)}
       NAWAT_COOKIE_SECURE: "1"   # the portal is HTTPS only, so the sign-in cookie never travels in clear
+      NAWAT_MLFLOW_URL: http://mlflow:5000   # promote/rollback move the "production" alias there
     volumes:
       - ./data:/data:ro
     extra_hosts: ["host.docker.internal:host-gateway"]
@@ -89,6 +90,23 @@ services:
     depends_on:
       api: {condition: service_started}
 
+  # ---------- MLflow: releases, release checks, model registry: http://localhost:5000 ----------
+  # history from the repo's evidence: docker compose run --rm mlflow python log_history.py
+  mlflow:
+    build: ./mlflow
+    restart: unless-stopped
+    volumes:
+      - mlflowdata:/mlflow
+      - ./api/nawat:/app/nawat:ro
+      - ./data:/data:ro
+      - ../exp3_gpu:/evidence/exp3_gpu:ro
+      - ../release_rules:/evidence/release_rules:ro
+    ports: ["127.0.0.1:5000:5000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      retries: 30
+
   # ---------- monitoring: http://localhost:3000 (Grafana), http://localhost:9090 (Prometheus) ----------
   prometheus:
     image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
@@ -125,6 +143,7 @@ services:
     depends_on: [prometheus]
 
 volumes:
+  mlflowdata:
   caddydata:
   pgdata:
   promdata:
