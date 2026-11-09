@@ -15,3 +15,5 @@ modules:
   tcp_connect:
     prober: tcp
     timeout: 3s
+    # host.docker.internal also resolves to IPv6 on Docker Desktop, where nothing listens
+    tcp: {preferred_ip_protocol: ip4}

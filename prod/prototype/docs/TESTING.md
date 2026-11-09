@@ -8,7 +8,7 @@ All results below were produced on 9 November 2026 from the code in this reposit
 | --- | --- | --- | --- |
 | Static | ruff lint and format over `api`, `macserver`, `tools`, `mlflow`, `monitoring` | all Python | clean |
 | Unit | Pure functions, no database | 57 | passed |
-| Integration | The API, worker and PostgreSQL together, with saved answers or stand-in model servers | 22 | passed |
+| Integration | The API, worker and PostgreSQL together, with saved answers or stand-in model servers | 23 | passed |
 | Negative and security | Wrong role, wrong order, bad input, rate limits, prompt injection | 37 + 7 | passed |
 | Fault injection | 500 assessments with injected model and worker faults | 1 test, 500 runs | 0 violations |
 | Ablation | Each safety control switched off in turn | 3 tests, 60 runs each | each breaks its rule |
@@ -17,7 +17,7 @@ All results below were produced on 9 November 2026 from the code in this reposit
 | Drills | Worker killed mid-run; database restored from backup | 2 | passed |
 | Performance | GPU latency, capacity and repeatability (Experiments 1, 3 to 7) | see below | measured |
 
-`pytest` (everything except the fault suite) gives **123 passed** with **93% line coverage** of
+`pytest` (everything except the fault suite) gives **124 passed** with **93% line coverage** of
 `nawat/`. The lines not covered are mostly the live HTTP client to the model servers. Those
 lines are exercised by `test_live.py` against stand-in servers and by the GPU experiments.
 
@@ -40,7 +40,7 @@ lines are exercised by `test_live.py` against stand-in servers and by the GPU ex
 | `test_live.py` | 4 | The live path against stand-in servers that speak the vLLM API: GPU timings are recorded. With the GPU down from the start, the Mac answers. When the GPU fails mid-run, the rest goes to the Mac. An over-long answer on the GPU is retried on the Mac. |
 | `test_reliability.py` | 6 | A job that errors is retried up to 3 times, then marked failed with its reason. A dead worker's job is taken over when its lease runs out, then given up after 3 tries. A failed check can be started again. A full queue answers 429 with Retry-After. The place in line is shown. One person cannot fill the queue. |
 | `test_replay.py` | 2 | FR7: after a rollback to v1, a finished v2 assessment is replayed with its recorded release (v2), on the same 100 rows and prompts, and gives 100 of 100 labels the same in replay mode. A replay is kept out of the lists and cannot be submitted or replayed again. Only the owner, a reviewer or the admin may replay. |
-| `test_metrics.py` | 2 | `/metrics` serves the HTTP and database metrics the alert rules use. `/v1/health` returns 503 when PostgreSQL is unreachable. |
+| `test_metrics.py` | 3 | `/metrics` serves the HTTP and database metrics the alert rules use. `/v1/health` returns 503 when PostgreSQL is unreachable. A worker busy with a long job still counts as alive (found while recording the demo). |
 | `test_login_limit.py` | 3 | 5 wrong passwords lock that email for 15 minutes (429 with Retry-After), even with the right password and from another address. Once the window passes, sign-in works and the count is cleared. One address trying many emails is limited at 20. |
 
 ## 3. Negative and security tests
