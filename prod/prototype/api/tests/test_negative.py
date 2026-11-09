@@ -1,5 +1,6 @@
 """Negative tests through the API: who may do what, invalid input, wrong order of steps, and a
 release that has not passed its check. Runs on a real PostgreSQL in replay mode."""
+
 import pytest
 from fastapi.testclient import TestClient
 from helpers import b13, drain_queue, login, make_assessment
@@ -28,8 +29,14 @@ def draft(app, users):
 
 @pytest.mark.parametrize(
     ("method", "path"),
-    [("get", "/v1/me"), ("get", "/v1/initiatives"), ("get", "/v1/assessments/1"), ("post", "/v1/assessments"),
-     ("post", "/v1/releases/rollback"), ("get", "/v1/status")],
+    [
+        ("get", "/v1/me"),
+        ("get", "/v1/initiatives"),
+        ("get", "/v1/assessments/1"),
+        ("post", "/v1/assessments"),
+        ("post", "/v1/releases/rollback"),
+        ("get", "/v1/status"),
+    ],
 )
 def test_every_endpoint_needs_sign_in(app, method, path):
     r = getattr(TestClient(app), method)(path, **({"json": {}} if method == "post" else {}))
@@ -81,9 +88,9 @@ def test_analyst_cannot_decide(users, draft):
 @pytest.mark.parametrize(
     "body",
     [
-        {"title": "ab"},                       # too short
-        {"title": "x" * 201},                  # too long
-        {},                                    # missing
+        {"title": "ab"},  # too short
+        {"title": "x" * 201},  # too long
+        {},  # missing
         {"title": None},
     ],
 )
@@ -101,13 +108,13 @@ def _version(users, **over):
 @pytest.mark.parametrize(
     "over",
     [
-        {"requirements": []},                                    # at least one requirement
-        {"requirements": [{"text": "Req"}] * 31},                # at most 30
-        {"requirements": [{"text": "ab"}]},                      # requirement too short
-        {"requirements": [{"text": "x" * 501}]},                 # requirement too long
-        {"description": "short"},                                # description too short
-        {"description": "x" * 4001},                             # description too long
-        {"requirements": "Detect leaks"},                        # wrong type
+        {"requirements": []},  # at least one requirement
+        {"requirements": [{"text": "Req"}] * 31},  # at most 30
+        {"requirements": [{"text": "ab"}]},  # requirement too short
+        {"requirements": [{"text": "x" * 501}]},  # requirement too long
+        {"description": "short"},  # description too short
+        {"description": "x" * 4001},  # description too long
+        {"requirements": "Detect leaks"},  # wrong type
     ],
 )
 def test_invalid_versions_are_refused(users, over):
@@ -115,8 +122,11 @@ def test_invalid_versions_are_refused(users, over):
 
 
 def test_unicode_and_arabic_text_is_accepted(users):
-    r = _version(users, description="نظام لكشف التسربات في خطوط الأنابيب — pipeline leak detection 🚰",
-                 requirements=[{"text": "يكتشف التسرب خلال دقيقة"}, {"text": "Alerts in < 60 s"}])
+    r = _version(
+        users,
+        description="نظام لكشف التسربات في خطوط الأنابيب — pipeline leak detection 🚰",
+        requirements=[{"text": "يكتشف التسرب خلال دقيقة"}, {"text": "Alerts in < 60 s"}],
+    )
     assert r.status_code == 201
 
 
@@ -132,15 +142,16 @@ def test_missing_things_are_404(users):
     a = users[ANALYST]
     assert a.get("/v1/initiatives/999999").status_code == 404
     assert a.get("/v1/assessments/999999").status_code == 404
-    assert a.post("/v1/initiatives/999999/versions", json={"description": "A long enough brief.", "requirements": [{"text": "abc"}]}).status_code == 404
+    body = {"description": "A long enough brief.", "requirements": [{"text": "abc"}]}
+    assert a.post("/v1/initiatives/999999/versions", json=body).status_code == 404
 
 
 @pytest.mark.parametrize(
     ("path", "body"),
     [
         ("requirements/R1/verdict", {"verdict": "maybe", "reason": "because"}),
-        ("requirements/R1/verdict", {"verdict": "gap", "reason": "ab"}),            # reason too short
-        ("requirements/R1/verdict", {"verdict": "gap"}),                            # reason missing
+        ("requirements/R1/verdict", {"verdict": "gap", "reason": "ab"}),  # reason too short
+        ("requirements/R1/verdict", {"verdict": "gap"}),  # reason missing
         ("decision", {"decision": "perhaps", "content_hash": "x"}),
     ],
 )
@@ -161,17 +172,21 @@ def test_review_steps_must_happen_in_order(users, draft):
     a, rv, aid = users[ANALYST], users[REVIEWER], draft["aid"]
     # a reviewer cannot decide on a draft that was never sent
     assert rv.post(f"/v1/assessments/{aid}/decision", json={"decision": "approved", "content_hash": draft["hash"]}).status_code == 409
-    assert a.post(f"/v1/assessments/{aid}/reopen").status_code == 409        # only a rejected one can be reopened
+    assert a.post(f"/v1/assessments/{aid}/reopen").status_code == 409  # only a rejected one can be reopened
     assert a.post(f"/v1/assessments/{aid}/submit").status_code == 200
-    assert a.post(f"/v1/assessments/{aid}/submit").status_code == 409        # not twice
+    assert a.post(f"/v1/assessments/{aid}/submit").status_code == 409  # not twice
     # once submitted, answers are frozen
     assert a.post(f"/v1/assessments/{aid}/requirements/R1/verdict", json={"verdict": "gap", "reason": "late"}).status_code == 409
     # a rejection needs a reason
     r = rv.post(f"/v1/assessments/{aid}/decision", json={"decision": "rejected", "content_hash": draft["hash"], "reason": "  "})
     assert r.status_code == 400
-    assert rv.post(f"/v1/assessments/{aid}/decision", json={"decision": "rejected", "content_hash": draft["hash"],
-                                                           "reason": "R2 needs a source"}).status_code == 200
-    assert a.post(f"/v1/assessments/{aid}/cancel").status_code == 409        # finished work cannot be cancelled
+    assert (
+        rv.post(
+            f"/v1/assessments/{aid}/decision", json={"decision": "rejected", "content_hash": draft["hash"], "reason": "R2 needs a source"}
+        ).status_code
+        == 200
+    )
+    assert a.post(f"/v1/assessments/{aid}/cancel").status_code == 409  # finished work cannot be cancelled
     assert a.post(f"/v1/assessments/{aid}/reopen").status_code == 200
 
 
@@ -180,12 +195,14 @@ def test_review_steps_must_happen_in_order(users, draft):
 
 def test_a_release_that_failed_its_check_cannot_go_live(users):
     with pool().connection() as c:
-        c.execute("INSERT INTO release (release_id, manifest, status) VALUES ('v3-bad', %s, 'candidate') ON CONFLICT DO NOTHING",
-                  (Jsonb({"name": "v3-bad", "gate": {"mac": "failed", "gpu": "failed"}}),))
+        c.execute(
+            "INSERT INTO release (release_id, manifest, status) VALUES ('v3-bad', %s, 'candidate') ON CONFLICT DO NOTHING",
+            (Jsonb({"name": "v3-bad", "gate": {"mac": "failed", "gpu": "failed"}}),),
+        )
     r = users[ADMIN].post("/v1/releases/v3-bad/promote")
     assert r.status_code == 409 and "has not passed the release check" in r.json()["detail"]
     assert users[ADMIN].post("/v1/releases/v9/promote").status_code == 404
-    assert users[ADMIN].post("/v1/releases/v2/promote").status_code == 409      # already live
+    assert users[ADMIN].post("/v1/releases/v2/promote").status_code == 409  # already live
 
 
 # ---------- unexpected errors ----------
