@@ -14,6 +14,7 @@ and test tooling around them.
 | Document | Where |
 | --- | --- |
 | Implementation report | `docs/Nawat_Implementation_Report.pdf` |
+| Contribution and AI usage declaration | `docs/Nawat_Contribution_and_AI_Declaration.pdf` (also Sections 7 and 9 of the report) |
 | As-built diagrams (components, sequence, deployment, job states) | `docs/diagrams/` (`.mmd` source, `.svg`, `.png`) |
 | Proposal-to-implementation traceability matrix | `docs/TRACEABILITY.md` |
 | Testing evidence | `docs/TESTING.md` |

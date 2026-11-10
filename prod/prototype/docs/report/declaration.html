@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nawat Contribution and AI Declaration</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root { --ink:#1d2329; --muted:#5b6670; --line:#d5dbe0; --accent:#0f5c63; --soft:#eef4f4; --warn:#8a4b00; }
+  html { font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; font-size: 10.4pt; line-height: 1.42; color: var(--ink); }
+  body { margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 2mm; color: var(--accent); letter-spacing: -0.2px; }
+  h2 { font-size: 14pt; margin: 7mm 0 2mm; color: var(--accent); border-bottom: 1.2px solid var(--accent); padding-bottom: 1mm; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 4mm 0 1.2mm; break-after: avoid; }
+  p { margin: 0 0 2.2mm; }
+  ul, ol { margin: 0 0 2.4mm; padding-left: 5.5mm; }
+  li { margin: 0 0 0.8mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 9.1pt; break-inside: auto; }
+  th, td { border: 0.6px solid var(--line); padding: 1.1mm 1.6mm; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 8.6pt; background: #f3f5f6; padding: 0 0.6mm; border-radius: 1px; }
+  .meta { color: var(--muted); margin-bottom: 4mm; }
+  .box { background: var(--soft); border-left: 3px solid var(--accent); padding: 2mm 3mm; margin: 2mm 0 3mm; }
+  .warn { border-left-color: var(--warn); background: #fbf4ea; }
+  figure { margin: 2mm 0 3mm; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; }
+  figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 1mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .two img { width: 100%; border: 0.6px solid var(--line); }
+  .ok { color: #1f6b2a; font-weight: 600; }
+  .part { color: var(--warn); font-weight: 600; }
+  .no { color: #a1261b; font-weight: 600; }
+  .small { font-size: 9pt; color: var(--muted); }
+  .pb { break-before: page; }
+  .num { text-align: right; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>Contribution and AI usage declaration</h1>
+<div class="meta">AI in Production · Implementation deliverable · Hind Almarzooqi (solo) · 10 November 2026<br>
+The same text appears as Sections 7 and 9 of the implementation report.</div>
+<h2>1. AI usage declaration</h2>
+<p>I built this project with AI coding assistants. I directed them, decided, and checked their work through tests. The table is my declaration of what was used and how.</p>
+<table>
+<tr><th style="width:20%">Tool</th><th>Used for</th></tr>
+<tr><td>Claude Code (Anthropic), cloud sessions and Remote Control on my Mac</td><td>
+  <ul>
+    <li>Writing most of the service, worker, portal, tests, CI, monitoring, backup scripts and documentation, from my specification and decisions.</li>
+    <li>Running the experiments' scripts and the GPU jobs I started on the cluster.</li>
+    <li>First drafts of this report and the docs.</li>
+  </ul></td></tr>
+</table>
+<p><b>What I decided and checked myself:</b>
+<ul>
+  <li>the problem, scope and success targets;</li>
+  <li>the model choice (shipping v2) and the release rules, which I fixed before results were known;</li>
+  <li>accepting the AI labels after reviewing every disagreement;</li>
+  <li>the one-page design;</li>
+  <li>every GPU run, which I started from my own account;</li>
+  <li>the merge policy;</li>
+  <li>every change of plan in Section 2 of the report.</li>
+</ul>
+I set the merge rule: a pull request is merged only when all four CI jobs are green.</p>
+<p><b>How AI output was verified.</b>
+<ul>
+  <li>Nothing counted as done without a test or a measurement.</li>
+  <li>CI runs every check on every push.</li>
+  <li>The prompt test compares token IDs with the evaluated experiment.</li>
+  <li>The ablation proves the safety code is not dead code.</li>
+</ul></p>
+<p><b>Where the AI was wrong and the process caught it:</b>
+<ul>
+  <li>The restore script's first version failed on a type cast and left the stack down. The drill caught it, the script was fixed and now prints a message if it fails.</li>
+  <li>An early commit swept a database dump and <code>node_modules</code> links into Git. This was caught in review and removed; staging is now by explicit path only.</li>
+  <li>A commit message claimed a result that had not been checked. It was corrected.</li>
+  <li>A cluster clean-up command matched its own command line and killed itself.</li>
+</ul>
+<b>Data:</b> no confidential data was given to any AI tool. The portfolio is public or made up.</p>
+
+
+<h2>2. Individual contribution</h2>
+<p>This is an individual project: I, Hind Almarzooqi, did all of the work. That covers the problem definition, data collection and labelling decisions, the proposal and architecture, the model experiments (shared with my NLP course project, which provided the models and the labelled data), the implementation through AI-assisted development as declared in Section 1, all GPU runs on the university cluster under my own account, testing, and the report. No other student contributed code or text.</p>
+
+<p style="margin-top:12mm">Signature: ______________________ &nbsp;&nbsp; Hind Almarzooqi &nbsp;&nbsp; Date: 10 November 2026</p>
+</body>
+</html>
