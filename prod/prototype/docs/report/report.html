@@ -39,7 +39,7 @@
 
 <h1>Nawat Exchange: implementation report</h1>
 <div class="meta">AI in Production · Implementation deliverable · Hind Almarzooqi (solo) · 10 November 2026<br>
-Repository: <code>github.com/H1ndAlmarzooqi/Nawat-Exchange</code>, folder <code>prod/prototype/</code>, tag <code>v1.0</code> (private: access given to the instructors)</div>
+Repository: <code>github.com/H1ndAlmarzooqi/Nawat-Exchange</code>, folder <code>prod/prototype/</code>, tag <code>v1.0</code> (private; the same code is submitted as a zip)</div>
 
 <h2>1. Executive summary</h2>
 <p>Nawat checks a new AI initiative against the AI systems an organisation already runs, before money is spent building the same thing again. An analyst pastes the initiative's brief. Nawat proposes its requirements and finds the five closest systems in the portfolio (BM25). A two-step language model then labels every requirement × system-part pair, quoting the evidence. The analyst gets one answer per requirement (Reuse, Adapt, Conflict, Unclear or Gap). They can change an answer if they give a reason, and a reviewer approves one exact version.</p>
@@ -104,14 +104,14 @@ Section 8 explains each one and its effect.</div>
 <tr><th style="width:22%">Planned</th><th style="width:30%">As built</th><th>Reason</th></tr>
 <tr><td>One label per requirement × part</td><td>One answer per requirement, with the row labels one click away</td><td>A walkthrough found per-part labels too detailed to act on</td></tr>
 <tr><td>Analyst types the requirements</td><td>The model proposes them; the analyst confirms</td><td>Splitting a brief by hand was the main friction</td></tr>
-<tr><td>Slurm job, two 40 GB GPUs</td><td>KAI-scheduled Kubernetes Job under a personal account; measurements on one A100 80 GB</td><td>The cluster's Slurm was broken; the lab moved to KAI with personal accounts</td></tr>
+<tr><td>Slurm job, two 40 GB GPUs</td><td>KAI-scheduled Kubernetes Job under a personal account. Exp 3–7 ran on one A100 80 GB; Exp 9 (the submitted system) ran both models on one shared 40 GB card</td><td>The cluster's Slurm was broken; the lab moved to KAI with personal accounts</td></tr>
 <tr><td>Job waits when no model answers</td><td>Retry on the same server, then the next, then the row fails visibly; the check can be restarted</td><td>A waiting job holds a worker and tells the analyst nothing (ADR 11)</td></tr>
 <tr><td>Nightly backup</td><td>Hourly, verified, with an ID gap on restore</td><td>The restore drill found that lost IDs were reused (ADR 14)</td></tr>
 <tr><td>GPU vs Mac within 0.02 on 115 rows</td><td>Pre-registered 4-part rule on 338 unseen rows</td><td>115 rows were too few to resolve a 0.02 difference</td></tr>
 <tr><td>SQLAlchemy, 2 workers</td><td>psycopg 3 with explicit transactions; 4 workers</td><td>The queue's safety is in SQL (ADR 10); one client process was the bottleneck in Exp 7</td></tr>
 </table>
 
-<h2 class="pb">3. Architecture as built</h2>
+<h2>3. Architecture as built</h2>
 <figure><img src="../diagrams/1_components.png" alt="Component diagram"><figcaption>Figure 1. Components as built (source: <code>docs/diagrams/1_components.mmd</code>). Only Caddy is public. Monitoring, MLflow and the database bind to 127.0.0.1 or the internal network.</figcaption></figure>
 <p>The database is the single source of truth. The API never calls the model for an assessment: it writes a job, and a worker takes it. A slow or absent model therefore never blocks the web page, and every state a user sees is a committed row. The parts:</p>
 <ul>
@@ -185,7 +185,7 @@ Section 8 explains each one and its effect.</div>
   <li>ruff lint and format are enforced in CI.</li>
   <li>Dependencies are pinned with hashes (<code>--require-hashes</code>), container images by digest, and npm by lockfile.</li>
   <li>There is no credential in the repository; Compose refuses to start with an empty password.</li>
-  <li>Work went through 8 reviewed pull requests (#3–#10), merged with merge commits only after CI was green.</li>
+  <li>From 8 November every change went through a pull request (12 in all, #3–#14), merged with a merge commit only after all four CI jobs were green.</li>
 </ul></p>
 
 <h2>5. Testing and evaluation</h2>
@@ -235,7 +235,7 @@ Section 8 explains each one and its effect.</div>
 <tr><td>20 at once, 4 client processes, p50 / p95 (Exp 7)</td><td>117 s / 133 s</td><td>NFR2 P95 ≤ 180 s — met</td></tr>
 <tr><td>40 at once (Exp 7)</td><td>p50 191 s, p95 263 s</td><td>Saturation point, reported</td></tr>
 <tr><td>Ceiling and bottleneck</td><td>~9 assessments/min per GPU; step 2 runs at its 256-request cap</td><td>Reported; admission limit set to 20</td></tr>
-<tr><td>Mac fallback, one assessment</td><td>469–492 s</td><td>Fallback only; the screen says so</td></tr>
+<tr><td>Mac fallback, one assessment</td><td>469–648 s</td><td>Fallback only; the screen says so</td></tr>
 <tr><td><b>Submitted system</b> (Exp 9, 40 GB card, through the portal): 1 alone</td><td>20–32 s (step 2: 19–31 s)</td><td>—</td></tr>
 <tr><td>Exp 9: 5 at once, p50 / p95</td><td>61 s / 78 s</td><td>NFR1 P95 ≤ 90 s — met</td></tr>
 <tr><td>Exp 9: 10 at once, p50 / p95</td><td>110 s / 150 s (72 s of it waiting for a worker)</td><td>—</td></tr>
@@ -262,7 +262,7 @@ Section 8 explains each one and its effect.</div>
       <li>Copy <code>.env.example</code> to <code>.env</code> and fill in three passwords.</li>
       <li>Run <code>docker compose up --build -d --wait</code>.</li>
       <li>The portal is at https://localhost:8443; Grafana, Prometheus and MLflow are on 127.0.0.1.</li>
-      <li>The README covers install, configuration (every variable), running in replay and live mode, all tests, operations and a 14-row troubleshooting table.</li>
+      <li>The README covers install, configuration (every variable), running in replay and live mode, all tests, operations and a 16-row troubleshooting table.</li>
     </ul></li>
   <li><b>Modes:</b>
     <ul>
@@ -322,7 +322,7 @@ Section 8 explains each one and its effect.</div>
   <li>the merge policy;</li>
   <li>every change of plan in Section 2.</li>
 </ul>
-I reviewed each pull request and its CI before it was merged.</p>
+I set the merge rule: a pull request is merged only when all four CI jobs are green.</p>
 <p><b>How AI output was verified.</b>
 <ul>
   <li>Nothing counted as done without a test or a measurement.</li>
@@ -334,18 +334,18 @@ I reviewed each pull request and its CI before it was merged.</p>
 <ul>
   <li>The restore script's first version failed on a type cast and left the stack down. The drill caught it, the script was fixed and now prints a message if it fails.</li>
   <li>An early commit swept a database dump and <code>node_modules</code> links into Git. This was caught in review and removed; staging is now by explicit path only.</li>
-  <li>A commit message claimed a result that had not been checked. It was rewritten.</li>
+  <li>A commit message claimed a result that had not been checked. It was corrected.</li>
   <li>A cluster clean-up command matched its own command line and killed itself.</li>
 </ul>
 <b>Data:</b> no confidential data was given to any AI tool. The portfolio is public or made up.</p>
 
-<h2 class="pb">8. Limitations and future work</h2>
+<h2>8. Limitations and future work</h2>
 <table>
 <tr><th style="width:24%">Limitation</th><th>Effect</th><th style="width:28%">Next step</th></tr>
 <tr><td>No beta with coworkers (O1/E4)</td><td>No measured reviewer acceptance (BR2), availability over a beta window (NFR6) or usefulness rating. The signals are built and on the dashboard, with no real users behind them.</td><td>Run a 2-week beta with 3–5 analysts before the final course submission</td></tr>
 <tr><td>GPU nondeterminism</td><td>77–87 of 100 labels repeat between identical GPU runs, even in batch-invariant mode. Step 1 is 98–100 of 100.</td><td>The reviewer approves a specific run, and replays measure the drift. Consider majority-of-3 for conflicts only.</td></tr>
 <tr><td>20 at once on a shared 40 GB card</td><td>p95 228 s against the 180 s target (Exp 9). The card held both models with a quarter of the 80 GB card's KV memory. From 10 at once, most of the time was waiting for one of the 4 workers.</td><td>Raise <code>NAWAT_WORKERS</code> and put step 2 on its own card (the 80 GB setup met it at 133 s). Remeasure.</td></tr>
-<tr><td>Shared, preemptible GPUs</td><td>On 9 Nov one gpu-01 card had 34 GB in use outside the scheduler. <code>serve_2gpu.yaml</code> now skips such cards. The VPN dropped once mid-run.</td><td>The Mac fallback kept the service up (below)</td></tr>
+<tr><td>Shared, preemptible GPUs</td><td>On 9 Nov one gpu-01 card had 34 GB in use outside the scheduler. <code>serve_2gpu.yaml</code> now skips such cards. The VPN dropped once mid-run.</td><td>The Mac fallback kept the service up (Section 5)</td></tr>
 <tr><td>No GPU exporter or alert e-mail</td><td>GPU utilisation is seen only in vLLM logs and its own <code>/metrics</code>. Alerts show in Prometheus and Grafana but notify no one.</td><td>Add DCGM or nvidia-smi exporter and Alertmanager with an e-mail receiver</td></tr>
 <tr><td>Backups on the same host</td><td>A lost host loses the backups too</td><td>Mount <code>./backups</code> on off-host storage</td></tr>
 <tr><td>Small portfolio, public data</td><td>31 profiles; company and access-label filtering from the proposal is not needed with public data and was not built</td><td>Per-company access labels before any real data</td></tr>
