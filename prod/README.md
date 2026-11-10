@@ -1,5 +1,8 @@
 # AI in Production
 
+**Implementation deliverable (10 Nov 2026): the running system is in [`prototype/`](prototype/README.md).**
+Its report is `prototype/docs/Nawat_Implementation_Report.pdf`.
+
 Architecture document (assignment 2, submitted 26 Oct 2026): `architecture/Nawat_Exchange_Architecture_FINAL.pdf`. The figures are drawn from the Mermaid files in `architecture/diagrams/`, and `architecture/build/` holds the script that turned the document into the PDF.
 
 Architecture validation experiments (Section L of the architecture document, October 2026).
@@ -9,6 +12,13 @@ Architecture validation experiments (Section L of the architecture document, Oct
 | 1. Batching on the Mac | How much faster is one 100-row assessment when rows are batched instead of run one at a time (v1 and v2)? Is the Mac a usable backup? | `exp1_batching/` (`exp1.py`, `run_all.sh`) | `exp1_batching/results.md`, `results_*.json` |
 | 2. Crash and stall recovery | Does the worker finish an assessment with no lost or duplicated rows after a crash or freeze, and how long does recovery take? | `exp2_recovery/` (`schema.sql`, `worker.py`, `run_exp.py`, `run_all.sh`) | `exp2_recovery/results.md`, `results/`, `run_all.log` |
 | 3. v2 on one university GPU | Does v2 keep its Mac quality on an A100 80 GB, and how long does one assessment take? | `exp3_gpu/` (`prepare.py`, `run.sh`, `client.py`, `calibrate.py`, `score.py`, `check3.py`) | `exp3_gpu/README.md`, `exp3_gpu/results/` |
+| 4–6. Capacity on one GPU | How do waits grow with 5, 10, 20 and 40 assessments at once, and where is the bottleneck? | `exp4_capacity/` (`client.py`, `run.sh`) | `exp4_capacity/RESULTS_exp4-6.md` |
+| 7. Capacity with several client processes | Was the step-1 wait in Exp 4–6 the test client? (Section 0 of the same file) | `exp4_capacity/` | `exp4_capacity/RESULTS_exp4-6.md` |
+| 7. Timed restore drill (also numbered 7) | How long does a restore take, and is anything lost or reused? | `exp7_restore/` (`drill.py`) | `exp7_restore/RESULTS.md` |
+| 8. Non-LLM baselines | Do keyword and embedding matchers with rules come close to the model? | `exp8_nonllm/` (`nonllm.py`, `compare.py`) | `exp8_nonllm/RESULTS.md` |
+| 9. The submitted system on the GPU | End to end through the portal on gpu-01: 1, 5, 10 and 20 at once | `prototype/tools/load_test.py`, `prototype/deploy/kai/` | `exp9_system_gpu/RESULTS.md` |
+
+Business estimate (how often capabilities repeat): `business/business_estimate.md`.
 
 Experiment 1 was run from the NLP project folder on the Mac as `prompt_test/arch_exp1/`. It imports the NLP code in `prompt_test/finetune/` (`improve.py`, `fair.py`) through relative paths, so copy it back to that location to rerun it: `.venv/bin/python prompt_test/arch_exp1/exp1.py --release v1 --mode seq --batch-size 1`.
 

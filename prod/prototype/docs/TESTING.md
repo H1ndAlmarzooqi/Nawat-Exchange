@@ -12,7 +12,7 @@ All results below were produced on 9 November 2026 from the code in this reposit
 | Negative and security | Wrong role, wrong order, bad input, rate limits, prompt injection | 37 + 7 | passed |
 | Fault injection | 500 assessments with injected model and worker faults | 1 test, 500 runs | 0 violations |
 | Ablation | Each safety control switched off in turn | 3 tests, 60 runs each | each breaks its rule |
-| End-to-end (browser) | The full journey in Chromium against the running stack | 9 steps | passed, `evidence/e2e/` |
+| End-to-end (browser) | The full journey in Chromium against the running stack | 8 steps | passed, `evidence/e2e/` |
 | Smoke | The running stack: health, one assessment, metrics target, HTTP redirect | 4 checks | passed |
 | Drills | Worker killed mid-run; database restored from backup | 2 | passed |
 | Performance | GPU latency, capacity and repeatability (Experiments 1, 3 to 7) | see below | measured |

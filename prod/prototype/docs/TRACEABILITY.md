@@ -66,7 +66,7 @@ Paths are relative to `prod/prototype/` unless they start with `../`.
 | 4 | Mac as slow backup | Done: `NAWAT_BACKEND=auto`, `macserver/serve.py`. Passed release check 3 separately. |
 | 5 | BM25 proposes 5; the analyst confirms | Done |
 | 6 | Small custom worker, PostgreSQL queue, row checkpoints | Done: `worker.py`. Changed: threads instead of asyncio (same behaviour, simpler with the sync DB driver). |
-| 7 | One model per GPU, no splitting | Done |
+| 7 | One model per GPU, no splitting | Done on gpu-02 (Exp 3–7). Changed in Exp 9: only one clean 40 GB card was free on gpu-01, so both models shared it (memory split 0.55 / 0.35, `deploy/kai/serve_2gpu.yaml`). That is why NFR2 was missed there |
 | 8 | Docker Compose on the app server, Slurm on the GPU | Changed: the cluster moved from Slurm (broken) to Kubernetes with the KAI scheduler, so the GPU side is a KAI Job (`deploy/kai/`) |
 | 9 | Nightly off-server backup + timed restore drill | Changed: hourly (better), but kept on the same host (`./backups`). Copying off-server is a deployment setting (mount the folder on other storage), not shown here. |
 

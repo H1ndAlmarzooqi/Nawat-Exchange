@@ -113,11 +113,10 @@ Demo accounts (the password is `NAWAT_DEMO_PASSWORD`):
 #    macserver/requirements.lock.txt):
 .venv/bin/python <this folder>/macserver/serve.py --port 18500
 
-# 2. GPU (optional; VPN or campus). On the login node, start the KAI job that uses only free cards,
-#    then forward its ports (the files are in prototype_app/deploy/kai/ on the Mac):
-kubectl apply -f ~/serve/serve_2gpu.yaml
-kubectl port-forward job/nawat-serve2g 18431:18431 18432:18432
-#    and from the Mac:  ssh -N -L 18431:localhost:18431 -L 18432:localhost:18432 <login node>
+# 2. GPU (optional; VPN or campus). From the app host, start the KAI job that uses only clean
+#    cards, wait until both servers answer, and forward ports 18431/18432 (deploy/kai/README.md):
+deploy/kai/start.sh
+#    ... and when finished, give the GPUs back:  deploy/kai/stop.sh
 
 # 3. Restart the stack on the live path
 NAWAT_BACKEND=auto docker compose up -d --wait
@@ -125,6 +124,15 @@ NAWAT_BACKEND=auto docker compose up -d --wait
 
 The containers reach the Mac server and the tunnel through `host.docker.internal`. The tokenizers
 the worker needs to build prompts are in `data/tokenizers/`.
+
+**Model files (live modes only).** The base models are downloaded from Hugging Face on first use:
+`mlx-community/Qwen3-4B-4bit` and `mlx-community/Qwen3-30B-A3B-4bit` on the Mac; `Qwen/Qwen3-4B` and
+`Qwen/Qwen3-30B-A3B-GPTQ-Int4` on the GPU. The step-1 LoRA adapter's weights are not in Git (weight
+files are ignored); its settings and training summary are in
+`../../nlp/prompt_test/finetune/fair/adapters_bearing_bal/`. To rebuild it on an Apple-silicon Mac
+(about 18 minutes, 5 GB), run `fair.py prep` and then `fair.py train bearing_bal` from the NLP project
+folder (`.venv/bin/python prompt_test/finetune/fair.py …`). `../exp3_gpu/prepare.py` converts it to the
+PEFT format vLLM loads. Replay mode needs none of this.
 
 **Stop:** `docker compose down`. Your data stays in volumes. Add `-v` to delete it, including the
 database, MLflow and Grafana.
@@ -137,7 +145,7 @@ database, MLflow and Grafana.
 | Unit, integration, negative, security | `cd api && pytest -q --cov=nawat` (needs a throwaway PostgreSQL, below) | 124 passed, 93% line coverage |
 | Fault injection (500 runs) and ablation (each safety control switched off) | `cd api && pytest -q -m fault` | passed: 0 invariant violations; each control switched off breaks its rule |
 | Smoke test of a running stack | `NAWAT_DEMO_PASSWORD=… python3 tools/smoke.py` | passed |
-| Browser end-to-end journey | `cd e2e && npm ci && npx playwright install chromium && NAWAT_DEMO_PASSWORD=… SHOTS=shots node journey.mjs` | passed, 9 steps |
+| Browser end-to-end journey | `cd e2e && npm ci && npx playwright install chromium && NAWAT_DEMO_PASSWORD=… SHOTS=shots node journey.mjs` | passed, 8 steps |
 | Worker-kill drill | `NAWAT_REPLAY_DELAY=2 docker compose up -d worker && NAWAT_DEMO_PASSWORD=… python3 tools/worker_kill_drill.py` | passed |
 | Restore drill | `backup/restore.sh` | passed, healthy in 4 s |
 | Alert rules | `docker run --rm --entrypoint promtool -v $PWD/monitoring/prometheus:/etc/prometheus prom/prometheus:v3.5.0 check config /etc/prometheus/prometheus.yml` | 16 rules valid (15 alerts, 1 recording rule) |
@@ -214,7 +222,8 @@ every test with what it proves and its result.
 | `mlflow/` | MLflow image and `log_history.py` |
 | `monitoring/` | Prometheus config and alerts, blackbox modules, Grafana provisioning and dashboard |
 | `backup/` | `backup.sh` (the service), `restore.sh` |
-| `tools/` | `smoke.py`, `worker_kill_drill.py`, `build_data.py` (rebuilds `data/`), `eval_extract.py` |
+| `tools/` | `smoke.py`, `worker_kill_drill.py`, `load_test.py` (Experiment 9), `build_data.py` (rebuilds `data/`), `eval_extract.py` |
+| `deploy/kai/` | GPU serving on the university cluster: KAI Job manifests, `start.sh` / `stop.sh` |
 | `e2e/` | Playwright browser journey |
 | `data/` | Frozen snapshot (31 profiles), example briefs, replay answers, tokenizers |
 
