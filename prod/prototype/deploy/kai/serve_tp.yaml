@@ -25,7 +25,7 @@ spec:
         - {name: TP_UTIL1, value: "0.30"}
         - {name: VLLM_KEY, valueFrom: {secretKeyRef: {name: nawat-serve-key, key: key}}}
         ports: [{containerPort: 18431}, {containerPort: 18432}]
-        resources: {requests: {cpu: "8", memory: 32Gi}, limits: {nvidia.com/gpu: 2, cpu: "16", memory: 64Gi}}
+        resources: {requests: {cpu: "8", memory: 20Gi}, limits: {nvidia.com/gpu: 2, cpu: "16", memory: 64Gi}}
         volumeMounts: [{name: work, mountPath: /work}, {name: shm, mountPath: /dev/shm}]
       volumes:
       - {name: work, persistentVolumeClaim: {claimName: work}}

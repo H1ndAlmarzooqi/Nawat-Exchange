@@ -27,7 +27,7 @@ wait_servers() {  # up to 20 min (cold start was 4-5 min; TP adds NCCL set-up)
   for _ in $(seq 120); do up 18431 && up 18432 && return 0; sleep 10; done; return 1
 }
 TRACE=""
-quota_ok() {  # the serve pod requests 32Gi RAM + 2 GPUs; the namespace quota (user-limits) caps requests at 150Gi in all
+quota_ok() {  # the serve pod requests 20Gi RAM + 2 GPUs (limit 64Gi); the namespace quota (user-limits) caps requests at 150Gi in all
   local free
   free=$(ssh $K $L 'kubectl get resourcequota user-limits -o jsonpath="{.status.hard.requests\.memory} {.status.used.requests\.memory}"' \
     | python3 -c 'import sys
@@ -39,8 +39,8 @@ def gi(x):
 h, d = sys.stdin.read().split()
 print(int(gi(h) - gi(d)))' 2>/dev/null)
   [ -z "$free" ] && return 0  # quota not readable: let KAI decide
-  log "namespace memory free for requests: ${free}Gi (need 32Gi)"
-  [ "$free" -ge 32 ]
+  log "namespace memory free for requests: ${free}Gi (need 20Gi)"
+  [ "$free" -ge 20 ]
 }
 serve() {  # $1 tag, $2 manifest, $3 extra Job env ("K=V K=V")
   log "phase $1: starting $2 ${3:+($3)}"
