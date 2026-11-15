@@ -52,6 +52,9 @@ class Settings:
     # this many times on each server, waiting row_backoff, then 2x, ... seconds between tries
     row_tries: int = field(default_factory=lambda: int(os.environ.get("NAWAT_ROW_TRIES", "2")))
     row_backoff: float = field(default_factory=lambda: float(os.environ.get("NAWAT_ROW_BACKOFF", "2")))
+    # auto mode: the GPU counts as down for a new check only after this many failed health checks in a row
+    health_tries: int = field(default_factory=lambda: int(os.environ.get("NAWAT_HEALTH_TRIES", "3")))
+    health_pause: float = field(default_factory=lambda: float(os.environ.get("NAWAT_HEALTH_PAUSE", "2")))
     lease_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_LEASE", "60")))
     renew_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_RENEW", "20")))
     # worker autoscaling (nawat.autoscale): between workers_min and workers_max worker processes, one per

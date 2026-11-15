@@ -177,3 +177,15 @@ def test_overflow_worker_uses_live_estimates_and_skips_when_gpu_is_down(analyst,
     assert job["assessment_id"] == aids[2] and job["backend"] == "mac"
     times["gpu%"] = 45.0  # GPU fast again: 2 waiting is far below place 13
     assert take("w-mac") is None
+
+
+def test_overflow_waits_while_the_mac_is_busy(analyst):
+    *_, a1 = make_assessment(analyst, profiles=["P11"])
+    *_, a2 = make_assessment(analyst, profiles=["P12"])
+    set_auto(a1, a2)
+    with pool().connection() as c:  # a check already running on the Mac (fallback or overflow)
+        c.execute("UPDATE assessment SET status = 'running', backend = 'mac' WHERE assessment_id = %s", (a1,))
+    assert worker.claim_overflow("w-mac", 1) is None
+    with pool().connection() as c:
+        c.execute("UPDATE assessment SET status = 'draft' WHERE assessment_id = %s", (a1,))
+    assert worker.claim_overflow("w-mac", 1)["assessment_id"] == a2

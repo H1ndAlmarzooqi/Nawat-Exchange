@@ -70,6 +70,9 @@ def claim_overflow(me, min_position):
                  SELECT assessment_id FROM assessment WHERE status = 'queued' AND backend = 'auto'
                  ORDER BY created_at DESC LIMIT 1 FOR UPDATE SKIP LOCKED)
                  AND (SELECT count(*) FROM assessment WHERE status = 'queued') >= %s
+                 -- only onto an idle Mac: the estimate assumes the Mac starts at once (Experiment 10 sent a
+                 -- check while the Mac was busy with two others, and it took 1,175 s instead of ~600 s)
+                 AND NOT EXISTS (SELECT 1 FROM assessment WHERE status = 'running' AND backend = 'mac')
                RETURNING assessment_id, release_id, backend, attempts""",
             (me, settings.lease_seconds, min_position),
         ).fetchone()
