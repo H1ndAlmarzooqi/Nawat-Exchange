@@ -50,10 +50,10 @@ await signIn("analyst@nawat.test");
 await page.getByRole("heading", { name: "Check a new AI initiative" }).waitFor();
 await page.getByRole("button", { name: "New assessment" }).click();
 await page.getByLabel("Load an example brief").selectOption("B13");
-await page.getByRole("heading", { name: "What Nawat read from the brief" }).waitFor();
-await page.getByRole("button", { name: "Read the brief again" }).click(); // the model reads the needs itself
-await page.getByText("Reading the brief").waitFor({ state: "detached" });
-await page.getByRole("heading", { name: "What Nawat read from the brief" }).waitFor();
+await page.getByRole("heading", { name: /Did it miss any/ }).waitFor(); // step 2: the example's hand-written needs
+await page.getByRole("button", { name: "Let Nawat read the brief" }).click(); // the model reads the needs itself
+await page.getByText("Reading the brief").first().waitFor({ state: "detached" });
+await page.getByRole("heading", { name: /Did it miss any/ }).waitFor();
 const needs = await page.locator(".req").count();
 if (needs < 1) throw new Error("no needs read from the brief");
 await shot("needs-and-systems");
@@ -61,15 +61,14 @@ ok(`brief read: ${needs} needs`);
 
 // 3
 await page.getByRole("button", { name: "Looks right, check" }).click();
-await page.getByRole("heading", { name: /What Nawat found/ }).waitFor({ timeout: 180_000 });
+await page.getByRole("heading", { name: "Need by need" }).waitFor({ timeout: 180_000 });
 const assessmentUrl = page.url();
-const answers = await page.locator(".ans-head").count();
+const answers = await page.locator("article.ans").count();
 if (answers !== needs) throw new Error(`${answers} answers for ${needs} needs`);
 await shot("draft");
 ok(`draft ready with ${answers} answers (${assessmentUrl.split("#")[1]})`);
 
 // 4
-await page.locator(".ans-head").first().click(); // open the first answer
 await page.getByRole("button", { name: "Change the answer" }).first().click();
 const editor = page.locator(".editor");
 const choices = editor.locator(".choices button");
