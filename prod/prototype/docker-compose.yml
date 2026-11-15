@@ -41,6 +41,13 @@ services:
       NAWAT_MAX_ATTEMPTS: ${NAWAT_MAX_ATTEMPTS:-3}
       NAWAT_ROW_TRIES: ${NAWAT_ROW_TRIES:-2}
       NAWAT_ROW_BACKOFF: ${NAWAT_ROW_BACKOFF:-2}
+      # worker autoscaling and Mac overflow (api/nawat/autoscale.py)
+      NAWAT_WORKERS_MIN: ${NAWAT_WORKERS_MIN:-1}
+      NAWAT_WORKERS_MAX: ${NAWAT_WORKERS_MAX:-4}
+      NAWAT_SCALE_DOWN_AFTER: ${NAWAT_SCALE_DOWN_AFTER:-60}
+      NAWAT_OVERFLOW: ${NAWAT_OVERFLOW:-1}
+      NAWAT_GPU_CHECK_S: ${NAWAT_GPU_CHECK_S:-45}
+      NAWAT_MAC_CHECK_S: ${NAWAT_MAC_CHECK_S:-600}
     volumes:
       - ./data:/data:ro
     extra_hosts: ["host.docker.internal:host-gateway"]
@@ -53,19 +60,20 @@ services:
 
   worker:
     build: ./api
-    command: ["python", "-m", "nawat.worker"]
+    # one supervisor that runs NAWAT_WORKERS_MIN to NAWAT_WORKERS_MAX worker processes, one per waiting or
+    # running check, plus one Mac overflow worker in auto mode (api/nawat/autoscale.py). Several worker
+    # processes matter: one client process was CPU-bound in the capacity test (Experiment 7), and in
+    # Experiment 9 waiting for a free worker was most of the time from 10 at once.
+    # Fixed number of workers instead (as submitted): command ["python", "-m", "nawat.worker"], replicas N.
+    command: ["python", "-m", "nawat.autoscale"]
     restart: unless-stopped
+    stop_grace_period: 30s   # workers finish the job they hold; any job still running comes back via its lease
     environment: *env
     volumes:
       - ./data:/data:ro
     extra_hosts: ["host.docker.internal:host-gateway"]
     depends_on:
       db: {condition: service_healthy}
-    # Four worker processes: each runs one assessment at a time, so at most 4 run at once per GPU
-    # (admission limit), and model calls come from 4 processes. One client process was CPU-bound
-    # in the capacity test (step 1: 87 s from one process, 8-9 s from several).
-    deploy:
-      replicas: ${NAWAT_WORKERS:-4}   # Experiment 9: from 10 at once, waiting for a free worker is most of the time
 
   web:
     build: ./web

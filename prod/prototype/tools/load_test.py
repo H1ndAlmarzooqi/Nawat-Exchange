@@ -60,7 +60,9 @@ def secs(a, b):
 
 def one(p, ex, tag, k, timeout):
     t0 = time.time()
-    iid = p.call("POST", "/initiatives", {"title": f"{ex['title']} ({tag} {k} {int(t0)})"[:200]})["initiative_id"]
+    # the exact B13 title: the title is part of the BM25 query, so a tag in it could change the 5 proposed systems
+    # (Experiment 10 found 3 of 10 checks with a different system). A new initiative per check still avoids dedupe.
+    iid = p.call("POST", "/initiatives", {"title": ex["title"]})["initiative_id"]
     v = p.call(
         "POST",
         f"/initiatives/{iid}/versions",
@@ -105,6 +107,11 @@ def one(p, ex, tag, k, timeout):
         "endpoints": endpoints,
         "labels": labels,
         "times": {k: s.get(k) for k in ("created_at", "claimed_at", "step1_done_at", "step2_done_at", "finished_at")},
+        # per row, for comparing answers between setups and for the token counts (Experiment 10)
+        "rows": [
+            {k: r.get(k) for k in ("row_key", "profile_id", "status", "label", "endpoint", "tokens_out", "latency_ms", "p_yes")}
+            for r in rows
+        ],
     }
 
 

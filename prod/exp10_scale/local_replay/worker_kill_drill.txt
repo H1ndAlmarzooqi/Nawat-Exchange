@@ -1,0 +1,14 @@
+assessment 33: killed worker 31a59bb23607-w1 after 3.6 s with 14 of 100 rows saved
+{
+  "assessment": 33,
+  "status": "draft",
+  "rows_saved": 100,
+  "rows_planned": 100,
+  "rows_kept_from_killed_worker": 14,
+  "rows_before_kill": 14,
+  "attempts": 2,
+  "killed": "31a59bb23607-w1",
+  "finished_by": "31a59bb23607-w2",
+  "seconds_kill_to_draft": 73.5
+}
+WORKER-KILL DRILL PASSED

@@ -62,3 +62,17 @@ def test_b13_builds_100_rows_one_per_requirement_and_part():
     reqs = [dict(r, id=f"R{n}") for n, r in enumerate(ex["requirements"], 1)]
     rows = s.build_rows(reqs, ["P24", "P11", "P1", "P10", "P2"], ex["description"])
     assert len(rows) == 100 and len({r["row_key"] for r in rows}) == 100
+
+
+def test_ranking_is_the_same_when_many_requests_rank_at_once():
+    """The API ranks in its request threads on one shared SQLite connection; overlapping queries once
+    returned a None score (HTTP 500 with 10 checks started at once)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    s = snapshot()
+    ex = next(e for e in s.examples if e["id"] == "B13")
+    args = (ex["title"], ex["sector"], ex["description"], ex["requirements"])
+    expected = s.rank_scored(*args)
+    with ThreadPoolExecutor(16) as pool:
+        results = list(pool.map(lambda _: s.rank_scored(*args), range(400)))
+    assert all(r == expected for r in results)

@@ -17,6 +17,7 @@ Architecture validation experiments (Section L of the architecture document, Oct
 | 7. Timed restore drill (also numbered 7) | How long does a restore take, and is anything lost or reused? | `exp7_restore/` (`drill.py`) | `exp7_restore/RESULTS.md` |
 | 8. Non-LLM baselines | Do keyword and embedding matchers with rules come close to the model? | `exp8_nonllm/` (`nonllm.py`, `compare.py`) | `exp8_nonllm/RESULTS.md` |
 | 9. The submitted system on the GPU | End to end through the portal on gpu-01: 1, 5, 10 and 20 at once | `prototype/tools/load_test.py`, `prototype/deploy/kai/` | `exp9_system_gpu/RESULTS.md` |
+| 10. Tensor parallelism, autoscaling, Mac overflow | TP=2 vs one card vs one model per card at 1-40 at once; worker autoscaler 4/8/12; speculative-decoding probe (code ready, GPU run pending) | `prototype/deploy/kai/serve_tp.yaml`, `prototype/api/nawat/autoscale.py` | `exp10_scale/README.md` |
 
 Business estimate (how often capabilities repeat): `business/business_estimate.md`.
 

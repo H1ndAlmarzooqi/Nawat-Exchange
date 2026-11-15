@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import sqlite3
+import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -45,6 +46,9 @@ class Snapshot:
         self.profiles = json.loads(raw)
         self.examples = json.loads((data_dir / "examples.json").read_text())
         self.db = sqlite3.connect(":memory:", check_same_thread=False)
+        # one connection shared by the API's request threads: queries must not overlap, or bm25() can
+        # come back as None (found with 10 checks started at once, Experiment 10)
+        self.lock = threading.Lock()
         self.db.execute("create virtual table prof using fts5(pid unindexed, body, tokenize='porter unicode61')")
         self.db.executemany("insert into prof values (?, ?)", [(pid, profile_text(p)) for pid, p in self.profiles.items()])
 
@@ -60,7 +64,10 @@ class Snapshot:
         """Like rank, with each profile's BM25 score (higher = better match; 0 = no shared words).
         The best score is kept per assessment as the drift signal (monitoring)."""
         query = clean(f"{title}. {sector}. {description} " + " ".join(r["text"] + "." for r in requirements))
-        rows = self.db.execute("select pid, -bm25(prof) from prof where prof match ? order by bm25(prof)", (fts_match(query),)).fetchall()
+        with self.lock:
+            rows = self.db.execute(
+                "select pid, -bm25(prof) from prof where prof match ? order by bm25(prof)", (fts_match(query),)
+            ).fetchall()
         ranked = [(pid, round(score, 3)) for pid, score in rows]
         seen = {pid for pid, _ in ranked}
         ranked += [(pid, 0.0) for pid in self.profiles if pid not in seen]

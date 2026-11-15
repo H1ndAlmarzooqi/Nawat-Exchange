@@ -54,6 +54,18 @@ class Settings:
     row_backoff: float = field(default_factory=lambda: float(os.environ.get("NAWAT_ROW_BACKOFF", "2")))
     lease_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_LEASE", "60")))
     renew_seconds: float = field(default_factory=lambda: float(os.environ.get("NAWAT_RENEW", "20")))
+    # worker autoscaling (nawat.autoscale): between workers_min and workers_max worker processes, one per
+    # waiting or running check. workers_max is the GPU's limit: more checks at once only slow each other
+    # down (Experiment 7: ~9 checks a minute per GPU). Fewer workers only after scale_down_after seconds.
+    workers_min: int = field(default_factory=lambda: int(os.environ.get("NAWAT_WORKERS_MIN", "1")))
+    workers_max: int = field(default_factory=lambda: int(os.environ.get("NAWAT_WORKERS_MAX", "4")))
+    scale_down_after: float = field(default_factory=lambda: float(os.environ.get("NAWAT_SCALE_DOWN_AFTER", "60")))
+    # Mac overflow (auto backend only): a waiting check goes to the Mac when it would finish sooner there.
+    # Estimates come from recent finished checks; these are the starting values (Experiment 9: ~45 s per
+    # check on the GPU with 4 at once, ~600 s on the Mac).
+    overflow: bool = field(default_factory=lambda: os.environ.get("NAWAT_OVERFLOW", "1") == "1")
+    gpu_check_s: float = field(default_factory=lambda: float(os.environ.get("NAWAT_GPU_CHECK_S", "45")))
+    mac_check_s: float = field(default_factory=lambda: float(os.environ.get("NAWAT_MAC_CHECK_S", "600")))
     # MLflow tracking server; empty = do not record release changes there
     mlflow_url: str = field(default_factory=lambda: os.environ.get("NAWAT_MLFLOW_URL", ""))
     demo_password: str = field(default_factory=lambda: required("NAWAT_DEMO_PASSWORD"))

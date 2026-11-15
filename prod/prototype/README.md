@@ -59,7 +59,9 @@ value is empty, and no password has a default anywhere in the code.
 | `NAWAT_GPU_KEY` | for `gpu`/`auto` | API key the vLLM servers were started with |
 | `NAWAT_SITE`, `NAWAT_TLS` | no | A real domain and an email address, to get a Let's Encrypt certificate instead of Caddy's local one |
 | `NAWAT_MAX_ACTIVE` / `NAWAT_MAX_PER_USER` | no (20 / 5) | Admission limits: new checks get `429` above these |
-| `NAWAT_WORKERS` | no (4) | Worker processes. Each runs one check at a time; from 10 checks at once, waiting for a worker is most of the time (Experiment 9) |
+| `NAWAT_WORKERS_MIN` / `NAWAT_WORKERS_MAX` | no (1 / 4) | Worker processes the autoscaler keeps (`api/nawat/autoscale.py`): one per waiting or running check, within these limits. Set the maximum to what the GPU setup can run at once (Experiment 10) |
+| `NAWAT_SCALE_DOWN_AFTER` | no (60) | Seconds of surplus before idle workers are stopped |
+| `NAWAT_OVERFLOW` | no (1) | Auto mode: send a waiting check to the Mac when it would finish sooner there (`NAWAT_GPU_CHECK_S` 45 / `NAWAT_MAC_CHECK_S` 600 are the starting estimates; recent checks replace them) |
 | `NAWAT_MAX_ATTEMPTS` | no (3) | Tries per check before it is marked failed |
 | `NAWAT_ROW_TRIES` / `NAWAT_ROW_BACKOFF` | no (2 / 2) | Tries per model server when it is briefly down, and the first wait in seconds (doubles each time) |
 | `NAWAT_BACKUP_EVERY` / `NAWAT_BACKUP_KEEP` | no (3600 / 48) | Seconds between backups, and how many are kept |
