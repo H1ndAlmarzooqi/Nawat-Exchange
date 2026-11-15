@@ -128,7 +128,7 @@ def _run_worker(me, stop):
 
 
 def overflow_take(workers):
-    """The overflow worker's way to pick a job. workers() = GPU workers running now. Every
+    """The overflow worker's way to pick a job. workers() = the most GPU workers the supervisor runs. Every
     ESTIMATE_EVERY seconds it re-reads the GPU health and the recent check times, and works out the
     place in the queue from which the Mac is sooner (overflow_position)."""
     from . import backends as be
@@ -159,12 +159,15 @@ def overflow_take(workers):
     return take
 
 
-def _run_overflow(me, stop, gpu_workers):
+def _run_overflow(me, stop, max_workers):
     from . import logs, worker
 
     logs.setup()
     _pidfile(me)
-    worker.serve(me, stop, overflow_take(lambda: gpu_workers.value))
+    # the GPU side's capacity is the MAXIMUM number of workers: the supervisor scales up at once when checks
+    # wait, so counting the workers running right now made the Mac take a check at place 14 of the queue while
+    # 1 worker was about to become 8 (Experiment 10)
+    worker.serve(me, stop, overflow_take(lambda: max_workers))
 
 
 class Supervisor:
@@ -176,7 +179,6 @@ class Supervisor:
         self.workers = {}  # id -> (process, stop event), in start order
         self.draining = {}
         self.extra = None  # the overflow worker
-        self.gpu_workers = self.ctx.Value("i", 0)
         self.n = 0
 
     def _start(self):
@@ -217,11 +219,10 @@ class Supervisor:
                 self.draining[me] = (p, stop)
             if idle:
                 self._event("scale_down", {"from": current, "to": len(self.workers), "waiting": waiting, "running": running})
-        self.gpu_workers.value = len(self.workers)
         if self.overflow and (self.extra is None or not self.extra[0].is_alive()):
             stop = self.ctx.Event()
             me = f"{self.prefix}-mac"
-            p = self.ctx.Process(target=_run_overflow, args=(me, stop, self.gpu_workers), name=me, daemon=False)
+            p = self.ctx.Process(target=_run_overflow, args=(me, stop, self.scaler.hi), name=me, daemon=False)
             p.start()
             self.extra = (p, stop)
         return len(self.workers)
