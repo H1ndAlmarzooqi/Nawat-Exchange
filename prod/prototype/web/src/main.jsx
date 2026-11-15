@@ -67,7 +67,8 @@ function App() {
             {user.role === "admin" && <a href="#/admin" className={a === "admin" ? "on" : ""}>Releases and health</a>}
           </nav>
           <span className="who">
-            Signed in as {ROLE[user.role].toLowerCase()}
+            {ROLE[user.role]}
+            <span className="avatar" aria-hidden="true">{user.display_name.replace(" (demo)", "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()}</span>
             <button className="link" onClick={logout}>Sign out</button>
           </span>
         </div>

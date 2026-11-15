@@ -47,7 +47,8 @@ export const STATUS = {
 };
 
 // The answer for one requirement, in the words the analyst uses.
-export const VERDICT = { reuse: "Reuse", adapt: "Adapt", conflict: "Conflict", unclear: "Unclear", gap: "Gap" };
+// Plain names on screen; the stored values stay reuse/adapt/conflict/unclear/gap.
+export const VERDICT = { reuse: "Already runs", adapt: "Needs changes", conflict: "Clashes", unclear: "Ask the owner", gap: "Must build" };
 export const VERDICT_HELP = {
   reuse: "A system that already runs does this and could be used as it is.",
   adapt: "A system that already runs does something close. It needs changes.",
@@ -69,4 +70,14 @@ export const maturity = (m) => (m ? m[0].toUpperCase() + m.slice(1) : "Status no
 export function when(ts) {
   if (!ts) return "";
   return new Date(ts).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+}
+
+// A small coloured square with a system's initials, the same colour for the same system everywhere.
+const MARKS = ["#c2571a", "#2e8a57", "#7a5cc4", "#b8860b", "#2f6fb5", "#b0446a", "#3d8a8a", "#8a6a3d"];
+export function mark(name) {
+  const words = (name || "?").replace(/[^A-Za-z0-9 -]/g, "").split(/[\s-]+/).filter(Boolean);
+  const initials = ((words[0] || "?")[0] + (words[1] ? words[1][0] : "")).toUpperCase();
+  let h = 0;
+  for (const ch of name || "") h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return { initials, color: MARKS[h % MARKS.length] };
 }
