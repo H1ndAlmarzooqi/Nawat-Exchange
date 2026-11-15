@@ -27,8 +27,24 @@ wait_servers() {  # up to 20 min (cold start was 4-5 min; TP adds NCCL set-up)
   for _ in $(seq 120); do up 18431 && up 18432 && return 0; sleep 10; done; return 1
 }
 TRACE=""
+quota_ok() {  # the serve pod requests 32Gi RAM + 2 GPUs; the namespace quota (user-limits) caps requests at 150Gi in all
+  local free
+  free=$(ssh $K $L 'kubectl get resourcequota user-limits -o jsonpath="{.status.hard.requests\.memory} {.status.used.requests\.memory}"' \
+    | python3 -c 'import sys
+u = {"Ki": 2**-20, "Mi": 2**-10, "Gi": 1, "Ti": 1024}
+def gi(x):
+    for k, v in u.items():
+        if x.endswith(k): return float(x[:-2]) * v
+    return float(x) / 2**30
+h, d = sys.stdin.read().split()
+print(int(gi(h) - gi(d)))' 2>/dev/null)
+  [ -z "$free" ] && return 0  # quota not readable: let KAI decide
+  log "namespace memory free for requests: ${free}Gi (need 32Gi)"
+  [ "$free" -ge 32 ]
+}
 serve() {  # $1 tag, $2 manifest, $3 extra Job env ("K=V K=V")
   log "phase $1: starting $2 ${3:+($3)}"
+  quota_ok || { log "not enough memory quota left (other Jobs of this account hold it); stopping the run"; exit 1; }
   (cd deploy/kai && EXTRA_ENV="$3" ./start.sh "$2") > "$OUT/start_$1.log" 2>&1 || { log "start.sh failed (see start_$1.log)"; return 1; }
   tunnel_up
   if ! wait_servers; then log "servers not answering after 20 min"; info "$1"; return 1; fi
@@ -61,7 +77,7 @@ load() {  # $1 tag, $2 checks at once, $3 runs one after another (default 1)
   NAWAT_DEMO_PASSWORD=$PW python3 tools/load_test.py --n "$2" --repeat "${3:-1}" --tag "$1" --out "$OUT" 2>&1 | grep -v '^saved' | tee -a "$OUT/run.log"
   python3 ../exp10_scale/vllm_metrics.py snap http://localhost:18432 "$OUT/m_$1_after.json" 2>/dev/null
 }
-trap 'unserve; log "stopped"' INT TERM
+trap 'unserve; log "stopped"; exit 1' INT TERM
 
 [ -s ~/.nawat/gpu_key ] || { head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n' > ~/.nawat/gpu_key; chmod 600 ~/.nawat/gpu_key; }
 export NAWAT_GPU_KEY="$(key)"   # vllm_metrics.py sends it; never printed
