@@ -286,3 +286,63 @@ assessment_id,failure,rows
 358,step 1: no model server answered (gpu: ConnectError),100
 359,step 1: no model server answered (gpu: ConnectError),100
 360,step 1: no model server answered (gpu: ConnectError),100
+361,step 2: no model server answered (gpu: ConnectError),53
+362,step 2: no model server answered (gpu: ConnectError),49
+363,step 2: no model server answered (gpu: ConnectError),48
+364,step 2: no model server answered (gpu: ConnectError),46
+364,step 2: no model server answered (gpu: RemoteProtocolError),3
+365,step 2: no model server answered (gpu: ConnectError),49
+366,step 2: no model server answered (gpu: ConnectError),52
+367,step 2: no model server answered (gpu: ConnectError),47
+368,step 1: no model server answered (gpu: ConnectError),100
+369,step 2: no model server answered (gpu: ConnectError),52
+370,step 1: no model server answered (gpu: ConnectError),100
+371,step 1: no model server answered (gpu: ConnectError),100
+372,step 1: no model server answered (gpu: ConnectError),100
+373,step 1: no model server answered (gpu: ConnectError),100
+374,step 1: no model server answered (gpu: ConnectError),100
+375,step 1: no model server answered (gpu: ConnectError),100
+376,step 1: no model server answered (gpu: ConnectError),100
+377,step 1: no model server answered (gpu: ConnectError),100
+378,step 1: no model server answered (gpu: ConnectError),100
+379,step 1: no model server answered (gpu: ConnectError),100
+380,step 1: no model server answered (gpu: ConnectError),100
+381,step 1: no model server answered (gpu: ConnectError),17
+381,step 2: no model server answered (gpu: ConnectError),38
+382,step 2: no model server answered (gpu: ConnectError),46
+383,step 2: no model server answered (gpu: ConnectError),47
+384,step 2: no model server answered (gpu: ConnectError),47
+385,step 2: no model server answered (gpu: ConnectError),48
+386,step 2: no model server answered (gpu: ConnectError),47
+387,step 2: no model server answered (gpu: ConnectError),47
+388,step 1: no model server answered (gpu: ConnectError),100
+389,step 2: no model server answered (gpu: ConnectError),46
+390,step 1: no model server answered (gpu: ConnectError),100
+391,step 1: no model server answered (gpu: ConnectError),100
+392,step 1: no model server answered (gpu: ConnectError),100
+393,step 1: no model server answered (gpu: ConnectError),100
+394,step 1: no model server answered (gpu: ConnectError),100
+395,step 1: no model server answered (gpu: ConnectError),100
+396,step 1: no model server answered (gpu: ConnectError),100
+397,step 1: no model server answered (gpu: ConnectError),100
+398,step 1: no model server answered (gpu: ConnectError),100
+399,step 1: no model server answered (gpu: ConnectError),100
+400,step 1: no model server answered (gpu: ConnectError),100
+401,step 1: no model server answered (gpu: ConnectError),100
+402,step 1: no model server answered (gpu: ConnectError),100
+403,step 1: no model server answered (gpu: ConnectError),100
+404,step 1: no model server answered (gpu: ConnectError),100
+405,step 1: no model server answered (gpu: ConnectError),100
+406,step 1: no model server answered (gpu: ConnectError),76
+407,step 1: no model server answered (gpu: ConnectError),68
+407,"step 2: the answer hit the 1,500-token limit before giving a label (on every server)",1
+408,step 1: no model server answered (gpu: ConnectError),79
+409,step 1: no model server answered (gpu: ConnectError),78
+410,step 1: no model server answered (gpu: ConnectError),68
+411,step 1: no model server answered (gpu: ConnectError),75
+412,step 1: no model server answered (gpu: ConnectError),81
+412,"step 2: the answer hit the 1,500-token limit before giving a label (on every server)",1
+413,step 1: no model server answered (gpu: ConnectError),77
+414,"step 2: the answer hit the 1,500-token limit before giving a label (on every server)",2
+417,"step 2: the answer hit the 1,500-token limit before giving a label (on every server)",1
+420,"step 2: the answer hit the 1,500-token limit before giving a label (on every server)",2

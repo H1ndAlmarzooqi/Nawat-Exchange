@@ -25,8 +25,8 @@
 | D_single 0 | TP=2 + speculative decoding | 8 | 1 | 1 / 0 | 39.2 | 39.2 | 0.4 | 28.6 | 1.5 | 100 / 0 / 0 | 0 / 0 | yes |
 | D_single 1 | TP=2 + speculative decoding | 8 | 1 | 1 / 0 | 28.2 | 28.2 | 0.2 | 26.7 | 2.1 | 100 / 0 / 0 | 0 / 0 | yes |
 | D_single 2 | TP=2 + speculative decoding | 8 | 1 | 1 / 0 | 30.3 | 30.3 | 0.4 | 22.6 | 2.0 | 100 / 0 / 0 | 0 / 0 | yes |
-| E8_load20 0 | TP=2, NodePort access (rerun) | 8 | 20 | 20 / 0 | 27.6 | 35.9 | 17.9 | 0.0 | 32.3 | 369 / 0 / 1631 | 1631 / 0 | NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing |
-| E8_load40 0 | TP=2, NodePort access (rerun) | 8 | 40 | 40 / 0 | 14.1 | 29.5 | 9.4 | 0.0 | 76.2 | 0 / 0 / 4000 | 4000 / 0 | NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing |
+| E8_load20 0 | TP=2, NodePort access (rerun) | 8 | 20 | 20 / 0 | 28.6 | 31.7 | 22.6 | 0.0 | 36.4 | 401 / 0 / 1599 | 1599 / 0 | NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing |
+| E8_load40 0 | TP=2, NodePort access (rerun) | 8 | 40 | 40 / 0 | 29.9 | 126.7 | 22.8 | 2.4 | 18.1 | 1308 / 0 / 2692 | 2685 / 7 | NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing |
 
 ### Where step 2's time goes (vLLM counters)
 
