@@ -1,0 +1,7 @@
+secret/nawat-serve-key created
+job.batch/nawat-servetp created
+pod/nawat-servetp-gfgzw condition met
+NAME                  READY   STATUS    RESTARTS   AGE   IP           NODE     NOMINATED NODE   READINESS GATES
+nawat-servetp-gfgzw   1/1     Running   0          6s    10.42.0.95   gpu-01   <none>           <none>
+192.168.62.171 32293 31272
+Mac tunnel: ssh -N -L 18431:<node>:<p1> -L 18432:<node>:<p2> -i /Users/hindalimohammedjamanalmarzooqi/.ssh/nawat_cluster hind-almarzooqi@10.127.7.242   (values in ~/serve/route.txt)

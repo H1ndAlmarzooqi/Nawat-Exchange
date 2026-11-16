@@ -1,0 +1,12 @@
+18:00:44 Experiment 10 phases: E
+18:00:44 phase E: starting serve_tp.yaml (TP_UTIL=0.55)
+18:00:58 namespace memory free for requests: 134Gi (need 20Gi)
+clean GPUs: 0 1 
+[0;36m(EngineCore_DP0 pid=1295)[0;0m INFO 11-16 18:04:40 [kv_cache_utils.py:1291] GPU KV cache size: 269,216 tokens
+[0;36m(EngineCore_DP0 pid=2968)[0;0m INFO 11-16 18:05:59 [kv_cache_utils.py:1291] GPU KV cache size: 20,000 tokens
+18:07:13 phase E: servers up
+18:07:37 app: backend gpu, autoscaler max 8 workers
+E8_load20 run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 27.6, "total_p95_s": 35.9, "wait_p50_s": 17.9, "step1_p50_s": 12.1, "step2_p50_s": 0.0, "rows_failed": 1631, "rows_missing": 0, "endpoints": {"(none)": 1631, "gpu": 369}, "wall_s": 37.1}
+E8_load40 run 0: {"n": 40, "draft": 40, "failed": 0, "other": [], "total_p50_s": 14.1, "total_p95_s": 29.5, "wait_p50_s": 9.4, "step1_p50_s": 7.1, "step2_p50_s": 0.0, "rows_failed": 4000, "rows_missing": 0, "endpoints": {"(none)": 4000}, "wall_s": 31.5}
+18:08:58 GPUs returned
+18:09:24 done; app back on the Mac. Next: python3 prod/exp10_scale/report.py

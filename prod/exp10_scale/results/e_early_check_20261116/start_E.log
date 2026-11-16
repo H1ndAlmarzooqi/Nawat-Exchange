@@ -1,0 +1,9 @@
+secret/nawat-serve-key created
+Warning: spec.template.spec.containers[0].env[2]: hides previous definition of "TP_UTIL", which may be dropped when using apply
+job.batch/nawat-servetp created
+pod/nawat-servetp-j6ttz condition met
+NAME                  READY   STATUS    RESTARTS   AGE   IP           NODE     NOMINATED NODE   READINESS GATES
+nawat-servetp-j6ttz   1/1     Running   0          8s    10.42.0.94   gpu-01   <none>           <none>
+192.168.62.171 30362 31891
+bash: connect: Connection refused
+bash: /dev/tcp/192.168.62.171/30362: Connection refused

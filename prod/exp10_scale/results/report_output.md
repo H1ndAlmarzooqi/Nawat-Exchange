@@ -15,16 +15,18 @@
 | B_single 1 | 1 model per card | 8 | 1 | 1 / 0 | 28.5 | 28.5 | 0.2 | 27.8 | 2.0 | 99 / 1 / 0 | 0 / 0 | mixed GPU + Mac (auto mode) |
 | B_single 2 | 1 model per card | 8 | 1 | 1 / 0 | 28.4 | 28.4 | 0.2 | 27.5 | 2.0 | 99 / 1 / 0 | 0 / 0 | mixed GPU + Mac (auto mode) |
 | C4_load20 0 | step 2 split over 2 cards (TP=2) | 4 | 20 | 20 / 0 | 144.7 | 230.3 | 99.6 | 39.6 | 5.2 | 1986 / 0 / 14 | 0 / 14 | yes |
-| C4_load40 0 | step 2 split over 2 cards (TP=2) | 4 | 40 | 40 / 0 | 163.9 | 376.5 | 116.3 | 38.5 | 6.3 | 3131 / 0 / 869 | 846 / 23 | NO: limited by the kubectl port-forward, not valid GPU timing |
-| C8_load10 0 | step 2 split over 2 cards (TP=2) | 8 | 10 | 10 / 0 | 66.4 | 83.0 | 1.0 | 56.6 | 7.1 | 836 / 0 / 164 | 160 / 4 | NO: limited by the kubectl port-forward, not valid GPU timing |
-| C8_load20 0 | step 2 split over 2 cards (TP=2) | 8 | 20 | 20 / 0 | 105.6 | 152.3 | 40.7 | 56.8 | 7.7 | 1834 / 0 / 166 | 152 / 14 | NO: limited by the kubectl port-forward, not valid GPU timing |
-| C8_load5 0 | step 2 split over 2 cards (TP=2) | 8 | 5 | 5 / 0 | 13.5 | 13.5 | 2.1 | 3.5 | 21.1 | 243 / 0 / 257 | 257 / 0 | NO: limited by the kubectl port-forward, not valid GPU timing |
+| C4_load40 0 | step 2 split over 2 cards (TP=2) | 4 | 40 | 40 / 0 | 163.9 | 376.5 | 116.3 | 38.5 | 6.3 | 3131 / 0 / 869 | 846 / 23 | NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing |
+| C8_load10 0 | step 2 split over 2 cards (TP=2) | 8 | 10 | 10 / 0 | 66.4 | 83.0 | 1.0 | 56.6 | 7.1 | 836 / 0 / 164 | 160 / 4 | NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing |
+| C8_load20 0 | step 2 split over 2 cards (TP=2) | 8 | 20 | 20 / 0 | 105.6 | 152.3 | 40.7 | 56.8 | 7.7 | 1834 / 0 / 166 | 152 / 14 | NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing |
+| C8_load5 0 | step 2 split over 2 cards (TP=2) | 8 | 5 | 5 / 0 | 13.5 | 13.5 | 2.1 | 3.5 | 21.1 | 243 / 0 / 257 | 257 / 0 | NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing |
 | C8_single 0 | step 2 split over 2 cards (TP=2) | 8 | 1 | 1 / 0 | 23.3 | 23.3 | 0.1 | 21.3 | 2.5 | 100 / 0 / 0 | 0 / 0 | yes |
 | C8_single 1 | step 2 split over 2 cards (TP=2) | 8 | 1 | 1 / 0 | 21.9 | 21.9 | 0.1 | 20.6 | 2.7 | 100 / 0 / 0 | 0 / 0 | yes |
 | C8_single 2 | step 2 split over 2 cards (TP=2) | 8 | 1 | 1 / 0 | 24.7 | 24.7 | 0.2 | 23.2 | 2.3 | 99 / 0 / 1 | 0 / 1 | yes |
 | D_single 0 | TP=2 + speculative decoding | 8 | 1 | 1 / 0 | 39.2 | 39.2 | 0.4 | 28.6 | 1.5 | 100 / 0 / 0 | 0 / 0 | yes |
 | D_single 1 | TP=2 + speculative decoding | 8 | 1 | 1 / 0 | 28.2 | 28.2 | 0.2 | 26.7 | 2.1 | 100 / 0 / 0 | 0 / 0 | yes |
 | D_single 2 | TP=2 + speculative decoding | 8 | 1 | 1 / 0 | 30.3 | 30.3 | 0.4 | 22.6 | 2.0 | 100 / 0 / 0 | 0 / 0 | yes |
+| E8_load20 0 | TP=2, NodePort access (rerun) | 8 | 20 | 20 / 0 | 27.6 | 35.9 | 17.9 | 0.0 | 32.3 | 369 / 0 / 1631 | 1631 / 0 | NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing |
+| E8_load40 0 | TP=2, NodePort access (rerun) | 8 | 40 | 40 / 0 | 14.1 | 29.5 | 9.4 | 0.0 | 76.2 | 0 / 0 / 4000 | 4000 / 0 | NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing |
 
 ### Where step 2's time goes (vLLM counters)
 

@@ -1,0 +1,6 @@
+17:55:37 Experiment 10 phases: E
+17:55:37 phase E: starting serve_tp.yaml (TP_UTIL=0.55) [SERVE_ENV TP_UTIL=0.55]
+17:55:51 namespace memory free for requests: 134Gi (need 20Gi)
+17:57:14 start.sh failed (see start_E.log)
+17:57:25 GPUs returned
+17:57:46 done; app back on the Mac. Next: python3 prod/exp10_scale/report.py

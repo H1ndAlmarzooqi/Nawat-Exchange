@@ -87,7 +87,7 @@ def table_times(data):
             kinds = f"{t} / {m}" if KINDS else "n/a"
             valid = "yes"
             if t and d["n"] > 1:
-                valid = "NO: limited by the kubectl port-forward, not valid GPU timing"
+                valid = "NO: limited by the access path (kubectl port-forward or SSH tunnel), not valid GPU timing"
             elif e.get("mac"):
                 valid = "mixed GPU + Mac (auto mode)"
             if "cancelled" in s.get("other", []):
