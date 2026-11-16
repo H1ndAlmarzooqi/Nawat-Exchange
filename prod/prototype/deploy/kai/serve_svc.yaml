@@ -1,0 +1,14 @@
+# Experiment 10 follow-up: a NodePort Service in front of the serve pod, so the Mac reaches vLLM through the node's
+# own port instead of `kubectl port-forward` (which exits on one broken connection under load and drops rows).
+# start.sh applies it with ACCESS=nodeport and writes the node address + ports to ~/serve/route.txt on the login node.
+apiVersion: v1
+kind: Service
+metadata:
+  name: nawat-serve
+  labels: {app: nawat-serve}
+spec:
+  type: NodePort
+  selector: {app: nawat-serve}
+  ports:
+  - {name: step1, port: 18431, targetPort: 18431}
+  - {name: step2, port: 18432, targetPort: 18432}

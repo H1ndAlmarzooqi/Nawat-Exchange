@@ -19,11 +19,20 @@ L="hind-almarzooqi@10.127.7.242"; K="-i $HOME/.ssh/nawat_cluster"
 PW=$(grep '^NAWAT_DEMO_PASSWORD=' .env | cut -d= -f2-)
 log() { echo "$(date -u +%H:%M:%S) $*" | tee -a "$OUT/run.log"; }
 
-tunnel_up() { ssh -f -N -o ExitOnForwardFailure=yes -L 18431:localhost:18431 -L 18432:localhost:18432 $K $L; }
-tunnel_down() { pkill -f "ExitOnForwardFailure=yes -L 18431:localhost:18431" || true; }
+# ACCESS=nodeport (start.sh + serve_svc.yaml): tunnel straight to the node's ports, no kubectl port-forward to die
+tunnel_up() {
+  if [ "${ACCESS:-}" = nodeport ]; then
+    read -r N P1 P2 < <(ssh $K $L 'cat ~/serve/route.txt')
+    ssh -f -N -o ExitOnForwardFailure=yes -L "18431:$N:$P1" -L "18432:$N:$P2" $K $L
+  else
+    ssh -f -N -o ExitOnForwardFailure=yes -L 18431:localhost:18431 -L 18432:localhost:18432 $K $L
+  fi
+}
+tunnel_down() { pkill -f "ExitOnForwardFailure=yes -L 18431:" || true; }
 key() { cat ~/.nawat/gpu_key; }
 up() { curl -sf -H "Authorization: Bearer $(key)" "localhost:$1/v1/models" > /dev/null; }
 pf_keep() {  # kubectl port-forward exits on the first refused connection (vLLM still loading): restart ours if gone
+  [ "${ACCESS:-}" = nodeport ] && return 0
   ssh $K $L 'pgrep -u $(id -u) -f "kubectl [p]ort-forward job(\.batch)?/nawat-serve" > /dev/null || for J in $(kubectl get jobs -l app=nawat-serve -o name); do
     P=$(kubectl get $J -o jsonpath="{.spec.template.spec.containers[0].ports[*].containerPort}")
     nohup kubectl port-forward $J $(for p in $P; do printf "%s:%s " $p $p; done) >> ~/serve/pf_${J#job.batch/}.log 2>&1 &
@@ -113,6 +122,10 @@ for P in $PHASES; do
     app 4; load ${T}4_load20 20; load ${T}4_load40 40   # same 4 workers as the submitted setup; 40 = overflow case
     app 8; load ${T}8_single 1 3; load ${T}8_load5 5; load ${T}8_load10 10; load ${T}8_load20 20; load ${T}8_load40 40
     app 12; load ${T}12_load40 40
+    unserve ;;
+  E)  # rerun of C's concurrent loads with ACCESS=nodeport (C's port-forward dropped rows): 8 workers, 20 and 40 at once
+    serve E serve_tp.yaml "TP_UTIL=0.55" || { unserve; continue; }
+    app 8; load E8_load20 20; load E8_load40 40
     unserve ;;
   D)
     serve D serve_tp.yaml "SPEC_NGRAM=4" || { unserve; serve Dnbi serve_tp.yaml "SPEC_NGRAM=4 BATCH_INVARIANT=0" || { unserve; continue; }; }

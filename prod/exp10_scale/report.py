@@ -29,6 +29,7 @@ SETUP = {
     "C": "step 2 split over 2 cards (TP=2)",
     "Cnbi": "TP=2, batch-invariant off",
     "D": "TP=2 + speculative decoding",
+    "E": "TP=2, NodePort access (rerun)",
     "Dnbi": "TP=2 + spec. dec., batch-invariant off",
 }
 
@@ -92,8 +93,9 @@ def table_times(data):
             if "cancelled" in s.get("other", []):
                 valid = "partial (stopped, rest cancelled)"
             print(
-                f"| {d['tag']} {run['run']} | {setup} | {w} | {d['n']} | {s['draft']} / {s['failed']} | {s['total_p50_s']} | {s['total_p95_s']} | "
-                f"{s['wait_p50_s']} | {s['step2_p50_s']} | {rate} | {e.get('gpu', 0)} / {e.get('mac', 0)} / {s['rows_failed']} | {kinds} | {valid} |"
+                f"| {d['tag']} {run['run']} | {setup} | {w} | {d['n']} | {s['draft']} / {s['failed']} | "
+                f"{s['total_p50_s']} | {s['total_p95_s']} | {s['wait_p50_s']} | {s['step2_p50_s']} | {rate} | "
+                f"{e.get('gpu', 0)} / {e.get('mac', 0)} / {s['rows_failed']} | {kinds} | {valid} |"
             )
 
 
