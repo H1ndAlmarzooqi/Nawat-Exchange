@@ -36,6 +36,12 @@ marks them "not valid GPU timing" (C4_load40, C8_load5/10/20; 152-846 failed row
 path to the pod (a Service, or the load client inside the cluster), then one ~25-minute rerun of C with 8 workers at
 20 and 40 at once.
 
+Rerun on 16 Nov (phase E, NodePort Service instead of the port-forward): the servers came up the same as C (step-2 KV
+cache 269,216 tokens), and the NodePort answered from the login node the whole time, but the Mac's own SSH tunnel to it
+dropped about a minute into the 20-at-once load (369 rows through, then 1,631 of 2,000 rows failed to connect; 40 at
+once: all 4,000). Those runs are marked not valid too. `run.sh` now keeps that tunnel alive and restarts it
+(00331a2). So 8 workers on TP=2 is still **not measured**.
+
 ## 3. Speculative decoding: measured, not shipped
 
 vLLM's own counters for step 2 (B13 alone, 3 runs, ~145 step-2 requests):
