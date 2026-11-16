@@ -1,7 +1,7 @@
 # Experiment 10: tensor parallelism, worker autoscaling, Mac overflow (final deliverable)
 
-**Status: code ready and tested locally; the GPU run on gpu-01 is not done yet.** Numbers go in `RESULTS.md`
-once `run.sh` has run (`report.py` prints the tables).
+**Status: run on gpu-01 on 15-16 Nov 2026. Results: `RESULTS.md`.** Open: 8-12 workers on the TP setup could not be
+timed (the kubectl port-forward dropped rows under load); see RESULTS.md section 2.
 
 ## Why
 
@@ -62,13 +62,7 @@ answers' repeatability must be reported for that setting); the borrowed second c
 (the app falls back to the Mac; the run would be repeated); KAI may hand us the card with ~34 GB used outside
 the scheduler, in which case `tp` falls back to one model per card (recorded in `serverinfo_*.txt`).
 
-## Speculative decoding: why we do not ship it (draft; numbers from phase D to be added)
+## Speculative decoding
 
-What we already measured points the other way from "inputs are long, outputs are short": step 2 *writes*
-about 510 reasoning tokens per row (Experiment 1) while its ~3.3k-token prompt is 95-100% prefix-cached
-(Experiment 3), so for one check alone most model time is decoding, the part speculative decoding speeds up.
-We still do not ship it, because (1) the target we miss is under load, where step 2 already runs up to 256 rows
-in one batch (Experiment 7) and the GPU is busy computing; checking draft tokens then costs extra compute and
-the gain shrinks or reverses; (2) one check alone already takes 20-32 s against the 90 s target; (3) it changes
-the arithmetic, so it would need a new release check, and our untouched test rows are used up. Phase D measures
-the acceptance rate and the time alone and at 20 at once, so this paragraph can cite our own numbers.
+Measured in phase D; see RESULTS.md section 3 (step 2 is 99.6% decode, but n-gram drafting accepted only 29% of
+tokens and made one check slower: off).
