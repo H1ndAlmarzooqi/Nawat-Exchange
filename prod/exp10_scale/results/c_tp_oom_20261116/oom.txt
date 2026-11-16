@@ -1,0 +1,7 @@
+Phase C (serve_tp.yaml, TP_UTIL=0.60 step 2 on both cards, TP_UTIL1=0.30 step 1 on card 0), 2026-11-16 15:04-15:20 UTC.
+vLLM engine start failed 4 times (logs servertp_20261116T150458/150944/151449/152003), then BackoffLimitExceeded:
+  RuntimeError: CUDA out of memory occurred when warming up sampler with 256 dummy requests. Please try lowering `max_num_seqs` or `gpu_memory_utilization` when initializing the engine.
+  torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 150.00 MiB. GPU 0 has a total capacity of 39.39 GiB of which 60.81 MiB is free. Process ... has 26.63 GiB memory in use. Process ... has 12.69 GiB
+clean GPUs: 0 1 (both cards were clean). The step-2 shard on card 0 used 26.63 GiB against a 0.60 x 39.39 = 23.6 GiB budget (TP adds NCCL buffers / CUDA graphs outside it).
+Fix for the rerun: SERVE_ENV="TP_UTIL=0.55".
+Try 2 (15:36-15:58 UTC): SERVE_ENV TP_UTIL=0.55 was added after WHICH but serve_tp.yaml's own TP_UTIL=0.60 line came later and won (duplicate env name); same OOM in step 1 (Qwen3-4B) at 15:42/15:47/15:52 with 26.63 + 12.69 GiB on GPU 0. Fixed in start.sh: an extra setting now replaces the manifest's line.

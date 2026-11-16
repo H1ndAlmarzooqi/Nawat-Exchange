@@ -6,8 +6,14 @@
 2. where step 2's time goes (vLLM prefill vs decode counters, vllm_metrics.py)
 3. do the answers change between setups (labels of B13 run alone, same rows, pairwise)
 4. Mac overflow (checks the autoscaler sent to the Mac)
+
+Failed rows are split by reason when results/row_failures.csv exists (assessment_id, failure, rows; exported from
+row_result): "transport" = no model server answered (the SSH tunnel / kubectl port-forward dropped the connection),
+"model" = anything else (mostly step 2 hitting the 1,500-token limit). A run of more than one check with transport
+failures is marked: its rows that failed skipped step 2, so its times are not valid GPU timings.
 """
 
+import csv
 import itertools
 import json
 import sys
@@ -25,6 +31,25 @@ SETUP = {
     "D": "TP=2 + speculative decoding",
     "Dnbi": "TP=2 + spec. dec., batch-invariant off",
 }
+
+
+def failure_kinds():
+    """{assessment_id: (transport rows, model rows)} from row_failures.csv, or {} if it is missing."""
+    f = R / "row_failures.csv"
+    out = {}
+    if not f.exists():
+        return out
+    for r in csv.DictReader(f.open()):
+        t, m = out.get(int(r["assessment_id"]), (0, 0))
+        if "no model server answered" in r["failure"]:
+            t += int(r["rows"])
+        else:
+            m += int(r["rows"])
+        out[int(r["assessment_id"])] = (t, m)
+    return out
+
+
+KINDS = failure_kinds()
 
 
 def setup_and_workers(tag):
@@ -46,18 +71,29 @@ def loads():
 
 def table_times(data):
     print(
-        "| setup | max workers | at once | done / failed | p50 s | p95 s | wait p50 s | step 2 p50 s | checks/min | rows gpu/mac/failed |"
+        "| run | setup | max workers | at once | done / failed | p50 s | p95 s | wait p50 s | step 2 p50 s | checks/min "
+        "| rows gpu/mac/failed | failed: transport / model | valid GPU timing? |"
     )
-    print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     for d in data:
         setup, w = setup_and_workers(d["tag"])
         for run in d["runs"]:
             s = run["summary"]
             e = s["endpoints"]
             rate = round(s["n"] / s["wall_s"] * 60, 1) if s["wall_s"] else None
+            t = sum(KINDS.get(a["assessment_id"], (0, 0))[0] for a in run["assessments"])
+            m = sum(KINDS.get(a["assessment_id"], (0, 0))[1] for a in run["assessments"])
+            kinds = f"{t} / {m}" if KINDS else "n/a"
+            valid = "yes"
+            if t and d["n"] > 1:
+                valid = "NO: limited by the kubectl port-forward, not valid GPU timing"
+            elif e.get("mac"):
+                valid = "mixed GPU + Mac (auto mode)"
+            if "cancelled" in s.get("other", []):
+                valid = "partial (stopped, rest cancelled)"
             print(
-                f"| {setup} | {w} | {d['n']} | {s['draft']} / {s['failed']} | {s['total_p50_s']} | {s['total_p95_s']} | "
-                f"{s['wait_p50_s']} | {s['step2_p50_s']} | {rate} | {e.get('gpu', 0)} / {e.get('mac', 0)} / {s['rows_failed']} |"
+                f"| {d['tag']} {run['run']} | {setup} | {w} | {d['n']} | {s['draft']} / {s['failed']} | {s['total_p50_s']} | {s['total_p95_s']} | "
+                f"{s['wait_p50_s']} | {s['step2_p50_s']} | {rate} | {e.get('gpu', 0)} / {e.get('mac', 0)} / {s['rows_failed']} | {kinds} | {valid} |"
             )
 
 

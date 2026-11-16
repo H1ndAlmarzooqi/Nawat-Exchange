@@ -1,0 +1,29 @@
+22:27:27 Experiment 10 phases: A B C D
+22:27:27 phase A: starting serve_2gpu.yaml (ONE_CARD=1)
+22:27:44 namespace memory free for requests: 110Gi (need 20Gi)
+clean GPUs: 0 1 
+[0;36m(EngineCore_DP0 pid=1296)[0;0m INFO 11-15 22:31:08 [kv_cache_utils.py:1291] GPU KV cache size: 49,008 tokens
+[0;36m(EngineCore_DP0 pid=2798)[0;0m INFO 11-15 22:32:29 [kv_cache_utils.py:1291] GPU KV cache size: 34,336 tokens
+22:33:40 phase A: servers up
+22:34:02 app: autoscaler max 4 workers
+A_single run 0: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 58.0, "total_p95_s": 58.0, "wait_p50_s": 0.2, "step1_p50_s": 10.8, "step2_p50_s": 47.1, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 98, "mac": 2}, "wall_s": 58.6}
+A_single run 1: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 29.6, "total_p95_s": 29.6, "wait_p50_s": 0.5, "step1_p50_s": 0.6, "step2_p50_s": 28.5, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 99, "mac": 1}, "wall_s": 30.4}
+A_single run 2: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 28.3, "total_p95_s": 28.3, "wait_p50_s": 0.2, "step1_p50_s": 0.6, "step2_p50_s": 27.5, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 99, "mac": 1}, "wall_s": 30.4}
+A_load5 run 0: {"n": 5, "draft": 5, "failed": 0, "other": [], "total_p50_s": 52.8, "total_p95_s": 70.3, "wait_p50_s": 1.6, "step1_p50_s": 2.6, "step2_p50_s": 42.2, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 497, "mac": 3}, "wall_s": 72.9}
+A_load10 run 0: {"n": 10, "draft": 10, "failed": 0, "other": [], "total_p50_s": 101.0, "total_p95_s": 140.9, "wait_p50_s": 56.0, "step1_p50_s": 0.7, "step2_p50_s": 35.4, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 991, "mac": 9}, "wall_s": 145.8}
+A_load20 run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 132.1, "total_p95_s": 245.7, "wait_p50_s": 86.0, "step1_p50_s": 0.6, "step2_p50_s": 39.5, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 1891, "mac": 109}, "wall_s": 608.1}
+22:50:05 GPUs returned
+22:50:25 phase B: starting serve_2gpu.yaml 
+22:50:35 namespace memory free for requests: 90Gi (need 20Gi)
+clean GPUs: 0 1 
+[0;36m(EngineCore_DP0 pid=1802)[0;0m INFO 11-15 22:53:01 [kv_cache_utils.py:1291] GPU KV cache size: 177,776 tokens
+[0;36m(EngineCore_DP0 pid=1806)[0;0m INFO 11-15 22:54:04 [kv_cache_utils.py:1291] GPU KV cache size: 178,096 tokens
+22:54:46 phase B: servers up
+22:55:08 app: autoscaler max 8 workers
+B_single run 0: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 43.1, "total_p95_s": 43.1, "wait_p50_s": 0.0, "step1_p50_s": 13.1, "step2_p50_s": 30.0, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 99, "mac": 1}, "wall_s": 44.5}
+B_single run 1: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 28.5, "total_p95_s": 28.5, "wait_p50_s": 0.2, "step1_p50_s": 0.5, "step2_p50_s": 27.8, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 99, "mac": 1}, "wall_s": 30.3}
+B_single run 2: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 28.4, "total_p95_s": 28.4, "wait_p50_s": 0.2, "step1_p50_s": 0.6, "step2_p50_s": 27.5, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 99, "mac": 1}, "wall_s": 30.4}
+B_load20 run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 95.5, "total_p95_s": 1530.0, "wait_p50_s": 51.1, "step1_p50_s": 3.8, "step2_p50_s": 49.3, "rows_failed": 0, "rows_missing": 0, "endpoints": {"mac": 319, "gpu": 1681}, "wall_s": 1574.6}
+B_load40 run 0: {"n": 40, "draft": 5, "failed": 0, "other": ["cancelled"], "total_p50_s": 65.7, "total_p95_s": 84.5, "wait_p50_s": 1.2, "step1_p50_s": 1.6, "step2_p50_s": 38.1, "rows_failed": 0, "rows_missing": 3500, "endpoints": {"gpu": 498, "mac": 2}, "wall_s": 91.9}
+23:24:55 GPUs returned
+23:25:15 stopped

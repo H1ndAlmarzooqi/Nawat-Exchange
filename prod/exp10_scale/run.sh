@@ -23,8 +23,18 @@ tunnel_up() { ssh -f -N -o ExitOnForwardFailure=yes -L 18431:localhost:18431 -L 
 tunnel_down() { pkill -f "ExitOnForwardFailure=yes -L 18431:localhost:18431" || true; }
 key() { cat ~/.nawat/gpu_key; }
 up() { curl -sf -H "Authorization: Bearer $(key)" "localhost:$1/v1/models" > /dev/null; }
+pf_keep() {  # kubectl port-forward exits on the first refused connection (vLLM still loading): restart ours if gone
+  ssh $K $L 'pgrep -u $(id -u) -f "kubectl [p]ort-forward job(\.batch)?/nawat-serve" > /dev/null || for J in $(kubectl get jobs -l app=nawat-serve -o name); do
+    P=$(kubectl get $J -o jsonpath="{.spec.template.spec.containers[0].ports[*].containerPort}")
+    nohup kubectl port-forward $J $(for p in $P; do printf "%s:%s " $p $p; done) >> ~/serve/pf_${J#job.batch/}.log 2>&1 &
+    echo restarted; done; sleep 1' 2> /dev/null
+}
+PFK=""
+pf_keeper() {  # while the servers are up: it also dies under load (one refused connection is enough)
+  while :; do [ -n "$(pf_keep)" ] && log "port-forward restarted"; sleep 5; done
+}
 wait_servers() {  # up to 20 min (cold start was 4-5 min; TP adds NCCL set-up)
-  for _ in $(seq 120); do up 18431 && up 18432 && return 0; sleep 10; done; return 1
+  for _ in $(seq 120); do up 18431 && up 18432 && return 0; pf_keep > /dev/null; sleep 10; done; return 1
 }
 TRACE=""
 quota_ok() {  # the serve pod requests 20Gi RAM + 2 GPUs (limit 64Gi); the namespace quota (user-limits) caps requests at 150Gi in all
@@ -43,9 +53,9 @@ print(int(gi(h) - gi(d)))' 2>/dev/null)
   [ "$free" -ge 20 ]
 }
 serve() {  # $1 tag, $2 manifest, $3 extra Job env ("K=V K=V")
-  log "phase $1: starting $2 ${3:+($3)}"
+  log "phase $1: starting $2 ${3:+($3)}${SERVE_ENV:+ [SERVE_ENV $SERVE_ENV]}"
   quota_ok || { log "not enough memory quota left (other Jobs of this account hold it); stopping the run"; exit 1; }
-  (cd deploy/kai && EXTRA_ENV="$3" ./start.sh "$2") > "$OUT/start_$1.log" 2>&1 || { log "start.sh failed (see start_$1.log)"; return 1; }
+  (cd deploy/kai && EXTRA_ENV="$3${SERVE_ENV:+ $SERVE_ENV}" ./start.sh "$2") > "$OUT/start_$1.log" 2>&1 || { log "start.sh failed (see start_$1.log)"; return 1; }
   tunnel_up
   if ! wait_servers; then log "servers not answering after 20 min"; info "$1"; return 1; fi
   info "$1"
@@ -53,6 +63,7 @@ serve() {  # $1 tag, $2 manifest, $3 extra Job env ("K=V K=V")
   ssh $K $L "kubectl exec $POD -- nvidia-smi --query-gpu=timestamp,index,utilization.gpu,memory.used --format=csv,noheader -l 5" \
     > "$OUT/gpu_$1.csv" 2>/dev/null &
   TRACE=$!
+  pf_keeper & PFK=$!
   log "phase $1: servers up"
 }
 info() {  # what actually ran (cards, mode, KV cache size); never the lines that carry the API key
@@ -63,14 +74,15 @@ info() {  # what actually ran (cards, mode, KV cache size); never the lines that
 }
 unserve() {
   [ -n "$TRACE" ] && kill "$TRACE" 2>/dev/null; TRACE=""
+  [ -n "$PFK" ] && kill "$PFK" 2>/dev/null; PFK=""
   tunnel_down
   (cd deploy/kai && ./stop.sh) >> "$OUT/stop.log" 2>&1
   log "GPUs returned"; sleep 20
 }
 app() {  # $1 = most workers
-  NAWAT_BACKEND=auto NAWAT_WORKERS_MAX=$1 NAWAT_MAX_ACTIVE=60 NAWAT_MAX_PER_USER=30 \
+  NAWAT_BACKEND=${EXP_BACKEND:-auto} NAWAT_WORKERS_MAX=$1 NAWAT_MAX_ACTIVE=60 NAWAT_MAX_PER_USER=30 \
     docker compose up -d --build api worker web > /dev/null 2>&1
-  sleep 15; log "app: autoscaler max $1 workers"
+  sleep 15; log "app: backend ${EXP_BACKEND:-auto}, autoscaler max $1 workers"
 }
 load() {  # $1 tag, $2 checks at once, $3 runs one after another (default 1)
   python3 ../exp10_scale/vllm_metrics.py snap http://localhost:18432 "$OUT/m_$1_before.json" 2>/dev/null

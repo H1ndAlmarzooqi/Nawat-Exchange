@@ -12,7 +12,10 @@ L="hind-almarzooqi@10.127.7.242"; K="-i $HOME/.ssh/nawat_cluster"
 ssh $K $L 'mkdir -p ~/serve'
 if [ -n "${EXTRA_ENV:-}" ]; then  # copy of the manifest with the extra env lines after WHICH
   T=$(mktemp -d)/$(basename "$M")
-  awk -v extra="$EXTRA_ENV" '{print} /- \{name: WHICH,/ {n=split(extra, kv, " "); match($0, /^ */); pad=substr($0, 1, RLENGTH);
+  # an extra setting replaces the manifest's own line for that name (a duplicate env name: the later one wins)
+  awk -v extra="$EXTRA_ENV" 'BEGIN {n=split(extra, kv, " "); for (i=1;i<=n;i++) set[substr(kv[i],1,index(kv[i],"=")-1)]=1}
+    match($0, /- \{name: [A-Za-z0-9_]+,/) {k=substr($0, RSTART+9, RLENGTH-10); if ((k in set) && k != "WHICH") next}
+    {print} /- \{name: WHICH,/ {match($0, /^ */); pad=substr($0, 1, RLENGTH);
     for (i=1;i<=n;i++) {k=substr(kv[i],1,index(kv[i],"=")-1); v=substr(kv[i],index(kv[i],"=")+1); printf "%s- {name: %s, value: \"%s\"}\n", pad, k, v}}' "$M" > "$T"
   M=$T
 fi

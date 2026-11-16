@@ -1,0 +1,15 @@
+23:26:02 Experiment 10 phases: C D
+23:26:02 phase C: starting serve_tp.yaml 
+23:26:13 namespace memory free for requests: 110Gi (need 20Gi)
+03:57:21 servers not answering after 20 min
+03:59:51 GPUs returned
+04:00:11 phase Cnbi: starting serve_tp.yaml (BATCH_INVARIANT=0)
+04:02:42 start.sh failed (see start_Cnbi.log)
+04:03:57 GPUs returned
+04:04:17 phase D: starting serve_tp.yaml (SPEC_NGRAM=4)
+04:06:47 start.sh failed (see start_D.log)
+04:08:02 GPUs returned
+04:08:22 phase Dnbi: starting serve_tp.yaml (SPEC_NGRAM=4 BATCH_INVARIANT=0)
+04:10:52 start.sh failed (see start_Dnbi.log)
+04:12:07 GPUs returned
+04:12:34 done; app back on the Mac. Next: python3 prod/exp10_scale/report.py

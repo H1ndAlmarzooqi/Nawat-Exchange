@@ -1,0 +1,19 @@
+15:59:13 Experiment 10 phases: C D
+15:59:13 phase C: starting serve_tp.yaml  [SERVE_ENV TP_UTIL=0.55]
+15:59:29 namespace memory free for requests: 134Gi (need 20Gi)
+clean GPUs: 0 1 
+[0;36m(EngineCore_DP0 pid=1295)[0;0m INFO 11-16 16:03:05 [kv_cache_utils.py:1291] GPU KV cache size: 269,216 tokens
+[0;36m(EngineCore_DP0 pid=2972)[0;0m INFO 11-16 16:04:28 [kv_cache_utils.py:1291] GPU KV cache size: 20,000 tokens
+16:05:47 phase C: servers up
+16:06:11 app: backend gpu, autoscaler max 4 workers
+C4_load20 run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 149.9, "total_p95_s": 241.6, "wait_p50_s": 97.6, "step1_p50_s": 4.3, "step2_p50_s": 43.3, "rows_failed": 24, "rows_missing": 0, "endpoints": {"gpu": 1976, "(none)": 24}, "wall_s": 243.6}
+C4_load40 run 0: {"n": 40, "draft": 40, "failed": 0, "other": [], "total_p50_s": 208.9, "total_p95_s": 244.2, "wait_p50_s": 198.2, "step1_p50_s": 7.1, "step2_p50_s": 1.1, "rows_failed": 2175, "rows_missing": 0, "endpoints": {"gpu": 1825, "(none)": 2175}, "wall_s": 246.7}
+16:14:43 app: backend gpu, autoscaler max 8 workers
+C8_single run 0: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 8.0, "total_p95_s": 8.0, "wait_p50_s": 0.1, "step1_p50_s": 7.9, "step2_p50_s": 0.0, "rows_failed": 100, "rows_missing": 0, "endpoints": {"(none)": 100}, "wall_s": 8.1}
+C8_single run 1: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 7.6, "total_p95_s": 7.6, "wait_p50_s": 0.4, "step1_p50_s": 7.2, "step2_p50_s": 0.0, "rows_failed": 100, "rows_missing": 0, "endpoints": {"(none)": 100}, "wall_s": 8.1}
+C8_single run 2: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 7.6, "total_p95_s": 7.6, "wait_p50_s": 0.5, "step1_p50_s": 7.1, "step2_p50_s": 0.0, "rows_failed": 100, "rows_missing": 0, "endpoints": {"(none)": 100}, "wall_s": 8.1}
+C8_load5 run 0: {"n": 5, "draft": 5, "failed": 0, "other": [], "total_p50_s": 4.8, "total_p95_s": 6.8, "wait_p50_s": 0.8, "step1_p50_s": 4.0, "step2_p50_s": 0.0, "rows_failed": 500, "rows_missing": 0, "endpoints": {"(none)": 500}, "wall_s": 8.2}
+C8_load10 run 0: {"n": 10, "draft": 10, "failed": 0, "other": [], "total_p50_s": 9.5, "total_p95_s": 15.2, "wait_p50_s": 1.3, "step1_p50_s": 7.2, "step2_p50_s": 0.0, "rows_failed": 1000, "rows_missing": 0, "endpoints": {"(none)": 1000}, "wall_s": 16.5}
+C8_load20 run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 19.4, "total_p95_s": 31.4, "wait_p50_s": 7.3, "step1_p50_s": 9.6, "step2_p50_s": 0.0, "rows_failed": 2000, "rows_missing": 0, "endpoints": {"(none)": 2000}, "wall_s": 32.8}
+16:16:17 GPUs returned
+16:16:37 stopped

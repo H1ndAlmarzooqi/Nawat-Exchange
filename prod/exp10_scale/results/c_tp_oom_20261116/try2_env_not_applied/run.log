@@ -1,0 +1,5 @@
+15:36:35 Experiment 10 phases: C D
+15:36:35 phase C: starting serve_tp.yaml  [SERVE_ENV TP_UTIL=0.55]
+15:36:50 namespace memory free for requests: 134Gi (need 20Gi)
+15:58:13 GPUs returned
+15:58:33 stopped

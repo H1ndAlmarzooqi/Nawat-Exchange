@@ -1,0 +1,81 @@
+job.batch "nawat-serve2g" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS        RESTARTS   AGE
+files                  1/1     Running       0          10d
+nawat-ft-all-6lxd8     1/1     Running       0          47m
+nawat-ft-f1-52wl2      0/1     Completed     0          5h16m
+nawat-ft-f2-6fqtb      0/1     Completed     0          5h16m
+nawat-ft-f3-f4qrn      0/1     Completed     0          5h16m
+nawat-ft-smoke-nngnn   0/1     Completed     0          10d
+nawat-serve2g-l49wf    1/1     Terminating   0          21m
+job.batch "nawat-serve2g" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS        RESTARTS   AGE
+files                  1/1     Running       0          10d
+nawat-ft-all-6lxd8     1/1     Running       0          82m
+nawat-ft-f1-52wl2      0/1     Completed     0          5h50m
+nawat-ft-f2-6fqtb      0/1     Completed     0          5h50m
+nawat-ft-f3-f4qrn      0/1     Completed     0          5h50m
+nawat-ft-smoke-nngnn   0/1     Completed     0          10d
+nawat-serve2g-jkmc8    1/1     Terminating   0          33m
+ssh: connect to host 10.127.7.242 port 22: Operation timed out
+ssh: connect to host 10.127.7.242 port 22: Operation timed out
+ssh: connect to host 10.127.7.242 port 22: Operation timed out
+ssh: connect to host 10.127.7.242 port 22: Operation timed out
+job.batch "nawat-servetp" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS      RESTARTS   AGE
+files                  1/1     Running     0          10d
+nawat-ft-all-6lxd8     0/1     Completed   0          16h
+nawat-ft-f1-52wl2      0/1     Completed   0          21h
+nawat-ft-f2-6fqtb      0/1     Completed   0          21h
+nawat-ft-f3-f4qrn      0/1     Completed   0          21h
+nawat-ft-smoke-nngnn   0/1     Completed   0          10d
+job.batch "nawat-servetp" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS      RESTARTS   AGE
+files                  1/1     Running     0          10d
+nawat-ft-all-6lxd8     0/1     Completed   0          17h
+nawat-ft-f1-52wl2      0/1     Completed   0          22h
+nawat-ft-f2-6fqtb      0/1     Completed   0          22h
+nawat-ft-f3-f4qrn      0/1     Completed   0          22h
+nawat-ft-smoke-nngnn   0/1     Completed   0          10d
+job.batch "nawat-servetp" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS      RESTARTS   AGE
+files                  1/1     Running     0          10d
+nawat-ft-all-6lxd8     0/1     Completed   0          17h
+nawat-ft-f1-52wl2      0/1     Completed   0          22h
+nawat-ft-f2-6fqtb      0/1     Completed   0          22h
+nawat-ft-f3-f4qrn      0/1     Completed   0          22h
+nawat-ft-smoke-nngnn   0/1     Completed   0          10d
+job.batch "nawat-servetp" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS        RESTARTS   AGE
+files                  1/1     Running       0          11d
+nawat-ft-all-6lxd8     0/1     Completed     0          18h
+nawat-ft-f1-52wl2      0/1     Completed     0          22h
+nawat-ft-f2-6fqtb      0/1     Completed     0          22h
+nawat-ft-f3-f4qrn      0/1     Completed     0          22h
+nawat-ft-smoke-nngnn   0/1     Completed     0          10d
+nawat-servetp-rdk4q    1/1     Terminating   0          15m
+job.batch "nawat-servetp" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS        RESTARTS   AGE
+files                  1/1     Running       0          11d
+nawat-ft-all-6lxd8     0/1     Completed     0          18h
+nawat-ft-f1-52wl2      0/1     Completed     0          23h
+nawat-ft-f2-6fqtb      0/1     Completed     0          23h
+nawat-ft-f3-f4qrn      0/1     Completed     0          23h
+nawat-ft-smoke-nngnn   0/1     Completed     0          10d
+nawat-servetp-dmrng    1/1     Terminating   0          22m
+job.batch "nawat-servetp" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS        RESTARTS   AGE
+files                  1/1     Running       0          11d
+nawat-ft-all-6lxd8     0/1     Completed     0          18h
+nawat-ft-f1-52wl2      0/1     Completed     0          23h
+nawat-ft-f2-6fqtb      0/1     Completed     0          23h
+nawat-ft-f3-f4qrn      0/1     Completed     0          23h
+nawat-ft-smoke-nngnn   0/1     Completed     0          11d
+nawat-servetp-p6lxj    1/1     Terminating   0          7m59s
