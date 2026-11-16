@@ -32,8 +32,9 @@ if [ "${ACCESS:-portforward}" = nodeport ]; then
     N=$(kubectl get pod -l app=nawat-serve -o jsonpath="{.items[0].status.hostIP}") &&
     P1=$(kubectl get svc nawat-serve -o jsonpath="{.spec.ports[0].nodePort}") &&
     P2=$(kubectl get svc nawat-serve -o jsonpath="{.spec.ports[1].nodePort}") &&
-    echo "$N $P1 $P2" > ~/serve/route.txt && cat ~/serve/route.txt &&
-    timeout 5 bash -c "echo > /dev/tcp/$N/$P1" && echo "login node reaches the NodePort"'
+    echo "$N $P1 $P2" > ~/serve/route.txt && cat ~/serve/route.txt'
+  # no reachability check here: vLLM listens only ~5 min after the pod is Ready (a check now gets "refused");
+  # run.sh's wait_servers checks through the tunnel
   echo "Mac tunnel: ssh -N -L 18431:<node>:<p1> -L 18432:<node>:<p2> $K $L   (values in ~/serve/route.txt)"
   exit 0
 fi
