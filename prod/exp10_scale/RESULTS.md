@@ -29,22 +29,35 @@ memory alone (B) does not change the time of one check. TP=2 needs 0.55 of each 
 setup; the rest is the queue for 4 workers. So the 180 s target needs more workers, which the autoscaler provides, on a
 GPU setup with room for them (C has 5.5x the KV cache of A).
 
-**Not measured: 8 or 12 workers on the TP setup.** Every concurrent run with 8 workers lost rows because the
+**8 workers could not be timed from the Mac** (12 never were). Every concurrent run with 8 workers lost rows because the
 `kubectl port-forward` on the login node (the only path from the Mac to the pod) dies on one broken connection and
 takes ~5 s to restart. Rows sent in that gap fail and skip step 2, so those runs look faster than they are; the report
-marks them "not valid GPU timing" (C4_load40, C8_load5/10/20; 152-846 failed rows each). Fixing it needs a sturdier
-path to the pod (a Service, or the load client inside the cluster), then one ~25-minute rerun of C with 8 workers at
-20 and 40 at once.
+marks them "not valid GPU timing" (C4_load40, C8_load5/10/20; 152-846 failed rows each). 
+Two reruns through a Mac path (phase E: an SSH tunnel to a NodePort Service) lost rows the same way: the Mac's SSH
+connection dropped at the start of each burst while the pod stayed healthy (`results/e_*`).
 
-Rerun on 16 Nov (phase E, NodePort Service instead of the port-forward): the servers came up the same as C (step-2 KV
-cache 269,216 tokens), and the NodePort answered from the login node the whole time, but the Mac's own SSH tunnel to it
-dropped about a minute into the 20-at-once load (369 rows through, then 1,631 of 2,000 rows failed to connect; 40 at
-once: all 4,000). Those runs are marked not valid too. `run.sh` then kept that tunnel alive and restarted it
-(00331a2), and a second rerun the same evening lost the tunnel again at the start of each burst (1,599 of 2,000 and
-2,692 of 4,000 rows failed; 2 restarts), while the pod and the NodePort stayed healthy. Our reading (not tested): a
-burst opens hundreds of forwarded connections over one SSH connection from the Mac, and that connection drops. We
-stopped there. **8 workers on TP=2 is not measured.** A valid measurement needs the load client on the cluster side
-(no Mac tunnel in the path), which is out of scope for this deliverable.
+### 2b. Measured inside the cluster (phase I, 16 Nov evening)
+
+So the load test was moved next to the GPUs (`incluster/`): it runs in the serve pod and uses the app's own model
+code (`backends.run_step1/run_step2/check`, same prompts, tokenizers, retries and limits, one process per worker),
+for B13's same 100 rows. It leaves out the API and the PostgreSQL saves. Same TP=2 servers as C (KV cache 269,216
+tokens). No connection failures in any run; the failed rows are all step 2 hitting the 1,500-token limit (normal).
+
+| run (TP=2) | p50 s | p95 s | max s | waiting (p50) | step 2 (p50) | checks/min | under 180 s | rows failed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4 workers, 20 at once | 137.2 | 221.4 | 223.0 | 95.1 | 40.9 | 5.4 | 15 / 20 | 5 of 2,000 |
+| **8 workers, 20 at once** | 136.5 | **175.7** | 176.7 | 66.0 | 64.4 | 6.8 | **20 / 20** | 11 of 2,000 |
+| 8 workers, 40 at once | 205.9 | 328.6 | 333.6 | 139.2 | 62.0 | 7.2 | 17 / 40 | 15 of 4,000 |
+
+- **Check against the app:** 4 workers at 20 at once gives p95 221 s here vs 230 s in the app (phase C), p50 137 vs
+  145 s. So the harness reproduces the app, and the app adds about 8-9 s per check (API, saves).
+- **8 workers meet the 20-at-once target, just.** Every check finished in under 180 s (p95 176 s). Adding the app's
+  ~9 s puts the app at about 185 s p95: **at the target, not clearly under it**. It is one run of 20 checks.
+- Why it helps: twice the workers cut the wait (95 → 66 s); each check's step 2 gets slower (41 → 64 s) because
+  the GPU now writes for 8 checks at once, but the total still drops. Throughput rises 5.4 → 6.8 checks/min.
+- **40 at once is beyond one 2-card server** (p95 329 s, 7.2 checks/min): the GPU is the limit there, so more workers
+  would not help. That is where the Mac overflow or a second server would come in.
+- Step 2 stays decode-bound under load (99.7% of its model time, ~530 tokens written per row, 99.7% prefix cache).
 
 ## 3. Speculative decoding: measured, not shipped
 
@@ -88,6 +101,6 @@ B's 20-at-once p95 (1,530 s) is these Mac detours, not the GPU; GPU-only checks 
 
 - Serving: **TP=2 (`serve_tp.yaml`, TP_UTIL 0.55) when two clean cards are free**: 20% faster alone, 5.5x the KV cache
   of the one-card setup, same answers. One card (A) remains the fallback when only one card is free.
-- Workers: autoscaler with `NAWAT_WORKERS_MAX=8` on TP=2, 4 on one card. The 8-worker setting is reasoned from the
-  KV-cache headroom and the queue-wait share, not timed (section 2). Whether 20 at once meets 180 s is still open.
+- Workers: autoscaler with `NAWAT_WORKERS_MAX=8` on TP=2 (20 at once: p95 176 s in the cluster, ~185 s with the
+  app's overhead, so at the 180 s target), 4 on one card. Above ~20 at once the GPU is the limit.
 - Speculative decoding: off.

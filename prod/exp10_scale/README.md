@@ -1,7 +1,7 @@
 # Experiment 10: tensor parallelism, worker autoscaling, Mac overflow (final deliverable)
 
-**Status: run on gpu-01 on 15-16 Nov 2026. Results: `RESULTS.md`.** Not measured: 8-12 workers on the TP setup (the path
-from the Mac to the pod dropped rows under load in three tries); see RESULTS.md section 2.
+**Status: run on gpu-01 on 15-16 Nov 2026. Results: `RESULTS.md`.** 8 workers on the TP setup were measured inside the
+cluster (phase I, `incluster/`), after three tries through a path from the Mac lost rows; see RESULTS.md section 2b.
 
 ## Why
 
