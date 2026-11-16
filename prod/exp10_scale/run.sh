@@ -23,7 +23,8 @@ log() { echo "$(date -u +%H:%M:%S) $*" | tee -a "$OUT/run.log"; }
 tunnel_up() {
   if [ "${ACCESS:-}" = nodeport ]; then
     read -r N P1 P2 < <(ssh $K $L 'cat ~/serve/route.txt')
-    ssh -f -N -o ExitOnForwardFailure=yes -L "18431:$N:$P1" -L "18432:$N:$P2" $K $L
+    ssh -f -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
+      -L "18431:$N:$P1" -L "18432:$N:$P2" $K $L
   else
     ssh -f -N -o ExitOnForwardFailure=yes -L 18431:localhost:18431 -L 18432:localhost:18432 $K $L
   fi
@@ -40,7 +41,13 @@ pf_keep() {  # kubectl port-forward exits on the first refused connection (vLLM 
 }
 PFK=""
 pf_keeper() {  # while the servers are up: it also dies under load (one refused connection is enough)
-  while :; do [ -n "$(pf_keep)" ] && log "port-forward restarted"; sleep 5; done
+  while :; do
+    [ -n "$(pf_keep)" ] && log "port-forward restarted"
+    if [ "${ACCESS:-}" = nodeport ] && ! up 18431; then  # the Mac's SSH tunnel itself can drop (Phase E, 16 Nov)
+      sleep 2; up 18431 || { tunnel_down; tunnel_up && log "SSH tunnel restarted"; }
+    fi
+    sleep 5
+  done
 }
 wait_servers() {  # up to 20 min (cold start was 4-5 min; TP adds NCCL set-up)
   for _ in $(seq 120); do up 18431 && up 18432 && return 0; pf_keep > /dev/null; sleep 10; done; return 1
