@@ -29,7 +29,7 @@ tunnel_up() {
     ssh -f -N -o ExitOnForwardFailure=yes -L 18431:localhost:18431 -L 18432:localhost:18432 $K $L
   fi
 }
-tunnel_down() { pkill -f "ExitOnForwardFailure=yes -L 18431:" || true; }
+tunnel_down() { pkill -f "ssh -f -N .*-L 18431:" || true; }
 key() { cat ~/.nawat/gpu_key; }
 up() { curl -sf -H "Authorization: Bearer $(key)" "localhost:$1/v1/models" > /dev/null; }
 pf_keep() {  # kubectl port-forward exits on the first refused connection (vLLM still loading): restart ours if gone

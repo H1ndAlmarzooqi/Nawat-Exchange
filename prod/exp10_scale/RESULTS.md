@@ -39,8 +39,12 @@ path to the pod (a Service, or the load client inside the cluster), then one ~25
 Rerun on 16 Nov (phase E, NodePort Service instead of the port-forward): the servers came up the same as C (step-2 KV
 cache 269,216 tokens), and the NodePort answered from the login node the whole time, but the Mac's own SSH tunnel to it
 dropped about a minute into the 20-at-once load (369 rows through, then 1,631 of 2,000 rows failed to connect; 40 at
-once: all 4,000). Those runs are marked not valid too. `run.sh` now keeps that tunnel alive and restarts it
-(00331a2). So 8 workers on TP=2 is still **not measured**.
+once: all 4,000). Those runs are marked not valid too. `run.sh` then kept that tunnel alive and restarted it
+(00331a2), and a second rerun the same evening lost the tunnel again at the start of each burst (1,599 of 2,000 and
+2,692 of 4,000 rows failed; 2 restarts), while the pod and the NodePort stayed healthy. Our reading (not tested): a
+burst opens hundreds of forwarded connections over one SSH connection from the Mac, and that connection drops. We
+stopped there. **8 workers on TP=2 is not measured.** A valid measurement needs the load client on the cluster side
+(no Mac tunnel in the path), which is out of scope for this deliverable.
 
 ## 3. Speculative decoding: measured, not shipped
 
@@ -84,6 +88,6 @@ B's 20-at-once p95 (1,530 s) is these Mac detours, not the GPU; GPU-only checks 
 
 - Serving: **TP=2 (`serve_tp.yaml`, TP_UTIL 0.55) when two clean cards are free**: 20% faster alone, 5.5x the KV cache
   of the one-card setup, same answers. One card (A) remains the fallback when only one card is free.
-- Workers: autoscaler with `NAWAT_WORKERS_MAX=8` on TP=2, 4 on one card; the 8-worker timing still needs the rerun in
-  section 2.
+- Workers: autoscaler with `NAWAT_WORKERS_MAX=8` on TP=2, 4 on one card. The 8-worker setting is reasoned from the
+  KV-cache headroom and the queue-wait share, not timed (section 2). Whether 20 at once meets 180 s is still open.
 - Speculative decoding: off.

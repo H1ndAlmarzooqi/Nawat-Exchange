@@ -1,7 +1,7 @@
 # Experiment 10: tensor parallelism, worker autoscaling, Mac overflow (final deliverable)
 
-**Status: run on gpu-01 on 15-16 Nov 2026. Results: `RESULTS.md`.** Open: 8-12 workers on the TP setup could not be
-timed (the kubectl port-forward dropped rows under load); see RESULTS.md section 2.
+**Status: run on gpu-01 on 15-16 Nov 2026. Results: `RESULTS.md`.** Not measured: 8-12 workers on the TP setup (the path
+from the Mac to the pod dropped rows under load in three tries); see RESULTS.md section 2.
 
 ## Why
 
