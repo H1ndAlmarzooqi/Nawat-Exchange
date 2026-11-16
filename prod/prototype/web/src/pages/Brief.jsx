@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { api, system, when } from "../api.js";
 import { go } from "../main.jsx";
+import { Steps, SysMark } from "../ui.jsx";
 
 const ALIAS = /\s*\("Company ([^"]*)"\)/;
 const empty = { title: "", sector: "", description: "", example_id: null };
+const FEATURED = ["B13", "B4", "N2"]; // shown as one-click examples; the rest are in the list
 
-// The top of the one-page journey: paste the brief, Nawat reads its needs and picks the systems,
-// the analyst confirms (editing only if needed), and the check starts.
+// Steps 1 and 2 of a check. Step 1: write or paste the brief. Step 2: Nawat reads the needs and
+// picks the closest systems; the analyst fixes the list (briefs often leave rules out) and starts.
 export default function Brief({ id, user }) {
   const [ini, setIni] = useState(id ? null : { versions: [], assessments: [], created_by: user.user_id });
   const [form, setForm] = useState(id ? null : empty);
@@ -18,6 +20,7 @@ export default function Brief({ id, user }) {
   const [profiles, setProfiles] = useState([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
+  const [step, setStep] = useState(1);
 
   useEffect(() => {
     api.get("/examples").then(setExamples);
@@ -33,7 +36,8 @@ export default function Brief({ id, user }) {
           const c = await api.get(`/initiative-versions/${v.iv_id}/candidates`);
           setSystems(c.proposed.map((p) => ({ id: p.id, title: p.title })));
         }
-        setReadInfo(`Version ${v.version}, confirmed ${when(v.created_at)}.`);
+        setReadInfo(`Version ${v.version}, confirmed ${when(v.created_at)}. Change anything below and check again.`);
+        setStep(2);
       }
     }).catch((e) => setError(e.message));
   }, [id]);
@@ -52,7 +56,8 @@ export default function Brief({ id, user }) {
     setReqs(ex.requirements.map(({ text, mandatory }) => ({ text, mandatory })));
     setSystems([]);
     setPicked(false);
-    setReadInfo("The hand-written list for this example, the one our tests used. \"Read the brief again\" shows what Nawat reads by itself.");
+    setReadInfo("These are the hand-written needs for this example, the list our tests used. \"Let Nawat read the brief\" shows what Nawat finds by itself.");
+    setStep(2);
   };
   const ready = form.title.trim().length >= 3 && form.description.trim().length >= 10;
 
@@ -64,12 +69,13 @@ export default function Brief({ id, user }) {
       setReqs(r.requirements);
       setSystems(r.systems);
       setPicked(false);
-      setReadInfo(`${r.server === "replay" ? "Saved answer for this example (replay mode)." : `Read in ${(r.ms / 1000).toFixed(1)} s.`} Nawat only finds what the brief says, so add any rule it leaves out: where data must stay, systems it must connect to, speed or volume targets, or "already live elsewhere".`);
+      setReadInfo(`${r.server === "replay" ? "Saved answer for this example (replay mode)." : `Read in ${(r.ms / 1000).toFixed(1)} s.`} Nawat only finds what the brief says, so add any rule it leaves out.`);
     } catch (e) {
       setReqs([{ text: "", mandatory: true }]);
-      setReadInfo(`Nawat could not read the needs this time (${e.message}). Type them below, one per line.`);
+      setReadInfo(`Nawat could not read the needs this time (${e.message}). Type them below, one per card.`);
     }
     setBusy("");
+    setStep(2);
   };
 
   const clean = (reqs || []).filter((r) => r.text.trim().length >= 3).map((r) => ({ text: r.text.trim(), mandatory: r.mandatory }));
@@ -99,63 +105,108 @@ export default function Brief({ id, user }) {
   };
 
   const others = profiles.filter((p) => !systems.some((s) => s.id === p.id));
+  const country = (form.sector.split("·")[1] || "").trim();
+  const tips = [
+    country ? `Data must stay in ${country}` : "Data must stay in the country",
+    "Must connect to the existing core system",
+    "Has a speed or volume target",
+    "Already live somewhere else in the group",
+  ].filter((t) => !(reqs || []).some((r) => r.text === t));
+  const featured = FEATURED.map((f) => examples.find((e) => e.id === f)).filter(Boolean);
 
   return (
     <>
-      <section className="block">
-        <div className="row spread">
-          <input className="brief-title" aria-label="Initiative name" value={form.title} disabled={!!id || locked}
-                 onChange={(e) => set("title", e.target.value)} placeholder="Name of the initiative" />
-          {owner && (
-            <select value="" onChange={(e) => loadExample(e.target.value)} className="quiet-select" aria-label="Load an example brief">
-              <option value="">Load an example…</option>
-              {examples.map((e) => <option key={e.id} value={e.id}>{e.title.replace(ALIAS, " ($1)")}</option>)}
-            </select>
-          )}
-        </div>
-        <input className="sector" aria-label="Sector and country" value={form.sector} disabled={locked}
-               onChange={(e) => set("sector", e.target.value)} placeholder="Sector · country" />
-        <textarea className="brief-text" aria-label="The initiative, as it was proposed" value={form.description} disabled={locked}
-                  onChange={(e) => set("description", e.target.value)}
-                  placeholder="Paste the proposal as you received it: the problem, what the AI should do, and any rules it must follow." />
-        {owner && reqs === null && (
-          <div className="row spread">
-            <span className="muted small">Nawat reads the needs from the brief and finds the closest systems in the portfolio.</span>
-            <button className="btn" disabled={!ready || !!busy} onClick={read}>{busy === "read" ? "Reading…" : "Check the portfolio"}</button>
+      <Steps now={step} onPick={reqs !== null ? { 1: () => setStep(1), 2: () => setStep(2) } : null} />
+
+      {step === 1 && (
+        <>
+          <div className="intro">
+            <span className="eyebrow">Step 1 of 4</span>
+            <h1>What does the new AI initiative want to do?</h1>
+            <p className="lede">Paste the proposal as you received it. Nawat reads what it needs, then looks for systems the portfolio already runs.</p>
           </div>
-        )}
-        {owner && reqs !== null && <div><button className="link small" onClick={read} disabled={!ready || !!busy}>Read the brief again</button></div>}
-      </section>
+          <section className="block brief-card">
+            <label htmlFor="title">Initiative name</label>
+            <input id="title" className="brief-title" value={form.title} disabled={!!id || locked}
+                   onChange={(e) => set("title", e.target.value)} placeholder="For example: Claims intake and fraud checks for a health insurer" />
+            <label htmlFor="sector">Sector and country</label>
+            <input id="sector" value={form.sector} disabled={locked}
+                   onChange={(e) => set("sector", e.target.value)} placeholder="Healthcare · UAE" />
+            <label htmlFor="brief">The proposal</label>
+            <textarea id="brief" className="brief-text" value={form.description} disabled={locked}
+                      onChange={(e) => set("description", e.target.value)}
+                      placeholder="The problem, what the AI should do, and any rules it must follow." />
+            {owner && (
+              <div className="examples">
+                <span className="muted small">Or try an example:</span>
+                {featured.map((e) => (
+                  <button key={e.id} type="button" className="pill" aria-pressed={form.example_id === e.id}
+                          onClick={() => loadExample(e.id)}>{e.title.replace(ALIAS, "")}</button>
+                ))}
+                <select value="" onChange={(e) => loadExample(e.target.value)} className="quiet-select" aria-label="Load an example brief">
+                  <option value="">More examples…</option>
+                  {examples.map((e) => <option key={e.id} value={e.id}>{e.title.replace(ALIAS, " ($1)")}</option>)}
+                </select>
+              </div>
+            )}
+          </section>
+          {busy === "read" && <p className="reading"><span className="pulse" />Reading the brief and finding similar systems…</p>}
+          {owner && (
+            <div className="actions">
+              <span className="muted small">{ready ? "Next, Nawat lists the needs it finds. You can change them." : "Give it a name and a few sentences to start."}</span>
+              <button className="btn primary" disabled={!ready || !!busy} onClick={read}>{busy === "read" ? "Reading…" : "Read the needs"}</button>
+            </div>
+          )}
+        </>
+      )}
 
-      {busy === "read" && <section className="block"><p className="reading"><span className="pulse" />Reading the brief and finding similar systems…</p></section>}
+      {step === 2 && reqs !== null && (
+        <>
+          <div className="intro">
+            <span className="eyebrow">Step 2 of 4 · {form.title}</span>
+            <h1>{owner ? `Nawat found ${reqs.length} need${reqs.length === 1 ? "" : "s"}. Did it miss any?` : "The needs that were checked"}</h1>
+            {readInfo && <p className="lede" style={{ fontSize: 15 }}>{readInfo}</p>}
+            {owner && <div><button className="link small" onClick={read} disabled={!ready || !!busy}>
+              {busy === "read" ? "Reading…" : form.example_id ? "Let Nawat read the brief" : "Read the brief again"}</button></div>}
+          </div>
+          {busy === "read" && <p className="reading"><span className="pulse" />Reading the brief and finding similar systems…</p>}
 
-      {reqs !== null && (
-        <section className="block">
-          <h2>What Nawat read from the brief</h2>
-          {readInfo && <p className="muted small">{readInfo}</p>}
           <div className="reqs">
             {reqs.map((r, n) => (
-              <div className="req" key={n}>
-                <span className="n">R{n + 1}</span>
-                <input aria-label={`Need ${n + 1}`} value={r.text} disabled={locked}
-                       onChange={(e) => setReq(n, "text", e.target.value)} placeholder="One need, in a short sentence" />
+              <div className="req" key={n} style={{ animationDelay: `${n * 0.05}s` }}>
+                <div className="req-top">
+                  <span className="n">R{n + 1}</span>
+                  {owner && reqs.length > 1 &&
+                    <button className="x" aria-label={`Remove need ${n + 1}`} onClick={() => setReqs(reqs.filter((_, i) => i !== n))}>×</button>}
+                </div>
+                <textarea aria-label={`Need ${n + 1}`} value={r.text} disabled={locked} rows={3}
+                          onChange={(e) => setReq(n, "text", e.target.value)} placeholder="One need, in a short sentence" />
                 <button className={`must ${r.mandatory ? "" : "nice"}`} disabled={locked} title="Click to switch"
-                        onClick={() => setReq(n, "mandatory", !r.mandatory)}>{r.mandatory ? "must have" : "nice to have"}</button>
-                {owner && reqs.length > 1
-                  ? <button className="x" aria-label={`Remove need ${n + 1}`} onClick={() => setReqs(reqs.filter((_, i) => i !== n))}>×</button>
-                  : <span />}
+                        onClick={() => setReq(n, "mandatory", !r.mandatory)}>{r.mandatory ? "Must have" : "Nice to have"}</button>
               </div>
             ))}
+            {owner && <button className="add-req" onClick={() => setReqs([...reqs, { text: "", mandatory: true }])}>+ Add a need</button>}
           </div>
-          {owner && <button className="link small" style={{ alignSelf: "flex-start" }} onClick={() => setReqs([...reqs, { text: "", mandatory: true }])}>+ Add a need</button>}
+
+          {owner && tips.length > 0 && (
+            <div className="tips">
+              <p>Briefs often leave these out. Add any that apply, then edit the words:</p>
+              <div className="row">
+                {tips.map((t) => <button key={t} className="tip" onClick={() => setReqs([...reqs, { text: t, mandatory: true }])}>+ {t}</button>)}
+              </div>
+            </div>
+          )}
 
           {owner && (
-            <div className="stack">
-              <p className="muted small">{picked ? "Systems to check (chosen by you):"
-                : "Closest systems in the portfolio (found by keyword search; found again from your final list when you start):"}</p>
+            <section className="block">
+              <div className="stack">
+                <h3>Systems to check against</h3>
+                <p className="muted small">{picked ? "Chosen by you."
+                  : "The closest systems in the portfolio, found by keyword search. They are found again from your final list when you start."}</p>
+              </div>
               <div className="sys-chips">
                 {systems.map((s) => (
-                  <span key={s.id} className="sys-chip">{system(s.title).name}
+                  <span key={s.id} className="sys-chip"><SysMark title={s.title} />{system(s.title).name}
                     {systems.length > 1 && <button className="x" aria-label={`Remove ${system(s.title).name}`}
                                                    onClick={() => setSys(systems.filter((x) => x.id !== s.id))}>×</button>}
                   </span>
@@ -168,24 +219,28 @@ export default function Brief({ id, user }) {
                   </select>
                 )}
               </div>
-            </div>
+            </section>
           )}
+
           {latest && !unchanged && <p className="muted small">Starting saves this as version {latest.version + 1}. Version {latest.version} stays as it was.</p>}
           {error && <p className="error">{error}</p>}
           {owner && (
-            <div className="row spread">
-              <span className="muted small">{clean.length} needs, checked against {picked ? systems.length : 5} systems</span>
-              <button className="btn" disabled={!!busy || clean.length === 0 || (picked && systems.length === 0)} onClick={run}>
-                {busy === "run" ? "Starting…" : "Looks right, check"}
-              </button>
+            <div className="actions">
+              <button className="btn quiet" onClick={() => setStep(1)}>Back to the brief</button>
+              <div className="row">
+                <span className="muted small">{clean.length} needs, checked against {picked ? systems.length : 5} systems</span>
+                <button className="btn primary" disabled={!!busy || clean.length === 0 || (picked && systems.length === 0)} onClick={run}>
+                  {busy === "run" ? "Starting…" : "Looks right, check"}
+                </button>
+              </div>
             </div>
           )}
-        </section>
+        </>
       )}
 
       {ini.assessments.length > 0 && (
-        <section className="block">
-          <h2>Earlier checks of this initiative</h2>
+        <section className="block quiet">
+          <h3>Earlier checks of this initiative</h3>
           <div className="stack small">
             {ini.assessments.map((a) => (
               <a key={a.assessment_id} href={`#/assessments/${a.assessment_id}`}>Version {a.version} · {when(a.finished_at) || a.status}</a>
