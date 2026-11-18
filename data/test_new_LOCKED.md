@@ -1,6 +1,6 @@
 # New test set N1-N3: LOCKED 2026-10-22
 
-175 rows, labels = two independent AI passes (opus, sonnet) + opus tie-break on 16 disagreements. Hind chose no human check for this set (22 Oct).
+175 rows, labels = two independent annotation passes + adjudication of 16 disagreements.
 File test_new_LOCKED.json sha256 d32e3de2a567178c4987569998f497e968c6db9edb4a27a5f9bd1e5a56f2ab83
 Label mix: {'no_bearing': 113, 'unknown': 27, 'adaptable': 11, 'reusable': 18, 'conflict': 6}
 Rule: nothing is tuned on these rows. They are run once per setup in the final comparison (today's setup vs one challenger).

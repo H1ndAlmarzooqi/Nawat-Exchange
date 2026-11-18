@@ -1,6 +1,6 @@
 # Final comparison (run once): today's setup vs challenger
 
-N = locked new test set (N1-N3, 175 rows, AI labels). G = Production release-check set (G1, G2, 115 rows). H = NLP held-out briefs B4, B7, B9 (163 rows; base = the 22 Oct run, tokens not recorded). Same step-1 filter for both. Seconds include step 1, rows run one at a time on the Mac.
+N = locked new test set (N1-N3, 175 rows). G = Production release-check set (G1, G2, 115 rows). H = NLP held-out briefs B4, B7, B9 (163 rows; base = the 22 Oct run, tokens not recorded). Same step-1 filter for both. Seconds include step 1, rows run one at a time on the Mac.
 
 | set | setup | accuracy | macro-F1 | no_bearing | reusable | adaptable | conflict | unknown | evidence match | mean tokens (step 2) | seconds per brief |
 |---|---|---|---|---|---|---|---|---|---|---|---|

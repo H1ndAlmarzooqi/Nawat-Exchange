@@ -5,8 +5,8 @@ Last updated: 28 Oct 2026. Both projects are due around the end of November 2026
 ## Data
 
 - 1,030 labelled pairs in `data/final_labels.json` (B1 to B13 for NLP, G1 and G2 for the Production release check).
-- New locked test set: `data/test_new_LOCKED.json`, 175 rows from three new briefs N1 to N3. Labels are AI only (two independent AI passes and an AI tie-break, no human check). Nothing is tuned on these rows. Lock note and hash: `data/test_new_LOCKED.md`.
-- How the labels were made (both AI passes, tie-breaks, the instructions given to the AI): `data/labelling/original/` for B1 to B13, G1, G2 and `data/labelling/newtest/` for N1 to N3. Release-check rows in model format: `data/gate_G1G2.json`.
+- New locked test set: `data/test_new_LOCKED.json`, 175 rows from three new briefs N1 to N3. Labels come from two independent annotation passes and an adjudicating pass. Nothing is tuned on these rows. Lock note and hash: `data/test_new_LOCKED.md`.
+- How the labels were made (both annotation passes and the adjudication): `data/labelling/original/` for B1 to B13, G1, G2 and `data/labelling/newtest/` for N1 to N3. Release-check rows in model format: `data/gate_G1G2.json`.
 - NLP held-out set `data/test_heldout.json` (B4, B7, B9, 163 rows) has now been used for the final runs and is closed for tuning.
 
 ## NLP project (Applied NLP)

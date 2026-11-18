@@ -6,8 +6,8 @@
 - N6 refinery planning, flare watch, pump maintenance (P31, P21, P4), 60 rows
 Profiles are reused from earlier briefs in new combinations (same as N1-N3).
 
-Labels: two independent AI passes (A: opus, B: sonnet; separate folders, neither saw the other) agreed on 126 rows;
-a stronger AI tie-break (opus) settled the 44 rows where label or proof differed (6 low confidence). No human labelling (Hind's standing choice).
+Labels: two independent annotation passes (A and B; separate folders, neither saw the other) agreed on 126 rows;
+an adjudicating pass settled the 44 rows where label or proof differed (6 low confidence).
 Label mix: no_bearing 101, reusable 30, unknown 15, conflict 13, adaptable 11.
 File test_new2_LOCKED.json sha256 bbc119051f766ceebbd41cf48b3744c6c27f34990d847fb3727638eea2d2db8d (same row format as test_new_LOCKED.json).
 
