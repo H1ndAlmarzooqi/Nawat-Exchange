@@ -1,0 +1,1702 @@
+[
+ {
+  "row_id": "N4-R1-P19-C19.1",
+  "brief": "N4",
+  "label": "reusable",
+  "evidence": "Q19.2",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The model already detects mobile site congestion and interference.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P19-C19.1",
+  "brief": "N4",
+  "label": "reusable",
+  "evidence": "Q19.4",
+  "source": "tie-break",
+  "confidence": "low",
+  "reason": "The anomaly analysis already runs simultaneously over data from multi-vendor network environments.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P19-C19.1",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P19-C19.1",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P19-C19.1",
+  "brief": "N4",
+  "label": "conflict",
+  "evidence": "Q19.1",
+  "source": "tie-break",
+  "confidence": "high",
+  "reason": "The model runs on Google Cloud, not on operator-run servers in Oman.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R1-P19-C19.2",
+  "brief": "N4",
+  "label": "reusable",
+  "evidence": "Q19.3",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Network data is already streamed live to the analytics platform.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P19-C19.2",
+  "brief": "N4",
+  "label": "reusable",
+  "evidence": "Q19.4",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The streaming pipeline already enables analysis of data across multi-vendor environments.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P19-C19.2",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P19-C19.2",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P19-C19.2",
+  "brief": "N4",
+  "label": "conflict",
+  "evidence": "Q19.1",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Network data is streamed to an analytics product that runs on Google Cloud, not operator servers.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R1-P19-C19.3",
+  "brief": "N4",
+  "label": "reusable",
+  "evidence": "Q19.5",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The service is deployed at scale on tens of thousands of live cells.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P19-C19.3",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Cloud hosting and scaling across countries says nothing about combining data from equipment vendors.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P19-C19.3",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P19-C19.3",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P19-C19.3",
+  "brief": "N4",
+  "label": "conflict",
+  "evidence": "Q19.1",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The service runs on Google Cloud, not on operator-run servers in Oman.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R1-P25-C25.1",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P25-C25.1",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P25-C25.1",
+  "brief": "N4",
+  "label": "adaptable",
+  "evidence": "Q25.8",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Fraud models cover unlocks and identity theft; retraining needed for SIM-swap and subscription fraud.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P25-C25.1",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P25-C25.1",
+  "brief": "N4",
+  "label": "conflict",
+  "evidence": "Q25.S1",
+  "source": "tie-break",
+  "confidence": "high",
+  "reason": "The fraud models run in a US East cloud region, not in Oman on operator servers.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R1-P25-C25.2",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P25-C25.2",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P25-C25.2",
+  "brief": "N4",
+  "label": "reusable",
+  "evidence": "Q25.3",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The lakehouse already ingests data and runs ML models that drive fraud alerts in real time.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P25-C25.2",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P25-C25.2",
+  "brief": "N4",
+  "label": "conflict",
+  "evidence": "Q25.S1",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The fraud lakehouse and models run in a US East cloud region.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R1-P25-C25.3",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P25-C25.3",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P25-C25.3",
+  "brief": "N4",
+  "label": "reusable",
+  "evidence": "Q25.3",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Real-time high-volume streaming already feeds fraud scoring.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P25-C25.3",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P25-C25.3",
+  "brief": "N4",
+  "label": "conflict",
+  "evidence": "Q25.S1",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The streamed data feeds a lakehouse that runs in a US East cloud region.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R1-P25-C25.4",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P25-C25.4",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P25-C25.4",
+  "brief": "N4",
+  "label": "unknown",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The fraud-reduction figure does not state whether SIM-swap or subscription fraud is measured.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P25-C25.4",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P25-C25.4",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R1-P9-C9.1",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P9-C9.1",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P9-C9.1",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P9-C9.1",
+  "brief": "N4",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Chatbot languages are not stated, so Arabic replies are unconfirmed.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P9-C9.1",
+  "brief": "N4",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting location and region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R1-P9-C9.2",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P9-C9.2",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P9-C9.2",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P9-C9.2",
+  "brief": "N4",
+  "label": "reusable",
+  "evidence": "Q9.2",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "WhatsApp is already one of the joined customer channels; reply language is the bot's concern, not routing.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P9-C9.2",
+  "brief": "N4",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting location and region are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R1-P9-C9.3",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P9-C9.3",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P9-C9.3",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P9-C9.3",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Staffing levels to demand do not determine whether customers can report on WhatsApp and get Arabic replies.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P9-C9.3",
+  "brief": "N4",
+  "label": "unknown",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "low",
+  "reason": "Where the staffing architecture and its customer data are hosted is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R1-P9-C9.4",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R2-P9-C9.4",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R3-P9-C9.4",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R4-P9-C9.4",
+  "brief": "N4",
+  "label": "unknown",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "low",
+  "reason": "WhatsApp response times are measured, but the reply language is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N4-R5-P9-C9.4",
+  "brief": "N4",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P22-C22.1",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q22.5",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The model already sorts chest X-rays into normal and abnormal.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P22-C22.1",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P22-C22.1",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P22-C22.1",
+  "brief": "N5",
+  "label": "unknown",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Whether X-ray results are written back to a hospital record system is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P22-C22.1",
+  "brief": "N5",
+  "label": "conflict",
+  "evidence": "Q22.9",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The X-ray system is still in testing, not in live use.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P22-C22.2",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q22.5",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Abnormal X-rays are already flagged for radiologist evaluation.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P22-C22.2",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P22-C22.2",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P22-C22.2",
+  "brief": "N5",
+  "label": "unknown",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Whether triage results reach a hospital record system such as Cerner is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P22-C22.2",
+  "brief": "N5",
+  "label": "conflict",
+  "evidence": "Q22.9",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The X-ray system is still in testing, not in live use.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P22-C22.3",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q22.6",
+  "source": "tie-break",
+  "confidence": "low",
+  "reason": "It measures the normal/abnormal triage that flags abnormal X-rays for radiologists, at 99.73% sensitivity.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P22-C22.3",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P22-C22.3",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P22-C22.3",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P22-C22.3",
+  "brief": "N5",
+  "label": "conflict",
+  "evidence": "Q22.9",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The measured X-ray system is still in testing and not fully rolled out.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P24-C24.1",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P24-C24.1",
+  "brief": "N5",
+  "label": "adaptable",
+  "evidence": "Q24.3",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Anomaly detection finds unusual billing; must be pointed at claims before payment.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P24-C24.1",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P24-C24.1",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Claims fraud detection does not handle bookings or clinical results in the hospital record.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P24-C24.1",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q24.8",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The model's flags have stopped about $5 million of suspect behaviour over ten months of live use.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P24-C24.2",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P24-C24.2",
+  "brief": "N5",
+  "label": "conflict",
+  "evidence": "Q24.1",
+  "source": "tie-break",
+  "confidence": "high",
+  "reason": "Only already-paid claims are exported, so flags arrive after payment.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P24-C24.2",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P24-C24.2",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Exporting paid claims to a fraud vendor is unrelated to writing bookings and results to Cerner.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P24-C24.2",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q24.1",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Paid claims are already sent on a recurring basis in live operation.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P24-C24.3",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P24-C24.3",
+  "brief": "N5",
+  "label": "adaptable",
+  "evidence": "Q24.7",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "An investigator decision queue exists; feeding it pre-payment claims is an integration change.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P24-C24.3",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P24-C24.3",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "An investigator lead queue is unrelated to writing bookings and results to Cerner.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P24-C24.3",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The lead queue is part of a live system.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P24-C24.4",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P24-C24.4",
+  "brief": "N5",
+  "label": "unknown",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The stopped-value figure does not show whether claims were flagged before payment.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P24-C24.4",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P24-C24.4",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P24-C24.4",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q24.8",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The figure comes from ten months of live use.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P8-C8.1",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P8-C8.1",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P8-C8.1",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q8.7",
+  "source": "tie-break",
+  "confidence": "high",
+  "reason": "Appointments booked or changed are immediately reflected in the hospital system.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P8-C8.1",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q8.7",
+  "source": "tie-break",
+  "confidence": "high",
+  "reason": "The bot is linked to Cerner and bookings and changes are immediately reflected there.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P8-C8.1",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The appointment bot is live with patients.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P8-C8.2",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P8-C8.2",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P8-C8.2",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q8.6",
+  "source": "tie-break",
+  "confidence": "high",
+  "reason": "The verified WhatsApp Business API is already the bot's channel.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P8-C8.2",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P8-C8.2",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The appointment bot is live with patients.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P8-C8.3",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P8-C8.3",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P8-C8.3",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P8-C8.3",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P8-C8.3",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The appointment bot is live with patients.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R1-P8-C8.4",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R2-P8-C8.4",
+  "brief": "N5",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R3-P8-C8.4",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q8.4",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Automated booking, modification and cancellation already work.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R4-P8-C8.4",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "Q8.7",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Booked or changed appointments are written through to the hospital system.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N5-R5-P8-C8.4",
+  "brief": "N5",
+  "label": "reusable",
+  "evidence": "MATURITY",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The appointment bot is live with patients.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P31-C31.1",
+  "brief": "N6",
+  "label": "adaptable",
+  "evidence": "Q31.4",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Hybrid yield models are calibrated with plant data and must be recalibrated for these two refineries.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P31-C31.1",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P31-C31.1",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P31-C31.1",
+  "brief": "N6",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting and cloud dependence are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P31-C31.1",
+  "brief": "N6",
+  "label": "unknown",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Accuracy is only 'up to 98.5%' in key units, so a 2% bound everywhere is not shown.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P31-C31.2",
+  "brief": "N6",
+  "label": "reusable",
+  "evidence": "Q31.2",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "A multi-site, multi-period optimisation model already exists.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P31-C31.2",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P31-C31.2",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P31-C31.2",
+  "brief": "N6",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting and cloud dependence are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P31-C31.2",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The optimiser consumes yields; yield prediction accuracy belongs to the yield models.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P31-C31.3",
+  "brief": "N6",
+  "label": "adaptable",
+  "evidence": "Q31.1",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The integration targets an existing planning framework and must be connected to this refiner's framework.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P31-C31.3",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P31-C31.3",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P31-C31.3",
+  "brief": "N6",
+  "label": "unknown",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Hosting and cloud dependence are not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P31-C31.3",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P31-C31.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P31-C31.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P31-C31.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P31-C31.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P31-C31.4",
+  "brief": "N6",
+  "label": "unknown",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Accuracy is reported only as 'up to 98.5%' in key units, not a general 2% bound.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P21-C21.1",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P21-C21.1",
+  "brief": "N6",
+  "label": "adaptable",
+  "evidence": "Q21.2",
+  "source": "tie-break",
+  "confidence": "low",
+  "reason": "Real-time flare-stack monitoring exists; smoke alerts to operators are not stated and would need configuring.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P21-C21.1",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P21-C21.1",
+  "brief": "N6",
+  "label": "reusable",
+  "evidence": "Q21.5",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Inference runs locally at or near the source on site.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P21-C21.1",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P21-C21.2",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P21-C21.2",
+  "brief": "N6",
+  "label": "reusable",
+  "evidence": "Q21.7",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "On-site low-latency image processing already supports real-time camera-based flare watching.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P21-C21.2",
+  "brief": "N6",
+  "label": "adaptable",
+  "evidence": "Q21.6",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "The edge platform builds predictive models from sensor data; needs pump and valve models.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P21-C21.2",
+  "brief": "N6",
+  "label": "reusable",
+  "evidence": "Q21.5",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Inference runs locally at or near the source on site.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P21-C21.2",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P21-C21.3",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P21-C21.3",
+  "brief": "N6",
+  "label": "reusable",
+  "evidence": "Q21.1",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "It already streams live video from standard surveillance cameras.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P21-C21.3",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P21-C21.3",
+  "brief": "N6",
+  "label": "reusable",
+  "evidence": "Q21.5",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Video is processed locally at or near its source on site.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P21-C21.3",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P21-C21.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P21-C21.4",
+  "brief": "N6",
+  "label": "adaptable",
+  "evidence": "Q21.3",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "Insights go to flare gas recovery; would need routing to operator alerts.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P21-C21.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P21-C21.4",
+  "brief": "N6",
+  "label": "unknown",
+  "evidence": null,
+  "source": "tie-break",
+  "confidence": "low",
+  "reason": "Where the flare-gas-recovery integration runs and whether it needs the cloud is not stated.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P21-C21.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P4-C4.1",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P4-C4.1",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P4-C4.1",
+  "brief": "N6",
+  "label": "adaptable",
+  "evidence": "Q4.2",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Per-equipment models cover pumps and valves but must be retrained on the refiner's sensor data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P4-C4.1",
+  "brief": "N6",
+  "label": "conflict",
+  "evidence": "Q4.S1",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "All prediction workloads are hosted in an AWS cloud region in Ireland.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P4-C4.1",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P4-C4.2",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P4-C4.2",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P4-C4.2",
+  "brief": "N6",
+  "label": "adaptable",
+  "evidence": "Q4.3",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "Processes IoT sensor data; must be connected to the refiner's existing sensors.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P4-C4.2",
+  "brief": "N6",
+  "label": "conflict",
+  "evidence": "Q4.S1",
+  "source": "tie-break",
+  "confidence": "high",
+  "reason": "All prediction workloads run in an AWS cloud region in Ireland, not on site.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P4-C4.2",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P4-C4.3",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P4-C4.3",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P4-C4.3",
+  "brief": "N6",
+  "label": "adaptable",
+  "evidence": "Q4.6",
+  "source": "tie-break",
+  "confidence": "medium",
+  "reason": "The prediction apps run on a shared data lake that would need to hold the refiner's sensor data.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P4-C4.3",
+  "brief": "N6",
+  "label": "conflict",
+  "evidence": "Q4.S1",
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "All prediction workloads are hosted in an AWS cloud region in Ireland.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P4-C4.3",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R1-P4-C4.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R2-P4-C4.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R3-P4-C4.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R4-P4-C4.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ },
+ {
+  "row_id": "N6-R5-P4-C4.4",
+  "brief": "N6",
+  "label": "no_bearing",
+  "evidence": null,
+  "source": "both agreed",
+  "confidence": "high",
+  "reason": "This component does not address this requirement.",
+  "optional_flag": false
+ }
+]

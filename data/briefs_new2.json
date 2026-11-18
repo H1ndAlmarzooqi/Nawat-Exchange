@@ -1,0 +1,131 @@
+[
+ {
+  "id": "N4",
+  "title": "Network faults and fraud for a mobile operator (\"Company Hormuz Mobile\")",
+  "sector": "Telecom · Oman",
+  "description": "A mobile operator wants faults such as congestion and interference spotted across its radio network before customers complain, subscription and SIM-swap fraud caught as it happens, and customers able to report network problems in Arabic on WhatsApp.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Detect congestion and interference across the radio network from live network data",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Combine network data from both of its equipment vendors",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Score SIM-swap and subscription fraud in real time on streaming call and usage records",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Customers can report a network problem on WhatsApp and get a reply in Arabic",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "All network and customer data stays in Oman, on servers the operator runs itself",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P19",
+   "P25",
+   "P9"
+  ],
+  "near_misses": [
+   "P23",
+   "P2"
+  ],
+  "split": "test3"
+ },
+ {
+  "id": "N5",
+  "title": "Screening, claims and follow-up for a hospital group (\"Company Hatta Health\")",
+  "sector": "Healthcare · UAE",
+  "description": "A hospital group wants chest X-rays sorted so radiologists see the abnormal ones first, suspicious insurance claims flagged for investigators before they are paid, and patients able to book follow-up visits on WhatsApp.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Sort chest X-rays into normal and abnormal and send the abnormal ones to a radiologist",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Flag suspicious insurance claims for an investigator before the claim is paid",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Patients book and change follow-up appointments on WhatsApp",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Bookings and results are written back to the hospital record system (Cerner)",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Only systems already in live use with patients or payers are acceptable",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P22",
+   "P24",
+   "P8"
+  ],
+  "near_misses": [
+   "P11",
+   "P5"
+  ],
+  "split": "test3"
+ },
+ {
+  "id": "N6",
+  "title": "Planning, flare watch and pump maintenance at a refinery (\"Company Fujairah Refining\")",
+  "sector": "Oil & gas · UAE",
+  "description": "A refiner wants crude runs planned across its two refineries over several months, flare stacks watched from the cameras it already has, and failures of pumps and valves predicted from its existing sensors.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Plan crude runs across two refineries over several months in one optimisation model",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Watch flare stacks from the existing CCTV cameras and alert operators to smoke",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Predict pump and valve failures from existing sensor data",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Every model runs on site and keeps working without a cloud connection",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Predicted yields are within 2% of measured yields",
+    "mandatory": false
+   }
+  ],
+  "relevant": [
+   "P31",
+   "P21",
+   "P4"
+  ],
+  "near_misses": [
+   "P18",
+   "P14"
+  ],
+  "split": "test3"
+ }
+]

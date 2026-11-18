@@ -1,0 +1,602 @@
+[
+ {
+  "id": "T1",
+  "title": "Supplier invoice intake for a logistics group (\"Company Mina Freight\")",
+  "sector": "Logistics · UAE",
+  "description": "A logistics group wants supplier invoices that arrive by email read automatically, hard cases routed to a stronger model, and suppliers told about missing fields straight away.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Extract key fields from supplier invoices that arrive as PDF email attachments, including whether they are signed",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Handle at least 3 million pages a year",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Send easy documents to a cheaper model and difficult ones to a stronger model",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Tell the supplier about missing fields at the moment they upload an invoice",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Everything runs on Microsoft Azure",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P1",
+   "P12",
+   "P11"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T2",
+  "title": "Account opening and service for a retail bank (\"Company Sila Bank\")",
+  "sector": "Banking · UAE",
+  "description": "A retail bank wants old paper account forms digitised, customers served by a chat assistant that remembers them, and personalised product offers shown in the app.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Read hand-filled account-opening forms",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Sort incoming customer documents into about 40 document types",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "A chat assistant remembers what each customer said in earlier conversations",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Show each customer a personalised product offer when they open the app, decided in real time",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "All systems are hosted on AWS",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P10",
+   "P7",
+   "P26"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T3",
+  "title": "Customer service for a fashion retailer (\"Company Souq Style\")",
+  "sector": "Retail · Egypt and UAE",
+  "description": "A fashion retailer wants one chatbot for its app, website and WhatsApp that understands several Arabic dialects, answers from its own product pages, and passes busy periods to human staff.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "One chatbot serves the app, the website and WhatsApp",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "The chatbot understands Egyptian and Levantine Arabic",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Answers come from the retailer's own product and returns pages",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Staffing of human agents follows demand across channels in real time",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Only self-hosted models may be used; no third-party model APIs",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P9",
+   "P2",
+   "P6"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T4",
+  "title": "Equipment maintenance for a water utility (\"Company Liwa Water\")",
+  "sector": "Utilities · UAE",
+  "description": "A water utility wants failures of pumps, valves and motors predicted from sensor data across its plants, including old motors that have no sensors yet.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Predict pump and valve failures from existing plant sensor data",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Fit new vibration sensors to older motors that have none",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "A separate model for each type of equipment, across more than 500 machines",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "All sensor data stays in the UAE",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "The system is run by the utility's own team, not by a vendor",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P4",
+   "P18",
+   "P17"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T5",
+  "title": "Engine shop planning for an aircraft maintenance company (\"Company Saqr MRO\")",
+  "sector": "Aviation maintenance · Bahrain",
+  "description": "An aircraft maintenance company wants component faults predicted from aircraft sensor data, the parts it will need forecast, and monthly demand for its repair services planned.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Predict component faults from continuous aircraft sensor data",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Forecast how many spare parts of each type will be used next quarter",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Forecast monthly demand for repair services by category",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Works across aircraft from different manufacturers",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Benefits must already be measured, not only expected",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P17",
+   "P13",
+   "P15"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T6",
+  "title": "Claims fraud and customer offers for a motor insurer (\"Company Hafeet Insurance\")",
+  "sector": "Insurance · UAE",
+  "description": "A motor insurer wants unusual claims patterns found and passed to investigators, very large volumes of claims events handled, and renewal offers targeted to each customer.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Find unusual billing patterns among repair garages",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Investigators work through suspicious cases in a review queue",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Process claims events as they stream in, at very high volume",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Target renewal offers to the customers most likely to accept",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Claims data never leaves the insurer",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P24",
+   "P25",
+   "P26"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T7",
+  "title": "Content discovery for a regional broadcaster (\"Company Sahra TV\")",
+  "sector": "Media · Saudi Arabia",
+  "description": "A broadcaster wants its streaming app to recommend shows from what viewers do in the session, search Arabic titles well, and prove gains with experiments.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Recommendations update from what the viewer clicks during the current session",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Viewers can search titles and descriptions in Arabic and English",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "The next suggestion is returned in under 100 milliseconds",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Gains are proven with A/B tests",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Everything runs on the broadcaster's own servers",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P28",
+   "P27",
+   "P3"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T8",
+  "title": "Quality and maintenance at a packaging plant (\"Company Khaleej Pack\")",
+  "sector": "Manufacturing · Oman",
+  "description": "A packaging plant wants defects spotted on the line from images, machine failures predicted from vibration, and demand for its products forecast.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Detect defects on products from line images",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Keeps working when the plant network goes down",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Predict machine failures from vibration readings",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Forecast daily demand by product category from sales history",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Only systems already in production use are acceptable",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P5",
+   "P18",
+   "P15"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T9",
+  "title": "Demand and solar planning for a power distributor (\"Company Noor Grid\")",
+  "sector": "Energy · Jordan",
+  "description": "A power distributor wants electricity demand and solar output forecast, forecasts delivered to planners, and an honest range of uncertainty around each forecast.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Forecast peak electricity demand from smart-meter data",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Forecast solar output using sky cameras and satellite images",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Planners receive forecasts through an API",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Each forecast comes with a prediction interval, not just one number",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "The forecasting system is already in live use",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P14",
+   "P15",
+   "P16"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T10",
+  "title": "Patient services for a clinic chain (\"Company Wadi Clinics\")",
+  "sector": "Healthcare · UAE",
+  "description": "A clinic chain wants patients to book on WhatsApp, insurance paperwork checked when it is submitted, and patient questions answered from its own clinic pages.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Patients book appointments through WhatsApp",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Bookings are written to the clinic record system (Cerner)",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Insurance paperwork is checked for missing documents at submission",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Patient questions are answered from the clinic's own web pages",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Patient data is processed only in the UAE",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P8",
+   "P11",
+   "P6"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T11",
+  "title": "Voice and messaging service for a utility call centre (\"Company Barq Services\")",
+  "sector": "Utilities customer service · Kuwait",
+  "description": "A utility call centre wants customers served by an assistant on the phone and on WhatsApp, able to handle account tasks and to book technician visits.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Customers can speak to the assistant on the phone and hear spoken replies",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "The assistant can carry out account tasks such as updating a payment card",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Customers book technician visits through WhatsApp",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Conversations move between app, web, WhatsApp and social media without losing history",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Systems must be running in live use already",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P7",
+   "P9",
+   "P8"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T12",
+  "title": "Case files for a courts authority (\"Company Adl Courts\")",
+  "sector": "Government · UAE",
+  "description": "A courts authority wants scanned case files read, including tables and signatures, sorted into document types, and searchable by staff who type in Arabic dialect.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Read scanned case files including tables, forms and signatures",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Classify each document into one of about 25 case-document types",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Staff can search case files in Arabic dialect with spelling mistakes corrected",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Handle a peak of 10,000 documents a day",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Systems run in a UAE government cloud",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P12",
+   "P10",
+   "P2"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T13",
+  "title": "Offers in a food-delivery app (\"Company Lugma\")",
+  "sector": "Food delivery · Saudi Arabia",
+  "description": "A food-delivery app wants offers targeted to each user, likely restaurants suggested on the home screen, and suggestions that react to what the user browses.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Predict which restaurant a user is likely to order from next",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Target discount offers to users most likely to respond",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Home-screen suggestions change with what the user browses in the session",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Decisions are made in real time when the app opens",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Works in more than 10 countries",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P3",
+   "P26",
+   "P28"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T14",
+  "title": "Bookings and spares for a resort group (\"Company Jebel Resorts\")",
+  "sector": "Hospitality · Oman",
+  "description": "A resort group wants the timing of future bookings forecast, with uncertainty, and spare parts for its resort equipment forecast and reordered automatically.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Forecast how far ahead guests book, for each resort",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Forecasts react to sudden shocks such as a pandemic",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Forecast spare-parts use for resort equipment",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Purchase requests for spare parts are raised automatically",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Data is hosted in the EU",
+    "mandatory": false
+   }
+  ],
+  "relevant": [
+   "P16",
+   "P13",
+   "P4"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ },
+ {
+  "id": "T15",
+  "title": "Visitor assistant for a tourism board (\"Company Visit Musandam\")",
+  "sector": "Tourism · Oman",
+  "description": "A tourism board wants an assistant that answers visitor questions from its own content, understands Arabic dialects, and recommends places in Arabic and English.",
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "Answer visitor questions from the board's own web content using retrieval",
+    "mandatory": true
+   },
+   {
+    "id": "R2",
+    "text": "Understand Gulf Arabic questions",
+    "mandatory": true
+   },
+   {
+    "id": "R3",
+    "text": "Recommend places and events in Arabic and English",
+    "mandatory": true
+   },
+   {
+    "id": "R4",
+    "text": "Keep track of the conversation so follow-up questions work",
+    "mandatory": true
+   },
+   {
+    "id": "R5",
+    "text": "Runs on AWS",
+    "mandatory": true
+   }
+  ],
+  "relevant": [
+   "P6",
+   "P27",
+   "P2"
+  ],
+  "near_misses": [],
+  "split": "train2"
+ }
+]
