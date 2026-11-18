@@ -1,0 +1,2 @@
+worker-1  | {"time": "2026-11-15T17:12:00", "level": "INFO", "logger": "nawat.autoscale", "message": "autoscale: 1 to 4 workers, scale down after 20 s, Mac overflow off", "request_id": "-"}
+worker-1  | {"time": "2026-11-15T17:12:10", "level": "WARNING", "logger": "nawat.autoscale", "message": "31a59bb23607-w1 exited (code -9); replacing it", "request_id": "-"}

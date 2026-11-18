@@ -1,0 +1,1 @@
+Phase E try 1 (2026-11-16 17:55-17:57 UTC): start.sh's NodePort check ran 8 s after the pod started, before vLLM listened; 'Connection refused' made start.sh fail and run.sh returned the GPUs. No load ran. Fixed upstream in 546542e (check dropped; run.sh waits for the servers).

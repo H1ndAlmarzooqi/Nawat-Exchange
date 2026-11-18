@@ -1,0 +1,9 @@
+              at               |         actor          |   action   |                      detail                      
+-------------------------------+------------------------+------------+--------------------------------------------------
+ 2026-11-15 17:03:25.971234+00 | cee9c2e7cb6b-autoscale | scale_up   | {"to": 4, "from": 1, "running": 1, "waiting": 8}
+ 2026-11-15 17:04:09.997916+00 | cee9c2e7cb6b-autoscale | scale_down | {"to": 1, "from": 4, "running": 0, "waiting": 0}
+ 2026-11-15 17:05:05.661278+00 | 559ee1a6c154-autoscale | scale_up   | {"to": 4, "from": 1, "running": 1, "waiting": 9}
+ 2026-11-15 17:05:51.687977+00 | 559ee1a6c154-autoscale | scale_down | {"to": 1, "from": 4, "running": 0, "waiting": 0}
+ 2026-11-15 17:11:12.54371+00  | 58f027942b4a-autoscale | scale_up   | {"to": 4, "from": 1, "running": 1, "waiting": 9}
+(5 rows)
+

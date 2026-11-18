@@ -1,0 +1,13 @@
+16:41:56 Experiment 10 phases: D
+16:41:56 phase D: starting serve_tp.yaml (SPEC_NGRAM=4) [SERVE_ENV TP_UTIL=0.55]
+16:42:11 namespace memory free for requests: 134Gi (need 20Gi)
+clean GPUs: 0 1 
+[0;36m(EngineCore_DP0 pid=1298)[0;0m INFO 11-16 16:46:11 [kv_cache_utils.py:1291] GPU KV cache size: 262,880 tokens
+[0;36m(EngineCore_DP0 pid=3086)[0;0m INFO 11-16 16:47:32 [kv_cache_utils.py:1291] GPU KV cache size: 20,000 tokens
+16:48:54 phase D: servers up
+16:49:11 app: backend gpu, autoscaler max 8 workers
+D_single run 0: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 39.2, "total_p95_s": 39.2, "wait_p50_s": 0.4, "step1_p50_s": 10.1, "step2_p50_s": 28.6, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 100}, "wall_s": 40.5}
+D_single run 1: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 28.2, "total_p95_s": 28.2, "wait_p50_s": 0.2, "step1_p50_s": 1.3, "step2_p50_s": 26.7, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 100}, "wall_s": 28.3}
+D_single run 2: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 30.3, "total_p95_s": 30.3, "wait_p50_s": 0.4, "step1_p50_s": 7.3, "step2_p50_s": 22.6, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 100}, "wall_s": 30.4}
+16:51:01 GPUs returned
+16:51:26 done; app back on the Mac. Next: python3 prod/exp10_scale/report.py

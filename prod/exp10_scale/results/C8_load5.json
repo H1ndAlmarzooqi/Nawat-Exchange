@@ -1,0 +1,5244 @@
+{
+ "tag": "C8_load5",
+ "n": 5,
+ "repeat": 1,
+ "base": "https://localhost:8443",
+ "runs": [
+  {
+   "run": 0,
+   "started": "2026-11-16T20:36:51.449921+04:00",
+   "summary": {
+    "n": 5,
+    "draft": 5,
+    "failed": 0,
+    "other": [],
+    "total_p50_s": 13.5,
+    "total_p95_s": 13.5,
+    "wait_p50_s": 2.1,
+    "step1_p50_s": 7.9,
+    "step2_p50_s": 3.5,
+    "rows_failed": 257,
+    "rows_missing": 0,
+    "endpoints": {
+     "(none)": 257,
+     "gpu": 243
+    },
+    "wall_s": 14.2
+   },
+   "assessments": [
+    {
+     "assessment_id": 264,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "gpu",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 54,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P11",
+      "P1",
+      "P10",
+      "P2"
+     ],
+     "client_s": 14.220423221588135,
+     "total_s": 13.524263,
+     "wait_s": 2.142955,
+     "step1_s": 7.899785,
+     "step2_s": 3.480597,
+     "save_s": 0.000926,
+     "build_ms": 1,
+     "endpoints": {
+      "(none)": 54,
+      "gpu": 46
+     },
+     "labels": {
+      "failed": 54,
+      "no_bearing": 46
+     },
+     "times": {
+      "created_at": "2026-11-16T16:36:37.252363+00:00",
+      "claimed_at": "2026-11-16T16:36:39.395318+00:00",
+      "step1_done_at": "2026-11-16T16:36:47.295103+00:00",
+      "step2_done_at": "2026-11-16T16:36:50.775700+00:00",
+      "finished_at": "2026-11-16T16:36:50.776626+00:00"
+     },
+     "rows": [
+      {
+       "row_key": "R1|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R1|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R1|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1268,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R1|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1048,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1051,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1062,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R1|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1483,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1490,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R1|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1492,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1491,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C24.2",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1269,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C24.3",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1263,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1492,
+       "p_yes": 0.34864515
+      },
+      {
+       "row_key": "R2|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1723,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R2|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1714,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R2|C10.1",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1719,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1718,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1706,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R2|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1703,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1719,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R2|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1923,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R2|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1930,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R2|C24.3",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1927,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1930,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R3|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C1.1",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2133,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2136,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R3|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2133,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2130,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1921,
+       "p_yes": 0.34864515
+      },
+      {
+       "row_key": "R3|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1920,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2349,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2350,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R3|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2562,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R3|C24.2",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2351,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2558,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R4|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2571,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2799,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R4|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2353,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R4|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2567,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2806,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2802,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5621765
+      },
+      {
+       "row_key": "R5|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3002,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3192,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3000,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R5|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3003,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3204,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3426,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3428,
+       "p_yes": 0.4073334
+      }
+     ]
+    },
+    {
+     "assessment_id": 266,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "gpu",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 51,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P11",
+      "P1",
+      "P10",
+      "P2"
+     ],
+     "client_s": 14.22248387336731,
+     "total_s": 13.521167,
+     "wait_s": 2.142999,
+     "step1_s": 7.898877,
+     "step2_s": 3.477758,
+     "save_s": 0.001533,
+     "build_ms": 1,
+     "endpoints": {
+      "(none)": 51,
+      "gpu": 49
+     },
+     "labels": {
+      "failed": 51,
+      "no_bearing": 49
+     },
+     "times": {
+      "created_at": "2026-11-16T16:36:37.252301+00:00",
+      "claimed_at": "2026-11-16T16:36:39.395300+00:00",
+      "step1_done_at": "2026-11-16T16:36:47.294177+00:00",
+      "step2_done_at": "2026-11-16T16:36:50.771935+00:00",
+      "finished_at": "2026-11-16T16:36:50.773468+00:00"
+     },
+     "rows": [
+      {
+       "row_key": "R1|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R1|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1712,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R1|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3687,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3694,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3924,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R1|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3695,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3028,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R1|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3680,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3685,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C24.2",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1714,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1060,
+       "p_yes": 0.34864515
+      },
+      {
+       "row_key": "R2|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3015,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R2|C10.1",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2819,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.2",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3895,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1047,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3465,
+       "p_yes": 0.37754065
+      },
+      {
+       "row_key": "R2|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3943,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1702,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R2|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3678,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R2|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1480,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R2|C24.3",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1704,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2578,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R3|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R3|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C1.1",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2133,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3680,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R3|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3447,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3888,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2817,
+       "p_yes": 0.34864515
+      },
+      {
+       "row_key": "R3|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3675,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3671,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3675,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R3|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3669,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R3|C24.2",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3894,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3900,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R4|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3886,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3918,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R4|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3914,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R4|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3883,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3673,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R4|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3894,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R4|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3891,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R4|C24.2",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3922,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3876,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5621765
+      },
+      {
+       "row_key": "R5|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3895,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3900,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3882,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R5|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3901,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3910,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3912,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3919,
+       "p_yes": 0.37754065
+      },
+      {
+       "row_key": "R5|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3897,
+       "p_yes": 0.4073334
+      }
+     ]
+    },
+    {
+     "assessment_id": 265,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "gpu",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 52,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P11",
+      "P1",
+      "P10",
+      "P2"
+     ],
+     "client_s": 14.225550174713135,
+     "total_s": 13.521255,
+     "wait_s": 2.142896,
+     "step1_s": 7.898308,
+     "step2_s": 3.478013,
+     "save_s": 0.002038,
+     "build_ms": 1,
+     "endpoints": {
+      "(none)": 52,
+      "gpu": 48
+     },
+     "labels": {
+      "failed": 52,
+      "no_bearing": 48
+     },
+     "times": {
+      "created_at": "2026-11-16T16:36:37.252186+00:00",
+      "claimed_at": "2026-11-16T16:36:39.395082+00:00",
+      "step1_done_at": "2026-11-16T16:36:47.293390+00:00",
+      "step2_done_at": "2026-11-16T16:36:50.771403+00:00",
+      "finished_at": "2026-11-16T16:36:50.773441+00:00"
+     },
+     "rows": [
+      {
+       "row_key": "R1|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R1|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2373,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R1|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1711,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C10.1",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1495,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1485,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1490,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R1|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1716,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1937,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R1|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1934,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1262,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C24.2",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2143,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C24.3",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2139,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1267,
+       "p_yes": 0.34864515
+      },
+      {
+       "row_key": "R2|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1487,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R2|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1927,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R2|C10.1",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1934,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2146,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2362,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R2|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1264,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1929,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R2|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2366,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R2|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1928,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R2|C24.3",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2365,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2369,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C1.1",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2586,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2572,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R3|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2807,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2576,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2370,
+       "p_yes": 0.34864515
+      },
+      {
+       "row_key": "R3|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2795,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2815,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R3|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2810,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R3|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2807,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R4|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3008,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3014,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R4|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2816,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R4|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2810,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3203,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R4|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3011,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R4|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3008,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R4|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3204,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5621765
+      },
+      {
+       "row_key": "R5|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3452,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3458,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3453,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R5|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3456,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3460,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3455,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3445,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R5|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3457,
+       "p_yes": 0.4073334
+      }
+     ]
+    },
+    {
+     "assessment_id": 263,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "gpu",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 45,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P11",
+      "P1",
+      "P10",
+      "P2"
+     ],
+     "client_s": 12.18247127532959,
+     "total_s": 12.129852,
+     "wait_s": 0.32865,
+     "step1_s": 1.328412,
+     "step2_s": 10.472459,
+     "save_s": 0.000331,
+     "build_ms": 1,
+     "endpoints": {
+      "(none)": 45,
+      "gpu": 55
+     },
+     "labels": {
+      "failed": 45,
+      "no_bearing": 52,
+      "reusable": 1,
+      "unknown": 2
+     },
+     "times": {
+      "created_at": "2026-11-16T16:36:37.251183+00:00",
+      "claimed_at": "2026-11-16T16:36:37.579833+00:00",
+      "step1_done_at": "2026-11-16T16:36:38.908245+00:00",
+      "step2_done_at": "2026-11-16T16:36:49.380704+00:00",
+      "finished_at": "2026-11-16T16:36:49.381035+00:00"
+     },
+     "rows": [
+      {
+       "row_key": "R1|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R1|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R1|C1.1",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 278,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 280,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R1|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 389,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 148,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 158,
+       "p_yes": 0.34864515
+      },
+      {
+       "row_key": "R1|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 280,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 385,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 385,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 377,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C24.2",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 385,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C24.3",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 487,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R1|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 500,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R2|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C24.1",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "reusable",
+       "endpoint": "gpu",
+       "tokens_out": 270,
+       "latency_ms": 8381,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 578,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R2|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 583,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R2|C10.1",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 496,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 498,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 495,
+       "p_yes": 0.34864515
+      },
+      {
+       "row_key": "R2|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 491,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 584,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R2|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 579,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R2|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 583,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R2|C24.3",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 676,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 678,
+       "p_yes": 0.37754065
+      },
+      {
+       "row_key": "R3|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R3|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R3|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 677,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R3|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 672,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R3|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 779,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 678,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 771,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 778,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R3|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 873,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R3|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 860,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C24.3",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 759,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 856,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R4|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C11.1",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "unknown",
+       "endpoint": "gpu",
+       "tokens_out": 274,
+       "latency_ms": 8716,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C24.2",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "unknown",
+       "endpoint": "gpu",
+       "tokens_out": 267,
+       "latency_ms": 8638,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 951,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 949,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R4|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 851,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 856,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R4|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 947,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1044,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R4|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1052,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1047,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R4|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1043,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R5|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R5|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R5|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R5|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R5|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C1.1",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1139,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1233,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1222,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1137,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1131,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R5|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1132,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1221,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1226,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R5|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1231,
+       "p_yes": 0.37754065
+      },
+      {
+       "row_key": "R5|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1221,
+       "p_yes": 0.4378235
+      }
+     ]
+    },
+    {
+     "assessment_id": 267,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "gpu",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 55,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P11",
+      "P1",
+      "P10",
+      "P2"
+     ],
+     "client_s": 14.2102952003479,
+     "total_s": 13.519846,
+     "wait_s": 2.14509,
+     "step1_s": 7.896797,
+     "step2_s": 3.476785,
+     "save_s": 0.001174,
+     "build_ms": 3,
+     "endpoints": {
+      "(none)": 55,
+      "gpu": 45
+     },
+     "labels": {
+      "failed": 55,
+      "no_bearing": 45
+     },
+     "times": {
+      "created_at": "2026-11-16T16:36:37.253199+00:00",
+      "claimed_at": "2026-11-16T16:36:39.398289+00:00",
+      "step1_done_at": "2026-11-16T16:36:47.295086+00:00",
+      "step2_done_at": "2026-11-16T16:36:50.771871+00:00",
+      "finished_at": "2026-11-16T16:36:50.773045+00:00"
+     },
+     "rows": [
+      {
+       "row_key": "R1|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R1|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R1|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2147,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R1|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2148,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C10.1",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1935,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1931,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1708,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R1|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1483,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1927,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R1|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2145,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1932,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R1|C24.3",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1925,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R1|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1260,
+       "p_yes": 0.34864515
+      },
+      {
+       "row_key": "R2|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R2|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R2|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2366,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R2|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2364,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R2|C10.1",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 1919,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2148,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2142,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R2|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2363,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R2|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2364,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R2|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2586,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R2|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2578,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R2|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2573,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R3|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R3|C1.1",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2805,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2807,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R3|C10.3",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2802,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2796,
+       "p_yes": 0.34864515
+      },
+      {
+       "row_key": "R3|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2810,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2805,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R3|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 2802,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R3|C24.2",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3007,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R3|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3012,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R4|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.53120935
+      },
+      {
+       "row_key": "R4|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R4|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3445,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R4|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3200,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R4|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3011,
+       "p_yes": 0.34864512
+      },
+      {
+       "row_key": "R4|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3438,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R4|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3200,
+       "p_yes": 0.4378235
+      },
+      {
+       "row_key": "R4|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3426,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R4|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3459,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5621765
+      },
+      {
+       "row_key": "R5|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": 0.5
+      },
+      {
+       "row_key": "R5|C1.3",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3452,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C1.4",
+       "profile_id": "P1",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3448,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C10.4",
+       "profile_id": "P10",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3457,
+       "p_yes": 0.37754068
+      },
+      {
+       "row_key": "R5|C11.2",
+       "profile_id": "P11",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3448,
+       "p_yes": 0.46879062
+      },
+      {
+       "row_key": "R5|C2.2",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3460,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C2.3",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3645,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C2.4",
+       "profile_id": "P2",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3646,
+       "p_yes": 0.4073334
+      },
+      {
+       "row_key": "R5|C24.4",
+       "profile_id": "P24",
+       "status": "ok",
+       "label": "no_bearing",
+       "endpoint": "gpu",
+       "tokens_out": 0,
+       "latency_ms": 3457,
+       "p_yes": 0.4073334
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

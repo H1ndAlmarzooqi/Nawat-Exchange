@@ -1,0 +1,11 @@
+index, uuid, name, driver_version, memory.used [MiB], memory.total [MiB]
+0, GPU-70d4cd4f-f237-dce5-000f-b7fd68ecf8c3, NVIDIA A100-SXM4-40GB, 535.247.01, 0 MiB, 40960 MiB
+1, GPU-8918042e-127e-9a46-2eff-2d115a8ac52b, NVIDIA A100-SXM4-40GB, 535.247.01, 0 MiB, 40960 MiB
+step 1: Qwen/Qwen3-4B + /work/serve/step1-adapter | step 2: Qwen/Qwen3-30B-A3B-GPTQ-Int4 --speculative-config {"method": "ngram", "num_speculative_tokens": 4, "prompt_lookup_max": 4} | batch-invariant 1
+clean GPUs: 0 1 
+[0;36m(Worker_TP0 pid=1560)[0;0m INFO 11-16 16:46:10 [gpu_worker.py:375] Available KV cache memory: 12.03 GiB
+[0;36m(EngineCore_DP0 pid=1298)[0;0m INFO 11-16 16:46:11 [kv_cache_utils.py:1291] GPU KV cache size: 262,880 tokens
+[0;36m(EngineCore_DP0 pid=1298)[0;0m INFO 11-16 16:46:11 [kv_cache_utils.py:1296] Maximum concurrency for 8,192 tokens per request: 32.09x
+[0;36m(EngineCore_DP0 pid=3086)[0;0m INFO 11-16 16:47:32 [gpu_worker.py:375] Available KV cache memory: 2.75 GiB
+[0;36m(EngineCore_DP0 pid=3086)[0;0m INFO 11-16 16:47:32 [kv_cache_utils.py:1291] GPU KV cache size: 20,000 tokens
+[0;36m(EngineCore_DP0 pid=3086)[0;0m INFO 11-16 16:47:32 [kv_cache_utils.py:1296] Maximum concurrency for 8,192 tokens per request: 2.44x

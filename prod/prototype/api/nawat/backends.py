@@ -202,7 +202,19 @@ def route(job_backend):
     if job_backend != "auto":
         return [backends()[job_backend]]
     gpu, mac = backends()["gpu"], backends()["mac"]
-    return [gpu, mac] if gpu.health()["up"] else [mac]
+    return [gpu, mac] if gpu_up(gpu) else [mac]
+
+
+def gpu_up(gpu):
+    """The GPU's health check, tried settings.health_tries times. One failed check used to send a whole
+    check to the Mac (~8-10 min instead of under a minute): under a burst of model calls the SSH tunnel to
+    the cluster sometimes refuses one connection although the GPU is fine (Experiment 10)."""
+    for attempt in range(settings.health_tries):
+        if gpu.health()["up"]:
+            return True
+        if attempt + 1 < settings.health_tries:
+            time.sleep(settings.health_pause)
+    return False
 
 
 def propose_requirements(title, sector, description):

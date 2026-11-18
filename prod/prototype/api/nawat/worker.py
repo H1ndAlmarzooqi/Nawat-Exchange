@@ -57,6 +57,30 @@ def claim(me):
         return row
 
 
+def claim_overflow(me, min_position):
+    """Mac overflow (nawat.autoscale): take the NEWEST waiting auto job and run it on the Mac, but only
+    while at least min_position jobs are waiting, i.e. while that job would finish later on the GPU
+    than on the Mac. The job's backend becomes 'mac', so the record says where it really ran."""
+    with pool().connection() as c:
+        row = c.execute(
+            """UPDATE assessment SET status = 'running', backend = 'mac', lease_owner = %s, attempts = attempts + 1,
+                      lease_until = now() + make_interval(secs => %s), started_at = coalesce(started_at, now()),
+                      claimed_at = now()
+               WHERE assessment_id = (
+                 SELECT assessment_id FROM assessment WHERE status = 'queued' AND backend = 'auto'
+                 ORDER BY created_at DESC LIMIT 1 FOR UPDATE SKIP LOCKED)
+                 AND (SELECT count(*) FROM assessment WHERE status = 'queued') >= %s
+                 -- only onto an idle Mac: the estimate assumes the Mac starts at once (Experiment 10 sent a
+                 -- check while the Mac was busy with two others, and it took 1,175 s instead of ~600 s)
+                 AND NOT EXISTS (SELECT 1 FROM assessment WHERE status = 'running' AND backend = 'mac')
+               RETURNING assessment_id, release_id, backend, attempts""",
+            (me, settings.lease_seconds, min_position),
+        ).fetchone()
+        if row:
+            audit(c.cursor(), me, "overflow_to_mac", f"assessment/{row['assessment_id']}", {"min_position": min_position})
+        return row
+
+
 def holds_lease(c, aid, me, lock=False):
     return c.execute(
         f"""SELECT 1 FROM assessment WHERE assessment_id = %s AND lease_owner = %s
@@ -248,6 +272,30 @@ def heartbeat(me):
         )
 
 
+def serve(me, stop=None, take=None):
+    """The worker loop. stop: an Event; once set, the worker finishes the job it holds and returns
+    (how nawat.autoscale removes a worker without cutting a job). take: how to pick a job
+    (default claim; the Mac overflow worker passes its own)."""
+    take = take or claim
+    last_beat = 0.0
+    while not (stop and stop.is_set()):
+        if time.monotonic() - last_beat > 10:
+            heartbeat(me)
+            last_beat = time.monotonic()
+        job = take(me)
+        if job:
+            try:
+                run_job(job, me)
+            except Exception as e:
+                # never let one job kill the worker: retry it, up to NAWAT_MAX_ATTEMPTS tries in all
+                status = release_after_error(job["assessment_id"], me, e)
+                log.exception("assessment %s: unexpected error (attempt %s), now %s", job["assessment_id"], job["attempts"], status)
+                time.sleep(2)
+        else:
+            time.sleep(0.5)
+    log.info("%s stopped", me)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", default=f"worker-{socket.gethostname()}")
@@ -255,22 +303,7 @@ def main():
     logs.setup()
     apply_schema()
     log.info("%s ready, backend setting %s", a.id, settings.backend)
-    last_beat = 0.0
-    while True:
-        if time.monotonic() - last_beat > 10:
-            heartbeat(a.id)
-            last_beat = time.monotonic()
-        job = claim(a.id)
-        if job:
-            try:
-                run_job(job, a.id)
-            except Exception as e:
-                # never let one job kill the worker: retry it, up to NAWAT_MAX_ATTEMPTS tries in all
-                status = release_after_error(job["assessment_id"], a.id, e)
-                log.exception("assessment %s: unexpected error (attempt %s), now %s", job["assessment_id"], job["attempts"], status)
-                time.sleep(2)
-        else:
-            time.sleep(0.5)
+    serve(a.id)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,10 @@
 """Worker-kill drill on the running compose stack (O4: a dead worker loses no work).
 
-Starts a check of brief B13, waits until a worker is part-way through it, kills that worker's
-container with SIGKILL (no clean shutdown), then waits for another worker to take the job over
-when the lease runs out and finish it. Checks: the draft has exactly one result per planned row,
-rows saved before the kill were kept (not redone), and reports how long the takeover took.
+Starts a check of brief B13, waits until a worker is part-way through it, kills that worker
+process with SIGKILL (no clean shutdown; the process under the autoscaler, else its container),
+then waits for another worker to take the job over when the lease runs out and finish it.
+Checks: the draft has exactly one result per planned row, rows saved before the kill were kept
+(not redone), and reports how long the takeover took.
 
 Replay mode is too fast to catch mid-run, so slow it down first:
     NAWAT_REPLAY_DELAY=2 docker compose up -d worker
@@ -62,9 +63,13 @@ def main():
             sys.exit(f"finished before the kill ({a['status']}); slow replay down with NAWAT_REPLAY_DELAY=2")
         time.sleep(0.3)
     owner = sql(f"SELECT lease_owner FROM assessment WHERE assessment_id = {aid}")
-    container = owner.removeprefix("worker-")  # the worker id is worker-<container hostname>
     before = a["rows_done"]
-    subprocess.run(["docker", "kill", container], check=True, capture_output=True)
+    if owner.startswith("worker-"):  # fixed workers (python -m nawat.worker): the id is worker-<container hostname>
+        subprocess.run(["docker", "kill", owner.removeprefix("worker-")], check=True, capture_output=True)
+    else:  # autoscaler: the id is <container hostname>-w<n>; kill that one process (the supervisor starts a new one)
+        container = owner.rsplit("-w", 1)[0]
+        cmd = f"kill -9 $(cat /tmp/nawat-{owner}.pid)"
+        subprocess.run(["docker", "exec", container, "sh", "-c", cmd], check=True, capture_output=True)
     t_kill = time.time()
     print(f"assessment {aid}: killed worker {owner} after {t_kill - t0:.1f} s with {before} of {a['rows_total']} rows saved")
 

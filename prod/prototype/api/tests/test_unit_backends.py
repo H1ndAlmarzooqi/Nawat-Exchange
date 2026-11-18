@@ -108,6 +108,7 @@ def test_route_auto_skips_gpu_when_its_health_check_fails(monkeypatch):
 
     gpu, mac = Health("gpu", False), Health("mac", True)
     monkeypatch.setattr(be, "backends", lambda: {"gpu": gpu, "mac": mac, "replay": None})
+    monkeypatch.setattr(be.time, "sleep", lambda s: None)
     assert be.route("auto") == [mac]
     gpu.up = True
     assert be.route("auto") == [gpu, mac]
@@ -131,3 +132,24 @@ def test_a_refusal_is_not_retried():
     with pytest.raises(be.RowFailed, match="refused"):
         be.run_step2(ROW, {}, [gpu])
     assert gpu.calls == 1
+
+
+def test_one_failed_health_check_does_not_send_a_check_to_the_mac(monkeypatch):
+    """Experiment 10: under load the tunnel refused single health checks, and whole checks went to the Mac."""
+    answers = [False, True]
+
+    class Gpu:
+        name = "gpu"
+
+        def health(self):
+            return {"up": answers.pop(0) if answers else False}
+
+    gpu, mac = Gpu(), Fake("mac")
+    monkeypatch.setattr(be, "backends", lambda: {"gpu": gpu, "mac": mac, "replay": None})
+    slept = []
+    monkeypatch.setattr(be.time, "sleep", slept.append)
+    assert be.route("auto") == [gpu, mac]  # down once, up on the second try
+    assert slept == [settings.health_pause]
+    slept.clear()
+    assert be.route("auto") == [mac]  # down on every try: the Mac
+    assert len(slept) == settings.health_tries - 1

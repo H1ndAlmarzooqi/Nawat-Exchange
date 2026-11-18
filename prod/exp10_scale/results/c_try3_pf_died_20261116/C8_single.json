@@ -1,0 +1,3197 @@
+{
+ "tag": "C8_single",
+ "n": 1,
+ "repeat": 3,
+ "base": "https://localhost:8443",
+ "runs": [
+  {
+   "run": 0,
+   "started": "2026-11-16T20:14:52.219812+04:00",
+   "summary": {
+    "n": 1,
+    "draft": 1,
+    "failed": 0,
+    "other": [],
+    "total_p50_s": 8.0,
+    "total_p95_s": 8.0,
+    "wait_p50_s": 0.1,
+    "step1_p50_s": 7.9,
+    "step2_p50_s": 0.0,
+    "rows_failed": 100,
+    "rows_missing": 0,
+    "endpoints": {
+     "(none)": 100
+    },
+    "wall_s": 8.1
+   },
+   "assessments": [
+    {
+     "assessment_id": 162,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "gpu",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 100,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P11",
+      "P1",
+      "P10",
+      "P2"
+     ],
+     "client_s": 8.101846933364868,
+     "total_s": 8.020778,
+     "wait_s": 0.110169,
+     "step1_s": 7.909427,
+     "step2_s": 0.000674,
+     "save_s": 0.000508,
+     "build_ms": 0,
+     "endpoints": {
+      "(none)": 100
+     },
+     "labels": {
+      "failed": 100
+     },
+     "times": {
+      "created_at": "2026-11-16T16:14:44.132059+00:00",
+      "claimed_at": "2026-11-16T16:14:44.242228+00:00",
+      "step1_done_at": "2026-11-16T16:14:52.151655+00:00",
+      "step2_done_at": "2026-11-16T16:14:52.152329+00:00",
+      "finished_at": "2026-11-16T16:14:52.152837+00:00"
+     },
+     "rows": [
+      {
+       "row_key": "R1|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "started": "2026-11-16T20:15:00.320020+04:00",
+   "summary": {
+    "n": 1,
+    "draft": 1,
+    "failed": 0,
+    "other": [],
+    "total_p50_s": 7.6,
+    "total_p95_s": 7.6,
+    "wait_p50_s": 0.4,
+    "step1_p50_s": 7.2,
+    "step2_p50_s": 0.0,
+    "rows_failed": 100,
+    "rows_missing": 0,
+    "endpoints": {
+     "(none)": 100
+    },
+    "wall_s": 8.1
+   },
+   "assessments": [
+    {
+     "assessment_id": 163,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "gpu",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 100,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P11",
+      "P1",
+      "P10",
+      "P2"
+     ],
+     "client_s": 8.099637031555176,
+     "total_s": 7.58568,
+     "wait_s": 0.425053,
+     "step1_s": 7.158747,
+     "step2_s": 0.00112,
+     "save_s": 0.00076,
+     "build_ms": 0,
+     "endpoints": {
+      "(none)": 100
+     },
+     "labels": {
+      "failed": 100
+     },
+     "times": {
+      "created_at": "2026-11-16T16:14:52.238633+00:00",
+      "claimed_at": "2026-11-16T16:14:52.663686+00:00",
+      "step1_done_at": "2026-11-16T16:14:59.822433+00:00",
+      "step2_done_at": "2026-11-16T16:14:59.823553+00:00",
+      "finished_at": "2026-11-16T16:14:59.824313+00:00"
+     },
+     "rows": [
+      {
+       "row_key": "R1|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "started": "2026-11-16T20:15:08.439469+04:00",
+   "summary": {
+    "n": 1,
+    "draft": 1,
+    "failed": 0,
+    "other": [],
+    "total_p50_s": 7.6,
+    "total_p95_s": 7.6,
+    "wait_p50_s": 0.5,
+    "step1_p50_s": 7.1,
+    "step2_p50_s": 0.0,
+    "rows_failed": 100,
+    "rows_missing": 0,
+    "endpoints": {
+     "(none)": 100
+    },
+    "wall_s": 8.1
+   },
+   "assessments": [
+    {
+     "assessment_id": 164,
+     "status": "draft",
+     "release_id": "v2",
+     "backend": "gpu",
+     "attempts": 1,
+     "rows_total": 100,
+     "rows_saved": 100,
+     "rows_failed": 100,
+     "failure": null,
+     "profiles": [
+      "P24",
+      "P11",
+      "P1",
+      "P10",
+      "P2"
+     ],
+     "client_s": 8.118715047836304,
+     "total_s": 7.620743,
+     "wait_s": 0.508335,
+     "step1_s": 7.111136,
+     "step2_s": 0.000715,
+     "save_s": 0.000557,
+     "build_ms": 0,
+     "endpoints": {
+      "(none)": 100
+     },
+     "labels": {
+      "failed": 100
+     },
+     "times": {
+      "created_at": "2026-11-16T16:15:00.336136+00:00",
+      "claimed_at": "2026-11-16T16:15:00.844471+00:00",
+      "step1_done_at": "2026-11-16T16:15:07.955607+00:00",
+      "step2_done_at": "2026-11-16T16:15:07.956322+00:00",
+      "finished_at": "2026-11-16T16:15:07.956879+00:00"
+     },
+     "rows": [
+      {
+       "row_key": "R1|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R1|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R2|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R3|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R4|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.1",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.2",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.3",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C1.4",
+       "profile_id": "P1",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.1",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.2",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.3",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C10.4",
+       "profile_id": "P10",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.1",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.2",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.3",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C11.4",
+       "profile_id": "P11",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.1",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.2",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.3",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C2.4",
+       "profile_id": "P2",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.1",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.2",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.3",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      },
+      {
+       "row_key": "R5|C24.4",
+       "profile_id": "P24",
+       "status": "failed",
+       "label": null,
+       "endpoint": null,
+       "tokens_out": null,
+       "latency_ms": null,
+       "p_yes": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
