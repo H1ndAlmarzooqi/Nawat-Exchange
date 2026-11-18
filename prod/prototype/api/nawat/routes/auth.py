@@ -9,7 +9,7 @@ from ..config import settings
 from ..db import audit, pool
 from ..deps import COOKIE, current_user
 from ..schemas import Login
-from ..seed import check_password
+from ..seed import check_password, is_demo
 
 router = APIRouter()
 
@@ -48,7 +48,8 @@ def login(body: Login, request: Request, response: Response):
                 429, f"Too many wrong passwords. Try again in {WINDOW_MINUTES} minutes.", headers={"Retry-After": str(WINDOW_MINUTES * 60)}
             )
         u = c.execute("SELECT * FROM app_user WHERE email = %s", (email,)).fetchone()
-        if not u or not check_password(body.password, u["password_hash"]):
+        demo_off = u is not None and is_demo(email) and not settings.demo_logins
+        if not u or demo_off or not check_password(body.password, u["password_hash"]):
             c.execute("INSERT INTO login_failure (email, ip) VALUES (%s, %s)", (email, ip))
             audit(c.cursor(), email, "login_failed", f"address/{ip}")
             c.commit()  # kept although the request fails
@@ -67,6 +68,12 @@ def logout(request: Request, response: Response):
         c.execute("DELETE FROM session WHERE token = %s", (request.cookies.get(COOKIE),))
     response.delete_cookie(COOKIE)
     return {"ok": True}
+
+
+@router.get("/portal")
+def portal():
+    """What the sign-in page needs before anyone is signed in: show the demo accounts? the beta consent?"""
+    return {"demo_logins": settings.demo_logins, "beta": settings.beta}
 
 
 @router.get("/me")

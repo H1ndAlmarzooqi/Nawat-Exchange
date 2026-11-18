@@ -281,3 +281,5 @@ details[open] > summary { margin-bottom: 10px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.consent { margin: 4px 0 12px; color: var(--ink); line-height: 1.45; }

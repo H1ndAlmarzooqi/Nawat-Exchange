@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api.js";
 
 const DEMO = [
@@ -12,6 +12,11 @@ export default function Login({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [portal, setPortal] = useState({ demo_logins: true, beta: false });
+
+  useEffect(() => {
+    api.get("/portal").then(setPortal).catch(() => {});
+  }, []);
 
   const signIn = async (e, p) => {
     setError("");
@@ -40,9 +45,16 @@ export default function Login({ onLogin }) {
           <div className="field"><label htmlFor="pw">Password</label>
             <input id="pw" type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></div>
           {error && <p className="error">{error}</p>}
-          <button className="btn primary">Sign in</button>
+          {portal.beta && (
+            <p className="consent small">
+              This is a student beta for an MBZUAI course. Enter only public or made-up initiatives, never
+              confidential company data. What you do here (checks, changes, approvals) is logged and used,
+              without your name, in the course report. By signing in you agree to this.
+            </p>
+          )}
+          <button className="btn primary">{portal.beta ? "I agree, sign in" : "Sign in"}</button>
         </form>
-        <div className="panel">
+        {portal.demo_logins && <div className="panel">
           <p className="label">Demo accounts (password: NAWAT_DEMO_PASSWORD from your .env)</p>
           <div className="demo">
             {DEMO.map(([e, n, what]) => (
@@ -51,7 +63,7 @@ export default function Login({ onLogin }) {
               </button>
             ))}
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   );
