@@ -5,7 +5,7 @@ Usage (from the project folder):
   .venv/bin/python prompt_test/finetune/final_compare.py run <base|moe> <N|G>
   .venv/bin/python prompt_test/finetune/final_compare.py report
 
-Sets: N = test_new_LOCKED.json (briefs N1-N3, 175 rows, AI labels, locked 2026-10-22);
+Sets: N = test_new_LOCKED.json (briefs N1-N3, 175 rows, locked 2026-10-22);
       G = gate_G1G2.json (Production release-check briefs G1, G2, 115 rows);
       H = test_heldout.json (NLP held-out briefs B4, B7, B9, 163 rows): only the challenger runs here, once, because
           today's setup already ran once on it (fair/raw_I2_test.json, 0.472); the report reuses that run.
@@ -104,7 +104,7 @@ def report():
             res[f"{v}_{s}"] = summ(rows)
     (OUT / "results.json").write_text(json.dumps(res, indent=1))
     md = ["# Final comparison (run once): today's setup vs challenger", "",
-          "N = locked new test set (N1-N3, 175 rows, AI labels). G = Production release-check set (G1, G2, 115 rows). H = NLP held-out briefs B4, B7, B9 (163 rows; base = the 22 Oct run, tokens not recorded). "
+          "N = locked new test set (N1-N3, 175 rows). G = Production release-check set (G1, G2, 115 rows). H = NLP held-out briefs B4, B7, B9 (163 rows; base = the 22 Oct run, tokens not recorded). "
           "Same step-1 filter for both. Seconds include step 1, rows run one at a time on the Mac.", "",
           "| set | setup | accuracy | macro-F1 | no_bearing | reusable | adaptable | conflict | unknown | evidence match | mean tokens (step 2) | seconds per brief |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]

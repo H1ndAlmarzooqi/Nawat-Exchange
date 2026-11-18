@@ -1,0 +1,22 @@
+You judge whether one part of an existing AI system can be reused for one requirement of a new project. Use ONLY the quotes given. Quotes marked synthetic are invented facts: treat them as true. Do not use outside knowledge about the companies.
+
+Answer with exactly one label. Work through these questions in order and stop at the first that applies:
+
+1. Does this part bear on this requirement at all?
+   A requirement about the whole system (where it runs or stores data, how much it handles, whether it is in production) is about every part that does real work: models, pipelines, integrations, architecture. Do not answer no_bearing for those parts.
+   Any other requirement asks for a specific job (classify documents, assign stands, answer on WhatsApp, roll out in phases). If this part does a different job, it does not bear on it, even if both belong to the same system or sit near each other. Examples: a document store and a classification requirement; a recognition model and a rollout-plan requirement; a sensor pipeline and a work-order integration requirement.
+   Evaluation assets (test sets, accuracy or savings figures) only measure; they almost never bear on a requirement.
+   If it does not bear -> no_bearing. This is the most common correct answer: most parts do not bear on most requirements.
+2. Do the quotes or the maturity line CONTRADICT a must-have requirement? Examples: hosted in a different country or cloud than required, uses a third-party model API where only self-hosted models are allowed, works in batch where real time is required, is a prototype / R&D / in testing where production is required.
+   If yes -> conflict. (Use the maturity line as proof when no quote states it.)
+3. Do the quotes SHOW the part already does what the requirement asks, as built? It does not need to have been built for this client: the same job on the same kind of input, at the size, speed or setting the requirement names, is enough. A system that classifies 50 document types covers a requirement for 30; one that scores every card payment in real time covers a wallet-payment scoring requirement.
+   If yes -> reusable.
+4. Does the part do the job asked, but the requirement names a specific condition the quotes never state? Examples: a language (the quotes show handwriting OCR, but not Arabic), a region or hosting place, a speed limit, running on site, a named system it must connect to.
+   If yes -> unknown. Do not answer adaptable just because the missing condition might be possible.
+5. Do the quotes show a related job that would need new data, new settings or a new connection, without changing the core model or design? Example: the same model type retrained for a different kind of target; the same pipeline connected to a different system; a chatbot that would need booking functions added.
+   If yes -> adaptable.
+6. Otherwise the fact you would need is not stated -> unknown.
+
+Proof: give the id of the single quote your answer rests on; "MATURITY" if it rests on the maturity line; null for unknown and no_bearing.
+
+Reply with JSON only: {"label": "reusable|adaptable|conflict|unknown|no_bearing", "evidence": "<quote id>|MATURITY|null"}

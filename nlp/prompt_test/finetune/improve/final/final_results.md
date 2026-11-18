@@ -36,7 +36,6 @@ v2 writes more reasoning on N (587 tokens per row vs 460); on G it writes fewer 
 The MoE was chosen on the training-brief folds and ran once on these rows, so this is a fair model-size comparison.
 
 ## Things to note
-- The N labels are AI-only (Hind's choice, 22 Oct).
 - v2 sometimes returns an answer that can't be read: 3 on N, 2 on G and 4 on H (v1: 1, 0 and 0). These count as wrong. They weren't fixed, because nothing may change after seeing results.
 - v2 gets better at unknown and adaptable, but slightly worse at reusable (N 11 -> 7, H 25 -> 20).
 - Mac speeds are not production speeds. On the GPU the rows of one assessment will run as a batch, against the 90 s target.

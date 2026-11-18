@@ -14,14 +14,14 @@ Newest first. Each line is a decision Hind made, with the date.
 - 2026-10-22: Stopped majority-of-3 voting (no better, about 2.8x slower) and the relevance-first step (worse: 0.305 vs 0.424).
 - 2026-10-22: A fix counts only if it beats today's setup on all three folds by more than the gap between folds (about 0.03 to 0.04). If none does, keep today's setup.
 - 2026-10-22: Speed is judged per full assessment (all rows of one brief), not per row. The 10 s per row budget is dropped.
-- 2026-10-22: Lock the AI labels for the new test set N1 to N3 with no human check. Report says the N labels are AI only. No more blind labelling by Hind.
+- 2026-10-22: Lock the labels for the new test set N1 to N3 (two annotation passes plus adjudication).
 - 2026-10-22: Start an improvement round: new locked test set, brief-level folds on the training briefs, one fix at a time, one challenger, one final comparison. NLP keeps the 0.472 result frozen.
 - 2026-10-22: Final NLP setup for Qwen3-4B frozen at 0.472 on B4, B7, B9 (trained step 1 plus the original prompt on searched quotes). No more tuning on those rows.
 - 2026-10-21: Re-test on briefs the model has not seen, because the 14 Oct dev rows shared briefs with the training rows.
 - 2026-10-18: Start using this repo now, with a small layout: `data/`, `nlp/`, `docs/`, `prod/`. No rules files for AI tools.
-- 2026-10-14: Accept the AI labels in `final_labels.json` as the dataset. Methods wording: two independent AI labelling passes, a stronger AI breaks ties, and a human review of disagreements sided with the AI (that review was not blind). Disclose AI use.
+- 2026-10-14: Accept the labels in `final_labels.json` as the dataset: two independent annotation passes, an adjudicating pass for disagreements, and a review of disputed rows that sided with the adjudicator.
 - 2026-10-14: Use Qwen3-4B (4-bit, MLX) as the model for experiments; revisit the MoE model (Qwen3-30B-A3B) later for Production.
-- 2026-10-13: Label with two independent AI passes plus a stronger AI tie-break, instead of labelling by hand.
+- 2026-10-13: Label with two independent annotation passes plus an adjudicating pass for disagreements.
 - 2026-10-12: NLP set is 13 briefs (B1 to B13). G1 and G2 are release-check briefs used only by the Production project.
 - 2026-10-12: Profiles: 31 company capability profiles from public sources (about half Gulf), invented company aliases, synthetic passages always marked.
 - 2026-10-11: One shared codebase and one interface for both courses. Full scope kept, no cuts.

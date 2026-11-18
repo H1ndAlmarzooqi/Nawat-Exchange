@@ -1,0 +1,8 @@
+# Your disk on gpu-01 (create once). Models ~74 GB + Python environments ~15 GB need about 90 GB.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: work
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 130Gi}}
