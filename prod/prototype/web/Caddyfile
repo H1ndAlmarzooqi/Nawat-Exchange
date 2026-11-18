@@ -8,6 +8,11 @@
 {
 	admin off
 	auto_https disable_redirects
+	# a tunnel (README, "Running a beta") reaches Caddy from a private address and sends the visitor's
+	# address in X-Forwarded-For; keeping it lets the sign-in limit count each visitor separately
+	servers {
+		trusted_proxies static private_ranges
+	}
 }
 
 (portal) {

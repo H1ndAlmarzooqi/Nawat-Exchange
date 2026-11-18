@@ -6,3 +6,4 @@
 __pycache__/
 *.partial.json
 !prod/prototype/api/tests/data/*.jsonl
+prod/prototype/beta/

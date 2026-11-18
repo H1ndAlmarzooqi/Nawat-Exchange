@@ -1,13 +1,22 @@
-"""Demo accounts and the two releases. Runs at API start; changes nothing that exists."""
+"""Demo accounts, beta testers' accounts and the two releases. Runs at API start.
+
+Demo accounts and releases are only added, never changed. Beta accounts follow the file named by
+NAWAT_BETA_USERS (made by tools/beta_users.py): a tester in the file is added, or updated if the file
+gave them a new name, role or password."""
 
 import hashlib
 import hmac
+import json
 import os
+from pathlib import Path
 
 from psycopg.types.json import Jsonb
 
 from .config import settings
 from .release_manifests import RELEASES
+
+DEMO_DOMAIN = "@nawat.test"
+ROLES = ("analyst", "reviewer", "admin")
 
 USERS = [
     ("analyst@nawat.test", "Analyst (demo)", "analyst"),
@@ -28,13 +37,43 @@ def check_password(pw, stored):
     return hmac.compare_digest(hash_password(pw, bytes.fromhex(salt)), stored)
 
 
+def is_demo(email):
+    return email.lower().endswith(DEMO_DOMAIN)
+
+
+def beta_users(path=None):
+    """The testers in the NAWAT_BETA_USERS file, checked; an empty list when no file is set."""
+    path = path if path is not None else settings.beta_users
+    if not path:
+        return []
+    users = json.loads(Path(path).read_text())
+    for u in users:
+        email = u["email"].strip().lower()
+        if is_demo(email) or "@" not in email:
+            raise RuntimeError(f"beta user {email!r}: use a real email address, not a demo one")
+        if u["role"] not in ROLES:
+            raise RuntimeError(f"beta user {email}: role must be one of {', '.join(ROLES)}")
+        if ":" not in u["password_hash"]:
+            raise RuntimeError(f"beta user {email}: password_hash must come from tools/beta_users.py")
+        u["email"] = email
+    return users
+
+
 def seed(conn):
     with conn.cursor() as cur:
-        for email, name, role in USERS:
+        if settings.demo_logins:
+            for email, name, role in USERS:
+                cur.execute(
+                    """INSERT INTO app_user (email, display_name, role, password_hash) VALUES (%s, %s, %s, %s)
+                               ON CONFLICT (email) DO NOTHING""",
+                    (email, name, role, hash_password(settings.demo_password)),
+                )
+        for u in beta_users():
             cur.execute(
                 """INSERT INTO app_user (email, display_name, role, password_hash) VALUES (%s, %s, %s, %s)
-                           ON CONFLICT (email) DO NOTHING""",
-                (email, name, role, hash_password(settings.demo_password)),
+                           ON CONFLICT (email) DO UPDATE SET display_name = EXCLUDED.display_name,
+                               role = EXCLUDED.role, password_hash = EXCLUDED.password_hash""",
+                (u["email"], u["name"], u["role"], u["password_hash"]),
             )
         for rid, r in RELEASES.items():
             cur.execute(

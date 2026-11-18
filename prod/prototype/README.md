@@ -186,6 +186,24 @@ every test with what it proves and its result.
   - Release rules: `../release_rules/CHECK2_RULE.md`, `../exp3_gpu/CHECK3_RULE.md`.
 - **Replays (FR7):** any finished assessment can be replayed with its recorded release (`POST /v1/assessments/{id}/replay`), and the labels are compared row by row.
 
+### Running a beta
+
+1. **Tester accounts.** Write `beta/testers.txt` (one line per tester: `email, display name, role`), then run
+   `python3 tools/beta_users.py beta/testers.txt`. It writes `beta/users.json` (password hashes only) and
+   `beta/passwords.txt` (each new password once, to hand over privately; delete it afterwards). `beta/` is never committed.
+2. **Switch the stack to beta.** In `.env`: `NAWAT_BETA=1`, `NAWAT_DEMO_LOGINS=0`,
+   `NAWAT_BETA_USERS=/beta/users.json`; then `docker compose up -d api`. The sign-in page now shows the consent
+   statement (public or made-up data only; actions logged and reported without names) and hides the demo
+   accounts, which can no longer sign in. Open demo sessions stop working at once.
+3. **A link testers can open (optional).** `cloudflared tunnel --url https://localhost:8443 --no-tls-verify
+   --http-host-header localhost --origin-server-name localhost` prints a public `https://….trycloudflare.com`
+   address with a trusted certificate; no port is opened on the machine. The link works only while this
+   command runs and the machine is awake, and it changes when the command is restarted. Grafana, Prometheus
+   and MLflow stay on `127.0.0.1` and are not reachable through it.
+4. **Results.** `python3 tools/beta_report.py --since <first day>` prints the beta numbers for the report:
+   per tester (as T1, T2, ...) initiatives, checks run, finished and failed, answers changed and reviews; then
+   time from Run to result, model servers used, failed rows, reviewer approval rate, incidents and availability.
+
 ## 6. Troubleshoot
 
 | Symptom | Cause and fix |

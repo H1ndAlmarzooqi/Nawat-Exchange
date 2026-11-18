@@ -73,6 +73,12 @@ class Settings:
     mlflow_url: str = field(default_factory=lambda: os.environ.get("NAWAT_MLFLOW_URL", ""))
     demo_password: str = field(default_factory=lambda: required("NAWAT_DEMO_PASSWORD"))
     cookie_secure: bool = field(default_factory=lambda: os.environ.get("NAWAT_COOKIE_SECURE", "0") == "1")
+    # beta: the four shared demo accounts can be switched off (0) so testers use only personal accounts,
+    # which come from a JSON file of {email, name, role, password_hash} made by tools/beta_users.py
+    demo_logins: bool = field(default_factory=lambda: os.environ.get("NAWAT_DEMO_LOGINS", "1") == "1")
+    beta_users: str = field(default_factory=lambda: os.environ.get("NAWAT_BETA_USERS", ""))
+    # beta: the sign-in page shows the consent statement and every page the beta notice
+    beta: bool = field(default_factory=lambda: os.environ.get("NAWAT_BETA", "0") == "1")
 
     def __post_init__(self):
         if self.backend not in BACKENDS:

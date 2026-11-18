@@ -2,7 +2,9 @@
 
 from fastapi import Depends, HTTPException, Request
 
+from .config import settings
 from .db import pool
+from .seed import is_demo
 
 COOKIE = "nawat_session"
 
@@ -16,7 +18,7 @@ def current_user(request: Request):
                              JOIN app_user u USING (user_id) WHERE s.token = %s AND s.expires_at > now()""",
                 (token,),
             ).fetchone()
-            if u:
+            if u and not (is_demo(u["email"]) and not settings.demo_logins):
                 return u
     raise HTTPException(401, "Please sign in")
 
