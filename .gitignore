@@ -6,4 +6,8 @@
 __pycache__/
 *.partial.json
 !prod/prototype/api/tests/data/*.jsonl
-prod/prototype/beta/
+# beta: only the two tunnel scripts are tracked; accounts, passwords and logs never are
+prod/prototype/beta/*
+!prod/prototype/beta/link.sh
+!prod/prototype/beta/start_tunnel.sh
+.env.bak*
