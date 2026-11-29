@@ -77,7 +77,7 @@ class Settings:
     # which come from a JSON file of {email, name, role, password_hash} made by tools/beta_users.py
     demo_logins: bool = field(default_factory=lambda: os.environ.get("NAWAT_DEMO_LOGINS", "1") == "1")
     beta_users: str = field(default_factory=lambda: os.environ.get("NAWAT_BETA_USERS", ""))
-    # beta: the sign-in page shows the consent statement and every page the beta notice
+    # beta mode flag, reported by /portal (the web app shows no consent statement or beta notice)
     beta: bool = field(default_factory=lambda: os.environ.get("NAWAT_BETA", "0") == "1")
 
     def __post_init__(self):

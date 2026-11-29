@@ -48,7 +48,7 @@ services:
       NAWAT_OVERFLOW: ${NAWAT_OVERFLOW:-1}
       NAWAT_GPU_CHECK_S: ${NAWAT_GPU_CHECK_S:-45}
       NAWAT_MAC_CHECK_S: ${NAWAT_MAC_CHECK_S:-600}
-      # beta (README, "Running a beta"): personal accounts from beta/users.json, demo accounts off, consent text
+      # beta (README, "Running a beta"): personal accounts from beta/users.json, demo accounts off
       NAWAT_BETA: ${NAWAT_BETA:-0}
       NAWAT_DEMO_LOGINS: ${NAWAT_DEMO_LOGINS:-1}
       NAWAT_BETA_USERS: ${NAWAT_BETA_USERS:-}

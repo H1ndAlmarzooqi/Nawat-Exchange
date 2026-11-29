@@ -283,3 +283,29 @@ details[open] > summary { margin-bottom: 10px; }
 }
 
 .consent { margin: 4px 0 12px; color: var(--ink); line-height: 1.45; }
+
+/* login graph (decorative) */
+.login-graph { width: 100%; max-width: 560px; height: auto; align-self: center; overflow: visible; }
+.login-graph path { fill: none; stroke-linecap: round; }
+.login-graph .g-trunk, .login-graph .g-link { stroke-dasharray: 600; stroke-dashoffset: 600; animation: g-draw 2.6s cubic-bezier(.4,0,.2,1) forwards; }
+/* after drawing in: a soft light keeps travelling along each line, proposal -> needs -> systems */
+.login-graph .g-flow { stroke-width: 2.4; stroke-dasharray: 26 600; stroke-dashoffset: 26; opacity: 0; animation: g-flow 6.5s linear infinite; }
+.login-graph .g-flow.trunk { stroke: #b8d6da; stroke-width: 1.8; }
+.login-graph .g-flow.r { stroke: #a6f0c4; }
+.login-graph .g-flow.a { stroke: #ffd98f; }
+.login-graph .g-flow.c { stroke: #ecc6f7; }
+.login-graph .g-trunk { stroke: rgba(184, 214, 218, 0.28); stroke-width: 1.2; }
+.login-graph .g-link { stroke-width: 1.6; opacity: 0.85; }
+.login-graph .g-link.r { stroke: #5fd08f; }
+.login-graph .g-link.a { stroke: #f2b84b; }
+.login-graph .g-link.c { stroke: #d39ae6; }
+.login-graph .g-core { fill: #6cc0cb; }
+.login-graph .g-halo { fill: none; stroke: #6cc0cb; stroke-width: 1.5; transform-origin: 40px 190px; animation: g-pulse 4.5s ease-out infinite; }
+.login-graph .g-need { fill: #e6f1f2; opacity: 0.9; animation: g-breathe 5s ease-in-out infinite; }
+.login-graph .g-sys { fill: rgba(230, 241, 242, 0.08); stroke: rgba(230, 241, 242, 0.35); stroke-width: 1; }
+@keyframes g-draw { to { stroke-dashoffset: 0; } }
+@keyframes g-flow { 0% { stroke-dashoffset: 26; opacity: 0; } 8% { opacity: 0.9; } 55% { stroke-dashoffset: -330; opacity: 0.9; } 62%, 100% { stroke-dashoffset: -330; opacity: 0; } }
+@keyframes g-breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes g-pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .login-graph .g-trunk, .login-graph .g-link { animation: none; stroke-dashoffset: 0; } .login-graph .g-flow { display: none; } .login-graph .g-need { animation: none; } .login-graph .g-halo { animation: none; opacity: 0; } }
+@media (max-width: 860px) { .login-graph { max-width: 360px; } }
