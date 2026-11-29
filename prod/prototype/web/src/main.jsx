@@ -30,12 +30,10 @@ const ROLE = { analyst: "Analyst", reviewer: "Reviewer", admin: "Administrator" 
 function App() {
   const [user, setUser] = useState(undefined);
   const [backend, setBackend] = useState(null);
-  const [beta, setBeta] = useState(false);
   const route = useRoute();
 
   useEffect(() => {
     api.get("/me").then(setUser).catch(() => setUser(null));
-    api.get("/portal").then((p) => setBeta(p.beta)).catch(() => {});
   }, []);
   useEffect(() => {
     if (user) api.get("/status").then((s) => setBackend(s.backend)).catch(() => {});
@@ -75,10 +73,7 @@ function App() {
           </span>
         </div>
       </header>
-      <p className="notice">
-        {beta ? "Beta: enter only public or made-up initiatives. Your actions are logged for the course report, without your name." : "Public and made-up company data only."}
-        {backend === "replay" && <strong> Replay mode: answers come from a saved run (example brief B13 only).</strong>}
-      </p>
+      {backend === "replay" && <p className="notice"><strong>Replay mode: answers come from a saved run (example brief B13 only).</strong></p>}
       <main>{page}</main>
     </>
   );

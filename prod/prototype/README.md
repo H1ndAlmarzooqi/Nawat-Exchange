@@ -192,9 +192,9 @@ every test with what it proves and its result.
    `python3 tools/beta_users.py beta/testers.txt`. It writes `beta/users.json` (password hashes only) and
    `beta/passwords.txt` (each new password once, to hand over privately; delete it afterwards). `beta/` is never committed.
 2. **Switch the stack to beta.** In `.env`: `NAWAT_BETA=1`, `NAWAT_DEMO_LOGINS=0`,
-   `NAWAT_BETA_USERS=/beta/users.json`; then `docker compose up -d api`. The sign-in page now shows the consent
-   statement (public or made-up data only; actions logged and reported without names) and hides the demo
-   accounts, which can no longer sign in. Open demo sessions stop working at once.
+   `NAWAT_BETA_USERS=/beta/users.json`; then `docker compose up -d api`. The sign-in page then hides the demo
+   accounts, which can no longer sign in. The app shows no consent text, so tell testers yourself: public or
+   made-up data only; actions are logged and reported without names. Open demo sessions stop working at once.
 3. **A link testers can open (optional).** `cloudflared tunnel --url https://localhost:8443 --no-tls-verify
    --http-host-header localhost --origin-server-name localhost` prints a public `https://….trycloudflare.com`
    address with a trusted certificate; no port is opened on the machine. The link works only while this
