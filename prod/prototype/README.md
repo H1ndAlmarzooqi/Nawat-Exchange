@@ -162,7 +162,7 @@ NAWAT_DSN="host=localhost port=5433 user=nawat password=test dbname=nawat" .venv
 ```
 
 GitHub Actions (`.github/workflows/prototype.yml`, at the repository root) runs lint, tests with
-coverage, the fault suite and the full stack on every push. The stack job runs the smoke test,
+coverage, the fault suite and the full stack on every pull request and every push to main. The stack job runs the smoke test,
 the MLflow history and the browser journey, and uploads the screenshots. `docs/TESTING.md` lists
 every test with what it proves and its result.
 

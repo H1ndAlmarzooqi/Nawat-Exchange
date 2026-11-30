@@ -2,7 +2,7 @@
 
 Signs in as the analyst, creates an initiative from example brief B13, runs the check, waits for
 the draft and checks that every planned row has a result; then checks /v1/health and that
-Prometheus scrapes the API. Used by CI on every push and after a deploy:
+Prometheus scrapes the API. Used by CI on every pull request and push to main and after a deploy:
 
     NAWAT_DEMO_PASSWORD=... python tools/smoke.py [https://localhost:8443] [--prometheus http://localhost:9090]
 

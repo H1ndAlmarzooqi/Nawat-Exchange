@@ -40,4 +40,4 @@ The Mac's `retrieval_check/repo/data/` copy of test_heldout.json tags one passag
 
 ## Files
 
-`nonllm.py`, `compare.py`, `out_keyword/` (cloud keyword run). The Mac's `nonllm_check/out/` holds the rows for all four matchers, results_both.json and compare.json.
+`nonllm.py`, `compare.py`, `out_keyword/` (cloud keyword run). `out_embedding/` holds the embedding rows (with and without rules), `results_both.json` and `compare.json`, copied unchanged from the Mac's `nonllm_check/out/` on 30 Nov 2026.

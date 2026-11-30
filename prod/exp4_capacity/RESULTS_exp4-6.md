@@ -17,7 +17,7 @@
 - For the app: send model requests from several worker processes (not one), and add a second GPU running step 2 for more than ~9 per minute.
 
 
-Setup in all runs: v2 on gpu-02 (A100 80 GB), vLLM 0.13.0, step 1 = Qwen3-4B + step-1 adapter (cutoff 0.50), step 2 = Qwen3-30B-A3B-GPTQ-Int4, batch-invariant mode, prefix caching on unless stated. One assessment = brief B13, 100 rows, about 50 of which reach step 2. Each setting was run once (single repeats), so differences under about 5% are noise. Raw results: `prompt_test/arch_exp1/exp4/`, `exp5/`, `exp6/` on Hind's Mac.
+Setup in all runs: v2 on gpu-02 (A100 80 GB), vLLM 0.13.0, step 1 = Qwen3-4B + step-1 adapter (cutoff 0.50), step 2 = Qwen3-30B-A3B-GPTQ-Int4, batch-invariant mode, prefix caching on unless stated. One assessment = brief B13, 100 rows, about 50 of which reach step 2. Each setting was run once (single repeats), so differences under about 5% are noise. Raw results: `raw/exp4_raw.tgz`, `exp5_raw.tgz`, `exp6_raw.tgz`, `exp6b_raw.tgz`, `exp7_raw.tgz` with the run logs `raw/exp*.log` (copied from the Mac's `prompt_test/arch_exp1/` on 30 Nov 2026; the vLLM server logs are left out because they print the GPU access key). Each archive holds the per-assessment JSON from `client.py` and the GPU trace. Exp 4 recorded p50 only for its load runs, so p95 comes from Exp 7 and Exp 9.
 
 ## 1. Time per assessment when several run at once
 

@@ -1,0 +1,7 @@
+== Part 2: step 1 on GPU 2, step 2 on GPU 7 01 نوف, 2026 +04 10:00:48 م
+step1_A ready after 61 s
+step2_A ready after 60 s
+P2_load20 rep 1: wall 199.0s, per assessment p50 192.18s p95 198.89s, step-2 rows 50, max-token hits 6
+P2_load40 rep 1: wall 537.7s, per assessment p50 530.48s p95 536.03s, step-2 rows 51, max-token hits 14
+EXP6B_DONE 01 نوف, 2026 +04 10:15:20 م
+private files deleted; results in /data/nawat/exp6b_results.tgz

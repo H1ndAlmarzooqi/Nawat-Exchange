@@ -11,3 +11,4 @@ prod/prototype/beta/*
 !prod/prototype/beta/link.sh
 !prod/prototype/beta/start_tunnel.sh
 .env.bak*
+!prod/prototype/docs/evidence/*.jsonl

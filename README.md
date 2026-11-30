@@ -23,4 +23,4 @@ docker compose up --build -d --wait
 ```
 
 CI (`.github/workflows/prototype.yml`) runs lint, 124 tests with coverage, a 500-run fault suite and
-the full stack with a browser test on every push.
+the full stack with a browser test on every pull request and every push to main.

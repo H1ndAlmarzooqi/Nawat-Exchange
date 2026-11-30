@@ -10,7 +10,7 @@ Setup: one A100-SXM4 80 GB (GPU 7 of gpu-02, 8 GPUs, driver supports CUDA 12.6),
 |---|---|---|
 | 1 | Speed: one 100-row assessment 23 to 25 s with rows sent together and prefix caching, against 313 s one row at a time and 490 s on the Mac. Quality failed on G1/G2 (macro-F1 0.427 against 0.526 on the Mac): the step-1 adapter, trained on the 4-bit Mac model, scores higher on the BF16 GPU model, so too many rows reached step 2 | `results/results_exp3_run1.md`, `.json` |
 | 2 | Step-1 cutoff re-picked on the 61 validation rows (0.4073 to 0.50). G1/G2 70 against 71 correct, but 115 rows are too few to measure a 0.02 gap. Batch-invariant mode raises repeat agreement from 66-72 to 83-87 of 100 rows. 5 assessments at once take about 40 s each, 20 at once 230 to 238 s | `results/results_exp3_run2.md`, `.json` |
-| 3 | Revised rule, written before the run (`CHECK3_RULE.md`), on 338 rows the GPU had never answered: macro-F1 0.576 against 0.579 on the Mac, 95% interval of the gap -0.050 to +0.044, conflicts 9 against 9 of 12, correct rows 206 against 207. PASS on all four parts | `results/results_check3.md` |
+| 3 | Revised rule, written before the run (`CHECK3_RULE.md`), on 338 rows the GPU had never answered: macro-F1 0.576 against 0.579 on the Mac, 95% interval of the gap -0.050 to +0.044, conflicts 9 against 9 of 12, correct rows 206 against 207. PASS on all four parts | `results/results_check3.md`; GPU answers per row in `results/check3_n.json`, `check3_h.json` |
 
 `results/startup_seconds.txt` and `results/gpu_trace.csv` are from run 3.
 
