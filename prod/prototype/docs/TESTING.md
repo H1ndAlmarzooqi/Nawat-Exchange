@@ -157,7 +157,7 @@ and `../exp4_capacity/`.
 | Measure | Result | Target |
 | --- | --- | --- |
 | One assessment, batched + prefix cache (Exp 3) | 23–25 s (Mac, one row at a time: 490 s) | — |
-| 5 at once (Exp 4), p50 | ~41 s | Exp 4 recorded p50 only; NFR1 (P95 ≤ 90 s) is shown by Exp 9 below (p95 78 s) |
+| 5 at once (Exp 4), p50 / p95 | ~41 s / 43 s (`../../exp4_capacity/raw/exp4_raw.tgz`, `A_load5.json`) | NFR1: P95 ≤ 90 s, met |
 | 20 at once, several client processes (Exp 7), p50 / p95 | 117 s / 133 s | NFR2: P95 ≤ 180 s, met with 4 worker processes |
 | 40 at once (Exp 7), p50 / p95 | 191 s / 263 s | over target; reported as the saturation point |
 | Ceiling | ~9 assessments per minute per GPU, ~6.6 GPU-seconds each; step 2 is the bottleneck | NFR2: report where and why |
