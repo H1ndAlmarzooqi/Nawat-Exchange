@@ -1,0 +1,259 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/16 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▋         | 1/16 [00:02<00:35,  2.37s/it]Loading checkpoint shards:  12%|█▎        | 2/16 [00:06<00:47,  3.40s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:09<00:39,  3.05s/it]Loading checkpoint shards:  25%|██▌       | 4/16 [00:11<00:34,  2.85s/it]Loading checkpoint shards:  31%|███▏      | 5/16 [00:14<00:30,  2.74s/it]Loading checkpoint shards:  38%|███▊      | 6/16 [00:16<00:27,  2.72s/it]Loading checkpoint shards:  44%|████▍     | 7/16 [00:19<00:23,  2.65s/it]Loading checkpoint shards:  50%|█████     | 8/16 [00:21<00:20,  2.59s/it]Loading checkpoint shards:  56%|█████▋    | 9/16 [00:24<00:17,  2.55s/it]Loading checkpoint shards:  62%|██████▎   | 10/16 [00:26<00:15,  2.57s/it]Loading checkpoint shards:  69%|██████▉   | 11/16 [00:29<00:12,  2.58s/it]Loading checkpoint shards:  75%|███████▌  | 12/16 [00:32<00:10,  2.65s/it]Loading checkpoint shards:  81%|████████▏ | 13/16 [00:34<00:07,  2.63s/it]Loading checkpoint shards:  88%|████████▊ | 14/16 [00:37<00:05,  2.63s/it]Loading checkpoint shards:  94%|█████████▍| 15/16 [00:40<00:02,  2.64s/it]Loading checkpoint shards: 100%|██████████| 16/16 [00:40<00:00,  1.95s/it]Loading checkpoint shards: 100%|██████████| 16/16 [00:40<00:00,  2.54s/it]
+trainable params: 13,369,344 || all params: 30,545,491,968 || trainable%: 0.0438
+start: 1273 examples, 160 steps, val loss 3.1497
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:738: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+step 1/160 (99 s since start, no validation yet)
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/16 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▋         | 1/16 [00:01<00:29,  1.97s/it]Loading checkpoint shards:  12%|█▎        | 2/16 [00:04<00:30,  2.15s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:06<00:29,  2.31s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:07<00:31,  2.39s/it]
+Traceback (most recent call last):
+  File "/work/ft/train_lora.py", line 139, in <module>
+    main()
+  File "/work/ft/train_lora.py", line 47, in main
+    model = AutoModelForCausalLM.from_pretrained(BASE, quantization_config=q, torch_dtype=torch.bfloat16,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5468, in _load_pretrained_model
+    _error_msgs, disk_offload_index = load_shard_file(args)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 843, in load_shard_file
+    disk_offload_index = _load_state_dict_into_meta_model(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 774, in _load_state_dict_into_meta_model
+    hf_quantizer.create_quantized_param(model, param, param_name, param_device)
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/quantizers/quantizer_bnb_4bit.py", line 233, in create_quantized_param
+    new_value = bnb.nn.Params4bit(new_value, requires_grad=False, **kwargs).to(target_device)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/nn/modules.py", line 428, in to
+    return self._quantize(device)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/nn/modules.py", line 383, in _quantize
+    w_4bit, quant_state = bnb.functional.quantize_4bit(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/functional.py", line 929, in quantize_4bit
+    _out, _absmax = torch.ops.bitsandbytes.quantize_4bit.default(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_ops.py", line 723, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 32, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 738, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/library.py", line 594, in func_no_dynamo
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/backends/cuda/ops.py", line 392, in _
+    out = torch.empty(((n + 1) // (quant_storage.itemsize * 2), 1), device=A.device, dtype=quant_storage)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 39.39 GiB of which 1.19 MiB is free. Process 3340400 has 16.18 GiB memory in use. Process 3362175 has 16.73 GiB memory in use. Process 84868 has 6.46 GiB memory in use. Of the allocated memory 3.43 GiB is allocated by PyTorch, and 2.55 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/16 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▋         | 1/16 [00:01<00:29,  1.96s/it]Loading checkpoint shards:  12%|█▎        | 2/16 [00:04<00:32,  2.29s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:07<00:31,  2.40s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:07<00:32,  2.49s/it]
+Traceback (most recent call last):
+  File "/work/ft/train_lora.py", line 139, in <module>
+    main()
+  File "/work/ft/train_lora.py", line 47, in main
+    model = AutoModelForCausalLM.from_pretrained(BASE, quantization_config=q, torch_dtype=torch.bfloat16,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5468, in _load_pretrained_model
+    _error_msgs, disk_offload_index = load_shard_file(args)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 843, in load_shard_file
+    disk_offload_index = _load_state_dict_into_meta_model(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 774, in _load_state_dict_into_meta_model
+    hf_quantizer.create_quantized_param(model, param, param_name, param_device)
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/quantizers/quantizer_bnb_4bit.py", line 233, in create_quantized_param
+    new_value = bnb.nn.Params4bit(new_value, requires_grad=False, **kwargs).to(target_device)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/nn/modules.py", line 428, in to
+    return self._quantize(device)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/nn/modules.py", line 383, in _quantize
+    w_4bit, quant_state = bnb.functional.quantize_4bit(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/functional.py", line 929, in quantize_4bit
+    _out, _absmax = torch.ops.bitsandbytes.quantize_4bit.default(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_ops.py", line 723, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 32, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 738, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/library.py", line 594, in func_no_dynamo
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/backends/cuda/ops.py", line 392, in _
+    out = torch.empty(((n + 1) // (quant_storage.itemsize * 2), 1), device=A.device, dtype=quant_storage)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 39.39 GiB of which 1.25 MiB is free. Process 3340400 has 16.18 GiB memory in use. Process 3362175 has 16.73 GiB memory in use. Process 91499 has 6.46 GiB memory in use. Of the allocated memory 3.43 GiB is allocated by PyTorch, and 2.55 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/16 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▋         | 1/16 [00:02<00:31,  2.07s/it]Loading checkpoint shards:  12%|█▎        | 2/16 [00:04<00:30,  2.18s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:06<00:30,  2.32s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:07<00:31,  2.41s/it]
+Traceback (most recent call last):
+  File "/work/ft/train_lora.py", line 139, in <module>
+    main()
+  File "/work/ft/train_lora.py", line 47, in main
+    model = AutoModelForCausalLM.from_pretrained(BASE, quantization_config=q, torch_dtype=torch.bfloat16,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5468, in _load_pretrained_model
+    _error_msgs, disk_offload_index = load_shard_file(args)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 843, in load_shard_file
+    disk_offload_index = _load_state_dict_into_meta_model(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 774, in _load_state_dict_into_meta_model
+    hf_quantizer.create_quantized_param(model, param, param_name, param_device)
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/quantizers/quantizer_bnb_4bit.py", line 233, in create_quantized_param
+    new_value = bnb.nn.Params4bit(new_value, requires_grad=False, **kwargs).to(target_device)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/nn/modules.py", line 428, in to
+    return self._quantize(device)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/nn/modules.py", line 383, in _quantize
+    w_4bit, quant_state = bnb.functional.quantize_4bit(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/functional.py", line 929, in quantize_4bit
+    _out, _absmax = torch.ops.bitsandbytes.quantize_4bit.default(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_ops.py", line 723, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 32, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 738, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/library.py", line 594, in func_no_dynamo
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/backends/cuda/ops.py", line 392, in _
+    out = torch.empty(((n + 1) // (quant_storage.itemsize * 2), 1), device=A.device, dtype=quant_storage)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 39.39 GiB of which 1.25 MiB is free. Process 3340400 has 16.18 GiB memory in use. Process 3362175 has 16.73 GiB memory in use. Process 94383 has 6.46 GiB memory in use. Of the allocated memory 3.43 GiB is allocated by PyTorch, and 2.55 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/16 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▋         | 1/16 [00:02<00:30,  2.01s/it]Loading checkpoint shards:  12%|█▎        | 2/16 [00:04<00:30,  2.18s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:06<00:30,  2.34s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:07<00:31,  2.43s/it]
+Traceback (most recent call last):
+  File "/work/ft/train_lora.py", line 139, in <module>
+    main()
+  File "/work/ft/train_lora.py", line 47, in main
+    model = AutoModelForCausalLM.from_pretrained(BASE, quantization_config=q, torch_dtype=torch.bfloat16,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5468, in _load_pretrained_model
+    _error_msgs, disk_offload_index = load_shard_file(args)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 843, in load_shard_file
+    disk_offload_index = _load_state_dict_into_meta_model(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/modeling_utils.py", line 774, in _load_state_dict_into_meta_model
+    hf_quantizer.create_quantized_param(model, param, param_name, param_device)
+  File "/work/venv_train/lib/python3.12/site-packages/transformers/quantizers/quantizer_bnb_4bit.py", line 233, in create_quantized_param
+    new_value = bnb.nn.Params4bit(new_value, requires_grad=False, **kwargs).to(target_device)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/nn/modules.py", line 428, in to
+    return self._quantize(device)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/nn/modules.py", line 383, in _quantize
+    w_4bit, quant_state = bnb.functional.quantize_4bit(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/functional.py", line 929, in quantize_4bit
+    _out, _absmax = torch.ops.bitsandbytes.quantize_4bit.default(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_ops.py", line 723, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_compile.py", line 32, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 738, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/library.py", line 594, in func_no_dynamo
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/venv_train/lib/python3.12/site-packages/bitsandbytes/backends/cuda/ops.py", line 392, in _
+    out = torch.empty(((n + 1) // (quant_storage.itemsize * 2), 1), device=A.device, dtype=quant_storage)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 39.39 GiB of which 1.25 MiB is free. Process 3340400 has 16.18 GiB memory in use. Process 3362175 has 16.73 GiB memory in use. Process 97221 has 6.46 GiB memory in use. Of the allocated memory 3.43 GiB is allocated by PyTorch, and 2.55 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/16 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▋         | 1/16 [00:02<00:30,  2.04s/it]Loading checkpoint shards:  12%|█▎        | 2/16 [00:04<00:31,  2.22s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:06<00:31,  2.39s/it]Loading checkpoint shards:  25%|██▌       | 4/16 [00:09<00:29,  2.42s/it]Loading checkpoint shards:  31%|███▏      | 5/16 [00:12<00:27,  2.54s/it]Loading checkpoint shards:  38%|███▊      | 6/16 [00:15<00:26,  2.68s/it]Loading checkpoint shards:  44%|████▍     | 7/16 [00:18<00:25,  2.79s/it]Loading checkpoint shards:  50%|█████     | 8/16 [00:21<00:22,  2.84s/it]Loading checkpoint shards:  56%|█████▋    | 9/16 [00:24<00:20,  2.88s/it]Loading checkpoint shards:  62%|██████▎   | 10/16 [00:29<00:21,  3.56s/it]Loading checkpoint shards:  69%|██████▉   | 11/16 [00:31<00:16,  3.32s/it]Loading checkpoint shards:  75%|███████▌  | 12/16 [00:34<00:12,  3.16s/it]Loading checkpoint shards:  81%|████████▏ | 13/16 [00:37<00:09,  3.05s/it]Loading checkpoint shards:  88%|████████▊ | 14/16 [00:40<00:06,  3.03s/it]Loading checkpoint shards:  94%|█████████▍| 15/16 [00:43<00:02,  2.97s/it]Loading checkpoint shards: 100%|██████████| 16/16 [00:43<00:00,  2.18s/it]Loading checkpoint shards: 100%|██████████| 16/16 [00:43<00:00,  2.73s/it]
+trainable params: 13,369,344 || all params: 30,545,491,968 || trainable%: 0.0438
+start: 1273 examples, 160 steps, val loss 3.1497
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:738: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+step 1/160 (98 s since start, no validation yet)
+step 5/160 (494 s since start, no validation yet)
+step 10/160 (988 s since start, no validation yet)
+/work/venv_train/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3-30B-A3B - will assume that the vocabulary was not modified.
+  warnings.warn(
+checkpoint saved at step 13/160
+checkpoint saved at step 26/160
+checkpoint saved at step 39/160
+step 50/160 val loss 0.6308 (5145 s, peak 18.9 GiB)
+checkpoint saved at step 50/160
+checkpoint saved at step 63/160
+checkpoint saved at step 76/160
+checkpoint saved at step 89/160
+step 100/160 val loss 0.5319 (10254 s, peak 18.9 GiB)
+checkpoint saved at step 100/160
+checkpoint saved at step 113/160
+checkpoint saved at step 126/160
+checkpoint saved at step 139/160
+step 150/160 val loss 0.5138 (15377 s, peak 18.9 GiB)
+checkpoint saved at step 150/160
+step 160/160 val loss 0.5123 (16499 s, peak 18.9 GiB)
+saved /work/ft/adapters/ALL {'examples': 1273, 'val': 67, 'steps': 160, 'val_loss': [3.1497, 0.6308, 0.5319, 0.5138, 0.5123], 'seconds': 16499, 'peak_gib': 18.9}

@@ -1,0 +1,33 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/16 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▋         | 1/16 [00:04<01:05,  4.38s/it]Loading checkpoint shards:  12%|█▎        | 2/16 [00:06<00:44,  3.20s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:09<00:36,  2.80s/it]Loading checkpoint shards:  25%|██▌       | 4/16 [00:11<00:31,  2.60s/it]Loading checkpoint shards:  31%|███▏      | 5/16 [00:13<00:27,  2.47s/it]Loading checkpoint shards:  38%|███▊      | 6/16 [00:15<00:24,  2.44s/it]Loading checkpoint shards:  44%|████▍     | 7/16 [00:18<00:21,  2.38s/it]Loading checkpoint shards:  50%|█████     | 8/16 [00:20<00:19,  2.39s/it]Loading checkpoint shards:  56%|█████▋    | 9/16 [00:23<00:16,  2.39s/it]Loading checkpoint shards:  62%|██████▎   | 10/16 [00:25<00:14,  2.37s/it]Loading checkpoint shards:  69%|██████▉   | 11/16 [00:27<00:11,  2.35s/it]Loading checkpoint shards:  75%|███████▌  | 12/16 [00:30<00:09,  2.40s/it]Loading checkpoint shards:  81%|████████▏ | 13/16 [00:32<00:07,  2.39s/it]Loading checkpoint shards:  88%|████████▊ | 14/16 [00:34<00:04,  2.36s/it]Loading checkpoint shards:  94%|█████████▍| 15/16 [00:37<00:02,  2.35s/it]Loading checkpoint shards: 100%|██████████| 16/16 [00:37<00:00,  1.74s/it]Loading checkpoint shards: 100%|██████████| 16/16 [00:37<00:00,  2.34s/it]
+trainable params: 13,369,344 || all params: 30,545,491,968 || trainable%: 0.0438
+start: 1070 examples, 134 steps, val loss 3.1929
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:738: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+step 1/134 (97 s since start, no validation yet)
+step 5/134 (486 s since start, no validation yet)
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/16 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▋         | 1/16 [00:02<00:37,  2.51s/it]Loading checkpoint shards:  12%|█▎        | 2/16 [00:05<00:38,  2.73s/it]Loading checkpoint shards:  19%|█▉        | 3/16 [00:08<00:36,  2.79s/it]Loading checkpoint shards:  25%|██▌       | 4/16 [00:10<00:32,  2.70s/it]Loading checkpoint shards:  31%|███▏      | 5/16 [00:13<00:29,  2.65s/it]Loading checkpoint shards:  38%|███▊      | 6/16 [00:16<00:26,  2.65s/it]Loading checkpoint shards:  44%|████▍     | 7/16 [00:18<00:23,  2.62s/it]Loading checkpoint shards:  50%|█████     | 8/16 [00:23<00:27,  3.44s/it]Loading checkpoint shards:  56%|█████▋    | 9/16 [00:26<00:23,  3.34s/it]Loading checkpoint shards:  62%|██████▎   | 10/16 [00:29<00:19,  3.20s/it]Loading checkpoint shards:  69%|██████▉   | 11/16 [00:32<00:15,  3.18s/it]Loading checkpoint shards:  75%|███████▌  | 12/16 [00:35<00:12,  3.14s/it]Loading checkpoint shards:  81%|████████▏ | 13/16 [00:38<00:09,  3.05s/it]Loading checkpoint shards:  88%|████████▊ | 14/16 [00:41<00:06,  3.05s/it]Loading checkpoint shards:  94%|█████████▍| 15/16 [00:44<00:03,  3.02s/it]Loading checkpoint shards: 100%|██████████| 16/16 [00:45<00:00,  2.22s/it]Loading checkpoint shards: 100%|██████████| 16/16 [00:45<00:00,  2.82s/it]
+trainable params: 13,369,344 || all params: 30,545,491,968 || trainable%: 0.0438
+start: 1070 examples, 134 steps, val loss 3.1929
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:738: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.5 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+step 1/134 (98 s since start, no validation yet)
+step 5/134 (493 s since start, no validation yet)
+step 10/134 (984 s since start, no validation yet)
+/work/venv_train/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3-30B-A3B - will assume that the vocabulary was not modified.
+  warnings.warn(
+checkpoint saved at step 13/134
+checkpoint saved at step 26/134
+checkpoint saved at step 39/134
+step 50/134 val loss 0.6563 (5074 s, peak 18.9 GiB)
+checkpoint saved at step 50/134
+checkpoint saved at step 63/134
+checkpoint saved at step 76/134
+checkpoint saved at step 89/134
+step 100/134 val loss 0.5311 (10113 s, peak 18.9 GiB)
+checkpoint saved at step 100/134
+checkpoint saved at step 113/134
+checkpoint saved at step 126/134
+step 134/134 val loss 0.5206 (13582 s, peak 18.9 GiB)
+saved /work/ft/adapters/F1 {'examples': 1070, 'val': 56, 'steps': 134, 'val_loss': [3.1929, 0.6563, 0.5311, 0.5206], 'seconds': 13582, 'peak_gib': 18.9}

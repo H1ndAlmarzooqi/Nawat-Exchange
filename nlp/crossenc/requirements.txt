@@ -1,0 +1,5 @@
+# Cross-encoder baseline (cross_encoder.py). Versions as recorded by the final run in out/final.json.
+# Python 3.14 on Apple silicon (PyTorch MPS); also runs on CPU, more slowly.
+torch==2.14.1
+transformers==5.20.2
+numpy==2.5.4
