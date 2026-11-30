@@ -1,0 +1,20 @@
+using GPU 7
+== Exp 7: Exp-4 phase A servers on GPU 7, several client processes 03 نوف, 2026 +04 06:50:09 م
+step1_A ready after 60 s
+step2_A ready after 60 s
+warm_one rep 1: wall 23.2s, per assessment p50 23.22s p95 23.22s, step-2 rows 51, max-token hits 0
+one_proc_20 rep 1: wall 196.4s, per assessment p50 191.595s p95 196.25s, step-2 rows 52, max-token hits 15
+multi4x5_p1 rep 1: wall 107.2s, per assessment p50 91.11s p95 107.18s, step-2 rows 50, max-token hits 5
+multi4x5_p2 rep 1: wall 121.7s, per assessment p50 116.94s p95 121.66s, step-2 rows 51, max-token hits 2
+multi4x5_p3 rep 1: wall 134.4s, per assessment p50 130.47s p95 134.35s, step-2 rows 50, max-token hits 2
+multi4x5_p4 rep 1: wall 130.4s, per assessment p50 128.34s p95 130.38s, step-2 rows 51, max-token hits 4
+multi8x5_p1 rep 1: wall 125.0s, per assessment p50 119.99s p95 124.97s, step-2 rows 49, max-token hits 3
+multi8x5_p2 rep 1: wall 171.0s, per assessment p50 156.75s p95 170.99s, step-2 rows 51, max-token hits 2
+multi8x5_p3 rep 1: wall 259.8s, per assessment p50 240.35s p95 259.84s, step-2 rows 50, max-token hits 4
+multi8x5_p4 rep 1: wall 264.1s, per assessment p50 262.69s p95 264.1s, step-2 rows 50, max-token hits 4
+multi8x5_p5 rep 1: wall 204.9s, per assessment p50 174.23s p95 204.95s, step-2 rows 50, max-token hits 1
+multi8x5_p6 rep 1: wall 252.5s, per assessment p50 250.11s p95 252.52s, step-2 rows 50, max-token hits 2
+multi8x5_p7 rep 1: wall 260.3s, per assessment p50 193.61s p95 260.26s, step-2 rows 50, max-token hits 4
+multi8x5_p8 rep 1: wall 236.2s, per assessment p50 223.19s p95 236.15s, step-2 rows 51, max-token hits 5
+EXP7_DONE 03 نوف, 2026 +04 07:02:43 م
+private files deleted; results in /data/nawat/exp7_results.tgz

@@ -1,7 +1,7 @@
 # Testing evidence
 
 All results below were produced on 9 November 2026 from the code in this repository. CI
-(`.github/workflows/prototype.yml`) repeats the same checks on every push. The jobs are
+(`.github/workflows/prototype.yml`) repeats the same checks on every pull request and every push to main that touches `prod/prototype/`. The jobs are
 `lint`, `test`, `faults` and `stack`. Raw outputs are in `docs/evidence/`.
 
 | Level | What | Count | Result |
@@ -101,7 +101,10 @@ How to read this:
 ## 5. Ablation: switch each control off (proposal E2)
 
 Each control exists to keep one rule. The test switches it off and runs 60 assessments at a 50%
-fault rate, then checks that the rule breaks (`evidence/ablation.jsonl`).
+fault rate, then checks that the rule breaks. The table is the 9 Nov run. The counts vary a little from run to run
+(the workers run in parallel, so crash timing differs), but every run breaks every rule: a re-run on 30 Nov gave
+42 / 64 / 32 (`evidence/ablation_2026-11-30.jsonl`, with its fault-suite report `evidence/fault_report_2026-11-30.json`:
+500 runs, 4,041 injected faults, 382 drafts and 118 failed after all tries, **0 violations**).
 
 | Control switched off | Rule that breaks | Violations in 60 runs |
 | --- | --- | --- |
@@ -126,7 +129,7 @@ as a person would. Screenshots are in `evidence/e2e/`:
 7. The administrator rolls back to v1; the live release changes.
 8. The administrator promotes v2 again.
 
-The CI `stack` job runs it on every push and uploads the screenshots.
+The CI `stack` job runs it on every pull request and every push to main and uploads the screenshots.
 
 ## 7. Smoke test and drills
 
@@ -154,7 +157,7 @@ and `../exp4_capacity/`.
 | Measure | Result | Target |
 | --- | --- | --- |
 | One assessment, batched + prefix cache (Exp 3) | 23–25 s (Mac, one row at a time: 490 s) | — |
-| 5 at once (Exp 4), p50 | ~41 s | NFR1: P95 ≤ 90 s, met |
+| 5 at once (Exp 4), p50 / p95 | ~41 s / 43 s (`../../exp4_capacity/raw/exp4_raw.tgz`, `A_load5.json`) | NFR1: P95 ≤ 90 s, met |
 | 20 at once, several client processes (Exp 7), p50 / p95 | 117 s / 133 s | NFR2: P95 ≤ 180 s, met with 4 worker processes |
 | 40 at once (Exp 7), p50 / p95 | 191 s / 263 s | over target; reported as the saturation point |
 | Ceiling | ~9 assessments per minute per GPU, ~6.6 GPU-seconds each; step 2 is the bottleneck | NFR2: report where and why |
@@ -180,7 +183,7 @@ draft. Raw results are in `../exp9_system_gpu/`.
 | 5 at once, p50 / p95 | 60.6 s / 78.3 s | NFR1: P95 ≤ 90 s, **met** |
 | 10 at once, p50 / p95 | 110.4 s / 150.2 s (71.9 s mean wait for a worker) | — |
 | 20 at once, p50 / p95 | 144.6 s / 228.4 s (103.4 s wait, 43.6 s step 2); 4.8 assessments/min | NFR2: P95 ≤ 180 s, **not met** on this card |
-| All 36 assessments | 36 drafts, 0 failed rows; 24 of 3,600 rows retried on the Mac | FR4, FR5 |
+| All 38 assessments (3 alone + 5 + 10 + 20) | 38 drafts, 0 failed rows; 25 of 3,800 rows retried on the Mac | FR4, FR5 |
 | VPN dropped mid-check | 51 rows GPU + 49 rows Mac, 0 failed, 553 s; next check all Mac, 625 s | NFR6 |
 
 Why NFR2 is missed here: both models share 40 GB instead of 80 GB, so there is far less room for

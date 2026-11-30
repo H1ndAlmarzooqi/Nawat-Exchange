@@ -29,7 +29,7 @@ GPU 1 memory in use with both servers loaded: 40,132 of 40,960 MiB. This is a **
 | 10 at once | 10 | 10 / 0 | 110.4 | 150.2 | 71.9 | 0.7 | 55.9 | 0 | 986 / 9 | 156 |
 | 20 at once | 20 | 20 / 0 | 144.6 | 228.4 | 103.4 | 0.6 | 43.6 | 0 | 1,984 / 11 | 252 |
 
-- All 36 checks ended as drafts, 0 failed rows, 0 missing rows. The few rows answered by the Mac are rows the
+- All 38 checks (3 alone + 5 + 10 + 20) ended as drafts, 3,800 rows saved, 0 failed rows, 0 missing rows; 25 rows were answered by the Mac. (This line said 36 until 30 Nov 2026; the counts come from the JSON files in this folder.) The few rows answered by the Mac are rows the
   worker retried there (auto mode re-sends a row whose GPU answer fails or hits the answer-length limit).
 - A check alone takes 20-32 s, almost all of it step 2. With 4 workers, the 5th and later checks wait in the
   queue: from 10 at once the queue wait is the largest part (p50 72 s at 10, 103 s at 20), while step 2 per

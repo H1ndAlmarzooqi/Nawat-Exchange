@@ -1,0 +1,30 @@
+{
+  "totals": {
+    "assessments_failed_after_all_tries": 118,
+    "runs_crash_rate_0.2_failed": 117,
+    "assessments_draft": 382,
+    "runs_crash_rate_0.0_draft": 246,
+    "rows_failed": 1117,
+    "rows_ok": 6523,
+    "rows_ok_on_gpu": 6480,
+    "rows_passing_faults_only_ok": 274,
+    "runs_crash_rate_0.01_draft": 119,
+    "rows_ok_on_mac": 43,
+    "rows_passing_faults_only_failed": 21,
+    "runs_crash_rate_0.2_draft": 17,
+    "runs_crash_rate_0.01_failed": 1,
+    "runs": 500
+  },
+  "faults_injected": {
+    "no_yes_no": 571,
+    "refused": 649,
+    "down": 668,
+    "slow": 616,
+    "worker_crash": 1192,
+    "too_long": 95,
+    "fake_quote": 77,
+    "bad_label": 91,
+    "garbage": 82
+  },
+  "violations": 0
+}

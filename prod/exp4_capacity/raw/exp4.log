@@ -1,0 +1,16 @@
+== A: run-3 servers, new client 01 نوف, 2026 +04 08:41:42 م
+step1_A ready after 60 s
+step2_A ready after 60 s
+A_one rep 1: wall 24.4s, per assessment p50 24.43s p95 24.43s, step-2 rows 50, max-token hits 2
+A_one rep 2: wall 19.7s, per assessment p50 19.69s p95 19.69s, step-2 rows 49, max-token hits 1
+A_load5 rep 1: wall 42.9s, per assessment p50 40.69s p95 42.95s, step-2 rows 51, max-token hits 3
+A_load10 rep 1: wall 88.0s, per assessment p50 82.50999999999999s p95 87.98s, step-2 rows 51, max-token hits 6
+A_load20 rep 1: wall 207.0s, per assessment p50 190.26999999999998s p95 206.14s, step-2 rows 50, max-token hits 12
+== B: step 2 with max-num-seqs 512 01 نوف, 2026 +04 08:50:13 م
+step2_B ready after 60 s
+B_one rep 1: wall 21.3s, per assessment p50 21.31s p95 21.31s, step-2 rows 51, max-token hits 1
+B_one rep 2: wall 16.2s, per assessment p50 16.23s p95 16.23s, step-2 rows 51, max-token hits 0
+B_load20 rep 1: wall 192.1s, per assessment p50 184.98000000000002s p95 190.25s, step-2 rows 51, max-token hits 13
+B_load40 rep 1: wall 516.7s, per assessment p50 440.18s p95 514.07s, step-2 rows 51, max-token hits 28
+EXP4_DONE 01 نوف, 2026 +04 09:03:55 م
+private files deleted; results in /data/nawat/exp4_results.tgz

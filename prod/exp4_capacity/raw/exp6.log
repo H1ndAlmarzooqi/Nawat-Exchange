@@ -1,0 +1,7 @@
+== Part 1: rows one at a time 01 نوف, 2026 +04 09:50:12 م
+step1_A ready after 60 s
+step2_A ready after 60 s
+seq_one rep 1: wall 201.1s, per assessment p50 201.12s p95 201.12s, step-2 rows 49, max-token hits 1
+seq_one rep 2: wall 195.1s, per assessment p50 195.12s p95 195.12s, step-2 rows 48, max-token hits 1
+EXP6_DONE 01 نوف, 2026 +04 09:59:03 م
+private files deleted; results in /data/nawat/exp6_results.tgz

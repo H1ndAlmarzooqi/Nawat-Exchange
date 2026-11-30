@@ -1,0 +1,3 @@
+{"control_off": "unreadable answer saved as unknown", "runs": 60, "violations": {"3_label_is_what_the_model_said": 42}}
+{"control_off": "outage saved as unknown", "runs": 60, "violations": {"3_label_is_what_the_model_said": 64}}
+{"control_off": "no check that the quote exists", "runs": 60, "violations": {"5_quote_exists_in_profile": 32}}

@@ -1,0 +1,19 @@
+== A: bigger step 1 01 نوف, 2026 +04 09:25:43 م
+step1_A ready after 75 s
+step2_A ready after 60 s
+step-1 util 0.30
+A_one rep 1: wall 18.3s, per assessment p50 18.34s p95 18.34s, step-2 rows 48, max-token hits 0
+A_one rep 2: wall 18.4s, per assessment p50 18.37s p95 18.37s, step-2 rows 48, max-token hits 1
+A_one rep 3: wall 15.7s, per assessment p50 15.69s p95 15.69s, step-2 rows 48, max-token hits 0
+A_load20 rep 1: wall 195.5s, per assessment p50 190.86s p95 195.39s, step-2 rows 48, max-token hits 16
+A_load40 rep 1: wall 530.1s, per assessment p50 517.915s p95 528.29s, step-2 rows 48, max-token hits 37
+== B: step 2 without prefix caching 01 نوف, 2026 +04 09:41:05 م
+step2_B ready after 60 s
+B_nocache_one rep 1: wall 32.0s, per assessment p50 32.01s p95 32.01s, step-2 rows 48, max-token hits 2
+B_nocache_one rep 2: wall 32.7s, per assessment p50 32.69s p95 32.69s, step-2 rows 49, max-token hits 2
+B_nocache_one rep 3: wall 30.0s, per assessment p50 30.0s p95 30.0s, step-2 rows 48, max-token hits 0
+B_nocache_one identical step-2 answers per pair [0, 2, 0]
+A_one identical step-2 answers per pair [3, 2, 3]
+== C skipped: B not clearly more repeatable than A
+EXP5_DONE 01 نوف, 2026 +04 09:43:54 م
+private files deleted; results in /data/nawat/exp5_results.tgz
