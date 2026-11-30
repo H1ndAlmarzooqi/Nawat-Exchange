@@ -1,0 +1,1492 @@
+{
+ "tag": "ft_F3",
+ "fold": "F3",
+ "model": "ftF3",
+ "wall_s": 4.1,
+ "answers": [
+  {
+   "row_id": "B10-R1-P9-C9.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.72
+  },
+  {
+   "row_id": "B10-R2-P9-C9.1",
+   "raw": "<think>\nGPT-4o chatbot understands Gulf, Levantine and Egyptian Arabic and English.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q9.9\"}",
+   "gen_tokens": 40,
+   "finish": "stop",
+   "s": 4.11
+  },
+  {
+   "row_id": "B10-R3-P9-C9.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.67
+  },
+  {
+   "row_id": "B10-R4-P9-C9.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.7
+  },
+  {
+   "row_id": "B10-R5-P9-C9.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.7
+  },
+  {
+   "row_id": "B10-R2-P9-C9.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.67
+  },
+  {
+   "row_id": "B10-R3-P9-C9.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.67
+  },
+  {
+   "row_id": "B10-R4-P9-C9.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.7
+  },
+  {
+   "row_id": "B10-R5-P9-C9.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.68
+  },
+  {
+   "row_id": "B10-R1-P9-C9.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.71
+  },
+  {
+   "row_id": "B10-R3-P9-C9.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.71
+  },
+  {
+   "row_id": "B10-R4-P9-C9.3",
+   "raw": "<think>\nHosting is not stated.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "gen_tokens": 22,
+   "finish": "stop",
+   "s": 3.52
+  },
+  {
+   "row_id": "B10-R5-P9-C9.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.71
+  },
+  {
+   "row_id": "B10-R1-P2-C2.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.71
+  },
+  {
+   "row_id": "B10-R3-P2-C2.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.72
+  },
+  {
+   "row_id": "B10-R4-P2-C2.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.72
+  },
+  {
+   "row_id": "B10-R5-P2-C2.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.72
+  },
+  {
+   "row_id": "B10-R1-P2-C2.2",
+   "raw": "<think>\nquery spelling correction has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 29,
+   "finish": "stop",
+   "s": 3.81
+  },
+  {
+   "row_id": "B10-R3-P2-C2.2",
+   "raw": "<think>\nQuery spelling correction has no bearing on whether answers come from the operator's documents.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 35,
+   "finish": "stop",
+   "s": 4.07
+  },
+  {
+   "row_id": "B10-R4-P2-C2.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.73
+  },
+  {
+   "row_id": "B10-R5-P2-C2.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.73
+  },
+  {
+   "row_id": "B10-R1-P2-C2.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.73
+  },
+  {
+   "row_id": "B10-R2-P2-C2.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.74
+  },
+  {
+   "row_id": "B10-R3-P2-C2.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.74
+  },
+  {
+   "row_id": "B10-R4-P2-C2.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.76
+  },
+  {
+   "row_id": "B10-R5-P2-C2.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.74
+  },
+  {
+   "row_id": "B10-R1-P6-C6.1",
+   "raw": "<think>\nThe hosted LLM answers customer questions across multiple channels.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q6.6\"}",
+   "gen_tokens": 33,
+   "finish": "stop",
+   "s": 4.05
+  },
+  {
+   "row_id": "B10-R3-P6-C6.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.76
+  },
+  {
+   "row_id": "B10-R4-P6-C6.1",
+   "raw": "<think>\nThe assistant is hosted in Azure, not the operator's AWS account.\n</think>\n\n{\"label\": \"conflict\", \"evidence\": \"Q6.S1\"}",
+   "gen_tokens": 36,
+   "finish": "stop",
+   "s": 4.08
+  },
+  {
+   "row_id": "B10-R5-P6-C6.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.76
+  },
+  {
+   "row_id": "B10-R2-P6-C6.2",
+   "raw": "<think>\nComponent is unrelated to this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 26,
+   "finish": "stop",
+   "s": 3.74
+  },
+  {
+   "row_id": "B10-R3-P6-C6.2",
+   "raw": "<think>\nRAG over airline content with vector and conversation store, Azure-only.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q6.2\"}",
+   "gen_tokens": 36,
+   "finish": "stop",
+   "s": 4.09
+  },
+  {
+   "row_id": "B10-R5-P6-C6.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.77
+  },
+  {
+   "row_id": "B10-R1-P7-C7.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.77
+  },
+  {
+   "row_id": "B10-R2-P7-C7.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.77
+  },
+  {
+   "row_id": "B10-R3-P7-C7.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.78
+  },
+  {
+   "row_id": "B10-R5-P7-C7.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.78
+  },
+  {
+   "row_id": "B10-R2-P7-C7.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.81
+  },
+  {
+   "row_id": "B10-R3-P7-C7.2",
+   "raw": "<think>\nComponent is unrelated to this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 26,
+   "finish": "stop",
+   "s": 3.75
+  },
+  {
+   "row_id": "B10-R4-P7-C7.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.81
+  },
+  {
+   "row_id": "B10-R5-P7-C7.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.87
+  },
+  {
+   "row_id": "B10-R1-P7-C7.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.81
+  },
+  {
+   "row_id": "B10-R3-P7-C7.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.87
+  },
+  {
+   "row_id": "B10-R4-P7-C7.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.87
+  },
+  {
+   "row_id": "B10-R5-P7-C7.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.82
+  },
+  {
+   "row_id": "B10-R1-P7-C7.4",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.82
+  },
+  {
+   "row_id": "B10-R3-P7-C7.4",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.83
+  },
+  {
+   "row_id": "B10-R5-P7-C7.4",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.83
+  },
+  {
+   "row_id": "B11-R2-P16-C16.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.83
+  },
+  {
+   "row_id": "B11-R3-P16-C16.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.84
+  },
+  {
+   "row_id": "B11-R4-P16-C16.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.88
+  },
+  {
+   "row_id": "B11-R1-P16-C16.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.84
+  },
+  {
+   "row_id": "B11-R2-P16-C16.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.88
+  },
+  {
+   "row_id": "B11-R3-P16-C16.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.89
+  },
+  {
+   "row_id": "B11-R5-P16-C16.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.84
+  },
+  {
+   "row_id": "B11-R1-P3-C3.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.89
+  },
+  {
+   "row_id": "B11-R2-P3-C3.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.94
+  },
+  {
+   "row_id": "B11-R3-P3-C3.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.94
+  },
+  {
+   "row_id": "B11-R4-P3-C3.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.89
+  },
+  {
+   "row_id": "B11-R5-P3-C3.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.95
+  },
+  {
+   "row_id": "B11-R1-P3-C3.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.9
+  },
+  {
+   "row_id": "B11-R2-P3-C3.2",
+   "raw": "<think>\nFeature set includes location, time, and interaction history.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q3.3\"}",
+   "gen_tokens": 33,
+   "finish": "stop",
+   "s": 4.06
+  },
+  {
+   "row_id": "B11-R3-P3-C3.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.9
+  },
+  {
+   "row_id": "B11-R4-P3-C3.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.91
+  },
+  {
+   "row_id": "B11-R5-P3-C3.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.91
+  },
+  {
+   "row_id": "B11-R1-P3-C3.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.92
+  },
+  {
+   "row_id": "B11-R2-P3-C3.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.92
+  },
+  {
+   "row_id": "B11-R3-P3-C3.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.92
+  },
+  {
+   "row_id": "B11-R4-P3-C3.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.93
+  },
+  {
+   "row_id": "B11-R5-P3-C3.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.99
+  },
+  {
+   "row_id": "B11-R1-P28-C28.1",
+   "raw": "<think>\nThis component is unrelated to this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.95
+  },
+  {
+   "row_id": "B11-R3-P28-C28.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.95
+  },
+  {
+   "row_id": "B11-R4-P28-C28.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.96
+  },
+  {
+   "row_id": "B11-R5-P28-C28.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.96
+  },
+  {
+   "row_id": "B11-R1-P28-C28.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.97
+  },
+  {
+   "row_id": "B11-R2-P28-C28.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.97
+  },
+  {
+   "row_id": "B11-R3-P28-C28.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.98
+  },
+  {
+   "row_id": "B11-R5-P28-C28.2",
+   "raw": "<think>\nETL is built in-house with Python.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q28.3\"}",
+   "gen_tokens": 32,
+   "finish": "stop",
+   "s": 4.07
+  },
+  {
+   "row_id": "B11-R1-P28-C28.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.99
+  },
+  {
+   "row_id": "B11-R2-P28-C28.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 4.0
+  },
+  {
+   "row_id": "B11-R3-P28-C28.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 4.0
+  },
+  {
+   "row_id": "B11-R4-P28-C28.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 4.01
+  },
+  {
+   "row_id": "B11-R5-P28-C28.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 4.01
+  },
+  {
+   "row_id": "B11-R1-P2-C2.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 4.02
+  },
+  {
+   "row_id": "B11-R2-P2-C2.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 4.02
+  },
+  {
+   "row_id": "B11-R3-P2-C2.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.32
+  },
+  {
+   "row_id": "B11-R4-P2-C2.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.32
+  },
+  {
+   "row_id": "B11-R1-P2-C2.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.32
+  },
+  {
+   "row_id": "B11-R3-P2-C2.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.32
+  },
+  {
+   "row_id": "B11-R5-P2-C2.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.32
+  },
+  {
+   "row_id": "B11-R1-P2-C2.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.32
+  },
+  {
+   "row_id": "B11-R2-P2-C2.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.32
+  },
+  {
+   "row_id": "B11-R3-P2-C2.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.32
+  },
+  {
+   "row_id": "B11-R4-P2-C2.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.35
+  },
+  {
+   "row_id": "B11-R5-P2-C2.3",
+   "raw": "<think>\nModel access is through Amazon Bedrock, a third-party service.\n</think>\n\n{\"label\": \"conflict\", \"evidence\": \"Q2.4\"}",
+   "gen_tokens": 35,
+   "finish": "stop",
+   "s": 3.62
+  },
+  {
+   "row_id": "B12-R1-P15-C15.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.35
+  },
+  {
+   "row_id": "B12-R1-P15-C15.2",
+   "raw": "<think>\nPipeline reuses the same daily sales history data to feed the demand forecasting model.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q15.3\"}",
+   "gen_tokens": 39,
+   "finish": "stop",
+   "s": 3.84
+  },
+  {
+   "row_id": "B12-R2-P15-C15.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.35
+  },
+  {
+   "row_id": "B12-R3-P15-C15.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.35
+  },
+  {
+   "row_id": "B12-R5-P15-C15.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.39
+  },
+  {
+   "row_id": "B12-R2-P15-C15.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.35
+  },
+  {
+   "row_id": "B12-R3-P15-C15.3",
+   "raw": "<think>\nAPI Gateway is a public cloud service.\n</think>\n\n{\"label\": \"conflict\", \"evidence\": \"Q15.6\"}",
+   "gen_tokens": 31,
+   "finish": "stop",
+   "s": 3.5
+  },
+  {
+   "row_id": "B12-R4-P15-C15.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.39
+  },
+  {
+   "row_id": "B12-R5-P15-C15.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.39
+  },
+  {
+   "row_id": "B12-R1-P18-C18.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.35
+  },
+  {
+   "row_id": "B12-R2-P18-C18.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.39
+  },
+  {
+   "row_id": "B12-R3-P18-C18.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.4
+  },
+  {
+   "row_id": "B12-R4-P18-C18.1",
+   "raw": "<think>\nAlerts do not connect to SAP Plant Maintenance.\n</think>\n\n{\"label\": \"conflict\", \"evidence\": \"Q18.6\"}",
+   "gen_tokens": 33,
+   "finish": "stop",
+   "s": 3.56
+  },
+  {
+   "row_id": "B12-R5-P18-C18.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.35
+  },
+  {
+   "row_id": "B12-R1-P18-C18.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.35
+  },
+  {
+   "row_id": "B12-R2-P18-C18.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.4
+  },
+  {
+   "row_id": "B12-R3-P18-C18.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.4
+  },
+  {
+   "row_id": "B12-R2-P18-C18.3",
+   "raw": "<think>\nMaintenance recommendations are provided, but the system does not predict pump and fan failures from vibration data.\n</think>\n\n{\"label\": \"conflict\", \"evidence\": \"Q18.6\"}",
+   "gen_tokens": 42,
+   "finish": "stop",
+   "s": 4.03
+  },
+  {
+   "row_id": "B12-R3-P18-C18.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.4
+  },
+  {
+   "row_id": "B12-R5-P18-C18.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.35
+  },
+  {
+   "row_id": "B12-R1-P18-C18.4",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.36
+  },
+  {
+   "row_id": "B12-R2-P18-C18.4",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.4
+  },
+  {
+   "row_id": "B12-R3-P18-C18.4",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.42
+  },
+  {
+   "row_id": "B12-R4-P18-C18.4",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.4
+  },
+  {
+   "row_id": "B12-R5-P18-C18.4",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.4
+  },
+  {
+   "row_id": "B12-R1-P4-C4.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.41
+  },
+  {
+   "row_id": "B12-R3-P4-C4.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.42
+  },
+  {
+   "row_id": "B12-R4-P4-C4.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.41
+  },
+  {
+   "row_id": "B12-R5-P4-C4.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.42
+  },
+  {
+   "row_id": "B12-R1-P4-C4.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.43
+  },
+  {
+   "row_id": "B12-R5-P4-C4.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.43
+  },
+  {
+   "row_id": "B12-R1-P4-C4.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.41
+  },
+  {
+   "row_id": "B12-R2-P4-C4.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.41
+  },
+  {
+   "row_id": "B12-R3-P4-C4.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.43
+  },
+  {
+   "row_id": "B12-R4-P4-C4.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.41
+  },
+  {
+   "row_id": "B12-R5-P4-C4.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.44
+  },
+  {
+   "row_id": "B12-R3-P4-C4.4",
+   "raw": "<think>\nEvaluation asset has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.44
+  },
+  {
+   "row_id": "B13-R1-P11-C11.1",
+   "raw": "<think>\nLLM classification and extraction can be retrained on claim forms and attachments.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q11.2\"}",
+   "gen_tokens": 39,
+   "finish": "stop",
+   "s": 4.01
+  },
+  {
+   "row_id": "B13-R2-P11-C11.1",
+   "raw": "<think>\nLLM classification and extraction could be retrained to detect unusual billing patterns.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q11.2\"}",
+   "gen_tokens": 39,
+   "finish": "stop",
+   "s": 4.02
+  },
+  {
+   "row_id": "B13-R3-P11-C11.1",
+   "raw": "<think>\nLLM classification and extraction could flag suspicious claims before payment.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q11.2\"}",
+   "gen_tokens": 36,
+   "finish": "stop",
+   "s": 3.83
+  },
+  {
+   "row_id": "B13-R4-P11-C11.1",
+   "raw": "<think>\nLanguage support is not stated.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "gen_tokens": 23,
+   "finish": "stop",
+   "s": 3.26
+  },
+  {
+   "row_id": "B13-R5-P11-C11.1",
+   "raw": "<think>\nLLM classification and extraction does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 30,
+   "finish": "stop",
+   "s": 3.52
+  },
+  {
+   "row_id": "B13-R1-P11-C11.2",
+   "raw": "<think>\nCompleteness check at submission identifies missing or incomplete information.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q11.6\"}",
+   "gen_tokens": 34,
+   "finish": "stop",
+   "s": 3.72
+  },
+  {
+   "row_id": "B13-R2-P11-C11.2",
+   "raw": "<think>\nCompleteness check at submission does not detect billing patterns.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 30,
+   "finish": "stop",
+   "s": 3.52
+  },
+  {
+   "row_id": "B13-R3-P11-C11.2",
+   "raw": "<think>\nCompleteness check at submission does not flag suspicious claims.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 30,
+   "finish": "stop",
+   "s": 3.52
+  },
+  {
+   "row_id": "B13-R4-P11-C11.2",
+   "raw": "<think>\nCompleteness check at submission does not address language support.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 30,
+   "finish": "stop",
+   "s": 3.53
+  },
+  {
+   "row_id": "B13-R5-P11-C11.2",
+   "raw": "<think>\nCompleteness check at submission does not address investigator final decision.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 31,
+   "finish": "stop",
+   "s": 3.56
+  },
+  {
+   "row_id": "B13-R1-P11-C11.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.44
+  },
+  {
+   "row_id": "B13-R2-P11-C11.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.44
+  },
+  {
+   "row_id": "B13-R3-P11-C11.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.44
+  },
+  {
+   "row_id": "B13-R5-P11-C11.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.46
+  },
+  {
+   "row_id": "B13-R1-P11-C11.4",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.46
+  },
+  {
+   "row_id": "B13-R2-P11-C11.4",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.44
+  },
+  {
+   "row_id": "B13-R3-P11-C11.4",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.44
+  },
+  {
+   "row_id": "B13-R4-P11-C11.4",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.44
+  },
+  {
+   "row_id": "B13-R5-P11-C11.4",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.46
+  },
+  {
+   "row_id": "B13-R1-P24-C24.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.46
+  },
+  {
+   "row_id": "B13-R3-P24-C24.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.46
+  },
+  {
+   "row_id": "B13-R4-P24-C24.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.47
+  },
+  {
+   "row_id": "B13-R5-P24-C24.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.47
+  },
+  {
+   "row_id": "B13-R1-P24-C24.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.47
+  },
+  {
+   "row_id": "B13-R2-P24-C24.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.49
+  },
+  {
+   "row_id": "B13-R3-P24-C24.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.47
+  },
+  {
+   "row_id": "B13-R4-P24-C24.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.49
+  },
+  {
+   "row_id": "B13-R5-P24-C24.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.49
+  },
+  {
+   "row_id": "B13-R1-P24-C24.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.47
+  },
+  {
+   "row_id": "B13-R2-P24-C24.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.47
+  },
+  {
+   "row_id": "B13-R3-P24-C24.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.47
+  },
+  {
+   "row_id": "B13-R1-P10-C10.1",
+   "raw": "<think>\nOCR pipeline uses Azure Form Recognizer on handwritten forms.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q10.2\"}",
+   "gen_tokens": 34,
+   "finish": "stop",
+   "s": 3.76
+  },
+  {
+   "row_id": "B13-R2-P10-C10.1",
+   "raw": "<think>\nOCR pipeline does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.48
+  },
+  {
+   "row_id": "B13-R3-P10-C10.1",
+   "raw": "<think>\nOCR pipeline does not flag claims.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 26,
+   "finish": "stop",
+   "s": 3.44
+  },
+  {
+   "row_id": "B13-R4-P10-C10.1",
+   "raw": "<think>\nOCR handles Arabic and English.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q10.2\"}",
+   "gen_tokens": 29,
+   "finish": "stop",
+   "s": 3.55
+  },
+  {
+   "row_id": "B13-R5-P10-C10.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.49
+  },
+  {
+   "row_id": "B13-R1-P10-C10.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.49
+  },
+  {
+   "row_id": "B13-R2-P10-C10.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.49
+  },
+  {
+   "row_id": "B13-R3-P10-C10.2",
+   "raw": "<think>\nClassification into document types does not flag suspicious claims.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 29,
+   "finish": "stop",
+   "s": 3.55
+  },
+  {
+   "row_id": "B13-R2-P10-C10.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.49
+  },
+  {
+   "row_id": "B13-R3-P10-C10.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.5
+  },
+  {
+   "row_id": "B13-R4-P10-C10.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.5
+  },
+  {
+   "row_id": "B13-R5-P10-C10.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.5
+  },
+  {
+   "row_id": "B13-R1-P23-C23.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.5
+  },
+  {
+   "row_id": "B13-R2-P23-C23.1",
+   "raw": "<think>\nReal-time ML fraud scoring could be retrained on billing data to detect unusual provider billing.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q23.2\"}",
+   "gen_tokens": 42,
+   "finish": "stop",
+   "s": 4.05
+  },
+  {
+   "row_id": "B13-R3-P23-C23.1",
+   "raw": "<think>\nReal-time ML fraud scoring flags suspicious transactions before they are processed.\n</think>\n\n{\"label\": \"reusable\", \"evidence\": \"Q23.6\"}",
+   "gen_tokens": 36,
+   "finish": "stop",
+   "s": 3.95
+  },
+  {
+   "row_id": "B13-R4-P23-C23.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.5
+  },
+  {
+   "row_id": "B13-R5-P23-C23.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.52
+  },
+  {
+   "row_id": "B13-R1-P23-C23.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.52
+  },
+  {
+   "row_id": "B13-R2-P23-C23.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.52
+  },
+  {
+   "row_id": "B13-R3-P23-C23.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.52
+  },
+  {
+   "row_id": "B13-R4-P23-C23.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.53
+  },
+  {
+   "row_id": "B13-R1-P23-C23.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.53
+  },
+  {
+   "row_id": "B13-R2-P23-C23.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.53
+  },
+  {
+   "row_id": "B13-R3-P23-C23.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.55
+  },
+  {
+   "row_id": "B13-R5-P23-C23.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.55
+  },
+  {
+   "row_id": "B10-R1-P9-C9.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.28
+  },
+  {
+   "row_id": "B12-R5-P18-C18.2",
+   "raw": "<think>\nRetrofitting sensors on older equipment is not stated.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.56
+  },
+  {
+   "row_id": "B13-R2-P24-C24.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.56
+  },
+  {
+   "row_id": "B13-R5-P24-C24.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.53
+  },
+  {
+   "row_id": "B12-R2-P4-C4.2",
+   "raw": "<think>\nSpark-based processing of sensor data is compatible with the smelter's on-premise data lake.\n</think>\n\n{\"label\": \"adaptable\", \"evidence\": \"Q4.3\"}",
+   "gen_tokens": 42,
+   "finish": "stop",
+   "s": 4.05
+  },
+  {
+   "row_id": "B12-R2-P4-C4.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.56
+  },
+  {
+   "row_id": "B11-R2-P28-C28.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.53
+  },
+  {
+   "row_id": "B12-R1-P15-C15.3",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.56
+  },
+  {
+   "row_id": "B11-R1-P16-C16.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.59
+  },
+  {
+   "row_id": "B10-R4-P6-C6.2",
+   "raw": "<think>\nHosting region is India, but the operator's AWS account is not stated.\n</think>\n\n{\"label\": \"unknown\", \"evidence\": null}",
+   "gen_tokens": 32,
+   "finish": "stop",
+   "s": 3.82
+  },
+  {
+   "row_id": "B11-R5-P2-C2.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.56
+  },
+  {
+   "row_id": "B12-R3-P15-C15.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.6
+  },
+  {
+   "row_id": "B10-R4-P7-C7.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.57
+  },
+  {
+   "row_id": "B13-R4-P24-C24.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.57
+  },
+  {
+   "row_id": "B13-R4-P23-C23.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.57
+  },
+  {
+   "row_id": "B13-R5-P23-C23.2",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.57
+  },
+  {
+   "row_id": "B10-R2-P6-C6.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.58
+  },
+  {
+   "row_id": "B10-R1-P6-C6.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.6
+  },
+  {
+   "row_id": "B10-R1-P7-C7.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.6
+  },
+  {
+   "row_id": "B10-R2-P2-C2.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.58
+  },
+  {
+   "row_id": "B12-R2-P15-C15.1",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.58
+  },
+  {
+   "row_id": "B13-R5-P10-C10.2",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.63
+  },
+  {
+   "row_id": "B13-R1-P10-C10.3",
+   "raw": "<think>\nThis component does not address this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 27,
+   "finish": "stop",
+   "s": 3.6
+  },
+  {
+   "row_id": "B12-R5-P15-C15.1",
+   "raw": "<think>\nThis component has no bearing on this requirement.\n</think>\n\n{\"label\": \"no_bearing\", \"evidence\": null}",
+   "gen_tokens": 28,
+   "finish": "stop",
+   "s": 3.63
+  }
+ ]
+}

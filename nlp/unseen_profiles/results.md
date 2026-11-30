@@ -2,7 +2,7 @@
 
 **Why:** the NLP proposal says splits will happen "at the complete initiative and capability level". The held-out briefs B4, B7 and B9 are new initiatives, but some of their profiles also appear in training briefs. This note scores the existing held-out predictions separately on profiles the models never saw in training. Nothing was re-run or re-trained. `slice.py` re-scores the saved outputs with the same macro-F1 function as every other reported number.
 
-**Unseen profiles:** P20, P21, P25, P29 and P30, which cover 124 of the 163 held-out rows. None of them has a labelled row in any training brief, and the 12 worked examples in the Qwen prompts all come from training briefs. **Seen:** P23 and P5 (39 rows).
+**Unseen profiles:** P20, P21, P25, P29 and P30, which cover 124 of the 163 held-out rows. None of them has a labelled row in any training brief, and the 12 worked examples in the Qwen prompts all come from training briefs. (Note added 30 Nov 2026: the 15 extra training briefs T1-T15, written on 4 Nov after this note, include P25 in T6. Only the fine-tuned MoE of Appendix C trained on T1-T15, and it was never scored on these rows, so every number in this table is unaffected.) **Seen:** P23 and P5 (39 rows).
 
 | setup | all 163 rows | unseen profiles (124 rows) | seen profiles (39 rows) |
 |---|---|---|---|

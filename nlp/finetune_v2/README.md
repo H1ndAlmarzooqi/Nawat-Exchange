@@ -13,3 +13,10 @@ Steps:
 3. Mac: `score_ft.py` -> fine-tuned vs v2 on the GPU, same fold rows and step-1 decisions.
 A fold win does not ship anything: the final adapter then runs once on the fresh set (data/test_new2_LOCKED.json)
 and the 453-row gate under the rule in data/test_new2_LOCKED.md.
+
+Saved outputs (copied from the Mac on 30 Nov 2026, unchanged): `results/` holds the raw answers of every scored run,
+`ctl_F1..F3.json` (v2 control on the GPU) and `ft_F1..F3.json` (fold adapters) for the folds, `final_ctl.json` and
+`final_ft.json` for N4 to N6 plus the 453-row gate, and the training logs `train_F1..F3.log`, `train_ALL.log`.
+`score_ft.py` and `score_final.py` re-create `fold_results.md` and `final_results.md` from them exactly
+(put `results/*.json` under `ft/results/` next to the scripts, in the Mac layout described in `nlp/README.md`).
+`DECISION_RULE.md` was written on 15 Nov 2026 before training started and first committed on 18 Nov with the results.
