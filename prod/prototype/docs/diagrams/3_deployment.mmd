@@ -1,24 +1,29 @@
 flowchart LR
   subgraph DEV["GitHub: H1ndAlmarzooqi/Nawat-Exchange"]
-    PR["Pull request"] --> CI
+    PR["Pull request or push to main"] --> CI
     subgraph CI["GitHub Actions: prototype.yml"]
       L["lint: ruff check + format"]
       T["test: pytest + coverage<br/>(PostgreSQL service)"]
       F["faults: 500 injected runs"]
-      S["stack: compose build + up --wait<br/>MLflow history · smoke test<br/>Playwright journey + screenshots"]
+      S["stack: compose build + up --wait<br/>MLflow history · smoke test<br/>Playwright journey (replay mode)"]
     end
   end
-  subgraph HOST["Docker host (Mac with Docker Desktop for the demo)"]
-    ENV[".env (not in Git):<br/>DB, demo and Grafana passwords,<br/>GPU key, backend"]
-    COMPOSE["docker compose up<br/>images pinned by digest,<br/>Python packages pinned with hashes"]
+  subgraph HOST["Docker host (Mac with Docker Desktop)"]
+    ENV[".env (not in Git):<br/>DB, demo and Grafana passwords,<br/>GPU key, backend = auto"]
+    COMPOSE["docker compose up<br/>images pinned by digest,<br/>Python packages pinned with hashes<br/>worker autoscaler + Mac overflow"]
     ENV --> COMPOSE
+    TUN["SSH tunnel to the cluster<br/>ports 18431 / 18432<br/>(opened by deploy/kai/start.sh)"]
   end
-  subgraph CL["University cluster"]
-    LOGIN["login node 10.127.7.242<br/>kubectl port-forward"]
-    G1["gpu-01: KAI job nawat-serve2g<br/>borrowed A100(s), vLLM"]
+  subgraph CL["University cluster (VPN or campus)"]
+    LOGIN["login node<br/>kubectl port-forward or NodePort"]
+    G1["gpu-01: KAI job (deploy/kai/start.sh)<br/>2 borrowed A100 40 GB, vLLM<br/>step 2 tensor parallel (TP = 2)"]
     LOGIN --> G1
   end
-  MACS["Mac model server :18500<br/>(fallback, MLX)"]
-  COMPOSE -- "ssh -L 18431/18432 via VPN or campus" --> LOGIN
+  MACS["Mac model server :18500<br/>(fallback and overflow, MLX)"]
+  TESTERS["Beta testers' browsers"]
+  CF["Cloudflare quick tunnel<br/>(beta/start_tunnel.sh or beta/link.sh;<br/>the link changes each start)"]
+  COMPOSE --> TUN
+  TUN -- "ssh -L" --> LOGIN
   COMPOSE -- "host.docker.internal" --> MACS
+  TESTERS -- "HTTPS" --> CF --> COMPOSE
   CI -. "same compose file" .-> COMPOSE

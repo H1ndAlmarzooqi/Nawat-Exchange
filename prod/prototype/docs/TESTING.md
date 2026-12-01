@@ -17,7 +17,7 @@ All results below were produced on 9 November 2026 from the code in this reposit
 | Drills | Worker killed mid-run; database restored from backup | 2 | passed |
 | Performance | GPU latency, capacity and repeatability (Experiments 1, 3 to 7) | see below | measured |
 
-`pytest` (everything except the fault suite) gives **124 passed** with **93% line coverage** of
+`pytest` (everything except the fault suite) gives **145 passed** with **92% line coverage** of
 `nawat/`. The lines not covered are mostly the live HTTP client to the model servers. Those
 lines are exercised by `test_live.py` against stand-in servers and by the GPU experiments.
 
@@ -125,7 +125,7 @@ as a person would. Screenshots are in `evidence/e2e/`:
 3. The check runs to a draft with one answer per need.
 4. The analyst changes one answer with a reason.
 5. The analyst sends it for review, and the reviewer approves it.
-6. The reviewer replays it: 100 of 100 labels are the same.
+6. The reviewer replays it: 100 of 100 labels are the same (replay mode, so this checks the record, not the model).
 7. The administrator rolls back to v1; the live release changes.
 8. The administrator promotes v2 again.
 

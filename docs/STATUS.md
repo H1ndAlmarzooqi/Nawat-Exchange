@@ -1,4 +1,6 @@
-# Status
+# Status (historical, 28 Oct 2026)
+
+> **Superseded.** This file records the state on 28 Oct 2026 and is not kept up to date. For the current state see the root `README.md`, `prod/prototype/docs/TRACEABILITY.md` (status of every requirement) and `nlp/README.md`.
 
 Last updated: 28 Oct 2026. Both projects are due around the end of November 2026. The AI in Production architecture document was submitted on 26 Oct 2026.
 
