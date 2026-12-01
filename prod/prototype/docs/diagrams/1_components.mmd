@@ -4,7 +4,7 @@ flowchart TB
     direction TB
     CADDY["web · Caddy 2.10<br/>HTTPS :8443 · HTTP :8080 redirects<br/>body ≤ 256 KB · React 19 portal"]
     API["api · FastAPI, Python 3.12<br/>/v1 REST · roles · sign-in limit<br/>admission limits · BM25 (SQLite FTS5)"]
-    W["worker × 4<br/>SKIP LOCKED claim · lease 60 s<br/>≤ 3 tries · router GPU → Mac<br/>row checks before save"]
+    W["worker autoscaler<br/>1–NAWAT_WORKERS_MAX workers (4 default, 8 in Exp 10)<br/>+ 1 Mac overflow worker (auto mode)<br/>SKIP LOCKED claim · lease 60 s<br/>≤ 3 tries · router GPU → Mac<br/>row checks before save"]
     PG[("db · PostgreSQL 16.10<br/>records · job queue<br/>audit log · heartbeats")]
     subgraph OPS["Operations"]
       direction LR
@@ -17,9 +17,9 @@ flowchart TB
   end
   subgraph MODELS["Model servers"]
     direction LR
-    subgraph GPU["gpu-01 · KAI job"]
+    subgraph GPU["gpu-01 · KAI job · pod holds 2 borrowed A100 40 GB"]
       V1["vLLM step 1<br/>Qwen3-4B + LoRA<br/>:18431"]
-      V2["vLLM step 2<br/>Qwen3-30B-A3B GPTQ<br/>:18432"]
+      V2["vLLM step 2<br/>Qwen3-30B-A3B GPTQ<br/>:18432 · on one card, or split<br/>over both (TP = 2, serve_tp)"]
     end
     MAC["Mac · MLX<br/>serve.py :18500<br/>fallback"]
     REP["replay<br/>saved answers<br/>(in worker)"]
