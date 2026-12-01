@@ -12,11 +12,11 @@ flowchart LR
     ENV[".env (not in Git):<br/>DB, demo and Grafana passwords,<br/>GPU key, backend = auto"]
     COMPOSE["docker compose up<br/>images pinned by digest,<br/>Python packages pinned with hashes<br/>worker autoscaler + Mac overflow"]
     ENV --> COMPOSE
-    TUN["SSH tunnel to the cluster<br/>ports 18431 / 18432<br/>(opened by deploy/kai/start.sh)"]
+    TUN["SSH tunnel to the cluster<br/>ports 18431 / 18432<br/>(command printed by deploy/kai/start.sh)"]
   end
   subgraph CL["University cluster (VPN or campus)"]
     LOGIN["login node<br/>kubectl port-forward or NodePort"]
-    G1["gpu-01: KAI job (deploy/kai/start.sh)<br/>2 borrowed A100 40 GB, vLLM<br/>step 2 tensor parallel (TP = 2)"]
+    G1["gpu-01: KAI job (deploy/kai/start.sh)<br/>pod holds 2 borrowed A100 40 GB, vLLM<br/>default serve_2gpu: both models on one clean card<br/>serve_tp: step 2 split over both (TP = 2)"]
     LOGIN --> G1
   end
   MACS["Mac model server :18500<br/>(fallback and overflow, MLX)"]

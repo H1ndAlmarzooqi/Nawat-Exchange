@@ -17,9 +17,9 @@ flowchart TB
   end
   subgraph MODELS["Model servers"]
     direction LR
-    subgraph GPU["gpu-01 · KAI job · 2 borrowed A100 40 GB"]
-      V1["vLLM step 1<br/>Qwen3-4B + LoRA<br/>:18431 · card 1"]
-      V2["vLLM step 2<br/>Qwen3-30B-A3B GPTQ<br/>:18432 · tensor parallel<br/>across both cards"]
+    subgraph GPU["gpu-01 · KAI job · pod holds 2 borrowed A100 40 GB"]
+      V1["vLLM step 1<br/>Qwen3-4B + LoRA<br/>:18431"]
+      V2["vLLM step 2<br/>Qwen3-30B-A3B GPTQ<br/>:18432 · on one card, or split<br/>over both (TP = 2, serve_tp)"]
     end
     MAC["Mac · MLX<br/>serve.py :18500<br/>fallback"]
     REP["replay<br/>saved answers<br/>(in worker)"]
