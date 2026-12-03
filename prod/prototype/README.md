@@ -65,6 +65,7 @@ value is empty, and no password has a default anywhere in the code.
 | `NAWAT_MAX_ATTEMPTS` | no (3) | Tries per check before it is marked failed |
 | `NAWAT_ROW_TRIES` / `NAWAT_ROW_BACKOFF` | no (2 / 2) | Tries per model server when it is briefly down, and the first wait in seconds (doubles each time) |
 | `NAWAT_BACKUP_EVERY` / `NAWAT_BACKUP_KEEP` | no (3600 / 48) | Seconds between backups, and how many are kept |
+| `NAWAT_OFFHOST` / `NAWAT_OFFHOST_KEY_FILE` / `NAWAT_OFFHOST_KEEP` | no (off / – / 48) | Also copy each backup over SSH to `user@host:path`, with this key, checksum-verified; copies kept there |
 | `NAWAT_REPLAY_DELAY` | no (0.15) | Replay mode: seconds each row pretends to take |
 
 Every setting the code reads is in `api/nawat/config.py`.
@@ -151,6 +152,7 @@ database, MLflow and Grafana.
 | Browser end-to-end journey | `cd e2e && npm ci && npx playwright install chromium && NAWAT_DEMO_PASSWORD=… SHOTS=shots node journey.mjs` | passed, 8 steps |
 | Worker-kill drill | `NAWAT_REPLAY_DELAY=2 docker compose up -d worker && NAWAT_DEMO_PASSWORD=… python3 tools/worker_kill_drill.py` | passed |
 | Restore drill | `backup/restore.sh` | passed, healthy in 4 s |
+| Off-host backup drill | `NAWAT_OFFHOST`, `docs/evidence/offhost_backup_drill.txt` | copy checksum matched, off-host copy restored, counts equal |
 | Alert rules | `docker run --rm --entrypoint promtool -v $PWD/monitoring/prometheus:/etc/prometheus prom/prometheus:v3.5.0 check config /etc/prometheus/prometheus.yml` | 16 rules valid (15 alerts, 1 recording rule) |
 
 The Python tests need a PostgreSQL that they may wipe. For example:
