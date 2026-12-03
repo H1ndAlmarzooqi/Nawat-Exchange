@@ -12,15 +12,17 @@ from ..snapshot import snapshot
 router = APIRouter()
 
 
-def gate_key():
-    return "gpu" if settings.backend == "gpu" else "mac"
+def gate_keys():
+    """Every model server a release may run on in this deployment: with the auto backend that is both
+    the GPU and the Mac, so a release must have passed its check on both (replay is checked as the Mac)."""
+    return ["mac"] if settings.backend == "replay" else be.permitted(settings.backend)
 
 
 @router.get("/releases")
 def releases(user=Depends(current_user)):
     with pool().connection() as c:
         rel = c.execute("SELECT * FROM release ORDER BY release_id").fetchall()
-    return {"releases": rel, "gate_on": gate_key()}
+    return {"releases": rel, "gate_on": gate_keys()}
 
 
 @router.post("/releases/{rid}/promote")
@@ -31,8 +33,9 @@ def promote(rid: str, user=Depends(role("admin"))):
             raise HTTPException(404, "No such release")
         if r["status"] == "active":
             raise HTTPException(409, f"{rid} is already live")
-        if r["manifest"]["gate"].get(gate_key()) != "passed":
-            raise HTTPException(409, f"{rid} has not passed the release check on the {gate_key()}")
+        missing = [k for k in gate_keys() if r["manifest"]["gate"].get(k) != "passed"]
+        if missing:
+            raise HTTPException(409, f"{rid} has not passed the release check on the {' and the '.join(missing)}")
         previous = swap(c, rid, user, "promote")
     mlflow_events.record_in_background(rid, "promote", user["email"], previous)
     return {"ok": True}

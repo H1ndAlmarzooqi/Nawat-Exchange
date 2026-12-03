@@ -52,8 +52,8 @@ export default function Admin() {
         </table>
         <div className="row spread">
           <p className="muted small">
-            Promote needs a passed release check on the {rel.gate_on === "gpu" ? "GPU" : "Mac"}. Roll back is never blocked: it is the emergency path.
-            {live?.manifest.gate.gpu !== "passed" && " The live release has not yet been checked on the GPU (Experiment 3)."}
+            Promote needs a passed release check on {[].concat(rel.gate_on).map((k) => (k === "gpu" ? "the GPU" : "the Mac")).join(" and ")}. Roll back is never blocked: it is the emergency path. A release only ever runs on the servers whose check it passed.
+            {live?.manifest.gate.gpu !== "passed" && " The live release has not been checked on the GPU, so it runs on the Mac only."}
           </p>
           <button className="btn danger" onClick={() => confirm("Roll back to the previous release? New runs will use it.") && act(() => api.post("/releases/rollback"))}>
             Roll back

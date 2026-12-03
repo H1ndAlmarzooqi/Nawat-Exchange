@@ -169,7 +169,15 @@ def run_job(job, me):
                WHERE p.assessment_id = %s AND r.row_key IS NULL ORDER BY p.row_key""",
             (aid,),
         ).fetchall()
-    servers = be.route(job["backend"])
+    servers = be.route(job["backend"], manifest)
+    if not servers:
+        # the live release has not passed its release check on any server this job may use
+        why = f"release {job['release_id']} has not passed its release check on {' or '.join(be.permitted(job['backend']))}"
+        for r in todo:
+            save_row(aid, r["row_key"], me, result("failed", failure=why))
+        finalize(aid, me)
+        log.warning("assessment %s: %s", aid, why)
+        return
     with pool().connection() as c:
         c.execute("UPDATE assessment SET servers = %s WHERE assessment_id = %s", (",".join(s.name for s in servers), aid))
     lost = threading.Event()
