@@ -1,0 +1,5 @@
+mixed20b run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 175.4, "total_p95_s": 380.8, "wait_p50_s": 86.6, "step1_p50_s": 3.7, "step2_p50_s": 64.3, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 1955, "mac": 16}, "wall_s": 389.0}
+mixed5 run 0: {"n": 5, "draft": 5, "failed": 0, "other": [], "total_p50_s": 93.4, "total_p95_s": 136.0, "wait_p50_s": 1.2, "step1_p50_s": 7.1, "step2_p50_s": 91.7, "rows_failed": 1, "rows_missing": 0, "endpoints": {"gpu": 516, "mac": 7, "(none)": 1}, "wall_s": 145.3}
+mixed5 run 1: {"n": 5, "draft": 5, "failed": 0, "other": [], "total_p50_s": 124.0, "total_p95_s": 161.3, "wait_p50_s": 2.2, "step1_p50_s": 7.8, "step2_p50_s": 113.5, "rows_failed": 1, "rows_missing": 0, "endpoints": {"(none)": 1, "gpu": 513, "mac": 10}, "wall_s": 165.4}
+mixed5 run 2: {"n": 5, "draft": 5, "failed": 0, "other": [], "total_p50_s": 59.9, "total_p95_s": 66.4, "wait_p50_s": 0.4, "step1_p50_s": 5.1, "step2_p50_s": 54.4, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 523, "mac": 1}, "wall_s": 68.8}
+restored: backend auto demo_logins False per_user 5 workers_max 4

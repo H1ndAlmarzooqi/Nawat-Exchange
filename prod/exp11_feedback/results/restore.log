@@ -1,0 +1,5 @@
+13:58:05 experiment servers stopped
+clean GPUs: 0 1 
+[0;36m(EngineCore_DP0 pid=1801)[0;0m INFO 12-03 14:00:51 [kv_cache_utils.py:1291] GPU KV cache size: 177,776 tokens
+[0;36m(EngineCore_DP0 pid=1868)[0;0m INFO 12-03 14:01:52 [kv_cache_utils.py:1291] GPU KV cache size: 178,096 tokens
+14:02:43 normal serving back: GPU answers through the Mac tunnel

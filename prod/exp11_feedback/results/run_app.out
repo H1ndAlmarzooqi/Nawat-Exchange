@@ -1,0 +1,9 @@
+12:58:38 GPU path: 127.0.0.1:18431 -> 192.168.62.171:31255
+127.0.0.1:18432 -> 192.168.62.171:31552
+12:58:38 GPU answers through the Mac tunnel
+backend auto demo_logins True per_user 10 workers_max 8 max_active 20
+warm_app1 run 0: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 22.6, "total_p95_s": 22.6, "wait_p50_s": 0.2, "step1_p50_s": 2.2, "step2_p50_s": 20.2, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 100}, "wall_s": 24.3}
+app20 run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 175.2, "total_p95_s": 272.2, "wait_p50_s": 63.6, "step1_p50_s": 5.2, "step2_p50_s": 83.3, "rows_failed": 1, "rows_missing": 0, "endpoints": {"gpu": 1934, "mac": 65, "(none)": 1}, "wall_s": 286.8}
+app20 run 1: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 131.8, "total_p95_s": 192.8, "wait_p50_s": 61.4, "step1_p50_s": 3.2, "step2_p50_s": 54.3, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 1988, "mac": 12}, "wall_s": 200.6}
+app20 run 2: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 147.1, "total_p95_s": 220.6, "wait_p50_s": 71.6, "step1_p50_s": 5.4, "step2_p50_s": 69.2, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 1978, "mac": 22}, "wall_s": 240.8}
+mixed20 run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 230.5, "total_p95_s": 300.4, "wait_p50_s": 90.3, "step1_p50_s": 2.9, "step2_p50_s": 84.6, "rows_failed": 1, "rows_missing": 0, "endpoints": {"gpu": 1934, "mac": 36, "(none)": 1}, "wall_s": 319.5}

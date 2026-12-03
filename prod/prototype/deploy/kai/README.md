@@ -4,7 +4,7 @@ Runs the two vLLM servers of Experiment 3 run 3 (step 1 = Qwen3-4B + step-1 LoRA
 
 | File | What |
 | --- | --- |
-| `serve_kai.sh` | Runs inside the pod: CUDA forward-compat for driver 535, starts the server(s); `WHICH=1`, `2`, `both`, `pick` or `tp`. Models from `STEP1_MODEL` / `STEP1_ADAPTER` / `STEP2_MODEL` (defaults: v2), so a new model needs no script change. Logs to `/work/serve/logs`. |
+| `serve_kai.sh` | Runs inside the pod: CUDA forward-compat for driver 535, starts the server(s); `WHICH=1`, `2`, `both`, `pick` or `tp`. Models from `STEP1_MODEL` / `STEP1_ADAPTER` / `STEP2_MODEL` (defaults: v2), so a new model needs no script change. `PREFIX_CACHE=0` turns prefix caching off (Experiment 11 ablation only). Logs to `/work/serve/logs`. |
 | `serve_2gpu.yaml` | **Use this.** One Job holding 2 GPUs; uses only cards with < 2 GB in use (one server per clean card, or both on one card at 0.55/0.35). |
 | `serve_tp.yaml` | Step 2 split over 2 cards (tensor parallelism, 0.60 each), step 1 on the first card (0.30); falls back to `pick` unless both cards are clean. Experiment 10. |
 | `serve.yaml` | Two Jobs, one GPU each (0.85). |

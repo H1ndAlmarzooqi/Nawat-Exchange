@@ -4,6 +4,12 @@ Raw files, what ran in each phase and the failed tries: `results/README.md`. Ful
 (`python3 prod/exp10_scale/report.py`). All phases got 2 clean A100 40 GB cards; no phase fell back to another mode.
 Same app (PR #16), same brief (B13, 100 rows), same release (v2), batch-invariant mode on in every phase.
 
+> **Superseded in part by Experiment 11 (3 Dec 2026, `../exp11_feedback/README.md`).** Kept as measured on
+> 15-16 Nov. (1) The "20% faster" for TP holds against both models on one shared card; against step 2 on a card of its
+> own, Exp 11 measured one check at 21.9 s without TP and 22.3 s with it, at twice the GPU-seconds. (2) "About 185 s
+> through the app" was an estimate (176 s in the cluster + ~9 s); measured through the app in Exp 11, 20 at once with
+> 8 workers on TP gave p95 193-272 s over 3 runs (300-381 s with different briefs), so NFR2 is not met.
+
 ## 1. One check alone (warm runs)
 
 | setup | step-2 KV cache | one check alone |

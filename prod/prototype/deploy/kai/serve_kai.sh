@@ -29,17 +29,20 @@ STEP2_MODEL=${STEP2_MODEL:-Qwen/Qwen3-30B-A3B-GPTQ-Int4}
 # Measurement only, not the production setting (see prod/exp10_scale/RESULTS.md).
 STEP2_EXTRA=()
 [ -n "${SPEC_NGRAM:-}" ] && STEP2_EXTRA=(--speculative-config "{\"method\": \"ngram\", \"num_speculative_tokens\": $SPEC_NGRAM, \"prompt_lookup_max\": 4}")
+# PREFIX_CACHE=0: both servers without prefix caching (Experiment 11 ablation only; production keeps it on).
+PC=()
+[ "${PREFIX_CACHE:-1}" = 0 ] && PC=(--no-enable-prefix-caching)
 # batch-invariant mode keeps answers repeatable (Experiment 3). Set BATCH_INVARIANT=0 only if a setup refuses to start with it.
 [ "${BATCH_INVARIANT:-1}" = 1 ] && export VLLM_BATCH_INVARIANT=1 || unset VLLM_BATCH_INVARIANT
-echo "step 1: $STEP1_MODEL + $STEP1_ADAPTER | step 2: $STEP2_MODEL ${STEP2_EXTRA[*]:-} | batch-invariant ${VLLM_BATCH_INVARIANT:-off}"
+echo "step 1: $STEP1_MODEL + $STEP1_ADAPTER | step 2: $STEP2_MODEL ${STEP2_EXTRA[*]:-} | batch-invariant ${VLLM_BATCH_INVARIANT:-off} | prefix caching ${PREFIX_CACHE:-1}"
 s1() { $VLLM serve $STEP1_MODEL --served-model-name base4b \
     --enable-lora --lora-modules step1=$STEP1_ADAPTER --max-lora-rank 8 \
     --max-model-len 8192 --gpu-memory-utilization $1 --port 18431 --api-key "$VLLM_KEY" \
-    --attention-backend FLASH_ATTN; }
+    --attention-backend FLASH_ATTN "${PC[@]}"; }
 s2() { local u=$1; shift   # $1 = memory share, rest = extra flags (e.g. --tensor-parallel-size 2)
   $VLLM serve $STEP2_MODEL --served-model-name step2 \
     --max-model-len 8192 --gpu-memory-utilization $u --port 18432 --api-key "$VLLM_KEY" \
-    --attention-backend FLASH_ATTN "$@" "${STEP2_EXTRA[@]}"; }
+    --attention-backend FLASH_ATTN "${PC[@]}" "$@" "${STEP2_EXTRA[@]}"; }
 wait_s2() {  # until step 2 answers (its memory is then taken), or stop if it crashed
   until curl -sf -H "Authorization: Bearer $VLLM_KEY" 127.0.0.1:18432/v1/models > /dev/null; do
     kill -0 $P2 2>/dev/null || { echo "step 2 crashed"; exit 1; }; sleep 5; done; }

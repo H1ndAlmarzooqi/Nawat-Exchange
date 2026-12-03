@@ -172,6 +172,21 @@ and `../exp4_capacity/`.
 Note: NFR2 is met only when model requests come from several worker processes, which the
 deployment does (4 worker replicas). With one client process, Exp 4 measured about 190 s at 20 at once.
 
+### Experiment 11 (3 Dec 2026): ablation and the load targets through the app
+
+Details and raw files: `../exp11_feedback/README.md`. Two 40 GB cards on gpu-01, release v2.
+
+| Measure | Result | Target |
+| --- | --- | --- |
+| Ablation, one B13 check, 3 repeats | one row at a time 416 s → rows together 95 s → + prefix cache 26 s → + step-1 filter 22 s (half the step-2 work) → + TP 22 s (twice the GPU-seconds) | NFR3, NFR4 met |
+| Effect on answers | only the step-1 filter changes them (repeat agreement 77% with it, 57-63% without); batching, cache and TP stay within run-to-run noise | — |
+| 20 at once through the app, 8 workers, TP, 3 runs (B13) | p95 272 / 193 / 221 s | NFR2: **not met** |
+| 20 at once, 10 different briefs, 2 runs | p95 300 / 381 s | NFR2: **not met** |
+| 5 at once, 5 different briefs, 3 runs | p95 136 / 161 / 66 s | NFR1: met in 1 of 3 |
+
+Under load the time is the queue for a worker plus step 2 (decode-bound). The earlier "about 185 s through the app"
+(Exp 10) was an estimate and is superseded.
+
 ### Experiment 9: the submitted system, end to end
 
 Experiments 3–7 called the model servers directly. Experiment 9 ran the submitted system itself on

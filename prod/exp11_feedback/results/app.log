@@ -1,0 +1,23 @@
+12:22:36 GPU path: 127.0.0.1:18431 -> 192.168.62.171:31255
+127.0.0.1:18432 -> 192.168.62.171:31552
+12:22:36 GPU answers through the Mac tunnel
+backend auto demo_logins True per_user 10 workers_max 8 max_active 20
+warm_app1 run 0: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 23.2, "total_p95_s": 23.2, "wait_p50_s": 0.3, "step1_p50_s": 2.3, "step2_p50_s": 20.7, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 100}, "wall_s": 24.3}
+app20 run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 202.5, "total_p95_s": 411.9, "wait_p50_s": 107.1, "step1_p50_s": 7.5, "step2_p50_s": 59.6, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 1927, "mac": 73}, "wall_s": 690.5}
+--- rerun after VPN drop (12:35-12:57 UTC); earlier app20 runs discarded ---
+12:58:38 GPU path: 127.0.0.1:18431 -> 192.168.62.171:31255
+127.0.0.1:18432 -> 192.168.62.171:31552
+12:58:38 GPU answers through the Mac tunnel
+backend auto demo_logins True per_user 10 workers_max 8 max_active 20
+warm_app1 run 0: {"n": 1, "draft": 1, "failed": 0, "other": [], "total_p50_s": 22.6, "total_p95_s": 22.6, "wait_p50_s": 0.2, "step1_p50_s": 2.2, "step2_p50_s": 20.2, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 100}, "wall_s": 24.3}
+app20 run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 175.2, "total_p95_s": 272.2, "wait_p50_s": 63.6, "step1_p50_s": 5.2, "step2_p50_s": 83.3, "rows_failed": 1, "rows_missing": 0, "endpoints": {"gpu": 1934, "mac": 65, "(none)": 1}, "wall_s": 286.8}
+app20 run 1: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 131.8, "total_p95_s": 192.8, "wait_p50_s": 61.4, "step1_p50_s": 3.2, "step2_p50_s": 54.3, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 1988, "mac": 12}, "wall_s": 200.6}
+app20 run 2: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 147.1, "total_p95_s": 220.6, "wait_p50_s": 71.6, "step1_p50_s": 5.4, "step2_p50_s": 69.2, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 1978, "mac": 22}, "wall_s": 240.8}
+mixed20 run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 230.5, "total_p95_s": 300.4, "wait_p50_s": 90.3, "step1_p50_s": 2.9, "step2_p50_s": 84.6, "rows_failed": 1, "rows_missing": 0, "endpoints": {"gpu": 1934, "mac": 36, "(none)": 1}, "wall_s": 319.5}
+--- 13:43:53 mixed20 run 1 lost the GPU in a VPN drop (13:18-13:33): discarded, 9 checks cancelled; rerun as mixed20b ---
+mixed20b run 0: {"n": 20, "draft": 20, "failed": 0, "other": [], "total_p50_s": 175.4, "total_p95_s": 380.8, "wait_p50_s": 86.6, "step1_p50_s": 3.7, "step2_p50_s": 64.3, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 1955, "mac": 16}, "wall_s": 389.0}
+mixed5 run 0: {"n": 5, "draft": 5, "failed": 0, "other": [], "total_p50_s": 93.4, "total_p95_s": 136.0, "wait_p50_s": 1.2, "step1_p50_s": 7.1, "step2_p50_s": 91.7, "rows_failed": 1, "rows_missing": 0, "endpoints": {"gpu": 516, "mac": 7, "(none)": 1}, "wall_s": 145.3}
+mixed5 run 1: {"n": 5, "draft": 5, "failed": 0, "other": [], "total_p50_s": 124.0, "total_p95_s": 161.3, "wait_p50_s": 2.2, "step1_p50_s": 7.8, "step2_p50_s": 113.5, "rows_failed": 1, "rows_missing": 0, "endpoints": {"(none)": 1, "gpu": 513, "mac": 10}, "wall_s": 165.4}
+mixed5 run 2: {"n": 5, "draft": 5, "failed": 0, "other": [], "total_p50_s": 59.9, "total_p95_s": 66.4, "wait_p50_s": 0.4, "step1_p50_s": 5.1, "step2_p50_s": 54.4, "rows_failed": 0, "rows_missing": 0, "endpoints": {"gpu": 523, "mac": 1}, "wall_s": 68.8}
+restored: backend auto demo_logins False per_user 5 workers_max 4
+13:57:07 app runs done
