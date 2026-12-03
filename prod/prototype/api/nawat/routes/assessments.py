@@ -82,11 +82,18 @@ def create_assessment(body: NewAssessment, response: Response, user=Depends(role
     return {"assessment_id": aid, "existing": False}
 
 
+ADMISSION_LOCK = 7_011_001  # any fixed number; names the advisory lock that serialises admission
+
+
 def admit(c, aid, user):
     """Admission limits (NFR2, proposal Section 10): refuse a new check while one person already has
     NAWAT_MAX_PER_USER waiting or running (so one person cannot fill the queue), or while the whole
     queue is full, so waits stay bounded. A repeated Run of a check already in the queue is not
     refused (it returns the existing job)."""
+    # One admission at a time: without this lock two requests arriving together both count the queue
+    # before either has committed, and both get in past the limit (feedback point 5). The lock is held
+    # until this transaction commits or rolls back.
+    c.execute("SELECT pg_advisory_xact_lock(%s)", (ADMISSION_LOCK,))
     mine = c.execute(
         """SELECT count(*) AS n FROM assessment WHERE status IN ('queued', 'running') AND created_by = %s
            AND assessment_id <> %s""",

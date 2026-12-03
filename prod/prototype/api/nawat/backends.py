@@ -197,12 +197,28 @@ def backends():
     }
 
 
-def route(job_backend):
-    """The servers to try for a job, in order."""
-    if job_backend != "auto":
-        return [backends()[job_backend]]
-    gpu, mac = backends()["gpu"], backends()["mac"]
-    return [gpu, mac] if gpu_up(gpu) else [mac]
+def gate_passed(manifest, name):
+    """A release may run on a model server only if it passed its release check on that server. Replay
+    returns stored answers, so it needs no check."""
+    return name == "replay" or manifest.get("gate", {}).get(name) == "passed"
+
+
+def permitted(job_backend):
+    """The model servers a job with this backend setting may run on."""
+    return ["gpu", "mac"] if job_backend == "auto" else [job_backend]
+
+
+def route(job_backend, manifest=None):
+    """The servers to try for a job, in order. With a release manifest, only the servers whose release
+    check that release passed: a release checked only on the Mac (v1) never runs on the GPU, whichever
+    way it became live (promote or rollback)."""
+    names = permitted(job_backend)
+    if manifest is not None:
+        names = [n for n in names if gate_passed(manifest, n)]
+    if names == ["gpu", "mac"]:
+        gpu, mac = backends()["gpu"], backends()["mac"]
+        return [gpu, mac] if gpu_up(gpu) else [mac]
+    return [backends()[n] for n in names]
 
 
 def gpu_up(gpu):

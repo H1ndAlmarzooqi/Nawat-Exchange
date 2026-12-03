@@ -94,7 +94,7 @@ def test_overflow_check_runs_on_the_mac(analyst, monkeypatch):
     set_auto(aid)
     job = worker.claim_overflow("w-mac", 1)
     seen = []
-    monkeypatch.setattr(worker.be, "route", lambda backend: seen.append(backend) or [worker.be.backends()["replay"]])
+    monkeypatch.setattr(worker.be, "route", lambda backend, manifest=None: seen.append(backend) or [worker.be.backends()["replay"]])
     worker.run_job(job, "w-mac")
     assert seen == ["mac"]
 
