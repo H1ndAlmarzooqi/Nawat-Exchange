@@ -1,6 +1,8 @@
 """Make personal beta accounts: one random password per tester, stored only as a hash.
 
-Input: a text file with one tester per line, "email, display name, role" (role: analyst, reviewer or admin).
+Input: a text file with one tester per line, "email, display name, role" (role: analyst, reviewer or admin),
+optionally followed by ", companies": the companies the tester works for, separated by ";" (for example
+"Dune; Falcon"). Without it the tester covers the whole portfolio, like the central holdco team (api/nawat/access.py).
 Lines starting with # are ignored.
 
     python3 tools/beta_users.py beta/testers.txt
@@ -36,11 +38,16 @@ def read_testers(path):
         if not line or line.startswith("#"):
             continue
         parts = [p.strip() for p in line.split(",")]
-        if len(parts) != 3 or parts[2] not in ROLES or "@" not in parts[0]:
-            sys.exit(f"{path}:{n}: expected 'email, display name, role' with role in {ROLES}: {line!r}")
+        if len(parts) not in (3, 4) or parts[2] not in ROLES or "@" not in parts[0]:
+            sys.exit(f"{path}:{n}: expected 'email, display name, role[, companies]' with role in {ROLES}: {line!r}")
         if parts[0].lower().endswith("@nawat.test"):
             sys.exit(f"{path}:{n}: {parts[0]} is a demo address; use the tester's own email")
-        testers.append({"email": parts[0].lower(), "name": parts[1], "role": parts[2]})
+        t = {"email": parts[0].lower(), "name": parts[1], "role": parts[2]}
+        if len(parts) == 4:
+            t["coverage"] = [c.strip() for c in parts[3].split(";") if c.strip()]
+            if not t["coverage"]:
+                sys.exit(f"{path}:{n}: the companies column is empty: {line!r}")
+        testers.append(t)
     return testers
 
 

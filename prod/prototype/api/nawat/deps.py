@@ -2,6 +2,7 @@
 
 from fastapi import Depends, HTTPException, Request
 
+from . import access
 from .config import settings
 from .db import pool
 from .seed import is_demo
@@ -14,7 +15,7 @@ def current_user(request: Request):
     if token:
         with pool().connection() as c:
             u = c.execute(
-                """SELECT u.user_id, u.email, u.display_name, u.role FROM session s
+                """SELECT u.user_id, u.email, u.display_name, u.role, u.coverage FROM session s
                              JOIN app_user u USING (user_id) WHERE s.token = %s AND s.expires_at > now()""",
                 (token,),
             ).fetchone()
@@ -32,20 +33,25 @@ def role(*allowed):
     return dep
 
 
-def get_version(c, vid):
+def get_version(c, vid, user=None):
+    """The initiative version; with user, only if that user may see the initiative (access.py)."""
     v = c.execute(
-        """SELECT v.*, i.title, i.created_by AS owner_id FROM initiative_version v
+        """SELECT v.*, i.title, i.company, i.created_by AS owner_id FROM initiative_version v
                      JOIN initiative i USING (initiative_id) WHERE iv_id = %s""",
         (vid,),
     ).fetchone()
     if not v:
         raise HTTPException(404, "No such initiative version")
+    if user is not None:
+        access.require_initiative(user, v["company"], v["owner_id"], "initiative version")
     return v
 
 
-def get_assessment_row(c, aid, lock=False):
+def get_assessment_row(c, aid, lock=False, user=None):
+    """The assessment; with user, only if that user may see its initiative (access.py)."""
     a = c.execute(
-        f"""SELECT a.*, v.initiative_id, v.version, v.sector, v.description, v.requirements, i.title,
+        f"""SELECT a.*, v.initiative_id, v.version, v.sector, v.description, v.requirements, i.title, i.company,
+                             i.created_by AS owner_id,
                              u.display_name AS owner
                       FROM assessment a JOIN initiative_version v USING (iv_id) JOIN initiative i USING (initiative_id)
                       JOIN app_user u ON u.user_id = a.created_by WHERE assessment_id = %s
@@ -54,4 +60,6 @@ def get_assessment_row(c, aid, lock=False):
     ).fetchone()
     if not a:
         raise HTTPException(404, "No such assessment")
+    if user is not None:
+        access.require_initiative(user, a["company"], a["owner_id"], "assessment")
     return a

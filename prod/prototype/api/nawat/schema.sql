@@ -195,3 +195,9 @@ CREATE INDEX IF NOT EXISTS login_failure_ip ON login_failure (ip, at);
 
 -- FR7: a replay re-runs a finished assessment's stored rows with its recorded release (routes/replay.py)
 ALTER TABLE assessment ADD COLUMN IF NOT EXISTS replay_of int REFERENCES assessment (assessment_id);
+
+-- Least privilege (proposal Section 9; Initial Implementation feedback points 1 and 2, see nawat/access.py).
+-- coverage: the companies a user works for; NULL = the whole portfolio (the central holdco team).
+-- initiative.company: the company planning the initiative; NULL = a group-level initiative.
+ALTER TABLE app_user   ADD COLUMN IF NOT EXISTS coverage text[];
+ALTER TABLE initiative ADD COLUMN IF NOT EXISTS company  text;

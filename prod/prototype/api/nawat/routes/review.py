@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, Depends, HTTPException
 
+from .. import access
 from ..db import audit, pool
 from ..deps import get_assessment_row, role
 from ..drafts import refresh_hash
@@ -17,10 +18,17 @@ def not_a_replay(a):
     return a
 
 
+def not_visible(c, aid, user):
+    """Candidate systems of this assessment the user may not see (access.py)."""
+    allowed = access.visible_profiles(user)
+    cands = c.execute("SELECT profile_id FROM assessment_candidate WHERE assessment_id = %s", (aid,)).fetchall()
+    return [x["profile_id"] for x in cands if x["profile_id"] not in allowed]
+
+
 @router.post("/assessments/{aid}/rows/{row_key}/label")
 def change_label(aid: int, row_key: str, body: LabelChange, user=Depends(role("analyst"))):
     with pool().connection() as c:
-        a = not_a_replay(get_assessment_row(c, aid, lock=True))
+        a = not_a_replay(get_assessment_row(c, aid, lock=True, user=user))
         if a["created_by"] != user["user_id"]:
             raise HTTPException(403, "Only the owner can change labels")
         if a["status"] != "draft":
@@ -42,7 +50,7 @@ def change_label(aid: int, row_key: str, body: LabelChange, user=Depends(role("a
 def change_verdict(aid: int, rid: str, body: VerdictChange, user=Depends(role("analyst"))):
     """The analyst corrects the answer for a whole requirement (the screen's "Change the answer")."""
     with pool().connection() as c:
-        a = not_a_replay(get_assessment_row(c, aid, lock=True))
+        a = not_a_replay(get_assessment_row(c, aid, lock=True, user=user))
         if a["created_by"] != user["user_id"]:
             raise HTTPException(403, "Only the owner can change answers")
         if a["status"] != "draft":
@@ -63,7 +71,7 @@ def change_verdict(aid: int, rid: str, body: VerdictChange, user=Depends(role("a
 @router.post("/assessments/{aid}/submit")
 def submit(aid: int, user=Depends(role("analyst"))):
     with pool().connection() as c:
-        a = not_a_replay(get_assessment_row(c, aid, lock=True))
+        a = not_a_replay(get_assessment_row(c, aid, lock=True, user=user))
         if a["created_by"] != user["user_id"]:
             raise HTTPException(403, "Only the owner can send this for review")
         if a["status"] not in ("draft", "rejected"):
@@ -77,7 +85,7 @@ def submit(aid: int, user=Depends(role("analyst"))):
 def reopen(aid: int, user=Depends(role("analyst"))):
     """After a rejection the analyst can correct labels and send it again."""
     with pool().connection() as c:
-        a = not_a_replay(get_assessment_row(c, aid, lock=True))
+        a = not_a_replay(get_assessment_row(c, aid, lock=True, user=user))
         if a["created_by"] != user["user_id"] or a["status"] != "rejected":
             raise HTTPException(409, "Only a rejected assessment can be reopened, by its owner")
         c.execute("UPDATE assessment SET status = 'draft' WHERE assessment_id = %s", (aid,))
@@ -90,9 +98,11 @@ def decide(aid: int, body: Decision, user=Depends(role("reviewer"))):
     if body.decision == "rejected" and not (body.reason or "").strip():
         raise HTTPException(400, "A reason is required to reject")
     with pool().connection() as c:
-        a = not_a_replay(get_assessment_row(c, aid, lock=True))
+        a = not_a_replay(get_assessment_row(c, aid, lock=True, user=user))
         if a["created_by"] == user["user_id"]:
             raise HTTPException(403, "You cannot approve your own work")
+        if not_visible(c, aid, user):
+            raise HTTPException(403, "This assessment uses systems you do not have access to; a reviewer covering them must decide")
         if a["status"] != "submitted":
             raise HTTPException(409, f"This assessment is {a['status']}, not waiting for review")
         if a["content_hash"] != body.content_hash:

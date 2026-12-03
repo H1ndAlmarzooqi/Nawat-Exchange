@@ -12,6 +12,7 @@ class Login(BaseModel):
 
 class NewInitiative(BaseModel):
     title: str = Field(min_length=3, max_length=200)
+    company: str | None = Field(default=None, max_length=100)  # the company planning it; None = group level
 
 
 class Requirement(BaseModel):

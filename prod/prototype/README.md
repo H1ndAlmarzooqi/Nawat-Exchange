@@ -145,7 +145,7 @@ database, MLflow and Grafana.
 | What | Command | Result (9 Nov 2026) |
 | --- | --- | --- |
 | Lint and format | `cd api && ruff check --config pyproject.toml . ../macserver ../tools ../mlflow ../monitoring && ruff format --config pyproject.toml --check . ../macserver ../tools ../mlflow ../monitoring` | clean |
-| Unit, integration, negative, security | `cd api && pytest -q --cov=nawat` (needs a throwaway PostgreSQL, below) | 145 passed, 92% line coverage (re-run 30 Nov 2026) |
+| Unit, integration, negative, security | `cd api && pytest -q --cov=nawat` (needs a throwaway PostgreSQL, below) | 161 passed, 93% line coverage (re-run 3 Dec 2026) |
 | Fault injection (500 runs) and ablation (each safety control switched off) | `cd api && pytest -q -m fault` | passed: 0 invariant violations; each control switched off breaks its rule |
 | Smoke test of a running stack | `NAWAT_DEMO_PASSWORD=… python3 tools/smoke.py` | passed |
 | Browser end-to-end journey | `cd e2e && npm ci && npx playwright install chromium && NAWAT_DEMO_PASSWORD=… SHOTS=shots node journey.mjs` | passed, 8 steps |
