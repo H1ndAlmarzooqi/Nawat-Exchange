@@ -1,0 +1,8 @@
+secret/nawat-serve-key created
+job.batch/nawat-servetp created
+pod/nawat-servetp-9q9gp condition met
+NAME                  READY   STATUS    RESTARTS   AGE   IP            NODE     NOMINATED NODE   READINESS GATES
+nawat-servetp-9q9gp   1/1     Running   0          6s    10.42.0.104   gpu-01   <none>           <none>
+Servers need ~4-5 min after the pod is Ready (see the vLLM log under /work/serve/logs). Then, on the Mac:
+  ssh -N -L 18431:localhost:18431 -L 18432:localhost:18432 -i /Users/hindalimohammedjamanalmarzooqi/.ssh/nawat_cluster hind-almarzooqi@10.127.7.242
+  cd ../.. && NAWAT_BACKEND=auto NAWAT_GPU_KEY=$(cat ~/.nawat/gpu_key) docker compose up -d --build

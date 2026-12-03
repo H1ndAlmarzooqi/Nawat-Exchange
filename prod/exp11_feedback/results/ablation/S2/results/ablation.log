@@ -1,0 +1,9 @@
+11:56:19 waiting for the vLLM servers (100 rows per check; S2: pick (one model per clean card), prefix caching on)
+11:58:36 warm-up check (not measured) 36.0 s
+11:59:03 C rep 1: 27.04 s (step 1 0.0, step 2 27.04), step-2 rows 100, failed 2, step-2 tokens in/out 331569/54712, prefix hits 0.952, busy GPU-s {"0": 0.0, "1": 24.1, "2": 0.0}
+11:59:30 C rep 2: 26.75 s (step 1 0.0, step 2 26.75), step-2 rows 100, failed 1, step-2 tokens in/out 331569/52452, prefix hits 0.952, busy GPU-s {"0": 0.0, "1": 23.7, "2": 0.0}
+11:59:55 C rep 3: 24.0 s (step 1 0.0, step 2 24.0), step-2 rows 100, failed 0, step-2 tokens in/out 331569/52003, prefix hits 0.952, busy GPU-s {"0": 0.0, "1": 21.0, "2": 0.0}
+12:00:18 D rep 1: 22.85 s (step 1 4.08, step 2 18.77), step-2 rows 50, failed 0, step-2 tokens in/out 166181/25146, prefix hits 0.938, busy GPU-s {"0": 0.9, "1": 16.5, "2": 0.0}
+12:00:39 D rep 2: 21.2 s (step 1 1.32, step 2 19.88), step-2 rows 51, failed 0, step-2 tokens in/out 169536/25761, prefix hits 0.939, busy GPU-s {"0": 1.3, "1": 17.7, "2": 0.0}
+12:01:01 D rep 3: 21.54 s (step 1 1.29, step 2 20.25), step-2 rows 53, failed 0, step-2 tokens in/out 176111/29856, prefix hits 0.94, busy GPU-s {"0": 0.9, "1": 18.3, "2": 0.0}
+12:01:01 done

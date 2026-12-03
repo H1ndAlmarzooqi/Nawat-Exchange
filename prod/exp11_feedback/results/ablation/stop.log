@@ -1,0 +1,40 @@
+job.batch "nawat-serve2g" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS        RESTARTS   AGE
+files                  1/1     Running       0          27d
+nawat-ft-all-6lxd8     0/1     Completed     0          17d
+nawat-ft-f1-52wl2      0/1     Completed     0          17d
+nawat-ft-f2-6fqtb      0/1     Completed     0          17d
+nawat-ft-f3-f4qrn      0/1     Completed     0          17d
+nawat-ft-smoke-nngnn   0/1     Completed     0          27d
+nawat-serve2g-lhgsz    1/1     Terminating   0          10d
+job.batch "nawat-serve2g" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS        RESTARTS   AGE
+files                  1/1     Running       0          27d
+nawat-ft-all-6lxd8     0/1     Completed     0          17d
+nawat-ft-f1-52wl2      0/1     Completed     0          17d
+nawat-ft-f2-6fqtb      0/1     Completed     0          17d
+nawat-ft-f3-f4qrn      0/1     Completed     0          17d
+nawat-ft-smoke-nngnn   0/1     Completed     0          27d
+nawat-serve2g-66sxd    1/1     Terminating   0          93s
+job.batch "nawat-serve2g" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS        RESTARTS   AGE
+files                  1/1     Running       0          27d
+nawat-ft-all-6lxd8     0/1     Completed     0          17d
+nawat-ft-f1-52wl2      0/1     Completed     0          17d
+nawat-ft-f2-6fqtb      0/1     Completed     0          17d
+nawat-ft-f3-f4qrn      0/1     Completed     0          17d
+nawat-ft-smoke-nngnn   0/1     Completed     0          27d
+nawat-serve2g-rdrnj    1/1     Terminating   0          30m
+job.batch "nawat-serve2g" deleted from hind-almarzooqi namespace
+secret "nawat-serve-key" deleted from hind-almarzooqi namespace
+NAME                   READY   STATUS        RESTARTS   AGE
+files                  1/1     Running       0          27d
+nawat-ft-all-6lxd8     0/1     Completed     0          17d
+nawat-ft-f1-52wl2      0/1     Completed     0          17d
+nawat-ft-f2-6fqtb      0/1     Completed     0          17d
+nawat-ft-f3-f4qrn      0/1     Completed     0          17d
+nawat-ft-smoke-nngnn   0/1     Completed     0          27d
+nawat-serve2g-z7xbj    1/1     Terminating   0          7m4s

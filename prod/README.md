@@ -17,7 +17,8 @@ Architecture validation experiments (Section L of the architecture document, Oct
 | 7. Timed restore drill (also numbered 7) | How long does a restore take, and is anything lost or reused? | `exp7_restore/` (`drill.py`) | `exp7_restore/RESULTS.md` |
 | 8. Non-LLM baselines | Do keyword and embedding matchers with rules come close to the model? | `exp8_nonllm/` (`nonllm.py`, `compare.py`) | `exp8_nonllm/RESULTS.md` |
 | 9. The submitted system on the GPU | End to end through the portal on gpu-01: 1, 5, 10 and 20 at once | `prototype/tools/load_test.py`, `prototype/deploy/kai/` | `exp9_system_gpu/RESULTS.md` |
-| 10. Tensor parallelism, autoscaling, Mac overflow | TP=2 vs one card vs one model per card at 1-40 at once; worker autoscaler 4/8/12; speculative-decoding probe (run 15-16 Nov; TP 20% faster alone, spec. decoding slower) | `prototype/deploy/kai/serve_tp.yaml`, `prototype/api/nawat/autoscale.py` | `exp10_scale/RESULTS.md` |
+| 10. Tensor parallelism, autoscaling, Mac overflow | TP=2 vs one card vs one model per card at 1-40 at once; worker autoscaler 4/8/12; speculative-decoding probe (run 15-16 Nov; TP 20% faster alone vs a shared card, not vs a card of its own (Exp 11); spec. decoding slower) | `prototype/deploy/kai/serve_tp.yaml`, `prototype/api/nawat/autoscale.py` | `exp10_scale/RESULTS.md` |
+| 11. Ablation and load re-test (Initial Implementation feedback 6-7, 3 Dec) | Which serving choices earn their place (rows together, prefix cache, step-1 filter, TP; B13 x3), and do NFR1/NFR2 hold through the app, repeated and with different briefs? | `exp11_feedback/` | `exp11_feedback/README.md`: NFR2 p95 193-272 s (B13), 300-381 s (mixed), not met; TP no faster for one check |
 
 Business estimate (how often capabilities repeat): `business/business_estimate.md`.
 

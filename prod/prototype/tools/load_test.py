@@ -180,10 +180,11 @@ def main():
         s = summary(res, time.time() - t0)
         runs.append({"run": rep, "started": datetime.now().astimezone().isoformat(), "summary": s, "assessments": res})
         print(f"{a.tag} run {rep}: " + json.dumps(s), flush=True)
-    os.makedirs(a.out, exist_ok=True)
-    path = os.path.join(a.out, f"{a.tag}.json")
-    with open(path, "w") as f:
-        json.dump({"tag": a.tag, "n": a.n, "repeat": a.repeat, "base": a.base, "briefs": ids, "runs": runs}, f, indent=1)
+        # saved after every run, so a run lost later (VPN drop, Experiment 11) does not lose the earlier ones
+        os.makedirs(a.out, exist_ok=True)
+        path = os.path.join(a.out, f"{a.tag}.json")
+        with open(path, "w") as f:
+            json.dump({"tag": a.tag, "n": a.n, "repeat": a.repeat, "base": a.base, "briefs": ids, "runs": runs}, f, indent=1)
     print("saved", path)
 
 

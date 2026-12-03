@@ -1,6 +1,6 @@
 # Experiment 10: tensor parallelism, worker autoscaling, Mac overflow (final deliverable)
 
-**Status: run on gpu-01 on 15-16 Nov 2026. Results: `RESULTS.md`.** 8 workers on the TP setup were measured inside the
+**Status: run on gpu-01 on 15-16 Nov 2026. Results: `RESULTS.md`.** Two of its conclusions (TP ~20% faster, ~185 s through the app) were re-measured and corrected in Experiment 11 (`../exp11_feedback/`). 8 workers on the TP setup were measured inside the
 cluster (phase I, `incluster/`), after three tries through a path from the Mac lost rows; see RESULTS.md section 2b.
 
 ## Why

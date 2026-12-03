@@ -1,0 +1,907 @@
+{
+ "setup": "E",
+ "rep": 1,
+ "server": "S3: tp (step 2 over 2 cards), prefix caching on",
+ "together": true,
+ "step1_filter": true,
+ "total_s": 25.61,
+ "step1_s": 1.27,
+ "step2_s": 24.34,
+ "to_step2": 49,
+ "rows_failed": 2,
+ "failures": [
+  "step 2: the answer hit the 1,500-token limit before giving a label (on every server)"
+ ],
+ "step1_vllm": {
+  "requests": 100.0,
+  "prompt_tokens": 41925.0,
+  "generated_tokens": 100.0,
+  "generated_per_request": 1.0,
+  "prefix_cache_hit_share": 0.436,
+  "prefill_s_sum": 10.8,
+  "decode_s_sum": 0.0,
+  "queue_s_sum": 42.1,
+  "decode_share_of_model_time": 0.0,
+  "ttft_mean_s": 0.58,
+  "spec_draft_tokens": null,
+  "spec_acceptance": null
+ },
+ "step2_vllm": {
+  "requests": 49.0,
+  "prompt_tokens": 162750.0,
+  "generated_tokens": 28999.0,
+  "generated_per_request": 591.8,
+  "prefix_cache_hit_share": 0.939,
+  "prefill_s_sum": 8.4,
+  "decode_s_sum": 590.8,
+  "queue_s_sum": 5.1,
+  "decode_share_of_model_time": 0.986,
+  "ttft_mean_s": 0.34,
+  "spec_draft_tokens": null,
+  "spec_acceptance": null
+ },
+ "gpu": {
+  "0": {
+   "busy_gpu_s": 23.4,
+   "util_mean": 93.5,
+   "mem_max_mib": 39476
+  },
+  "1": {
+   "busy_gpu_s": 22.2,
+   "util_mean": 88.7,
+   "mem_max_mib": 25262
+  },
+  "2": {
+   "busy_gpu_s": 0.0,
+   "util_mean": 0.0,
+   "mem_max_mib": 0
+  }
+ },
+ "rows": [
+  {
+   "row_key": "R1|C1.1",
+   "status": "ok",
+   "label": "adaptable",
+   "p_yes": 0.5,
+   "tokens": 514,
+   "s2_ms": 11817,
+   "step2": true
+  },
+  {
+   "row_key": "R1|C1.2",
+   "status": "ok",
+   "label": "adaptable",
+   "p_yes": 0.5,
+   "tokens": 774,
+   "s2_ms": 15777,
+   "step2": true
+  },
+  {
+   "row_key": "R1|C1.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.43782349911420193,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R1|C1.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406687981454,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R1|C10.1",
+   "status": "ok",
+   "label": "reusable",
+   "p_yes": 0.5312093733737563,
+   "tokens": 872,
+   "s2_ms": 17224,
+   "step2": true
+  },
+  {
+   "row_key": "R1|C10.2",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 816,
+   "s2_ms": 16407,
+   "step2": true
+  },
+  {
+   "row_key": "R1|C10.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R1|C10.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.34864512179822543,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R1|C11.1",
+   "status": "ok",
+   "label": "reusable",
+   "p_yes": 0.5,
+   "tokens": 387,
+   "s2_ms": 9484,
+   "step2": true
+  },
+  {
+   "row_key": "R1|C11.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R1|C11.3",
+   "status": "ok",
+   "label": "reusable",
+   "p_yes": 0.5,
+   "tokens": 856,
+   "s2_ms": 17037,
+   "step2": true
+  },
+  {
+   "row_key": "R1|C11.4",
+   "status": "ok",
+   "label": "reusable",
+   "p_yes": 0.5,
+   "tokens": 458,
+   "s2_ms": 10865,
+   "step2": true
+  },
+  {
+   "row_key": "R1|C2.1",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 452,
+   "s2_ms": 10730,
+   "step2": true
+  },
+  {
+   "row_key": "R1|C2.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406687981454,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R1|C2.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.40733340004593027,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R1|C2.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.40733340004593027,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R1|C24.1",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 338,
+   "s2_ms": 8386,
+   "step2": true
+  },
+  {
+   "row_key": "R1|C24.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5,
+   "tokens": 463,
+   "s2_ms": 10984,
+   "step2": true
+  },
+  {
+   "row_key": "R1|C24.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.43782349911420193,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R1|C24.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3486451285660856,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C1.1",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C1.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5,
+   "tokens": 618,
+   "s2_ms": 13376,
+   "step2": true
+  },
+  {
+   "row_key": "R2|C1.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C1.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406617944891,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C10.1",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C10.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C10.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C10.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3486451285660856,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C11.1",
+   "status": "ok",
+   "label": "adaptable",
+   "p_yes": 0.5312093733737563,
+   "tokens": 424,
+   "s2_ms": 10169,
+   "step2": true
+  },
+  {
+   "row_key": "R2|C11.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.43782349911420193,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C11.3",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5312093733737563,
+   "tokens": 618,
+   "s2_ms": 13385,
+   "step2": true
+  },
+  {
+   "row_key": "R2|C11.4",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5312093733737563,
+   "tokens": 436,
+   "s2_ms": 10370,
+   "step2": true
+  },
+  {
+   "row_key": "R2|C2.1",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5312093733737563,
+   "tokens": 385,
+   "s2_ms": 9323,
+   "step2": true
+  },
+  {
+   "row_key": "R2|C2.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.40733340004593027,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C2.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.43782349911420193,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C2.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.40733340004593027,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R2|C24.1",
+   "status": "ok",
+   "label": "adaptable",
+   "p_yes": 0.5312093733737563,
+   "tokens": 1274,
+   "s2_ms": 21859,
+   "step2": true
+  },
+  {
+   "row_key": "R2|C24.2",
+   "status": "ok",
+   "label": "reusable",
+   "p_yes": 0.5,
+   "tokens": 868,
+   "s2_ms": 17156,
+   "step2": true
+  },
+  {
+   "row_key": "R2|C24.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5,
+   "tokens": 1173,
+   "s2_ms": 20734,
+   "step2": true
+  },
+  {
+   "row_key": "R2|C24.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.40733340004593027,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C1.1",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C1.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5,
+   "tokens": 570,
+   "s2_ms": 12608,
+   "step2": true
+  },
+  {
+   "row_key": "R3|C1.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.43782349911420193,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C1.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406687981454,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C10.1",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C10.2",
+   "status": "ok",
+   "label": "adaptable",
+   "p_yes": 0.5,
+   "tokens": 372,
+   "s2_ms": 8985,
+   "step2": true
+  },
+  {
+   "row_key": "R3|C10.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C10.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406687981454,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C11.1",
+   "status": "ok",
+   "label": "adaptable",
+   "p_yes": 0.5,
+   "tokens": 441,
+   "s2_ms": 10423,
+   "step2": true
+  },
+  {
+   "row_key": "R3|C11.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C11.3",
+   "status": "ok",
+   "label": "adaptable",
+   "p_yes": 0.5,
+   "tokens": 428,
+   "s2_ms": 10196,
+   "step2": true
+  },
+  {
+   "row_key": "R3|C11.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5,
+   "tokens": 1019,
+   "s2_ms": 18933,
+   "step2": true
+  },
+  {
+   "row_key": "R3|C2.1",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5,
+   "tokens": 392,
+   "s2_ms": 9436,
+   "step2": true
+  },
+  {
+   "row_key": "R3|C2.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406687981454,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C2.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.43782349911420193,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C2.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406617944891,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C24.1",
+   "status": "ok",
+   "label": "conflict",
+   "p_yes": 0.5312093733737563,
+   "tokens": 1013,
+   "s2_ms": 18892,
+   "step2": true
+  },
+  {
+   "row_key": "R3|C24.2",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 540,
+   "s2_ms": 12118,
+   "step2": true
+  },
+  {
+   "row_key": "R3|C24.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R3|C24.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.40733340004593027,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R4|C1.1",
+   "status": "failed",
+   "failure": "step 2: the answer hit the 1,500-token limit before giving a label (on every server)",
+   "p_yes": 0.5,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C1.2",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 390,
+   "s2_ms": 9299,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C1.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.43782349911420193,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R4|C1.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406687981454,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R4|C10.1",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5312093733737563,
+   "tokens": 469,
+   "s2_ms": 10846,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C10.2",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 307,
+   "s2_ms": 7516,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C10.3",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 480,
+   "s2_ms": 10994,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C10.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406617944891,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R4|C11.1",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 391,
+   "s2_ms": 9375,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C11.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R4|C11.3",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5312093733737563,
+   "tokens": 602,
+   "s2_ms": 13014,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C11.4",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5312093733737563,
+   "tokens": 243,
+   "s2_ms": 6141,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C2.1",
+   "status": "ok",
+   "label": "reusable",
+   "p_yes": 0.5,
+   "tokens": 623,
+   "s2_ms": 13279,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C2.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.40733340004593027,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R4|C2.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R4|C2.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406687981454,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R4|C24.1",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5312093733737563,
+   "tokens": 406,
+   "s2_ms": 9704,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C24.2",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 400,
+   "s2_ms": 9573,
+   "step2": true
+  },
+  {
+   "row_key": "R4|C24.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R4|C24.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406687981454,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R5|C1.1",
+   "status": "ok",
+   "label": "adaptable",
+   "p_yes": 0.5,
+   "tokens": 910,
+   "s2_ms": 17425,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C1.2",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5312093733737563,
+   "tokens": 450,
+   "s2_ms": 10411,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C1.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R5|C1.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.40733340004593027,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R5|C10.1",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5,
+   "tokens": 469,
+   "s2_ms": 10728,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C10.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5312093733737563,
+   "tokens": 470,
+   "s2_ms": 10747,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C10.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5,
+   "tokens": 396,
+   "s2_ms": 9323,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C10.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406687981454,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R5|C11.1",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.5,
+   "tokens": 577,
+   "s2_ms": 12578,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C11.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.46879062662624377,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R5|C11.3",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5312093733737563,
+   "tokens": 426,
+   "s2_ms": 9978,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C11.4",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 375,
+   "s2_ms": 8923,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C2.1",
+   "status": "ok",
+   "label": "unknown",
+   "p_yes": 0.5,
+   "tokens": 425,
+   "s2_ms": 9911,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C2.2",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.40733340004593027,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R5|C2.3",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.43782349911420193,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R5|C2.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.3775406687981454,
+   "tokens": 0,
+   "step2": false
+  },
+  {
+   "row_key": "R5|C24.1",
+   "status": "ok",
+   "label": "reusable",
+   "p_yes": 0.5,
+   "tokens": 436,
+   "s2_ms": 10211,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C24.2",
+   "status": "failed",
+   "failure": "step 2: the answer hit the 1,500-token limit before giving a label (on every server)",
+   "p_yes": 0.5312093733737563,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C24.3",
+   "status": "ok",
+   "label": "reusable",
+   "p_yes": 0.5,
+   "tokens": 253,
+   "s2_ms": 6286,
+   "step2": true
+  },
+  {
+   "row_key": "R5|C24.4",
+   "status": "ok",
+   "label": "no_bearing",
+   "p_yes": 0.40733340004593027,
+   "tokens": 0,
+   "step2": false
+  }
+ ]
+}
