@@ -1,13 +1,17 @@
 """Load test of a running stack through the portal API, like a browser (standard library only).
 
-Each assessment gets its own NEW initiative from example brief B13 (its hand-written requirements and the 5
-proposed systems), so jobs never dedupe. N assessments are started at once (alternating analyst@ and
+Each assessment gets its own NEW initiative from an example brief (B13 unless --briefs says otherwise: its
+hand-written requirements and the 5 proposed systems), so jobs never dedupe. N assessments are started at once (alternating analyst@ and
 analyst2@), each polled until it leaves queued/running. Per assessment it records the stage times the API
 returns (created_at -> claimed_at = queue wait, -> step1_done_at = step 1, -> step2_done_at = step 2,
 -> finished_at), failed rows and which server answered each row.
 
     NAWAT_DEMO_PASSWORD=... python tools/load_test.py --n 5 --tag load5 --out ../exp9_system_gpu
     python tools/load_test.py --n 1 --repeat 3 --tag single ...      # 3 runs of 1 alone, one after another
+    python tools/load_test.py --n 20 --briefs mixed --tag mixed20 ...  # 20 different briefs, not B13 twenty times
+
+--briefs: B13 (default, as in Experiments 9 and 10), "mixed" (all example briefs in turn, so prompts differ in
+size and content and prefix caching helps less: Initial Implementation feedback point 6), or a comma list of ids.
 
 Writes <out>/<tag>.json (raw) and prints a summary line per run.
 """
@@ -69,7 +73,7 @@ def one(p, ex, tag, k, timeout):
         {
             "sector": ex["sector"],
             "description": ex["description"],
-            "example_id": "B13",
+            "example_id": ex["id"],
             "requirements": [{"text": r["text"], "mandatory": r["mandatory"]} for r in ex["requirements"]],
         },
     )
@@ -88,6 +92,8 @@ def one(p, ex, tag, k, timeout):
         labels[lab] = labels.get(lab, 0) + 1
     return {
         "assessment_id": aid,
+        "brief": ex["id"],
+        "requirements": len(ex["requirements"]),
         "status": s["status"],
         "release_id": s.get("release_id"),
         "backend": s.get("backend"),
@@ -156,15 +162,20 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--out", default="../exp9_system_gpu")
     ap.add_argument("--timeout", type=float, default=1800)
+    ap.add_argument("--briefs", default="B13", help='B13, "mixed" (every example brief in turn) or a comma list of ids')
     a = ap.parse_args()
     pw = os.environ.get("NAWAT_DEMO_PASSWORD") or sys.exit("set NAWAT_DEMO_PASSWORD")
     portals = [Portal(a.base, USERS[k % 2], pw) for k in range(min(a.n, 2))]
-    ex = next(e for e in portals[0].call("GET", "/examples") if e["id"] == "B13")
+    examples = {e["id"]: e for e in portals[0].call("GET", "/examples")}
+    ids = list(examples) if a.briefs == "mixed" else [b.strip() for b in a.briefs.split(",")]
+    briefs = [examples[i] for i in ids]
     runs = []
     for rep in range(a.repeat):
         t0 = time.time()
         with cf.ThreadPoolExecutor(a.n) as pool:
-            futs = [pool.submit(one, portals[k % len(portals)], ex, f"{a.tag}.{rep}", k, a.timeout) for k in range(a.n)]
+            futs = [
+                pool.submit(one, portals[k % len(portals)], briefs[k % len(briefs)], f"{a.tag}.{rep}", k, a.timeout) for k in range(a.n)
+            ]
             res = [f.result() for f in futs]
         s = summary(res, time.time() - t0)
         runs.append({"run": rep, "started": datetime.now().astimezone().isoformat(), "summary": s, "assessments": res})
@@ -172,7 +183,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     path = os.path.join(a.out, f"{a.tag}.json")
     with open(path, "w") as f:
-        json.dump({"tag": a.tag, "n": a.n, "repeat": a.repeat, "base": a.base, "runs": runs}, f, indent=1)
+        json.dump({"tag": a.tag, "n": a.n, "repeat": a.repeat, "base": a.base, "briefs": ids, "runs": runs}, f, indent=1)
     print("saved", path)
 
 
