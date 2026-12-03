@@ -14,7 +14,7 @@ All results below were produced on 9 November 2026 from the code in this reposit
 | Ablation | Each safety control switched off in turn | 3 tests, 60 runs each | each breaks its rule |
 | End-to-end (browser) | The full journey in Chromium against the running stack | 8 steps | passed, `evidence/e2e/` |
 | Smoke | The running stack: health, one assessment, metrics target, HTTP redirect | 4 checks | passed |
-| Drills | Worker killed mid-run; database restored from backup | 2 | passed |
+| Drills | Worker killed mid-run; database restored from backup; off-host copy restored | 3 | passed |
 | Performance | GPU latency, capacity and repeatability (Experiments 1, 3 to 7) | see below | measured |
 
 `pytest` (everything except the fault suite) gives **161 passed** with **93% line coverage** of
@@ -150,6 +150,16 @@ The CI `stack` job runs it on every pull request and every push to main and uplo
   - the service was healthy again in 4 s;
   - assessments made after the backup were lost as expected;
   - the next new assessment got ID 10002, not 2, so lost IDs are never reused.
+- **Off-host backup drill** (3 December 2026, feedback point 6, `evidence/offhost_backup_drill.txt`):
+  - with `NAWAT_OFFHOST=user@host:path` set, `backup.sh` streams every new dump over SSH to a second
+    machine (here Hind's home on the cluster login node, folder mode 700), renames it there only
+    when its SHA-256 matches the local file, and keeps the newest `NAWAT_OFFHOST_KEEP` (48) copies;
+  - copy of one 0.6 MB dump: 11 s, almost all SSH handshake over the VPN; checksums matched;
+  - that off-host copy, fetched back, was restored into a throwaway PostgreSQL 16 container
+    (not the live database): ready in 0.9 s, `pg_restore` 0.16 s, no errors;
+  - restored counts equal live up to the dump time: 7 assessments, 1,119 row results, 10 users;
+  - retention checked with keep = 2 in a test folder: only the newest 2 copies stayed.
+  - Limit: the copy needs the VPN; a failed copy is logged and the local backups go on.
 - **Year-sized restore** (Experiment 7, `../exp7_restore/`): 1.3 GB and 600,300 rows, restored and verified in 54.3 s against the 30-minute target (NFR7).
 
 ## 8. Performance (GPU, Experiments 1, 3 to 7 and 9)

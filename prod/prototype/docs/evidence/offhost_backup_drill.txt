@@ -1,0 +1,26 @@
+Off-host backup drill, 3 December 2026 (Initial Implementation feedback point 6)
+Host: Hind's Mac (Docker Desktop). Off-host target: Hind's home on the cluster login node
+(~/nawat_backups, mode 700, files mode 600), reached over SSH with the existing cluster key.
+
+1. Manual copy of the newest hourly dump
+   file        nawat_20261203T100402Z.dump, 619,400 bytes
+   copy        11 s (SSH stream over the VPN; almost all of it is the SSH handshake)
+   sha256 Mac  80abc0f5443eb94ed3da59707ac2261eb49e8951604fcc17f13d142b794990cc
+   sha256 copy 80abc0f5443eb94ed3da59707ac2261eb49e8951604fcc17f13d142b794990cc   match
+
+2. Restore of THAT copy (fetched back from the cluster, not the local file)
+   fetch back  11 s, sha256 unchanged
+   target      throwaway container postgres:16.10 (name nawat-drill, removed after); live DB untouched
+   container ready 0.9 s, pg_restore 0.16 s, no errors (--exit-on-error)
+   counts      restored: assessment 7, row_result 1119, app_user 10, audit_log 2199
+               live, rows created up to the dump time: assessment 7, row_result 1119
+               live now: assessment 7, row_result 1119, app_user 10, audit_log 2204
+               (the 5 newer audit entries were written after the dump: expected)
+
+3. Automatic copy (backup.sh with NAWAT_OFFHOST set, backup service rebuilt with an SSH client)
+   nawat_20261203T111232Z.dump 619,764 bytes, copied in 11 s, remote sha256 checked before rename:
+   "offhost copy nawat_20261203T111232Z.dump ok to ...:nawat_backups, sha256 matches, in 11s"
+   sha256 Mac and copy both 0e4e824d19df740b9fd07b40c96d09793146f3330570c713722dbb7acc8b7f47
+
+4. Retention: three one-off backups into a test folder with NAWAT_OFFHOST_KEEP=2
+   left nawat_20261203T111326Z.dump and nawat_20261203T111339Z.dump (the newest 2); folder removed after.

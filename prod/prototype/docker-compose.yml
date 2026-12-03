@@ -97,16 +97,21 @@ services:
 
   # ---------- backups: pg_dump every hour into ./backups (restore: backup/restore.sh) ----------
   backup:
-    image: postgres:16.10@sha256:21f6013073bc6b92830a2129570e2f5ec42a6c734b5a985a41e83aa58f54c3c1
+    build: ./backup
     restart: unless-stopped
     entrypoint: ["/backup/backup.sh"]
     environment:
       NAWAT_DB_PASSWORD: ${NAWAT_DB_PASSWORD:?set NAWAT_DB_PASSWORD in .env}
       NAWAT_BACKUP_EVERY: ${NAWAT_BACKUP_EVERY:-3600}
       NAWAT_BACKUP_KEEP: ${NAWAT_BACKUP_KEEP:-48}
+      # off-host copy of every dump, off unless set (e.g. user@host:nawat_backups)
+      NAWAT_OFFHOST: ${NAWAT_OFFHOST:-}
+      NAWAT_OFFHOST_KEEP: ${NAWAT_OFFHOST_KEEP:-48}
     volumes:
       - ./backup:/backup:ro
       - ./backups:/backups
+      # SSH private key for NAWAT_OFFHOST (path on the host); unset = no key mounted
+      - ${NAWAT_OFFHOST_KEY_FILE:-/dev/null}:/run/secrets/offhost_key:ro
     depends_on:
       api: {condition: service_started}
 
