@@ -21,7 +21,7 @@ Paths are relative to `prod/prototype/` unless they start with `../`.
 | FR5 | A system failure is shown as a failure, never as "unknown" | Completed | `backends.run_step2`, `worker.result("failed")`; UI "Could not finish" | Fault suite rule 3; ablation: switching it off saves 38–64 rows as "unknown" (three runs) |
 | FR6 | A reviewer approves one exact draft version; analysts cannot approve their own work | Completed | `routes/review.py::decide` (content-hash check, owner ≠ reviewer) | `test_flow.py` (stale hash 409, analyst 403); `test_negative.py` |
 | FR7 | Every assessment records release, snapshot and version, and can be replayed | Completed | `routes/replay.py`; columns `release_id`, `snapshot_id`, `iv_id`, `replay_of` | `test_replay.py` (100/100 after a rollback, in replay mode, where stored answers are returned; this proves the record and the routing, not that a live model gives the same labels; for that see `../../exp4_capacity/RESULTS_exp4-6.md`, section 2); E2E step 6 (also replay mode) |
-| FR8 | Promote only after the release check passes; roll back in one step | Completed | `routes/releases.py` (promote gated on `manifest.gate`; rollback never blocked); MLflow alias follows | `test_negative.py::test_a_release_that_failed_its_check_cannot_go_live`; `test_unit_mlflow.py`; E2E steps 7–8 |
+| FR8 | Promote only after the release check passes; roll back in one step | Completed | `routes/releases.py` (promote needs a passed check on every server the deployment may use; rollback never blocked); `backends.route` sends a release only to servers whose check it passed; MLflow alias follows | `test_negative.py::test_a_release_that_failed_its_check_cannot_go_live`; `test_release_gate.py`; `test_unit_mlflow.py`; E2E steps 7–8 |
 
 ## 2. Service requirements (NFR)
 
@@ -97,3 +97,13 @@ Paths are relative to `prod/prototype/` unless they start with `../`.
 | 6. Throughput and GPU-seconds measured separately | NFR3 and NFR4 rows above |
 | 7. Show harness, optimisation, scalability, orchestration, hybrid | Worker and queue (harness), Exp 1–7 (optimisation and scaling), admission control, GPU → Mac fallback (hybrid) |
 | 8. Backup and recovery: real rollback and restore | Restore drill (4 s live, 54 s year-sized), worker-kill drill, rollback in the E2E test |
+
+## 8. Professor feedback on the Initial Implementation (received 3 Dec 2026)
+
+| Point | Response in the implementation | Evidence |
+| --- | --- | --- |
+| 1. No company-level filtering of profiles | Each profile has a company and an access label (`data/access.json`: shared or restricted). Each user has a coverage: the whole portfolio (the central holdco team, who must see across companies to find reuse) or a list of companies. The filter applies to the profile list, the BM25 shortlist and starting a check. The worker checks again before any model call and once more before the result is ready (`nawat/access.py`, `worker.recheck_access`). | `test_access.py` (9 tests, including the ablation where the filter is off and a restricted system leaks) |
+| 2. No data-level authorisation | Initiatives carry a company. Initiatives and assessments are visible only to their creator, users covering that company, the central team and admins; others get 404. Systems a viewer may not see are withheld from an assessment, and a reviewer who cannot see one cannot approve. | `test_access.py` |
+| 3. Release gate not enforced per backend | A release runs only on the servers whose check it passed; with none left, rows fail with the reason. Promote needs a passed check on every server the deployment may use (GPU and Mac under `auto`). | `test_release_gate.py` |
+| 4. Own test cases | Answered in the report (Hind's own runs, 22–29 Nov). | `docs/beta_feedback.md` |
+| 5. Admission control under simultaneous arrival | Admission runs under a transaction-level PostgreSQL advisory lock. | `test_admission_concurrency.py` (16 simultaneous requests, limit 5, exactly 5 admitted, three rounds) |

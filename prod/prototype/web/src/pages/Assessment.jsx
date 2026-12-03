@@ -383,6 +383,10 @@ function HowMade({ a, profiles, owner, user }) {
             );
           })}
         </div>
+        {a.withheld_systems > 0 &&
+          <p className="small muted" style={{ marginTop: 10 }}>
+            {a.withheld_systems === 1 ? "1 more system was" : `${a.withheld_systems} more systems were`} checked that you do not have access to. Their answers are not shown.
+          </p>}
         {owner && a.status === "draft" &&
           <p className="small" style={{ marginTop: 10 }}><a href={`#/assessments/${a.assessment_id}/systems`}>Check against different systems</a></p>}
       </details>

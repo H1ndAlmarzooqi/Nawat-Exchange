@@ -15,6 +15,7 @@ from ..config import settings
 from ..db import audit, pool
 from ..deps import current_user, get_assessment_row
 from .assessments import admit
+from .review import not_visible
 
 router = APIRouter()
 FINISHED = ("draft", "submitted", "approved", "rejected", "superseded")
@@ -23,13 +24,15 @@ FINISHED = ("draft", "submitted", "approved", "rejected", "superseded")
 @router.post("/assessments/{aid}/replay", status_code=201)
 def replay(aid: int, response: Response, user=Depends(current_user)):
     with pool().connection() as c:
-        a = get_assessment_row(c, aid)
+        a = get_assessment_row(c, aid, user=user)
         if a["replay_of"] is not None:
             raise HTTPException(409, "This is already a replay; replay the original assessment")
         if a["status"] not in FINISHED:
             raise HTTPException(409, f"Only a finished assessment can be replayed, not one that is {a['status']}")
         if user["role"] == "analyst" and a["created_by"] != user["user_id"]:
             raise HTTPException(403, "Only the owner, a reviewer or an administrator can replay this assessment")
+        if not_visible(c, aid, user):
+            raise HTTPException(403, "This assessment uses systems you do not have access to")
         n = c.execute("SELECT count(*) + 1 AS n FROM assessment WHERE replay_of = %s", (aid,)).fetchone()["n"]
         tag = hashlib.sha256(f"{a['candidate_set_hash']}:replay:{n}".encode()).hexdigest()[:16]
         new = c.execute(
@@ -53,7 +56,7 @@ def replay(aid: int, response: Response, user=Depends(current_user)):
 def replays(aid: int, user=Depends(current_user)):
     """Each replay of this assessment and how its labels compare with the original's."""
     with pool().connection() as c:
-        get_assessment_row(c, aid)
+        get_assessment_row(c, aid, user=user)
         out = c.execute(
             """SELECT a.assessment_id, a.status, a.release_id, a.backend, a.created_at, a.finished_at, a.rows_total
                FROM assessment a WHERE a.replay_of = %s ORDER BY a.created_at""",

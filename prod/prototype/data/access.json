@@ -1,0 +1,6 @@
+{
+  "_about": "Access label per capability profile (proposal Section 9: every capability record carries a company and an access label). shared: anyone in the portfolio may see it. restricted: only users covering the owning company, and the central team. Profiles not listed are shared; the company comes from the alias in the profile title. Kept outside profiles.json so the frozen snapshot and its id do not change.",
+  "P22": {"access": "restricted", "why": "patient screening programme"},
+  "P23": {"access": "restricted", "why": "fraud and mule-account controls"},
+  "P24": {"access": "restricted", "why": "fraud investigation leads"}
+}

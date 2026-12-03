@@ -17,7 +17,7 @@ All results below were produced on 9 November 2026 from the code in this reposit
 | Drills | Worker killed mid-run; database restored from backup | 2 | passed |
 | Performance | GPU latency, capacity and repeatability (Experiments 1, 3 to 7) | see below | measured |
 
-`pytest` (everything except the fault suite) gives **145 passed** with **92% line coverage** of
+`pytest` (everything except the fault suite) gives **161 passed** with **93% line coverage** of
 `nawat/`. The lines not covered are mostly the live HTTP client to the model servers. Those
 lines are exercised by `test_live.py` against stand-in servers and by the GPU experiments.
 
@@ -39,6 +39,9 @@ lines are exercised by `test_live.py` against stand-in servers and by the GPU ex
 | `test_flow.py` | 5 | The full flow: initiative, versions, proposed systems, Run, draft, answer change, submit; a stale content hash is refused, then the reviewer approves (FR6). Clicking Run twice gives one job (FR3). A row with no saved answer is shown as failed, not invented (FR5). Cancel stops the worker. Answers are grouped per requirement. |
 | `test_live.py` | 4 | The live path against stand-in servers that speak the vLLM API: GPU timings are recorded. With the GPU down from the start, the Mac answers. When the GPU fails mid-run, the rest goes to the Mac. An over-long answer on the GPU is retried on the Mac. |
 | `test_reliability.py` | 6 | A job that errors is retried up to 3 times, then marked failed with its reason. A dead worker's job is taken over when its lease runs out, then given up after 3 tries. A failed check can be started again. A full queue answers 429 with Retry-After. The place in line is shown. One person cannot fill the queue. |
+| `test_access.py` | 9 | Least privilege and data-level authorisation (Initial Implementation feedback 1 and 2). The profile list and the BM25 shortlist hide restricted systems from users who do not cover their company. Starting a check on one is refused. The worker re-checks before any model call (a withdrawn system never reaches the model) and again before the result is ready. Scoped users cannot read, list or replay other companies' work. A reviewer who cannot see a system cannot approve. Ablation: with the filter off, the restricted system leaks. |
+| `test_release_gate.py` | 4 | A release runs only on the servers whose release check it passed (feedback 3): a Mac-only release never goes to the GPU, and with no cleared server every row fails with the reason. Promote needs a passed check on every server the deployment may use. |
+| `test_admission_concurrency.py` | 3 | 16 Run requests released at the same instant against a limit of 5: exactly 5 admitted, three rounds (feedback 5). |
 | `test_replay.py` | 2 | FR7: after a rollback to v1, a finished v2 assessment is replayed with its recorded release (v2), on the same 100 rows and prompts, and gives 100 of 100 labels the same in replay mode. A replay is kept out of the lists and cannot be submitted or replayed again. Only the owner, a reviewer or the admin may replay. |
 | `test_metrics.py` | 3 | `/metrics` serves the HTTP and database metrics the alert rules use. `/v1/health` returns 503 when PostgreSQL is unreachable. A worker busy with a long job still counts as alive (found while recording the demo). |
 | `test_login_limit.py` | 3 | 5 wrong passwords lock that email for 15 minutes (429 with Retry-After), even with the right password and from another address. Once the window passes, sign-in works and the count is cleared. One address trying many emails is limited at 20. |

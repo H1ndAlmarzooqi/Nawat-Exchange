@@ -6,6 +6,7 @@ import time
 from fastapi import APIRouter, Depends, HTTPException, Response
 from psycopg.types.json import Jsonb
 
+from .. import access
 from ..config import settings
 from ..db import audit, pool
 from ..deps import current_user, get_assessment_row, get_version, role
@@ -22,15 +23,19 @@ def create_assessment(body: NewAssessment, response: Response, user=Depends(role
     unknown = [p for p in body.profile_ids if p not in s.profiles]
     if unknown:
         raise HTTPException(400, f"Unknown profiles: {', '.join(unknown)}")
+    allowed = access.visible_profiles(user)
+    hidden = [p for p in body.profile_ids if p not in allowed]
+    if hidden:
+        raise HTTPException(403, f"You do not have access to: {', '.join(hidden)}")
     pids = list(dict.fromkeys(body.profile_ids))
     cand_hash = hashlib.sha256(",".join(sorted(pids)).encode()).hexdigest()[:16]
     with pool().connection() as c:
-        v = get_version(c, body.initiative_version_id)
+        v = get_version(c, body.initiative_version_id, user)
         if v["owner_id"] != user["user_id"]:
             raise HTTPException(403, "Only the analyst who owns this initiative can run it")
         release = c.execute("SELECT release_id FROM release WHERE status = 'active'").fetchone()["release_id"]
         t0 = time.monotonic()
-        scored = s.rank_scored(v["title"], v["sector"], v["description"], v["requirements"])
+        scored = s.rank_scored(v["title"], v["sector"], v["description"], v["requirements"], allowed)
         proposed = [pid for pid, _ in scored[:5]]
         top_score = scored[0][1] if scored else None
         rows = s.build_rows(v["requirements"], pids, v["description"])
@@ -119,19 +124,21 @@ def admit(c, aid, user):
 @router.get("/assessments")
 def list_assessments(status: str | None = None, user=Depends(current_user)):
     with pool().connection() as c:
-        return c.execute(
-            """SELECT a.assessment_id, a.status, a.release_id, a.finished_at, i.title, v.version, u.display_name AS owner
+        rows = c.execute(
+            """SELECT a.assessment_id, a.status, a.release_id, a.finished_at, i.title, v.version, u.display_name AS owner,
+                      i.company, i.created_by AS owner_id
                FROM assessment a JOIN initiative_version v USING (iv_id) JOIN initiative i USING (initiative_id)
                JOIN app_user u ON u.user_id = a.created_by
                WHERE (%s::text IS NULL OR a.status = %s) AND a.replay_of IS NULL ORDER BY a.created_at DESC""",
             (status, status),
         ).fetchall()
+    return [r for r in rows if access.can_see_initiative(user, r["company"], r["owner_id"])]
 
 
 @router.get("/assessments/{aid}")
 def get_assessment(aid: int, user=Depends(current_user)):
     with pool().connection() as c:
-        a = get_assessment_row(c, aid)
+        a = get_assessment_row(c, aid, user=user)
         for k in ("lease_owner", "lease_until"):
             a.pop(k)
         a["candidates"] = c.execute(
@@ -139,7 +146,12 @@ def get_assessment(aid: int, user=Depends(current_user)):
                                        WHERE assessment_id = %s ORDER BY rank""",
             (aid,),
         ).fetchall()
-        s = snapshot()
+        s, allowed = snapshot(), access.visible_profiles(user)
+        # a system this user may not see is withheld, with its rows (a scoped reviewer looking at a
+        # central-team assessment that used a restricted profile)
+        withheld = [x["profile_id"] for x in a["candidates"] if x["profile_id"] not in allowed]
+        a["candidates"] = [x for x in a["candidates"] if x["profile_id"] in allowed]
+        a["withheld_systems"] = len(withheld)
         for cand in a["candidates"]:
             cand["title"] = s.short_title(cand["profile_id"])
         prog = c.execute(
@@ -164,7 +176,7 @@ def get_assessment(aid: int, user=Depends(current_user)):
         if a["status"] in ("queued", "running", "cancelled", "failed"):
             a["rows"] = None
             return a
-        rows = load_rows(c.cursor(), aid)
+        rows = [r for r in load_rows(c.cursor(), aid) if r["profile_id"] in allowed]
         rows.sort(
             key=lambda r: (r["requirement_id"], r["status"] != "failed", LABEL_ORDER.get(r["label"], 9), r["profile_id"], r["component_id"])
         )
@@ -183,10 +195,14 @@ def get_assessment(aid: int, user=Depends(current_user)):
 @router.get("/assessments/{aid}/rows/{row_key}/reasoning")
 def reasoning(aid: int, row_key: str, user=Depends(current_user)):
     with pool().connection() as c:
+        get_assessment_row(c, aid, user=user)
         r = c.execute(
-            "SELECT reasoning, p_yes, tokens_out, endpoint FROM row_result WHERE assessment_id = %s AND row_key = %s", (aid, row_key)
+            """SELECT r.reasoning, r.p_yes, r.tokens_out, r.endpoint, p.payload->>'profile_id' AS profile_id
+               FROM row_result r JOIN row_plan p USING (assessment_id, row_key)
+               WHERE r.assessment_id = %s AND r.row_key = %s""",
+            (aid, row_key),
         ).fetchone()
-        if not r:
+        if not r or r.pop("profile_id") not in access.visible_profiles(user):
             raise HTTPException(404, "No result for this row")
         return r
 
@@ -194,7 +210,7 @@ def reasoning(aid: int, row_key: str, user=Depends(current_user)):
 @router.post("/assessments/{aid}/cancel")
 def cancel(aid: int, user=Depends(role("analyst"))):
     with pool().connection() as c:
-        a = get_assessment_row(c, aid, lock=True)
+        a = get_assessment_row(c, aid, lock=True, user=user)
         if a["created_by"] != user["user_id"]:
             raise HTTPException(403, "Only the owner can cancel")
         if a["status"] not in ("queued", "running"):

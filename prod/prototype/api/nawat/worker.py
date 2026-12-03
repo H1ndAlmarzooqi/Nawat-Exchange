@@ -12,8 +12,8 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+from . import access, logs
 from . import backends as be
-from . import logs
 from .config import settings
 from .db import apply_schema, audit, pool
 from .drafts import refresh_hash
@@ -137,10 +137,47 @@ def result(status, **kw):
     return base
 
 
+def not_permitted(pid):
+    lab = access.labels()[pid]
+    return f"not permitted: {pid} is restricted to Company {lab['company']}"
+
+
+def owner_may_see(c, aid):
+    """The profiles the person who started this job may see now (their coverage is read fresh)."""
+    owner = c.execute(
+        "SELECT u.user_id, u.role, u.coverage FROM assessment a JOIN app_user u ON u.user_id = a.created_by WHERE a.assessment_id = %s",
+        (aid,),
+    ).fetchone()
+    return access.visible_profiles(owner)
+
+
+def recheck_access(c, aid):
+    """Second permission check, just before the result is marked ready (proposal Section 9:
+    "every piece of evidence in the output is checked again before saving"). A row whose system
+    the owner may no longer see loses its label and quote and is marked failed with the reason."""
+    allowed = owner_may_see(c, aid)
+    rows = c.execute(
+        """SELECT r.row_key, p.payload->>'profile_id' AS pid FROM row_result r JOIN row_plan p USING (assessment_id, row_key)
+           WHERE r.assessment_id = %s AND r.status = 'ok'""",
+        (aid,),
+    ).fetchall()
+    bad = [r for r in rows if r["pid"] not in allowed]
+    for r in bad:
+        c.execute(
+            """UPDATE row_result SET status = 'failed', label = NULL, evidence_quote_id = NULL, reasoning = NULL, failure = %s
+               WHERE assessment_id = %s AND row_key = %s""",
+            (not_permitted(r["pid"]), aid, r["row_key"]),
+        )
+    return len(bad)
+
+
 def finalize(aid, me):
     with pool().connection() as c, c.transaction():
         if not holds_lease(c, aid, me, lock=True):
             raise LeaseLost()
+        withdrawn = recheck_access(c, aid)
+        if withdrawn:
+            log.warning("assessment %s: %d rows withdrawn, their systems are no longer visible to the owner", aid, withdrawn)
         n = c.execute(
             """SELECT (SELECT count(*) FROM row_plan WHERE assessment_id = %s) -
                                 (SELECT count(*) FROM row_result WHERE assessment_id = %s) AS missing""",
@@ -169,6 +206,11 @@ def run_job(job, me):
                WHERE p.assessment_id = %s AND r.row_key IS NULL ORDER BY p.row_key""",
             (aid,),
         ).fetchall()
+        allowed = owner_may_see(c, aid)
+    # first permission check, before any model call: a system the owner may not see never reaches the model
+    for r in [r for r in todo if r["payload"]["profile_id"] not in allowed]:
+        save_row(aid, r["row_key"], me, result("failed", failure=not_permitted(r["payload"]["profile_id"])))
+    todo = [r for r in todo if r["payload"]["profile_id"] in allowed]
     servers = be.route(job["backend"], manifest)
     if not servers:
         # the live release has not passed its release check on any server this job may use

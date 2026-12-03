@@ -6,6 +6,7 @@ import json
 from fastapi import APIRouter, Depends, HTTPException
 from psycopg.types.json import Jsonb
 
+from .. import access
 from .. import backends as be
 from ..db import audit, pool
 from ..deps import current_user, get_version, role
@@ -18,8 +19,8 @@ router = APIRouter()
 @router.get("/initiatives")
 def list_initiatives(user=Depends(current_user)):
     with pool().connection() as c:
-        return c.execute(
-            """SELECT i.initiative_id, i.title, u.display_name AS owner, v.version, v.iv_id,
+        rows = c.execute(
+            """SELECT i.initiative_id, i.title, i.company, i.created_by, u.display_name AS owner, v.version, v.iv_id,
                       a.assessment_id, a.status, a.rows_total, a.release_id, a.finished_at,
                       (SELECT count(*) FROM row_result r WHERE r.assessment_id = a.assessment_id) AS rows_done
                FROM initiative i JOIN app_user u ON u.user_id = i.created_by
@@ -30,6 +31,7 @@ def list_initiatives(user=Depends(current_user)):
                                   ORDER BY a.created_at DESC LIMIT 1) a ON true
                ORDER BY coalesce(a.created_at, i.created_at) DESC"""
         ).fetchall()
+    return [r for r in rows if access.can_see_initiative(user, r["company"], r["created_by"])]
 
 
 @router.post("/requirements/propose")
@@ -42,15 +44,23 @@ def propose(body: Brief, user=Depends(role("analyst"))):
     with pool().connection() as c:
         audit(c.cursor(), user["email"], "propose_requirements", "brief", {"server": server, "ms": ms, "count": len(reqs)})
     s = snapshot()
-    ranked = s.rank(body.title, body.sector, body.description, [{"text": r["text"]} for r in reqs])[:5]
+    allowed = access.visible_profiles(user)
+    ranked = s.rank(body.title, body.sector, body.description, [{"text": r["text"]} for r in reqs], allowed)[:5]
     return {"requirements": reqs, "server": server, "ms": ms, "systems": [{"id": pid, "title": s.short_title(pid)} for pid in ranked]}
 
 
 @router.post("/initiatives", status_code=201)
 def create_initiative(body: NewInitiative, user=Depends(role("analyst"))):
+    company = (body.company or "").strip() or None
+    if not access.sees_all(user):
+        if company is None and len(user["coverage"]) == 1:
+            company = user["coverage"][0]  # an analyst inside one company plans for that company
+        if company not in user["coverage"]:
+            raise HTTPException(403, f"You can only create initiatives for {', '.join(user['coverage'])}")
     with pool().connection() as c:
         i = c.execute(
-            "INSERT INTO initiative (title, created_by) VALUES (%s, %s) RETURNING initiative_id", (body.title.strip(), user["user_id"])
+            "INSERT INTO initiative (title, company, created_by) VALUES (%s, %s, %s) RETURNING initiative_id",
+            (body.title.strip(), company, user["user_id"]),
         ).fetchone()
         audit(c.cursor(), user["email"], "create_initiative", f"initiative/{i['initiative_id']}")
         return i
@@ -66,6 +76,7 @@ def get_initiative(iid: int, user=Depends(current_user)):
         ).fetchone()
         if not i:
             raise HTTPException(404, "No such initiative")
+        access.require_initiative(user, i["company"], i["created_by"])
         i["versions"] = c.execute(
             """SELECT iv_id, version, sector, description, requirements, example_id, content_hash, created_at
                                      FROM initiative_version WHERE initiative_id = %s ORDER BY version DESC""",
@@ -113,9 +124,9 @@ def confirm_version(iid: int, body: NewVersion, user=Depends(role("analyst"))):
 @router.get("/initiative-versions/{vid}/candidates")
 def candidates(vid: int, user=Depends(role("analyst"))):
     with pool().connection() as c:
-        v = get_version(c, vid)
+        v = get_version(c, vid, user)
     s = snapshot()
-    ranked = s.rank(v["title"], v["sector"], v["description"], v["requirements"])
+    ranked = s.rank(v["title"], v["sector"], v["description"], v["requirements"], access.visible_profiles(user))
     return {
         "proposed": [
             {"id": pid, "title": s.short_title(pid), "parts": len(s.profiles[pid]["components"]), "rank": n}

@@ -22,5 +22,5 @@ docker compose up --build -d --wait
 # open https://localhost:8443  (replay mode: saved model answers, labelled as a mock in the portal)
 ```
 
-CI (`.github/workflows/prototype.yml`) runs lint, 145 tests with coverage, a 500-run fault suite and
+CI (`.github/workflows/prototype.yml`) runs lint, 161 tests with coverage, a 500-run fault suite and
 the full stack with a browser test on every pull request and every push to main.
