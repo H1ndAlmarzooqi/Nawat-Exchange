@@ -9,7 +9,7 @@ This repository holds two MBZUAI course projects (Hind Almarzooqi) that share th
 
 | Course | Where | Start here |
 | --- | --- | --- |
-| **AI in Production**: the deployed system (serving, queue, reliability, releases, monitoring) | [`prod/`](prod/) | **[`prod/prototype/README.md`](prod/prototype/README.md)** (install, configure, run, test, troubleshoot) and the report [`prod/prototype/docs/Nawat_Implementation_Report.pdf`](prod/prototype/docs/Nawat_Implementation_Report.pdf) |
+| **AI in Production**: the deployed system (serving, queue, reliability, releases, monitoring) | [`prod/`](prod/) | **[`prod/prototype/README.md`](prod/prototype/README.md)** (install, configure, run, test, troubleshoot) and the final report [`prod/prototype/docs/Nawat_AI_in_Production_Final_Report.pdf`](prod/prototype/docs/Nawat_AI_in_Production_Final_Report.pdf) |
 | Applied NLP: the labelling models and their evaluation | [`nlp/`](nlp/) | **[`nlp/README.md`](nlp/README.md)** (maps every table in the final report to its script and result file, model links, how to re-run) |
 | Shared data: capability profiles, briefs, labels, locked test sets | [`data/`](data/) | `data/test_new_LOCKED.md` (how the locked test set was made) |
 

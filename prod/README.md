@@ -1,7 +1,7 @@
 # AI in Production
 
-**Implementation deliverable (10 Nov 2026): the running system is in [`prototype/`](prototype/README.md).**
-Its report is `prototype/docs/Nawat_Implementation_Report.pdf`.
+**Final implementation and deployment (December 2026): the running system is in [`prototype/`](prototype/README.md).**
+Its report is [`prototype/docs/Nawat_AI_in_Production_Final_Report.pdf`](prototype/docs/Nawat_AI_in_Production_Final_Report.pdf). The Initial Implementation report (10 Nov 2026) is kept in `prototype/docs/initial_implementation_2026-11-10/`.
 
 Architecture document (assignment 2, submitted 26 Oct 2026): `architecture/Nawat_Exchange_Architecture_FINAL.pdf`. The figures are drawn from the Mermaid files in `architecture/diagrams/`, and `architecture/build/` holds the script that turned the document into the PDF.
 
