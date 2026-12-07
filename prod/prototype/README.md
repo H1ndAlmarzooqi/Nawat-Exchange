@@ -13,8 +13,8 @@ and test tooling around them.
 
 | Document | Where |
 | --- | --- |
-| Implementation report | `docs/Nawat_Implementation_Report.pdf` |
-| Contribution and AI usage declaration | `docs/Nawat_Contribution_and_AI_Declaration.pdf` (also Sections 7 and 9 of the report) |
+| Final report (December 2026), with the contribution and AI usage declaration in Appendix H | `docs/Nawat_AI_in_Production_Final_Report.pdf` |
+| Initial Implementation report and declaration (10 Nov 2026, superseded) | `docs/initial_implementation_2026-11-10/` |
 | As-built diagrams (components, sequence, deployment, job states) | `docs/diagrams/` (`.mmd` source, `.svg`, `.png`) |
 | Proposal-to-implementation traceability matrix | `docs/TRACEABILITY.md` |
 | Testing evidence | `docs/TESTING.md` |
